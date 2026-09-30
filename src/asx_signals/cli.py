@@ -3,7 +3,8 @@
     strategies                       list configured strategies
     update-data                      download / refresh the local price cache
     backtest --strategy NAME|all     event study + trade backtest, reports written to reports/
-    scan --strategy NAME [--notify discord ifttt] [--update]
+    scan --strategy NAME[,NAME] [--notify discord ifttt] [--update] [--log live/signal_log.csv]
+    track-record --log live/signal_log.csv
 """
 from __future__ import annotations
 
@@ -256,22 +257,79 @@ def cmd_candle_study(args, settings):
         print(tab.to_string())
 
 
+def _strategy_list(settings, names: str):
+    out = []
+    for n in names.split(","):
+        out += _strategies(settings, n.strip())
+    return out
+
+
 def cmd_scan(args, settings):
+    from datetime import datetime, timezone
+
     from .live.notify import notify
     from .live.scan import format_report, scan
+    from .live.tracker import append, load_log, open_positions
 
     store = DataStore(args.data_dir)
     tickers = load_watchlist(args.watchlist)
     if args.update:
         store.update(tickers + [settings.benchmark], full_start=args.start)
     as_of = _as_of(args.as_of)
-    for cfg in _strategies(settings, args.strategy):
-        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark)
-        title, body = format_report(cfg, alerts, bar_date, len(tickers))
+    log = load_log(args.log) if args.log else None
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    for cfg in _strategy_list(settings, args.strategy):
+        held = open_positions(log, cfg.name) if log is not None else None
+        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held)
+        title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None)
         print(f"{title}\n{body}\n")
-        if args.notify and (alerts or args.notify_empty):
+        live = [a for a in alerts if not a.filtered_out]
+        if args.notify and (live or args.notify_empty):
             sent = notify(title, body, cfg.name, args.notify)
             print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
+        if args.log:
+            rows = [{"logged_at": now, "bar_date": a.bar_date, "strategy": cfg.name, "ticker": a.ticker,
+                     "action": "BUY_FILTERED" if a.filtered_out else a.action, "price": round(a.close, 4),
+                     "reason": ", ".join(a.failed) if a.filtered_out else a.reason} for a in alerts]
+            added = append(args.log, rows)
+            log = load_log(args.log)
+            print(f"logged {added} new row(s) to {args.log}\n")
+
+
+def cmd_track_record(args, settings):
+    """How have the live (logged) signals done so far? Marks open positions to the latest close."""
+    from .data.bars import make_bars
+    from .live.tracker import load_log, track_record
+
+    log = load_log(args.log)
+    if log.empty:
+        print(f"No signals logged yet in {args.log}.")
+        return
+    store = DataStore(args.data_dir)
+    as_of = _as_of(None)
+    last_close = {}
+    for t in log["ticker"].unique():
+        d = store.load(t)
+        if d is not None and not d.empty:
+            last_close[t] = float(make_bars(d, "daily", as_of)["Close"].iloc[-1])
+    bd = store.load(settings.benchmark)
+    bench = make_bars(bd, "daily", as_of)["Close"] if bd is not None else None
+    tr = track_record(log, last_close, bench)
+    pd.set_option("display.width", 200, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
+    print(f"Live track record from {log['bar_date'].min().date()} ({len(log)} log rows). "
+          "Prices are signal-bar closes (reference, not actual fills); index = " + settings.benchmark)
+    if tr.empty:
+        print("No positions yet.")
+        return
+    summ = tr.groupby(["strategy", "status"]).agg(positions=("return", "size"), win_rate=("return", lambda r: (r > 0).mean()),
+                                                  avg_return=("return", "mean"), avg_vs_index=("vs_index", "mean"))
+    print("\nSummary:")
+    print(summ.to_string())
+    print("\nPositions:")
+    print(tr.sort_values(["strategy", "entry_date"]).to_string(index=False))
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        tr.to_csv(args.out, index=False)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -312,11 +370,16 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--start", default="2000-01-01")
     s.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
     s.add_argument("--notify-empty", action="store_true", help="also send when there are no signals")
+    s.add_argument("--log", default=None, help="signal log CSV: record signals and only SELL what was bought")
+
+    t = sub.add_parser("track-record", help="how the logged live signals have performed")
+    t.add_argument("--log", default="live/signal_log.csv")
+    t.add_argument("--out", default=None, help="also write the positions table to this CSV")
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
-    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study,
+    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

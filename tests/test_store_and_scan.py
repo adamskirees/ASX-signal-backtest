@@ -72,7 +72,7 @@ def test_scan_reports_cross_on_latest_bar_only(tmp_path):
     alerts, _ = scan(store, ["AAA.AX"], cfg, daily.index[i + 2])
     assert alerts == []
     title, body = format_report(cfg, alerts, daily.index[i + 2], 1)
-    assert "No crosses" in body
+    assert "No new signals" in body
 
 
 def test_repo_config_loads():
