@@ -1,24 +1,18 @@
-daily_fast_wk_state: 4 buy / 0 sell - daily bar Wed 30 Sep 2026
-BUY  ARG.AX     9.200
-BUY  COL.AX    23.360
-BUY  WDS.AX    31.880
-BUY  WOW.AX    39.200
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 30 Sep 2026
+No new signals on the daily bar ending Wed 30 Sep 2026.
 
 Crosses blocked by filters: A4N.AX (blocked by weekly_trend), MGR.AX (blocked by weekly_trend), PRN.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last)
 246 tickers scanned, 4 paper positions open after these signals. Act at the next open.
 
-sent to: nothing (check env vars)
-logged 7 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 2 buy / 0 sell - daily bar Wed 30 Sep 2026
-BUY  ASB.AX     4.490
-BUY  TPW.AX     4.490
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 30 Sep 2026
+No new signals on the daily bar ending Wed 30 Sep 2026.
 
 reversal_daily, only when the ASX 200 is BELOW its 40-week average (broad sell-off)
 246 tickers scanned, 2 paper positions open after these signals. Act at the next open.
 
-sent to: nothing (check env vars)
-logged 2 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
