@@ -941,6 +941,65 @@ year
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_mkt
 
+=== reversal_daily_selloff: reversal_daily, only when the ASX 200 is BELOW its 40-week average (broad sell-off) ===
+
+Forward returns after each entry signal (horizon in bars):
+             period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
+                all       20     1553     0.027       0.026     0.582        0.015            0.537 long
+                all       60     1553     0.067       0.059     0.612        0.026            0.530 long
+                all      120     1513     0.150       0.134     0.680        0.052            0.557 long
+                all      250     1462     0.304       0.251     0.753        0.090            0.551 long
+train (<2018-01-01)       20      582    -0.006      -0.003     0.491        0.005            0.538 long
+train (<2018-01-01)       60      582     0.036       0.045     0.567        0.027            0.553 long
+train (<2018-01-01)      120      582     0.153       0.120     0.663        0.069            0.588 long
+train (<2018-01-01)      250      582     0.345       0.269     0.753        0.136            0.570 long
+test (>=2018-01-01)       20      971     0.047       0.038     0.636        0.021            0.537 long
+test (>=2018-01-01)       60      971     0.086       0.070     0.639        0.026            0.516 long
+test (>=2018-01-01)      120      931     0.148       0.141     0.691        0.041            0.538 long
+test (>=2018-01-01)      250      880     0.278       0.238     0.753        0.060            0.539 long
+
+Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
+             period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
+                all long     559     0.564     0.055       0.074 0.922 -0.423         48.592          1.715 306292.556
+train (<2018-01-01) long     220     0.400    -0.008      -0.143 0.922 -0.382         39.586          0.924 -17776.765
+test (>=2018-01-01) long     339     0.670     0.096       0.124 0.737 -0.423         54.437          2.658 324069.321
+
+Portfolio: $250,000 start, 25 slots x $10,000 (equal_weight sizing), benchmark STW.AX
+             period    series      start        end   cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
+                all  strategy 2008-10-15 2026-09-30  0.018         0.383        -0.353       0.095   0.236          4.327             0.175
+                all benchmark 2008-10-15 2026-09-30  0.072         2.458        -0.343       0.167   0.496            NaN               NaN
+train (<2018-01-01)  strategy 2008-10-15 2017-12-29 -0.012        -0.105        -0.353       0.087  -0.095          3.200             0.132
+train (<2018-01-01) benchmark 2008-10-15 2017-12-29  0.060         0.707        -0.284       0.184   0.407            NaN               NaN
+test (>=2018-01-01)  strategy 2018-01-02 2026-09-30  0.051         0.545        -0.215       0.104   0.530          5.512             0.220
+test (>=2018-01-01) benchmark 2018-01-02 2026-09-30  0.084         1.032        -0.343       0.148   0.621            NaN               NaN
+positions taken: 460   entry signals skipped: 411 ({'no free slot': 212, 'not enough cash': 199})
+final equity: $345,673
+
+Calendar-year returns:
+      strategy  benchmark  difference
+year                                 
+2008    -0.185     -0.152      -0.033
+2009     0.099      0.318      -0.218
+2010     0.000     -0.022       0.022
+2011    -0.057     -0.153       0.096
+2012     0.045      0.148      -0.104
+2013    -0.003      0.196      -0.199
+2014    -0.009      0.051      -0.060
+2015    -0.040      0.025      -0.065
+2016     0.068      0.116      -0.048
+2017     0.000      0.115      -0.115
+2018    -0.007     -0.029       0.022
+2019     0.077      0.232      -0.155
+2020     0.353      0.019       0.334
+2021     0.006      0.167      -0.161
+2022    -0.130     -0.013      -0.117
+2023     0.024      0.122      -0.098
+2024     0.032      0.126      -0.094
+2025     0.074      0.102      -0.028
+2026     0.077      0.037       0.040
+
+reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_selloff
+
 === reversal_weekly: Weekly: 30%+ below 40-week avg in last 13 weeks, prior uptrend, reclaims 4-week avg ===
 
 Forward returns after each entry signal (horizon in bars):
@@ -1192,25 +1251,26 @@ year
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/combo_weekly_reversal
 
 === COMPARISON - test period (>=2018-01-01), portfolio of 25 slots vs STW.AX ===
-             strategy  signals fwd_horizon  fwd_excess   cagr  index_cagr  max_dd  sharpe  index_sharpe  invested
-          weekly_long      552       52 wk       0.020  0.048       0.081  -0.331   0.384         0.635     0.905
-         weekly_15_60      720       52 wk       0.038  0.046       0.081  -0.346   0.353         0.635     0.944
-          weekly_5_55     1146       52 wk       0.010  0.094       0.081  -0.338   0.598         0.635     0.945
-           daily_fast     3267        10 d       0.001  0.072       0.084  -0.322   0.539         0.621     0.929
-         daily_50_200     1091        60 d      -0.002  0.097       0.084  -0.433   0.609         0.621     0.933
-        daily_fast_wk     1286        10 d       0.002  0.090       0.084  -0.268   0.703         0.621     0.838
-  daily_fast_wk_state     4403        10 d       0.001  0.117       0.084  -0.338   0.690         0.621     0.947
-      daily_fast_wk13     1897        10 d      -0.001  0.029       0.084  -0.363   0.262         0.621     0.867
-    daily_fast_wk_mkt     4486        10 d       0.001  0.095       0.084  -0.390   0.605         0.621     0.841
-      daily_fast_full    10186        10 d       0.000  0.100       0.084  -0.421   0.618         0.621     0.838
-      weekly_long_mkt     2144       52 wk       0.038  0.052       0.081  -0.385   0.356         0.635     0.907
-     weekly_long_full     2874       52 wk       0.024  0.077       0.081  -0.420   0.462         0.635     0.910
-       reversal_daily     1855        60 d      -0.016  0.003       0.084  -0.355   0.088         0.621     0.390
-   reversal_daily_rsi      740        60 d       0.022  0.019       0.084  -0.336   0.207         0.621     0.387
-  reversal_daily_ride      916        60 d      -0.029  0.034       0.084  -0.248   0.330         0.621     0.382
-   reversal_daily_mkt      884        60 d      -0.063 -0.046       0.084  -0.446  -0.491         0.621     0.267
-      reversal_weekly      562       26 wk      -0.031  0.006       0.081  -0.289   0.108         0.635     0.301
-reversal_daily_candle      401        60 d      -0.001  0.024       0.084  -0.204   0.304         0.621     0.213
- combo_trend_reversal     1621           -         NaN  0.085       0.084  -0.290   0.541         0.621     0.962
- combo_reversal_first     1629           -         NaN  0.101       0.084  -0.280   0.617         0.621     0.963
-combo_weekly_reversal      619           -         NaN  0.059       0.084  -0.379   0.423         0.621     0.946
+              strategy  signals fwd_horizon  fwd_excess   cagr  index_cagr  max_dd  sharpe  index_sharpe  invested
+           weekly_long      552       52 wk       0.020  0.048       0.081  -0.331   0.384         0.635     0.905
+          weekly_15_60      720       52 wk       0.038  0.046       0.081  -0.346   0.353         0.635     0.944
+           weekly_5_55     1146       52 wk       0.010  0.094       0.081  -0.338   0.598         0.635     0.945
+            daily_fast     3267        10 d       0.001  0.072       0.084  -0.322   0.539         0.621     0.929
+          daily_50_200     1091        60 d      -0.002  0.097       0.084  -0.433   0.609         0.621     0.933
+         daily_fast_wk     1286        10 d       0.002  0.090       0.084  -0.268   0.703         0.621     0.838
+   daily_fast_wk_state     4403        10 d       0.001  0.117       0.084  -0.338   0.690         0.621     0.947
+       daily_fast_wk13     1897        10 d      -0.001  0.029       0.084  -0.363   0.262         0.621     0.867
+     daily_fast_wk_mkt     4486        10 d       0.001  0.095       0.084  -0.390   0.605         0.621     0.841
+       daily_fast_full    10186        10 d       0.000  0.100       0.084  -0.421   0.618         0.621     0.838
+       weekly_long_mkt     2144       52 wk       0.038  0.052       0.081  -0.385   0.356         0.635     0.907
+      weekly_long_full     2874       52 wk       0.024  0.077       0.081  -0.420   0.462         0.635     0.910
+        reversal_daily     1855        60 d      -0.016  0.003       0.084  -0.355   0.088         0.621     0.390
+    reversal_daily_rsi      740        60 d       0.022  0.019       0.084  -0.336   0.207         0.621     0.387
+   reversal_daily_ride      916        60 d      -0.029  0.034       0.084  -0.248   0.330         0.621     0.382
+    reversal_daily_mkt      884        60 d      -0.063 -0.046       0.084  -0.446  -0.491         0.621     0.267
+reversal_daily_selloff      971        60 d       0.026  0.051       0.084  -0.215   0.530         0.621     0.220
+       reversal_weekly      562       26 wk      -0.031  0.006       0.081  -0.289   0.108         0.635     0.301
+ reversal_daily_candle      401        60 d      -0.001  0.024       0.084  -0.204   0.304         0.621     0.213
+  combo_trend_reversal     1621           -         NaN  0.085       0.084  -0.290   0.541         0.621     0.962
+  combo_reversal_first     1629           -         NaN  0.101       0.084  -0.280   0.617         0.621     0.963
+ combo_weekly_reversal      619           -         NaN  0.059       0.084  -0.379   0.423         0.621     0.946
