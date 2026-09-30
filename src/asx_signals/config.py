@@ -50,6 +50,7 @@ class Settings:
     costs: Costs
     trade_size: float
     max_positions: int
+    sizing: str
     strategies: dict[str, StrategyConfig]
 
 
@@ -64,6 +65,7 @@ def load_settings(path: Path | None = None) -> Settings:
         costs=Costs(**raw.get("costs", {})),
         trade_size=float(port.get("trade_size", 10000)),
         max_positions=int(port.get("max_positions", 25)),
+        sizing=str(port.get("sizing", "fixed")),
         strategies=strategies,
     )
 

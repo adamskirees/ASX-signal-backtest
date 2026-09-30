@@ -90,8 +90,20 @@ def cmd_backtest(args, settings):
             continue
         print("\nForward returns after each entry signal (horizon in bars):")
         print(res.event_summary.to_string(index=False))
-        print("\nTrades (enter on cross, exit on opposite cross, after costs):")
+        print("\nTrades (each stock on its own: enter on cross, exit on opposite cross, after costs):")
         print(res.trade_summary.to_string(index=False))
+        if res.portfolio_summary is not None and not res.portfolio_summary.empty:
+            p = res.portfolio
+            print(f"\nPortfolio: ${settings.trade_size * settings.max_positions:,.0f} start, "
+                  f"{settings.max_positions} slots x ${settings.trade_size:,.0f} ({settings.sizing} sizing), "
+                  f"benchmark {settings.benchmark}")
+            print(res.portfolio_summary.to_string(index=False))
+            n_taken = len(p.trades)
+            print(f"positions taken: {n_taken}   entry signals skipped: {len(p.skipped)}"
+                  + (f" ({p.skipped['reason'].value_counts().to_dict()})" if len(p.skipped) else ""))
+            print(f"final equity: ${p.equity['equity'].iloc[-1]:,.0f}")
+            print("\nCalendar-year returns:")
+            print(res.portfolio_yearly.to_string())
         print(f"\nreports -> {out}")
 
 

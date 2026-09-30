@@ -6,7 +6,7 @@ The first strategy family is the **golden cross** in two views:
 | View | Bars | Default | Holding | Config name |
 |---|---|---|---|---|
 | Long-term investing | Weekly (Fri close) | 10/40 SMA, slow MA rising, liquid stocks only | Years | `weekly_long` |
-| Short-term trading | Daily | 20/50 EMA, long **and** short | Days-weeks | `daily_fast` |
+| Short-term trading | Daily | 20/50 EMA, long only (shorts lost money in testing) | Days-weeks | `daily_fast` |
 
 Also configured as comparisons: `weekly_15_60`, `weekly_5_55` (the old Colab versions) and `daily_50_200` (the textbook cross).
 All settings live in [`config/strategies.yaml`](config/strategies.yaml). Add a variant by copying a block and renaming it.
@@ -29,6 +29,11 @@ All settings live in [`config/strategies.yaml`](config/strategies.yaml). Add a v
   returns are measured 6m/1y/2y/3y later (weekly) or 1w/2w/1m/3m (daily), **vs the ASX 200 over the same window**.
   `mean_excess` and `beat_index_rate` are the numbers to watch: a positive raw return in a rising market proves nothing.
 * `trades.csv` / `trade_summary.csv`: trade-by-trade results (enter on the cross, exit on the opposite cross), after commission and slippage.
+* `portfolio_*.csv`: a **portfolio simulation**. It starts with $250k, runs 25 slots × $10k, and every stock competes for the slots.
+  Signals are filled at the next open, the strongest 6-month momentum wins when slots run out, and cash drag and skipped
+  signals are included. Results include CAGR, max drawdown, Sharpe and calendar-year returns vs the benchmark.
+  This is the closest thing to "what would my account have done".
+* The benchmark is **STW** (the ASX 200 ETF), whose adjusted prices include dividends like the stock prices do.
 * Every summary is split into **train** (before `train_test_split`) and **test** (after). Tune on train only. If an edge
   disappears in test, it was curve-fitted.
 
@@ -80,7 +85,7 @@ config/ticker_changes.yaml renamed / merged / delisted codes removed from the wa
 src/asx_signals/
   data/     yahoo.py (download), store.py (local cache + incremental update), bars.py (adjust, weekly, completed-bar logic)
   signals/  indicators.py, golden_cross.py
-  backtest/ events.py (forward returns vs index), trades.py (trade simulation + costs), runner.py
+  backtest/ events.py (forward returns vs index), trades.py (per-stock trades + costs), portfolio.py (25-slot account), runner.py
   live/     scan.py (latest-bar alerts), notify.py (Discord, IFTTT)
   cli.py    command line
 tests/      unit tests on synthetic prices (crosses, no look-ahead, weekly completeness, costs, cache)
@@ -92,7 +97,7 @@ Dockerfile  Cloud Run Job image
 
 1. ✅ Golden cross (weekly + daily), honest baseline backtest
 2. Walk-forward parameter selection (choose MA windows on past data only, test on the next window)
-3. Portfolio simulation: 25 slots × $10k, with a ranking rule when more signals fire than slots are free
+3. ✅ Portfolio simulation: 25 slots × $10k, momentum ranking when more signals fire than slots are free
 4. Oversold-reversal (CSL-type) signals; candlestick pattern library; feature store + ML
 5. Signal tracking sheet (auto-updated), full-ASX universe, survivorship-free data
 6. Interactive Brokers paper trading, then live
