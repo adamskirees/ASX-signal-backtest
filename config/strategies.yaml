@@ -183,6 +183,93 @@ strategies:
       market_trend: {ma_weeks: 40}
       relative_strength: {bars: 26}
 
+  # ---------- OVERSOLD REVERSAL (the "CSL" setup; see src/asx_signals/signals/reversal.py) ----------
+  # A stock in a long-term uptrend falls far below its long-term average, then turns up.
+  # fast = short MA it must reclaim, slow = long-term average. Sells on the way back to the
+  # average (target_pct), or via the stops in `exits:`.
+
+  reversal_daily:
+    description: "Was 25%+ below its 200-day avg in last 60 days, prior uptrend, reclaims 20-day avg; sell at 200-day"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: 0.0}
+    exits: {stop_loss_pct: 0.15, max_hold_bars: 250}
+
+  reversal_daily_rsi:
+    description: "reversal_daily, but the turn is RSI(14) rising back through 30"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: rsi, rsi_level: 30, quality_bars: 250, target_pct: 0.0}
+    exits: {stop_loss_pct: 0.15, max_hold_bars: 250}
+
+  reversal_daily_ride:
+    description: "Deeper fall (35%+), no fixed target - ride the recovery with a 20% trailing stop"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.35, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: null}
+    exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.20, max_hold_bars: 500}
+
+  reversal_daily_mkt:
+    description: "reversal_daily, only when the ASX 200 is above its 40-week average"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: 0.0}
+    exits: {stop_loss_pct: 0.15, max_hold_bars: 250}
+    filters:
+      market_trend: {ma_weeks: 40}
+
+  reversal_weekly:
+    description: "Weekly: 30%+ below 40-week avg in last 13 weeks, prior uptrend, reclaims 4-week avg"
+    kind: oversold_reversal
+    timeframe: weekly
+    fast: 4
+    slow: 40
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [13, 26, 52, 104]
+    reversal: {min_discount: 0.30, lookback: 13, trigger: reclaim, quality_bars: 52, target_pct: 0.0}
+    exits: {stop_loss_pct: 0.20, max_hold_bars: 104}
+
+  # ---------- COMBINED PORTFOLIOS (several strategies share the 25 slots) ----------
+  # Listed first = first pick of free slots. Each position keeps its own strategy's exits.
+  combo_trend_reversal:
+    description: "daily_fast_wk_state trend entries + reversal_daily in the spare slots"
+    kind: combo
+    timeframe: daily
+    combine: [daily_fast_wk_state, reversal_daily]
+
+  combo_reversal_first:
+    description: "reversal_daily gets first pick of slots, daily_fast_wk_state fills the rest"
+    kind: combo
+    timeframe: daily
+    combine: [reversal_daily, daily_fast_wk_state]
+
+  combo_weekly_reversal:
+    description: "weekly_long trend + reversal_weekly (long-term investing combo)"
+    kind: combo
+    timeframe: daily
+    combine: [weekly_long, reversal_weekly]
+
 # ---------- WALK-FORWARD (python -m asx_signals walk-forward) ----------
 # Each January, pick the candidate with the best score over the previous `lookback_years`
 # (using only past data), trade it for the year, repeat. See src/asx_signals/backtest/walkforward.py
@@ -210,5 +297,13 @@ walk_forward:
           vary:
             fast: [5, 10, 15]
             slow: [40, 55, 60]
-    all:                      # daily and weekly candidates competing together
-      include: [daily, weekly]
+    reversal:
+      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_weekly, combo_trend_reversal,
+                   combo_reversal_first, combo_weekly_reversal]
+      grids:
+        - base: reversal_daily
+          vary:
+            reversal.min_discount: [0.20, 0.30, 0.40]
+            reversal.trigger: [reclaim, rsi]
+    all:                      # every family competing together
+      include: [daily, weekly, reversal]
