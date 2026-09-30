@@ -79,7 +79,9 @@ def cmd_check_tickers(args, settings):
 def cmd_backtest(args, settings):
     from .backtest.runner import run_backtest, write_reports
 
-    store = DataStore(args.data_dir)
+    from .data.store import CachedStore
+
+    store = CachedStore(DataStore(args.data_dir))
     tickers = load_watchlist(args.watchlist)
     pd.set_option("display.width", 200, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
     comparison = []
@@ -87,13 +89,15 @@ def cmd_backtest(args, settings):
         res = run_backtest(store, tickers, cfg, settings, as_of=_as_of(args.as_of))
         out = write_reports(res, args.reports_dir)
         print(f"\n=== {cfg.name}: {cfg.description} ===")
-        if res.event_summary.empty:
+        if res.event_summary.empty and res.portfolio is None:
             print("no signals (is the data cache populated? run update-data)")
             continue
-        print("\nForward returns after each entry signal (horizon in bars):")
-        print(res.event_summary.to_string(index=False))
-        print("\nTrades (each stock on its own: enter on cross, exit on opposite cross, after costs):")
-        print(res.trade_summary.to_string(index=False))
+        if not res.event_summary.empty:
+            print("\nForward returns after each entry signal (horizon in bars):")
+            print(res.event_summary.to_string(index=False))
+        if not res.trade_summary.empty:
+            print("\nTrades (each stock on its own: enter on signal, exit on signal/stop, after costs):")
+            print(res.trade_summary.to_string(index=False))
         if res.portfolio_summary is not None and not res.portfolio_summary.empty:
             p = res.portfolio
             print(f"\nPortfolio: ${settings.trade_size * settings.max_positions:,.0f} start, "
@@ -104,6 +108,11 @@ def cmd_backtest(args, settings):
             print(f"positions taken: {n_taken}   entry signals skipped: {len(p.skipped)}"
                   + (f" ({p.skipped['reason'].value_counts().to_dict()})" if len(p.skipped) else ""))
             print(f"final equity: ${p.equity['equity'].iloc[-1]:,.0f}")
+            if len(p.trades) and "sleeve" in p.trades and p.trades["sleeve"].nunique() > 1:
+                by = p.trades.groupby("sleeve").agg(positions=("ret", "size"), win_rate=("ret", lambda r: (r > 0).mean()),
+                                                     mean_ret=("ret", "mean"), total_pnl=("pnl", "sum"))
+                print("\nPositions by strategy inside the portfolio:")
+                print(by.to_string())
             print("\nCalendar-year returns:")
             print(res.portfolio_yearly.to_string())
             comparison.append(_comparison_row(cfg, res, settings))
@@ -123,12 +132,12 @@ def _comparison_row(cfg, res, settings) -> dict:
     bm = ps[(ps["period"] == test_label) & (ps["series"] == "benchmark")]
     es = res.event_summary
     first_h = cfg.horizons[1] if len(cfg.horizons) > 1 else cfg.horizons[0]
-    ev = es[(es["period"] == test_label) & (es["horizon"] == first_h) & (es["side"] == "long")]
+    ev = es[(es["period"] == test_label) & (es["horizon"] == first_h) & (es["side"] == "long")] if not es.empty else es
     return {
         "test": test_label.split("(")[1].rstrip(")"),
         "strategy": cfg.name,
-        "signals": int(ev["signals"].iloc[0]) if len(ev) else 0,
-        "fwd_horizon": f"{first_h} {'wk' if cfg.timeframe == 'weekly' else 'd'}",
+        "signals": int(ev["signals"].iloc[0]) if len(ev) else len(res.portfolio.trades),
+        "fwd_horizon": f"{first_h} {'wk' if cfg.timeframe == 'weekly' else 'd'}" if len(ev) else "-",
         "fwd_excess": ev["mean_excess"].iloc[0] if len(ev) else float("nan"),
         "cagr": st["cagr"], "index_cagr": bm["cagr"].iloc[0] if len(bm) else float("nan"),
         "max_dd": st["max_drawdown"], "sharpe": st["sharpe"],
@@ -198,6 +207,55 @@ def cmd_walk_forward(args, settings):
         print(result.summary.to_string(index=False))
 
 
+def cmd_candle_study(args, settings):
+    """Pool every occurrence of every candlestick pattern across the watchlist; forward returns vs index."""
+    from .backtest.events import forward_returns, summarise_events
+    from .data.bars import make_bars
+    from .signals.candles import BEARISH, BULLISH, NEUTRAL, detect_all
+
+    store = DataStore(args.data_dir)
+    as_of = _as_of(args.as_of)
+    horizons = [int(h) for h in args.horizons.split(",")]
+    bench_daily = store.load(settings.benchmark)
+    bench = make_bars(bench_daily, args.timeframe, as_of) if bench_daily is not None else None
+    per_pattern: dict[str, list[pd.DataFrame]] = {}
+    for t in load_watchlist(args.watchlist):
+        daily = store.load(t)
+        if daily is None or daily.empty:
+            continue
+        bars = make_bars(daily, args.timeframe, as_of)
+        if len(bars) < 60:
+            continue
+        turnover = (bars["Close"] * bars["Volume"]).rolling(20).median() / (5 if args.timeframe == "weekly" else 1)
+        liquid = turnover >= args.min_turnover
+        pats = detect_all(bars, context=not args.no_context)
+        for name in pats:
+            direction = -1 if name in BEARISH else 1
+            ev = forward_returns(t, bars, pats[name] & liquid, horizons, bench, direction=direction)
+            if not ev.empty:
+                per_pattern.setdefault(name, []).append(ev)
+    rows = []
+    for name, evs in per_pattern.items():
+        ev = pd.concat(evs, ignore_index=True)
+        summ = summarise_events(ev, horizons, settings.train_test_split)
+        for _, r in summ.iterrows():
+            rows.append({"pattern": name, "type": "bullish" if name in BULLISH else "bearish" if name in BEARISH else "neutral",
+                         **r.to_dict()})
+    out = pd.DataFrame(rows)
+    d = Path(args.reports_dir) / "candles"
+    d.mkdir(parents=True, exist_ok=True)
+    out.to_csv(d / f"candle_study_{args.timeframe}.csv", index=False)
+    pd.set_option("display.width", 220, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
+    print(f"Candlestick study ({args.timeframe} bars, {'with' if not args.no_context else 'without'} trend context, "
+          f"liquid stocks only). Bearish patterns are scored as if shorting: positive = price fell.")
+    print("Neutral patterns (doji, inside/outside bar) are scored long.")
+    for h in horizons:
+        tab = out[out["horizon"] == h].pivot_table(index=["type", "pattern"], columns="period",
+                                                  values=["signals", "mean_excess", "beat_index_rate"])
+        print(f"\n--- {h} bars after the pattern ---")
+        print(tab.to_string())
+
+
 def cmd_scan(args, settings):
     from .live.notify import notify
     from .live.scan import format_report, scan
@@ -240,6 +298,13 @@ def main(argv: list[str] | None = None) -> None:
     w.add_argument("--family", default="all_families", help="family from walk_forward.families, or all_families")
     w.add_argument("--as-of", default=None)
 
+    cs = sub.add_parser("candle-study", help="what happened after each candlestick pattern (pooled, vs index)")
+    cs.add_argument("--timeframe", default="daily", choices=["daily", "weekly"])
+    cs.add_argument("--horizons", default="5,10,20")
+    cs.add_argument("--min-turnover", type=float, default=500000)
+    cs.add_argument("--no-context", action="store_true", help="ignore the prior-trend requirement")
+    cs.add_argument("--as-of", default=None)
+
     s = sub.add_parser("scan")
     s.add_argument("--strategy", default="all")
     s.add_argument("--as-of", default=None)
@@ -251,7 +316,7 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
-    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward,
+    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

@@ -69,3 +69,31 @@ def test_summary_has_train_test_and_benchmark():
     assert {"all", "train (<2021-01-01)", "test (>=2021-01-01)"} <= set(summary["period"])
     assert summary.query("period == 'all' and series == 'strategy'")["cagr"].iloc[0] > 0
     assert "difference" in yearly
+
+
+def test_sleeves_keep_their_own_exits_and_priority():
+    from asx_signals.backtest.portfolio import Sleeve
+    closes = {"A": [10.0] * 12, "B": [10.0] * 12}
+    p = panel(closes, {})
+    idx, cols = p["Close"].index, p["Close"].columns
+    f = lambda: pd.DataFrame(False, index=idx, columns=cols)
+    e1, x1, e2, x2 = f(), f(), f(), f()
+    e1.loc[idx[1], "A"] = True          # trend sleeve buys A
+    e2.loc[idx[1], "B"] = True          # reversal sleeve buys B
+    x1.loc[idx[4], "B"] = True          # trend sleeve's exit on B must NOT close the reversal position
+    x2.loc[idx[6], "B"] = True          # reversal sleeve's own exit does
+    res = simulate_portfolio(p, NO_COSTS, 1000, 2, sleeves=[Sleeve("trend", e1, x1), Sleeve("rev", e2, x2, priority=1)])
+    b = res.trades.set_index("ticker").loc["B"]
+    assert b["sleeve"] == "rev" and b["exit_date"] == idx[7]
+    # one slot, both signal together: priority 0 wins
+    e2.loc[idx[1], "A"] = True
+    res1 = simulate_portfolio(p, NO_COSTS, 1000, 1, sleeves=[Sleeve("trend", e1, x1), Sleeve("rev", e2, x2, priority=1)])
+    assert res1.trades.iloc[0]["sleeve"] == "trend"
+
+
+def test_weekly_flags_land_on_last_trading_day_of_week():
+    from asx_signals.backtest.runner import _to_daily
+    days = pd.bdate_range("2024-03-25", "2024-04-05").drop(pd.Timestamp("2024-03-29"))  # Good Friday
+    weekly = pd.Series([True, True], index=pd.to_datetime(["2024-03-29", "2024-04-05"]))
+    out = _to_daily(weekly, days)
+    assert list(out[out].index) == [pd.Timestamp("2024-03-28"), pd.Timestamp("2024-04-05")]

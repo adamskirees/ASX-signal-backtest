@@ -2,7 +2,7 @@
 
 Rules (per bar, in time order):
   1. At the bar's open, fill orders from the previous bar's signals:
-       exits first (death cross), then entries (golden cross) while a slot and the cash are free.
+       exits first (death cross, or a stop/time exit from `exits`), then entries (golden cross) while a slot and the cash are free.
        When more stocks signal than there are free slots, the strongest 6-month momentum wins;
        the rest are counted as "skipped".
   2. At the bar's close, value every position (mark to market) and record equity.
@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import Costs
+from .exits import risk_exit
 
 
 @dataclass
@@ -29,25 +30,47 @@ class PortfolioResult:
     skipped: pd.DataFrame       # entry signals that couldn't be taken (no slot / no cash)
 
 
+@dataclass
+class Sleeve:
+    """One signal source inside the portfolio (a portfolio can run several at once).
+
+    Each position remembers which sleeve opened it and is only closed by that sleeve's exit
+    signal or stop rules. When several sleeves signal on the same bar, lower `priority` goes
+    first; within a sleeve the strongest momentum goes first.
+    """
+    name: str
+    long_entry: pd.DataFrame
+    long_exit: pd.DataFrame
+    exits: dict | None = None
+    priority: int = 0
+
+
 def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size: float = 10000.0,
                        max_positions: int = 25, sizing: str = "fixed", momentum_bars: int = 26,
-                       stale_bars: int = 20, initial_cash: float | None = None) -> PortfolioResult:
-    """`panels` must hold aligned date x ticker frames: Open, Close, long_entry, long_exit."""
+                       stale_bars: int = 20, initial_cash: float | None = None,
+                       exits: dict | None = None, sleeves: list[Sleeve] | None = None) -> PortfolioResult:
+    """`panels` must hold aligned date x ticker frames: Open, Close (and long_entry, long_exit unless
+    `sleeves` is given)."""
     opens, closes = panels["Open"], panels["Close"]
-    entries = panels["long_entry"].fillna(False).astype(bool)
-    exits = panels["long_exit"].fillna(False).astype(bool)
-    momentum = closes.ffill() / closes.ffill().shift(momentum_bars) - 1
+    if sleeves is None:
+        sleeves = [Sleeve("main", panels["long_entry"], panels["long_exit"], exits)]
     dates, tickers = closes.index, list(closes.columns)
-    O, C = opens.to_numpy(), closes.to_numpy()
-    E, X, M = entries.to_numpy(), exits.to_numpy(), momentum.to_numpy()
+
+    def arr(df):
+        return df.reindex(index=dates, columns=tickers).fillna(False).astype(bool).to_numpy()
+
+    E = [arr(sl.long_entry) for sl in sleeves]
+    X = [arr(sl.long_exit) for sl in sleeves]
+    R = [sl.exits or {} for sl in sleeves]
+    momentum = closes.ffill() / closes.ffill().shift(momentum_bars) - 1
+    O, C, M = opens.to_numpy(), closes.to_numpy(), momentum.to_numpy()
 
     cash = float(initial_cash if initial_cash is not None else trade_size * max_positions)
     pos: dict[int, dict] = {}                      # column index -> position
     last_px = np.full(len(tickers), np.nan)
     last_seen = np.full(len(tickers), -1)
-    pend_exit: set[int] = set()
-    pend_entry: list[int] = []
-    pend_entry_date: dict[int, pd.Timestamp] = {}
+    pend_exit: dict[int, str] = {}
+    pend_entry: dict[int, tuple[int, pd.Timestamp]] = {}   # ticker -> (sleeve, signal date)
     eq_rows, trade_rows, skip_rows = [], [], []
 
     def close_position(j: int, t: int, px: float, reason: str):
@@ -57,7 +80,8 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
         comm = costs.commission(proceeds)
         cash += proceeds - comm
         cost = p["cost"]
-        trade_rows.append({"ticker": tickers[j], "entry_date": p["entry_date"], "entry_price": p["entry_px"],
+        trade_rows.append({"ticker": tickers[j], "sleeve": sleeves[p["sleeve"]].name,
+                           "entry_date": p["entry_date"], "entry_price": p["entry_px"],
                            "exit_date": dates[t], "exit_price": px, "bars_held": t - p["entry_t"],
                            "pnl": proceeds - comm - cost, "ret": (proceeds - comm) / cost - 1,
                            "exit_reason": reason, "open": False})
@@ -71,19 +95,23 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
         # 1a. exits at today's open
         for j in sorted(pend_exit):
             if j in pos and np.isfinite(o_row[j]) and o_row[j] > 0:
-                close_position(j, t, o_row[j] * (1 - costs.slippage_pct), "death cross")
-                pend_exit.discard(j)
+                close_position(j, t, o_row[j] * (1 - costs.slippage_pct), pend_exit[j])
+        pend_exit = {j: r for j, r in pend_exit.items() if j in pos}
         # 1b. stale positions (stopped trading)
         for j in [j for j in pos if t - last_seen[j] > stale_bars]:
             close_position(j, t, last_px[j], "stopped trading")
-            pend_exit.discard(j)
+            pend_exit.pop(j, None)
 
-        # 1c. entries at today's open, strongest momentum first
+        # 1c. entries at today's open: sleeve priority, then strongest momentum
         if pend_entry:
             equity_now = cash + sum(p["shares"] * last_px[j] for j, p in pos.items())
             size = trade_size if sizing == "fixed" else equity_now / max_positions
-            ranked = sorted(set(pend_entry), key=lambda j: -np.nan_to_num(M[t - 1, j] if t else 0, nan=-np.inf))
-            for j in ranked:
+
+            def rank(j):
+                m = M[t - 1, j] if t else 0.0
+                return (sleeves[pend_entry[j][0]].priority, -np.nan_to_num(m, nan=-np.inf))
+            for j in sorted(pend_entry, key=rank):
+                k, sig_date = pend_entry[j]
                 if j in pos or not (np.isfinite(o_row[j]) and o_row[j] > 0):
                     continue
                 px = o_row[j] * (1 + costs.slippage_pct)
@@ -94,12 +122,14 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
                 elif cash < size + comm:
                     reason = "not enough cash"
                 if reason:
-                    skip_rows.append({"ticker": tickers[j], "signal_date": pend_entry_date[j], "reason": reason})
+                    skip_rows.append({"ticker": tickers[j], "sleeve": sleeves[k].name,
+                                      "signal_date": sig_date, "reason": reason})
                     continue
                 shares = size / px
                 cash -= size + comm
-                pos[j] = {"shares": shares, "entry_px": px, "entry_t": t, "entry_date": dates[t], "cost": size + comm}
-            pend_entry, pend_entry_date = [], {}
+                pos[j] = {"shares": shares, "entry_px": px, "entry_t": t, "entry_date": dates[t],
+                          "cost": size + comm, "peak": 0.0, "sleeve": k}
+            pend_entry = {}
 
         # 2. mark to market at the close
         invested = sum(p["shares"] * last_px[j] for j, p in pos.items())
@@ -107,17 +137,24 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
                         "equity": cash + invested, "positions": len(pos)})
 
         # 3. today's signals -> tomorrow's orders
-        for j in np.flatnonzero(X[t]):
-            if j in pos:
-                pend_exit.add(j)
-        for j in np.flatnonzero(E[t]):
-            if j not in pos:
-                pend_entry.append(j)
-                pend_entry_date[j] = dates[t]
+        for j, p in pos.items():
+            k = p["sleeve"]
+            if X[k][t, j]:
+                pend_exit[j] = "signal"
+            elif R[k] and traded[j]:
+                p["peak"] = max(p["peak"], c_row[j])
+                why = risk_exit(c_row[j], p["entry_px"], p["peak"], t - p["entry_t"], R[k])
+                if why:
+                    pend_exit[j] = why
+        for k in sorted(range(len(sleeves)), key=lambda k: sleeves[k].priority, reverse=True):
+            for j in np.flatnonzero(E[k][t]):   # higher-priority sleeves overwrite lower ones
+                if j not in pos:
+                    pend_entry[j] = (k, dates[t])
 
     for j, p in pos.items():  # still open at the end: mark to last close
         value = p["shares"] * last_px[j]
-        trade_rows.append({"ticker": tickers[j], "entry_date": p["entry_date"], "entry_price": p["entry_px"],
+        trade_rows.append({"ticker": tickers[j], "sleeve": sleeves[p["sleeve"]].name,
+                           "entry_date": p["entry_date"], "entry_price": p["entry_px"],
                            "exit_date": dates[-1], "exit_price": last_px[j], "bars_held": len(dates) - 1 - p["entry_t"],
                            "pnl": value - p["cost"], "ret": value / p["cost"] - 1, "exit_reason": "still open",
                            "open": True})

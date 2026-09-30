@@ -9,10 +9,15 @@ All filters are optional and set per strategy under `filters:` in config/strateg
       exit                  true -> also sell when the weekly trend turns down (weekly death cross)
   market_trend:        only buy when the whole market is in an uptrend
       ma_weeks              benchmark weekly close must be above its N-week SMA (default 40)
+      below                 true -> the opposite: only buy when the market is BELOW its average
+                            (e.g. buying oversold stocks during a broad sell-off)
   relative_strength:   only buy stocks beating the market
       bars                  stock's return over the last N bars must exceed the benchmark's
   volume:              the cross must come with above-normal volume
       mult, bars            signal-bar volume >= mult x average of the previous `bars` bars
+  candle:              a candlestick pattern must confirm (see signals/candles.py)
+      patterns              list of pattern names, default: all bullish patterns
+      within                pattern on this bar or the previous `within - 1` bars (default 3)
 
 Entry mode (strategy `entry:`):
   cross   buy only on the bar the MAs cross, and only if every filter agrees on that bar
@@ -31,7 +36,7 @@ from ..config import StrategyConfig
 from ..data.bars import to_weekly
 from .indicators import moving_average
 
-KNOWN = {"weekly_trend", "market_trend", "relative_strength", "volume"}
+KNOWN = {"weekly_trend", "market_trend", "relative_strength", "volume", "candle"}
 
 
 def align_to(index: pd.DatetimeIndex, weekly: pd.Series) -> pd.Series:
@@ -62,9 +67,11 @@ def weekly_trend(daily_bars: pd.DataFrame, index: pd.DatetimeIndex, fast: int = 
     return ok, dc_once
 
 
-def market_trend(bench_daily_bars: pd.DataFrame, index: pd.DatetimeIndex, ma_weeks: int = 40) -> pd.Series:
+def market_trend(bench_daily_bars: pd.DataFrame, index: pd.DatetimeIndex, ma_weeks: int = 40,
+                 below: bool = False) -> pd.Series:
     w = to_weekly(bench_daily_bars)
-    ok_w = (w["Close"] > moving_average(w["Close"], ma_weeks, "sma")).astype(float)
+    ma = moving_average(w["Close"], ma_weeks, "sma")
+    ok_w = ((w["Close"] < ma) if below else (w["Close"] > ma)).where(ma.notna(), False).astype(float)
     return align_to(index, ok_w).fillna(0).astype(bool)
 
 
@@ -114,6 +121,19 @@ def apply_filters(bars: pd.DataFrame, sig: pd.DataFrame, cfg: StrategyConfig, da
         p = cfg.filters["volume"] or {}
         f = volume_surge(bars, float(p.get("mult", 1.5)), int(p.get("bars", 20)))
         sig["f_volume"] = f
+        ok &= f
+
+    if "candle" in cfg.filters:
+        from .candles import BULLISH, detect_all
+        p = cfg.filters["candle"] or {}
+        names = p.get("patterns") or BULLISH
+        pats = detect_all(bars)
+        missing = set(names) - set(pats.columns)
+        if missing:
+            raise ValueError(f"{cfg.name}: unknown candle patterns {sorted(missing)}")
+        any_pat = pats[names].any(axis=1)
+        f = any_pat.astype(int).rolling(int(p.get("within", 3)), min_periods=1).max().astype(bool)
+        sig["f_candle"] = f
         ok &= f
 
     sig["cross_entry"] = sig["long_entry"]          # before these filters (for reporting)

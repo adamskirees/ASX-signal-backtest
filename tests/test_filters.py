@@ -72,6 +72,8 @@ def test_market_trend_and_volume():
     assert market_trend(idx_up, idx_up.index, ma_weeks=10).iloc[-1]
     idx_dn = adjust(make_daily(np.linspace(200, 100, 400)))
     assert not market_trend(idx_dn, idx_dn.index, ma_weeks=10).iloc[-1]
+    assert market_trend(idx_dn, idx_dn.index, ma_weeks=10, below=True).iloc[-1]
+    assert not market_trend(idx_up, idx_up.index, ma_weeks=10, below=True).iloc[-1]
     bars = adjust(make_daily(np.full(30, 10.0)))
     bars.iloc[-1, bars.columns.get_loc("Volume")] *= 3
     v = volume_surge(bars, 2.0, 10)
