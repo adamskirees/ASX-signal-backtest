@@ -1,0 +1,10 @@
+logged_at,bar_date,strategy,ticker,action,price,reason
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,ARG.AX,BUY,9.2,signal
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,COL.AX,BUY,23.36,signal
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,WDS.AX,BUY,31.88,signal
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,WOW.AX,BUY,39.2,signal
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,A4N.AX,BUY_FILTERED,0.595,weekly_trend
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,MGR.AX,BUY_FILTERED,1.85,weekly_trend
+2026-09-30 22:23,2026-09-30,daily_fast_wk_state,PRN.AX,BUY_FILTERED,2.28,weekly_trend
+2026-09-30 22:23,2026-09-30,reversal_daily_selloff,ASB.AX,BUY,4.49,signal
+2026-09-30 22:23,2026-09-30,reversal_daily_selloff,TPW.AX,BUY,4.49,signal
