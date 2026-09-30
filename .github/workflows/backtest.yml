@@ -1,6 +1,9 @@
 # Run backtests on GitHub's servers: Actions tab -> "backtest" -> Run workflow.
 # Downloads prices (cached between runs so later runs are incremental), runs the chosen
-# strategy, and attaches the CSV reports to the run as a downloadable artifact.
+# strategy, then:
+#   * shows the results tables on the run's Summary page
+#   * attaches the CSV reports to the run as a downloadable artifact
+#   * saves the reports to the `backtest-results` branch (latest run overwrites)
 name: backtest
 
 on:
@@ -12,10 +15,13 @@ on:
   schedule:
     - cron: "0 3 * * 6"   # Saturdays 03:00 UTC (1pm Brisbane) - refresh data + reports weekly
 
+permissions:
+  contents: write   # needed to push to the backtest-results branch
+
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,10 +38,18 @@ jobs:
           restore-keys: prices-
 
       - name: Update prices
-        run: python -m asx_signals update-data
+        run: python -m asx_signals -v update-data 2>&1 | tee update_output.txt
 
       - name: Backtest
         run: python -m asx_signals backtest --strategy "${{ github.event.inputs.strategy || 'all' }}" | tee backtest_output.txt
+
+      - name: Show results on the run page
+        if: always()
+        run: |
+          {
+            echo "## Data update"; echo '```'; tail -n 5 update_output.txt; echo '```'
+            echo "## Backtest results"; echo '```'; cat backtest_output.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload reports
         uses: actions/upload-artifact@v4
@@ -44,4 +58,24 @@ jobs:
           path: |
             reports/
             backtest_output.txt
+            update_output.txt
           retention-days: 30
+
+      - name: Save reports to backtest-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin backtest-results; then
+            git worktree add /tmp/results FETCH_HEAD
+          else
+            git worktree add --detach /tmp/results
+            git -C /tmp/results checkout --orphan backtest-results
+            git -C /tmp/results rm -rfq .
+          fi
+          rm -rf /tmp/results/reports
+          cp -r reports /tmp/results/reports
+          cp backtest_output.txt update_output.txt /tmp/results/
+          cd /tmp/results
+          git add -A
+          git commit -qm "Backtest results $(date -u +%F) (${{ github.event.inputs.strategy || 'all' }}, run ${{ github.run_id }})" || exit 0
+          git push origin HEAD:refs/heads/backtest-results
