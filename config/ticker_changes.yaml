@@ -1,0 +1,175 @@
+# History of watchlist changes. Kept so that:
+#  * we know which old codes map to which current ones, and
+#  * removed companies can be added back when we move to survivorship-free data
+#    (failures and takeovers matter for honest backtests).
+# Not read by the scanner; tests check none of the removed codes creep back into watchlist.txt.
+
+renamed:
+  SVW.AX:
+    now: SGH.AX
+    note: Seven Group Holdings renamed SGH Ltd (Nov 2024)
+  GUD.AX:
+    now: AOV.AX
+    note: G.U.D. Holdings renamed Amotiv (2024)
+  COE.AX:
+    now: AEL.AX
+    note: Cooper Energy renamed Amplitude Energy
+  GMA.AX:
+    now: HLI.AX
+    note: Genworth Mortgage Insurance Australia renamed Helia Group
+  IPL.AX:
+    now: DNL.AX
+    note: Incitec Pivot renamed Dyno Nobel
+  SLK.AX:
+    now: KLS.AX
+    note: SeaLink Travel renamed Kelsian Group
+  CTX.AX:
+    now: ALD.AX
+    note: Caltex Australia renamed Ampol
+  VVR.AX:
+    now: WPR.AX
+    note: Viva Energy REIT renamed Waypoint REIT
+  WPL.AX:
+    now: WDS.AX
+    note: Woodside Petroleum renamed Woodside Energy (after BHP Petroleum merger)
+merged_into_listed_company:
+  APT.AX:
+    now: XYZ.AX
+    note: Afterpay acquired by Block (ASX CDIs, now code XYZ)
+  AWC.AX:
+    now: AAI.AX
+    note: Alumina acquired by Alcoa (ASX CDIs)
+  NCM.AX:
+    now: NEM.AX
+    note: Newcrest acquired by Newmont (ASX CDIs)
+  OSH.AX:
+    now: STO.AX
+    note: Oil Search merged into Santos
+  SAR.AX:
+    now: NST.AX
+    note: Saracen merged into Northern Star
+  DEG.AX:
+    now: NST.AX
+    note: De Grey Mining acquired by Northern Star
+  PDL.AX:
+    now: PPT.AX
+    note: Pendal acquired by Perpetual
+  FXJ.AX:
+    now: NEC.AX
+    note: Fairfax Media merged into Nine Entertainment
+  MLT.AX:
+    now: SOL.AX
+    note: Milton Corporation merged into Soul Patts
+  BKW.AX:
+    now: SOL.AX
+    note: Brickworks merged into Soul Patts
+  CAJ.AX:
+    now: IDX.AX
+    note: Capitol Health merged into Integral Diagnostics
+  VGI.AX:
+    now: RPL.AX
+    note: VGI Partners merged with Regal (Regal Partners)
+  PTM.AX:
+    now: L1G.AX
+    note: Platinum Asset Management merged with L1 Capital (L1 Group)
+  ABP.AX:
+    now: ABG.AX
+    note: Abacus Property split into Abacus Group (ABG) and Abacus Storage King (ASK, no Yahoo data now)
+acquired_or_delisted:
+  ACX.AX: Aconex, acquired by Oracle (2018)
+  APO.AX: APN Outdoor, acquired by JCDecaux (2018)
+  WFD.AX: Westfield, acquired by Unibail-Rodamco (2018)
+  BDR.AX: Beadell Resources, acquired by Great Panther (2019)
+  GXL.AX: Greencross, taken private (2019)
+  BIG.AX: Big Un, suspended then removed
+  ISX.AX: iSignthis, suspended then removed
+  TLT.AX: Tilt Renewables, acquired (2021)
+  AST.AX: AusNet Services, acquired (2022)
+  AVN.AX: Aventus Group, acquired (2022)
+  CIM.AX: CIMIC, taken private by Hochtief (2022)
+  CL1.AX: Class Ltd, acquired by HUB24 (2022)
+  CWN.AX: Crown Resorts, acquired by Blackstone (2022)
+  DCN.AX: Dacian Gold, acquired by Genesis Minerals
+  SYD.AX: Sydney Airport, acquired (2022)
+  TGR.AX: Tassal, acquired by Cooke (2022)
+  ZEL.AX: Z Energy, acquired by Ampol (2022)
+  AVZ.AX: AVZ Minerals, suspended since 2022
+  OZL.AX: OZ Minerals, acquired by BHP (2023)
+  BKL.AX: Blackmores, acquired by Kirin (2023)
+  APM.AX: APM Human Services, taken private
+  BLD.AX: Boral, acquired by Seven Group (2024)
+  CSR.AX: CSR, acquired by Saint-Gobain (2024)
+  HPI.AX: Hotel Property Investments, acquired (2024)
+  LNK.AX: Link Administration, acquired by MUFG (2024)
+  MNF.AX: MNF Group, renamed Symbio then acquired
+  DHG.AX: Domain Holdings, acquired by CoStar (2025)
+  NSR.AX: National Storage REIT, acquired (2025)
+  IFL.AX: Insignia Financial, acquired by CC Capital (2026)
+  QUB.AX: Qube Holdings, acquired by Macquarie Asset Management (2026)
+no_yahoo_data:
+  note: No current Yahoo data (checked Sep 2026). Mostly delisted small caps or codes that were never valid; not individually
+    researched.
+  tickers:
+  - AAT.AX
+  - AAV.AX
+  - ADJ.AX
+  - AFS.AX
+  - AFT.AX
+  - APS.AX
+  - ASS.AX
+  - AVJ.AX
+  - AVP.AX
+  - AWR.AX
+  - AWV.AX
+  - AZL.AX
+  - BAR.AX
+  - BER.AX
+  - BG8.AX
+  - BME.AX
+  - BPS.AX
+  - BTT.AX
+  - BYE.AX
+  - CAL.AX
+  - CCT.AX
+  - CKS.AX
+  - COM.AX
+  - CRA.AX
+  - CRZ.AX
+  - CUC.AX
+  - DUI.AX
+  - ELL.AX
+  - EPR.AX
+  - ETH.AX
+  - EUA.AX
+  - FNV.AX
+  - FPO.AX
+  - GJT.AX
+  - HBL.AX
+  - HXD.AX
+  - IBD.AX
+  - ICP.AX
+  - IDP.AX
+  - ILM.AX
+  - IOP.AX
+  - IPA.AX
+  - ITD.AX
+  - LAD.AX
+  - LAS.AX
+  - LHC.AX
+  - LND.AX
+  - MGF.AX
+  - MKL.AX
+  - MOQ.AX
+  - MSL.AX
+  - NFG.AX
+  - OHE.AX
+  - OVN.AX
+  - PAL.AX
+  - PGG.AX
+  - PGH.AX
+  - PHL.AX
+  - RAM.AX
+  - SGT.AX
+  - SIR.AX
+  - VGR.AX
+  - WHA.AX

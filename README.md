@@ -42,13 +42,14 @@ git clone https://github.com/adamskirees/ASX-signal-backtest.git
 cd ASX-signal-backtest
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                                            # 16 tests, synthetic data, ~5s
+pytest -q                                            # unit tests, synthetic data, ~5s
 
 python -m asx_signals strategies                     # list strategies
 python -m asx_signals update-data                    # first run downloads ~25y of history (several minutes)
 python -m asx_signals backtest --strategy weekly_long
 python -m asx_signals backtest --strategy all
 python -m asx_signals scan --strategy weekly_long    # what crossed on the latest completed bar?
+python -m asx_signals check-tickers                  # any watchlist codes renamed/delisted?
 ```
 
 Later `update-data` runs only fetch the last few days.
@@ -74,7 +75,8 @@ It also runs automatically every Saturday.
 
 ```
 config/strategies.yaml     strategy parameters, costs, position sizing
-config/watchlist.txt       tickers (one per line)
+config/watchlist.txt       tickers (one per line), auto-checked against Yahoo when changed
+config/ticker_changes.yaml renamed / merged / delisted codes removed from the watchlist, and why
 src/asx_signals/
   data/     yahoo.py (download), store.py (local cache + incremental update), bars.py (adjust, weekly, completed-bar logic)
   signals/  indicators.py, golden_cross.py

@@ -80,3 +80,16 @@ def test_repo_config_loads():
     assert {"weekly_long", "daily_fast"} <= set(settings.strategies)
     tickers = load_watchlist()
     assert len(tickers) == len(set(tickers)) and all(t.endswith(".AX") for t in tickers)
+
+
+def test_ticker_changes_consistent_with_watchlist():
+    import yaml
+    from asx_signals.config import CONFIG_DIR
+
+    changes = yaml.safe_load((CONFIG_DIR / "ticker_changes.yaml").read_text())
+    watch = set(load_watchlist())
+    removed = (set(changes["renamed"]) | set(changes["merged_into_listed_company"])
+               | set(changes["acquired_or_delisted"]) | set(changes["no_yahoo_data"]["tickers"]))
+    assert not removed & watch, f"removed codes back in watchlist: {sorted(removed & watch)}"
+    successors = {v["now"] for sec in ("renamed", "merged_into_listed_company") for v in changes[sec].values()}
+    assert successors <= watch, f"successor codes missing from watchlist: {sorted(successors - watch)}"
