@@ -9,7 +9,8 @@
 #   death cross  = fast MA closes below slow MA on a completed bar
 #   Trades are entered/exited at the NEXT bar's open, never the signal bar's close.
 
-benchmark: "^AXJO"          # ASX 200 index, used for excess-return comparisons
+benchmark: "STW.AX"         # SPDR ASX 200 ETF. Its adjusted price includes dividends, like our stock prices.
+                            # (^AXJO is a price-only index, which would flatter every strategy by ~4%/yr.)
 train_test_split: "2018-01-01"   # results reported separately before/after this date
 
 costs:
@@ -20,6 +21,8 @@ costs:
 portfolio:
   trade_size: 10000         # AUD per position
   max_positions: 25
+  sizing: fixed             # fixed = every position is trade_size; equal_weight = equity / max_positions (compounds)
+  # when more stocks signal than slots are free, the strongest 6-month price momentum is taken first
 
 strategies:
 
@@ -59,14 +62,14 @@ strategies:
 
   # ---------- SHORT-TERM (daily charts, hold days to weeks) ----------
   daily_fast:
-    description: "Daily 20/50 EMA cross, long and short"
+    description: "Daily 20/50 EMA cross (shorts off: shorting death crosses lost money in testing)"
     timeframe: daily
     fast: 20
     slow: 50
     ma_type: ema
     slope_bars: 5
     min_turnover: 500000
-    allow_short: true
+    allow_short: false
     horizons: [5, 10, 20, 60]      # forward returns measured in trading days
 
   daily_50_200:
