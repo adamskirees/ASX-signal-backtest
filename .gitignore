@@ -1,0 +1,16 @@
+# price cache and generated reports stay out of git
+data/
+reports/
+
+# secrets
+.env
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/

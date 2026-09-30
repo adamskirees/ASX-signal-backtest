@@ -1,0 +1,47 @@
+# Run backtests on GitHub's servers: Actions tab -> "backtest" -> Run workflow.
+# Downloads prices (cached between runs so later runs are incremental), runs the chosen
+# strategy, and attaches the CSV reports to the run as a downloadable artifact.
+name: backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      strategy:
+        description: "Strategy name from config/strategies.yaml, or 'all'"
+        default: "all"
+  schedule:
+    - cron: "0 3 * * 6"   # Saturdays 03:00 UTC (1pm Brisbane) - refresh data + reports weekly
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+
+      - name: Restore price cache
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+
+      - name: Update prices
+        run: python -m asx_signals update-data
+
+      - name: Backtest
+        run: python -m asx_signals backtest --strategy "${{ github.event.inputs.strategy || 'all' }}" | tee backtest_output.txt
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-reports
+          path: |
+            reports/
+            backtest_output.txt
+          retention-days: 30

@@ -1,0 +1,81 @@
+# Strategy and backtest settings. Edit here rather than in code.
+#
+# Timeframes:
+#   weekly = daily data resampled to Friday-close weekly bars (long-term investing view)
+#   daily  = daily bars (short-term trading view)
+#
+# Signal rules (all strategies):
+#   golden cross = fast MA closes above slow MA on a completed bar
+#   death cross  = fast MA closes below slow MA on a completed bar
+#   Trades are entered/exited at the NEXT bar's open, never the signal bar's close.
+
+benchmark: "^AXJO"          # ASX 200 index, used for excess-return comparisons
+train_test_split: "2018-01-01"   # results reported separately before/after this date
+
+costs:
+  commission_pct: 0.0008    # 0.08% per side - check against your IBKR ASX rate
+  commission_min: 6.0       # minimum commission per side (AUD)
+  slippage_pct: 0.001       # 0.1% per side; raise for small caps
+
+portfolio:
+  trade_size: 10000         # AUD per position
+  max_positions: 25
+
+strategies:
+
+  # ---------- LONG-TERM (weekly charts, hold for years) ----------
+  weekly_long:
+    description: "Weekly 10/40 SMA golden cross (~ the classic 50/200-day cross on weekly bars)"
+    timeframe: weekly
+    fast: 10
+    slow: 40
+    ma_type: sma
+    slope_bars: 4           # slow MA must be rising over the last N bars to take a long (0 = off)
+    min_turnover: 500000    # min median daily $ turnover at signal time (0 = off)
+    allow_short: false
+    horizons: [26, 52, 104, 156]   # forward returns measured in weeks (6m, 1y, 2y, 3y)
+
+  weekly_15_60:
+    description: "Legacy Colab weekly 15/60 SMA cross"
+    timeframe: weekly
+    fast: 15
+    slow: 60
+    ma_type: sma
+    slope_bars: 0
+    min_turnover: 500000
+    allow_short: false
+    horizons: [26, 52, 104, 156]
+
+  weekly_5_55:
+    description: "Legacy Xero-optimised weekly 5/55 SMA cross (in-sample pick - treat with suspicion)"
+    timeframe: weekly
+    fast: 5
+    slow: 55
+    ma_type: sma
+    slope_bars: 0
+    min_turnover: 500000
+    allow_short: false
+    horizons: [26, 52, 104, 156]
+
+  # ---------- SHORT-TERM (daily charts, hold days to weeks) ----------
+  daily_fast:
+    description: "Daily 20/50 EMA cross, long and short"
+    timeframe: daily
+    fast: 20
+    slow: 50
+    ma_type: ema
+    slope_bars: 5
+    min_turnover: 500000
+    allow_short: true
+    horizons: [5, 10, 20, 60]      # forward returns measured in trading days
+
+  daily_50_200:
+    description: "Classic daily 50/200 SMA golden cross"
+    timeframe: daily
+    fast: 50
+    slow: 200
+    ma_type: sma
+    slope_bars: 0
+    min_turnover: 500000
+    allow_short: false
+    horizons: [20, 60, 120, 250]
