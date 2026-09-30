@@ -21,7 +21,8 @@ costs:
 portfolio:
   trade_size: 10000         # AUD per position
   max_positions: 25
-  sizing: fixed             # fixed = every position is trade_size; equal_weight = equity / max_positions (compounds)
+  sizing: equal_weight      # equal_weight = each new position is equity / max_positions ($10k at the start, grows
+                            # with the account). fixed = always trade_size, so profits pile up as idle cash.
   # when more stocks signal than slots are free, the strongest 6-month price momentum is taken first
 
 strategies:
