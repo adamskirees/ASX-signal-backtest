@@ -46,6 +46,35 @@ def cmd_update(args, settings):
         print("no data (delisted or bad symbol?):", " ".join(missing))
 
 
+def cmd_check_tickers(args, settings):
+    """Confirm every watchlist ticker is currently trading on Yahoo (data in the last 10 days)."""
+    import time
+
+    from .data.yahoo import download_daily
+
+    tickers = load_watchlist(args.watchlist)
+    found: dict[str, pd.DataFrame] = {}
+    todo = list(tickers)
+    for attempt in range(3):
+        for i in range(0, len(todo), 20):
+            found.update(download_daily(todo[i:i + 20], period="1mo"))
+        todo = [t for t in todo if t not in found]
+        if not todo:
+            break
+        time.sleep(5)
+
+    cutoff = pd.Timestamp.today().normalize() - pd.Timedelta(days=10)
+    ok = [t for t in tickers if t in found and found[t].index.max() >= cutoff]
+    stale = [t for t in tickers if t in found and found[t].index.max() < cutoff]
+    print(f"{len(tickers)} tickers checked: {len(ok)} trading, {len(stale)} stale, {len(todo)} no data")
+    for t in stale:
+        print(f"STALE   {t}  last bar {found[t].index.max().date()} (suspended or delisted?)")
+    for t in todo:
+        print(f"NO DATA {t}")
+    if args.strict and (stale or todo):
+        sys.exit(1)
+
+
 def cmd_backtest(args, settings):
     from .backtest.runner import run_backtest, write_reports
 
@@ -97,6 +126,9 @@ def main(argv: list[str] | None = None) -> None:
     u = sub.add_parser("update-data")
     u.add_argument("--start", default="2000-01-01", help="history start for new tickers")
 
+    c = sub.add_parser("check-tickers", help="confirm every watchlist ticker is currently trading")
+    c.add_argument("--strict", action="store_true", help="exit with an error if any ticker fails")
+
     b = sub.add_parser("backtest")
     b.add_argument("--strategy", default="all")
     b.add_argument("--as-of", default=None, help="ignore data after this date (YYYY-MM-DD)")
@@ -112,7 +144,7 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
-    {"strategies": cmd_strategies, "update-data": cmd_update,
+    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

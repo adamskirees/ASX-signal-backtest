@@ -1,0 +1,54 @@
+# Checks that every ticker in config/watchlist.txt is currently trading on Yahoo.
+# Runs automatically whenever the watchlist changes (on any branch), or manually from the Actions tab.
+# The report appears on the run's Summary page and is saved to the backtest-results branch.
+name: check-tickers
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - config/watchlist.txt
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+
+      - name: Check tickers
+        run: python -m asx_signals check-tickers | tee watchlist_check.txt
+
+      - name: Show results on the run page
+        run: |
+          { echo "## Watchlist check (${GITHUB_REF_NAME})"; echo '```'; cat watchlist_check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save to backtest-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/results; git worktree prune
+            if git fetch --depth 1 origin backtest-results; then
+              git worktree add /tmp/results FETCH_HEAD
+            else
+              git worktree add --detach /tmp/results
+              git -C /tmp/results checkout --orphan backtest-results
+              git -C /tmp/results rm -rfq .
+            fi
+            mkdir -p /tmp/results/checks
+            cp watchlist_check.txt "/tmp/results/checks/watchlist_check_${GITHUB_REF_NAME//\//_}.txt"
+            git -C /tmp/results add -A
+            git -C /tmp/results commit -qm "Watchlist check ${GITHUB_REF_NAME} $(date -u +%F)" || exit 0
+            git -C /tmp/results push origin HEAD:refs/heads/backtest-results && exit 0
+            sleep 5
+          done
+          exit 1
