@@ -73,6 +73,9 @@ jobs:
             STRATS="$STRATS,$FRIDAY_STRATEGIES"
             EXTRA="--notify-empty"          # Friday heartbeat: you hear from it even in a quiet week
           fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            EXTRA="--notify-empty"          # manual runs always send, so you can test the alerts
+          fi
           NOTIFY="--notify discord ifttt"
           if [ "${{ github.event.inputs.notify }}" = "false" ]; then NOTIFY=""; fi
           ASOF=""
