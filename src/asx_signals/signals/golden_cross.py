@@ -50,6 +50,7 @@ def golden_cross(bars: pd.DataFrame, cfg: StrategyConfig) -> pd.DataFrame:
     out["turnover"] = median_turnover(bars, window=window, bar_days=bar_days)
     liquid = out["turnover"] >= cfg.min_turnover if cfg.min_turnover > 0 else pd.Series(True, index=bars.index)
 
+    out["up_ok"], out["down_ok"], out["liquid"] = up_ok, down_ok, liquid
     out["long_entry"] = (out["cross"] == 1) & up_ok & liquid
     out["long_exit"] = out["cross"] == -1
     out["short_entry"] = (out["cross"] == -1) & down_ok & liquid & cfg.allow_short

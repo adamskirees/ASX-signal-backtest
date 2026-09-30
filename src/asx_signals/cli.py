@@ -32,7 +32,7 @@ def _as_of(value: str | None) -> pd.Timestamp:
 
 def cmd_strategies(args, settings):
     for s in settings.strategies.values():
-        print(f"{s.name:<14} {s.timeframe:<7} {s.ma_type.upper()} {s.fast}/{s.slow}"
+        print(f"{s.name:<18} {s.timeframe:<7} {s.ma_type.upper()} {s.fast}/{s.slow}"
               f"{'  long+short' if s.allow_short else '  long only'}  - {s.description}")
 
 
@@ -81,6 +81,7 @@ def cmd_backtest(args, settings):
     store = DataStore(args.data_dir)
     tickers = load_watchlist(args.watchlist)
     pd.set_option("display.width", 200, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
+    comparison = []
     for cfg in _strategies(settings, args.strategy):
         res = run_backtest(store, tickers, cfg, settings, as_of=_as_of(args.as_of))
         out = write_reports(res, args.reports_dir)
@@ -104,7 +105,35 @@ def cmd_backtest(args, settings):
             print(f"final equity: ${p.equity['equity'].iloc[-1]:,.0f}")
             print("\nCalendar-year returns:")
             print(res.portfolio_yearly.to_string())
+            comparison.append(_comparison_row(cfg, res, settings))
         print(f"\nreports -> {out}")
+    if len(comparison) > 1:
+        test = next(c for c in comparison[0] if c.startswith("test"))  # period label
+        table = pd.DataFrame([{k: v for k, v in row.items() if k != test} for row in comparison])
+        print(f"\n=== COMPARISON - test period ({comparison[0][test]}), portfolio of "
+              f"{settings.max_positions} slots vs {settings.benchmark} ===")
+        print(table.to_string(index=False))
+
+
+def _comparison_row(cfg, res, settings) -> dict:
+    ps = res.portfolio_summary
+    test_label = next(p for p in ps["period"].unique() if p.startswith("test"))
+    st = ps[(ps["period"] == test_label) & (ps["series"] == "strategy")].iloc[0]
+    bm = ps[(ps["period"] == test_label) & (ps["series"] == "benchmark")]
+    es = res.event_summary
+    first_h = cfg.horizons[1] if len(cfg.horizons) > 1 else cfg.horizons[0]
+    ev = es[(es["period"] == test_label) & (es["horizon"] == first_h) & (es["side"] == "long")]
+    return {
+        "test": test_label.split("(")[1].rstrip(")"),
+        "strategy": cfg.name,
+        "signals": int(ev["signals"].iloc[0]) if len(ev) else 0,
+        "fwd_horizon": f"{first_h} {'wk' if cfg.timeframe == 'weekly' else 'd'}",
+        "fwd_excess": ev["mean_excess"].iloc[0] if len(ev) else float("nan"),
+        "cagr": st["cagr"], "index_cagr": bm["cagr"].iloc[0] if len(bm) else float("nan"),
+        "max_dd": st["max_drawdown"], "sharpe": st["sharpe"],
+        "index_sharpe": bm["sharpe"].iloc[0] if len(bm) else float("nan"),
+        "invested": st["avg_invested_pct"],
+    }
 
 
 def cmd_scan(args, settings):
@@ -117,7 +146,7 @@ def cmd_scan(args, settings):
         store.update(tickers + [settings.benchmark], full_start=args.start)
     as_of = _as_of(args.as_of)
     for cfg in _strategies(settings, args.strategy):
-        alerts, bar_date = scan(store, tickers, cfg, as_of)
+        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark)
         title, body = format_report(cfg, alerts, bar_date, len(tickers))
         print(f"{title}\n{body}\n")
         if args.notify and (alerts or args.notify_empty):

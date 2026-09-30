@@ -6,9 +6,8 @@ from dataclasses import dataclass
 import pandas as pd
 
 from ..config import StrategyConfig
-from ..data.bars import make_bars
 from ..data.store import DataStore
-from ..signals.golden_cross import golden_cross
+from ..signals.strategy import build_signals
 
 
 @dataclass
@@ -20,37 +19,39 @@ class Alert:
     close: float
     fast_ma: float
     slow_ma: float
-    filtered_out: bool = False  # cross happened but entry filters (slope/liquidity) failed
+    filtered_out: bool = False  # cross happened but entry filters failed
+    failed: tuple[str, ...] = ()  # which filters failed
 
     def line(self) -> str:
-        note = " (filtered: weak trend/low liquidity)" if self.filtered_out else ""
+        note = f" (filtered: {', '.join(self.failed) or 'weak trend/low liquidity'})" if self.filtered_out else ""
         return (f"{self.action:<5} {self.ticker:<8} close {self.close:.3f}  "
                 f"fast/slow MA {self.fast_ma:.3f}/{self.slow_ma:.3f}{note}")
 
 
 def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Timestamp,
-         max_age_days: int = 7) -> tuple[list[Alert], pd.Timestamp | None]:
+         max_age_days: int = 7, benchmark: str | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
     """Return alerts on each ticker's latest completed bar, plus the bar date scanned."""
     alerts: list[Alert] = []
     latest: pd.Timestamp | None = None
+    bench_daily = store.load(benchmark) if benchmark else None
     for t in tickers:
         daily = store.load(t)
         if daily is None or daily.empty:
             continue
-        bars = make_bars(daily, cfg.timeframe, as_of)
+        bars, sig = build_signals(daily, cfg, as_of, bench_daily)
         if len(bars) < cfg.slow + 2 or (as_of - bars.index[-1]).days > max_age_days:
             continue  # not enough history, or stale (suspended/delisted)
-        sig = golden_cross(bars, cfg)
         last = sig.iloc[-1]
+        failed = tuple(c[2:] for c in sig.columns if c.startswith("f_") and not last[c])
         d = bars.index[-1]
         latest = d if latest is None else max(latest, d)
         base = dict(ticker=t, strategy=cfg.name, bar_date=d, close=float(bars["Close"].iloc[-1]),
                     fast_ma=float(last["fast_ma"]), slow_ma=float(last["slow_ma"]))
-        if last["cross"] == 1:
-            alerts.append(Alert(action="BUY", filtered_out=not last["long_entry"], **base))
-            if cfg.allow_short:
+        if last["long_entry"] or last["cross"] == 1:
+            alerts.append(Alert(action="BUY", filtered_out=not last["long_entry"], failed=failed, **base))
+            if cfg.allow_short and last["cross"] == 1:
                 alerts.append(Alert(action="COVER", **base))
-        elif last["cross"] == -1:
+        elif last["cross"] == -1 or last["long_exit"]:
             alerts.append(Alert(action="SELL", **base))
             if cfg.allow_short:
                 alerts.append(Alert(action="SHORT", filtered_out=not last["short_entry"], **base))
