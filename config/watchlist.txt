@@ -350,3 +350,18 @@ XRO.AX
 YAL.AX
 ZEL.AX
 ZIM.AX
+# probe candidates (renamed / successor codes)
+ASK.AX
+SQ2.AX
+XYZ.AX
+AAI.AX
+AEL.AX
+HLI.AX
+DNL.AX
+KLS.AX
+RPL.AX
+NEM.AX
+L1G.AX
+IDX.AX
+SYM.AX
+URW.AX

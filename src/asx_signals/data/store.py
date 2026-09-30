@@ -7,6 +7,7 @@ ticker's full history is re-downloaded so the cache stays internally consistent.
 from __future__ import annotations
 
 import logging
+import time
 from pathlib import Path
 from typing import Callable
 
@@ -49,7 +50,8 @@ class DataStore:
                       for p in self.daily_dir.glob(f"*{_EXT}"))
 
     def update(self, tickers: list[str], full_start: str = "2000-01-01", batch_size: int = 50,
-               overlap_days: int = 10, downloader: Downloader = download_daily) -> dict[str, str]:
+               overlap_days: int = 10, downloader: Downloader = download_daily,
+               retries: int = 2, retry_pause: float = 5.0) -> dict[str, str]:
         """Bring the cache up to date. Returns {ticker: status}."""
         status: dict[str, str] = {}
         existing = {t: self.load(t) for t in tickers}
@@ -64,6 +66,20 @@ class DataStore:
                     status[t] = f"downloaded {len(got[t])} rows"
                 else:
                     status[t] = "no data"
+
+        # Yahoo sometimes wrongly reports a live stock as "possibly delisted" inside a
+        # big batch; retry the misses in small batches after a pause.
+        for _ in range(retries):
+            missing = [t for t in new if status.get(t) == "no data"]
+            if not missing:
+                break
+            time.sleep(retry_pause)
+            for batch in _chunks(missing, 5):
+                got = downloader(batch, start=full_start)
+                for t in batch:
+                    if t in got:
+                        self.save(t, got[t])
+                        status[t] = f"downloaded {len(got[t])} rows (retry)"
 
         # group stale tickers by last date so each batch uses one start date
         by_start: dict[str, list[str]] = {}

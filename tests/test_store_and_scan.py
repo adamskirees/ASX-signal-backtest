@@ -21,13 +21,27 @@ class FakeYahoo:
 def test_store_incremental_update(tmp_path):
     full = make_daily(np.linspace(10, 20, 300))
     store = DataStore(tmp_path)
-    store.update(["AAA.AX", "ZZZ.AX"], downloader=FakeYahoo({"AAA.AX": full.iloc[:250]}))
+    store.update(["AAA.AX", "ZZZ.AX"], downloader=FakeYahoo({"AAA.AX": full.iloc[:250]}), retry_pause=0)
     assert len(store.load("AAA.AX")) == 250 and store.load("ZZZ.AX") is None
 
     yahoo = FakeYahoo({"AAA.AX": full})
     status = store.update(["AAA.AX"], downloader=yahoo)
     assert len(store.load("AAA.AX")) == 300 and status["AAA.AX"] == "+50 rows"
     assert yahoo.calls[0][1] != "2000-01-01"  # only the recent tail was requested
+
+
+def test_store_retries_false_delisted(tmp_path):
+    full = make_daily(np.linspace(10, 20, 100))
+
+    class Flaky(FakeYahoo):
+        def __call__(self, tickers, start=None, period=None):
+            self.calls.append((tuple(tickers), start))
+            if len(self.calls) == 1:  # first (big-batch) call wrongly returns nothing
+                return {}
+            return {t: self.frames[t] for t in tickers if t in self.frames}
+
+    status = DataStore(tmp_path).update(["AAA.AX", "BAD.AX"], downloader=Flaky({"AAA.AX": full}), retry_pause=0)
+    assert status["AAA.AX"].endswith("(retry)") and status["BAD.AX"] == "no data"
 
 
 def test_store_refetches_when_dividend_rebases_history(tmp_path):
