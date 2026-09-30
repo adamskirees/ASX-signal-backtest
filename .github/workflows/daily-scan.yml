@@ -1,0 +1,115 @@
+# Live signals: every weekday evening after the ASX close.
+#   1. refresh prices (cached, so only the last few days are downloaded)
+#   2. scan the live strategies and send any BUY/SELL to Discord and IFTTT
+#   3. append every signal to live/signal_log.csv on the backtest-results branch (your live track record)
+#
+# Secrets (repo Settings -> Secrets and variables -> Actions):
+#   DISCORD_WEBHOOK_URL, IFTTT_KEY            (either or both)
+#   IFTTT_EVENT (optional, default asx_signal)
+name: daily-scan
+
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"   # 08:30 UTC Mon-Fri = 6:30pm Brisbane (7:30pm Sydney in daylight saving)
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "Send alerts to Discord/IFTTT"
+        type: boolean
+        default: true
+      as_of:
+        description: "Scan as of this date (YYYY-MM-DD), blank = latest"
+        default: ""
+
+permissions:
+  contents: write
+
+env:
+  DAILY_STRATEGIES: daily_fast_wk_state,reversal_daily_selloff
+  FRIDAY_STRATEGIES: weekly_long          # weekly strategies only have a new bar on Fridays
+  LOG: live/signal_log.csv
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+
+      - name: Restore price cache
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+
+      - name: Update prices
+        run: python -m asx_signals update-data 2>&1 | tail -n 3
+
+      - name: Fetch signal log
+        run: |
+          mkdir -p live
+          if git fetch --depth 1 origin backtest-results 2>/dev/null && git cat-file -e FETCH_HEAD:$LOG 2>/dev/null; then
+            git show FETCH_HEAD:$LOG > $LOG
+            echo "log has $(($(wc -l < $LOG) - 1)) rows"
+          else
+            echo "no signal log yet - starting a new one"
+          fi
+
+      - name: Scan and alert
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          IFTTT_KEY: ${{ secrets.IFTTT_KEY }}
+          IFTTT_EVENT: ${{ secrets.IFTTT_EVENT || 'asx_signal' }}
+        run: |
+          STRATS="$DAILY_STRATEGIES"
+          EXTRA=""
+          if [ "$(TZ=Australia/Sydney date +%u)" = "5" ]; then
+            STRATS="$STRATS,$FRIDAY_STRATEGIES"
+            EXTRA="--notify-empty"          # Friday heartbeat: you hear from it even in a quiet week
+          fi
+          NOTIFY="--notify discord ifttt"
+          if [ "${{ github.event.inputs.notify }}" = "false" ]; then NOTIFY=""; fi
+          ASOF=""
+          if [ -n "${{ github.event.inputs.as_of }}" ]; then ASOF="--as-of ${{ github.event.inputs.as_of }}"; fi
+          python -m asx_signals scan --strategy "$STRATS" $ASOF --log $LOG $NOTIFY $EXTRA | tee scan_output.txt
+
+      - name: Track record
+        run: python -m asx_signals track-record --log $LOG --out live/track_record.csv | tee track_record_output.txt
+
+      - name: Show results on the run page
+        if: always()
+        run: |
+          {
+            echo "## Signals"; echo '```'; cat scan_output.txt 2>/dev/null; echo '```'
+            echo "## Live track record"; echo '```'; cat track_record_output.txt 2>/dev/null; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save signal log to backtest-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/results; git worktree prune
+            if git fetch --depth 1 origin backtest-results; then
+              git worktree add /tmp/results FETCH_HEAD
+            else
+              git worktree add --detach /tmp/results
+              git -C /tmp/results checkout --orphan backtest-results
+              git -C /tmp/results rm -rfq .
+            fi
+            mkdir -p /tmp/results/live
+            cp live/signal_log.csv /tmp/results/live/ 2>/dev/null || true
+            cp live/track_record.csv /tmp/results/live/ 2>/dev/null || true
+            cp scan_output.txt /tmp/results/live/latest_scan.txt
+            git -C /tmp/results add -A
+            git -C /tmp/results commit -qm "Daily scan $(TZ=Australia/Sydney date +%F)" || exit 0
+            git -C /tmp/results push origin HEAD:refs/heads/backtest-results && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1

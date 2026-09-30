@@ -1,10 +1,17 @@
-"""Live scan: which tickers crossed on the most recent completed bar?"""
+"""Live scan: which tickers signalled on the most recent completed bar?
+
+Without a position list, every buy and sell signal is reported. With `held` (open paper
+positions from the signal log, see tracker.py), BUYs skip stocks already held, and SELLs are
+only sent for held stocks: on the strategy's exit signal, or on its stop-loss / trailing-stop /
+time-limit rules using the logged entry price.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
 
 import pandas as pd
 
+from ..backtest.exits import risk_exit
 from ..config import StrategyConfig
 from ..data.store import DataStore
 from ..signals.strategy import build_signals
@@ -19,22 +26,31 @@ class Alert:
     close: float
     fast_ma: float
     slow_ma: float
-    filtered_out: bool = False  # cross happened but entry filters failed
+    filtered_out: bool = False  # signal happened but entry filters failed
     failed: tuple[str, ...] = ()  # which filters failed
+    reason: str = "signal"      # for SELLs: signal / stop loss / trailing stop / time limit
+    entry_price: float | None = None
 
     def line(self) -> str:
-        note = f" (filtered: {', '.join(self.failed) or 'weak trend/low liquidity'})" if self.filtered_out else ""
-        return (f"{self.action:<5} {self.ticker:<8} close {self.close:.3f}  "
-                f"fast/slow MA {self.fast_ma:.3f}/{self.slow_ma:.3f}{note}")
+        if self.filtered_out:
+            return f"{self.ticker} (blocked by {', '.join(self.failed) or 'filters'})"
+        extra = ""
+        if self.action == "SELL" and self.entry_price:
+            extra = f"  {self.close / self.entry_price - 1:+.1%} since signal"
+            if self.reason != "signal":
+                extra += f"  [{self.reason}]"
+        return f"{self.action:<4} {self.ticker:<7} {self.close:>8.3f}{extra}"
 
 
 def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Timestamp,
-         max_age_days: int = 7, benchmark: str | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
+         max_age_days: int = 7, benchmark: str | None = None,
+         held: dict[str, dict] | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
     """Return alerts on each ticker's latest completed bar, plus the bar date scanned."""
     alerts: list[Alert] = []
     latest: pd.Timestamp | None = None
     bench_daily = store.load(benchmark) if benchmark else None
-    for t in tickers:
+    universe = list(dict.fromkeys(list(tickers) + list(held or {})))
+    for t in universe:
         daily = store.load(t)
         if daily is None or daily.empty:
             continue
@@ -42,11 +58,30 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
         if len(bars) < cfg.slow + 2 or (as_of - bars.index[-1]).days > max_age_days:
             continue  # not enough history, or stale (suspended/delisted)
         last = sig.iloc[-1]
-        failed = tuple(c[2:] for c in sig.columns if c.startswith("f_") and not last[c])
         d = bars.index[-1]
         latest = d if latest is None else max(latest, d)
-        base = dict(ticker=t, strategy=cfg.name, bar_date=d, close=float(bars["Close"].iloc[-1]),
+        close = float(bars["Close"].iloc[-1])
+        base = dict(ticker=t, strategy=cfg.name, bar_date=d, close=close,
                     fast_ma=float(last["fast_ma"]), slow_ma=float(last["slow_ma"]))
+        failed = tuple(c[2:] for c in sig.columns if c.startswith("f_") and not last[c])
+
+        if held is not None:
+            if t in held:
+                pos = held[t]
+                reason = "signal" if last["long_exit"] else None
+                if reason is None and cfg.exits:
+                    since = bars.loc[bars.index > pos["entry_date"], "Close"]
+                    if len(since):
+                        reason = risk_exit(close, pos["entry_price"], float(since.max()), len(since), cfg.exits)
+                if reason:
+                    alerts.append(Alert(action="SELL", reason=reason, entry_price=pos["entry_price"], **base))
+            elif last["long_entry"]:
+                alerts.append(Alert(action="BUY", **base))
+            elif last["cross"] == 1:
+                alerts.append(Alert(action="BUY", filtered_out=True, failed=failed, **base))
+            continue
+
+        # no position list: report every signal
         if last["long_entry"] or last["cross"] == 1:
             alerts.append(Alert(action="BUY", filtered_out=not last["long_entry"], failed=failed, **base))
             if cfg.allow_short and last["cross"] == 1:
@@ -61,12 +96,19 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
 
 
 def format_report(cfg: StrategyConfig, alerts: list[Alert], bar_date: pd.Timestamp | None,
-                  n_scanned: int) -> tuple[str, str]:
+                  n_scanned: int, n_held: int | None = None) -> tuple[str, str]:
     when = bar_date.strftime("%a %d %b %Y") if bar_date is not None else "n/a"
-    title = f"{cfg.name}: {sum(not a.filtered_out for a in alerts)} signal(s) - {cfg.timeframe} bar {when}"
-    if not alerts:
-        body = f"No crosses on the {cfg.timeframe} bar ending {when} ({n_scanned} tickers scanned)."
-    else:
-        body = "\n".join(a.line() for a in alerts)
-        body += f"\n\n{cfg.description}\n{n_scanned} tickers scanned."
-    return title, body
+    live = [a for a in alerts if not a.filtered_out]
+    blocked = [a for a in alerts if a.filtered_out]
+    buys = sum(a.action == "BUY" for a in live)
+    sells = sum(a.action == "SELL" for a in live)
+    title = f"{cfg.name}: {buys} buy / {sells} sell - {cfg.timeframe} bar {when}"
+    lines = [a.line() for a in live] or [f"No new signals on the {cfg.timeframe} bar ending {when}."]
+    if blocked:
+        lines.append(f"\nCrosses blocked by filters: {', '.join(a.line() for a in blocked)}")
+    lines.append(f"\n{cfg.description}")
+    footer = f"{n_scanned} tickers scanned"
+    if n_held is not None:
+        footer += f", {n_held - sells + buys} paper positions open after these signals"
+    lines.append(footer + ". Act at the next open.")
+    return title, "\n".join(lines)

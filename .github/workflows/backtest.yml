@@ -91,18 +91,22 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git fetch --depth 1 origin backtest-results; then
-            git worktree add /tmp/results FETCH_HEAD
-          else
-            git worktree add --detach /tmp/results
-            git -C /tmp/results checkout --orphan backtest-results
-            git -C /tmp/results rm -rfq .
-          fi
-          rm -rf /tmp/results/reports
-          cp -r reports /tmp/results/reports
-          rm -f /tmp/results/*_output.txt
-          cp *_output.txt /tmp/results/
-          cd /tmp/results
-          git add -A
-          git commit -qm "Backtest results $(date -u +%F) (${{ github.event.inputs.strategy || 'all' }}, run ${{ github.run_id }})" || exit 0
-          git push origin HEAD:refs/heads/backtest-results
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/results; git worktree prune
+            if git fetch --depth 1 origin backtest-results; then
+              git worktree add /tmp/results FETCH_HEAD
+            else
+              git worktree add --detach /tmp/results
+              git -C /tmp/results checkout --orphan backtest-results
+              git -C /tmp/results rm -rfq .
+            fi
+            rm -rf /tmp/results/reports
+            cp -r reports /tmp/results/reports
+            rm -f /tmp/results/*_output.txt
+            cp *_output.txt /tmp/results/
+            git -C /tmp/results add -A
+            git -C /tmp/results commit -qm "Backtest results $(date -u +%F) (${{ github.event.inputs.strategy || 'all' }}, run ${{ github.run_id }})" || exit 0
+            git -C /tmp/results push origin HEAD:refs/heads/backtest-results && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1

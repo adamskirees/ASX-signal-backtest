@@ -36,6 +36,24 @@ Any strategy can require extra evidence before buying. Set it under `filters:` i
 `entry: cross` (default) buys only on the cross bar. `entry: state` buys on the first bar where the trend **and every
 filter** agree, whichever turns true last. For example, the weekly trend turns up while the daily is already up.
 
+## Daily live signals (GitHub Actions)
+
+[`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) runs every weekday at 6:30pm Brisbane time:
+
+1. refreshes prices
+2. scans the live strategies (`daily_fast_wk_state`, `reversal_daily_selloff`, plus `weekly_long` on Fridays)
+3. sends BUY/SELL alerts to Discord and IFTTT (on Fridays it always sends, as a heartbeat)
+4. appends every signal to `live/signal_log.csv` on the `backtest-results` branch
+
+The log works as a **paper portfolio**. SELL alerts are only sent for stocks the scan told you to BUY, either on the
+strategy's exit signal or on its stop-loss rules. Crosses blocked by filters are logged as `BUY_FILTERED`, so the filters
+can be judged live too. The run page shows the **live track record**: every paper position's return compared with STW
+over the same dates.
+
+Setup: add `DISCORD_WEBHOOK_URL` and/or `IFTTT_KEY` (and optionally `IFTTT_EVENT`) under **Settings → Secrets and
+variables → Actions**. To change which strategies are live, edit `DAILY_STRATEGIES` / `FRIDAY_STRATEGIES` at the top of
+the workflow. To run it now, use **Actions → daily-scan → Run workflow**.
+
 ## Strategy types
 
 | `kind:` | Idea | Key settings |
@@ -98,6 +116,8 @@ python -m asx_signals scan --strategy weekly_long    # what crossed on the lates
 python -m asx_signals check-tickers                  # any watchlist codes renamed/delisted?
 python -m asx_signals walk-forward                   # out-of-sample strategy selection (slow)
 python -m asx_signals candle-study                   # how candlestick patterns performed
+python -m asx_signals scan --strategy daily_fast_wk_state --log live/signal_log.csv   # live scan + log
+python -m asx_signals track-record --log live/signal_log.csv                          # live results so far
 ```
 
 Later `update-data` runs only fetch the last few days.
