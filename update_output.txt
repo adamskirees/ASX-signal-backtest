@@ -1,0 +1,130 @@
+INFO Failed to create TzCache, reason: Error creating TzCache folder: '/home/runner/.cache/py-yfinance' reason: [Errno 17] File exists: '/home/runner/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
+ERROR $BME.AX: possibly delisted; no timezone found
+ERROR $BER.AX: possibly delisted; no timezone found
+ERROR $APS.AX: possibly delisted; no timezone found
+ERROR HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CUC.AX"}}}
+ERROR $DEG.AX: possibly delisted; no timezone found
+ERROR $BKL.AX: possibly delisted; no timezone found
+ERROR $APT.AX: possibly delisted; no timezone found
+ERROR $AST.AX: possibly delisted; no timezone found
+ERROR $CL1.AX: possibly delisted; no timezone found
+ERROR $CUC.AX: possibly delisted; no timezone found
+ERROR $BPS.AX: possibly delisted; no timezone found
+ERROR $ADJ.AX: possibly delisted; no timezone found
+ERROR $AVJ.AX: possibly delisted; no timezone found
+ERROR $APO.AX: possibly delisted; no timezone found
+ERROR $AVN.AX: possibly delisted; no timezone found
+ERROR $CSR.AX: possibly delisted; no timezone found
+ERROR $AVZ.AX: possibly delisted; no timezone found
+ERROR $COM.AX: possibly delisted; no timezone found
+ERROR $BG8.AX: possibly delisted; no timezone found
+ERROR $CWN.AX: possibly delisted; no timezone found
+ERROR $AWC.AX: possibly delisted; no timezone found
+ERROR $ABP.AX: possibly delisted; no timezone found
+ERROR $AVP.AX: possibly delisted; no timezone found
+ERROR $BDR.AX: possibly delisted; no timezone found
+ERROR $BIG.AX: possibly delisted; no timezone found
+ERROR $BYE.AX: possibly delisted; no timezone found
+ERROR $CKS.AX: possibly delisted; no timezone found
+ERROR $DCN.AX: possibly delisted; no timezone found
+ERROR $COE.AX: possibly delisted; no timezone found
+ERROR $CRZ.AX: possibly delisted; no timezone found
+ERROR $AAT.AX: possibly delisted; no timezone found
+ERROR $ACX.AX: possibly delisted; no timezone found
+ERROR $CTX.AX: possibly delisted; no timezone found
+ERROR $BTT.AX: possibly delisted; no timezone found
+ERROR $AZL.AX: possibly delisted; no timezone found
+ERROR $BKW.AX: possibly delisted; no timezone found
+ERROR $CCT.AX: possibly delisted; no timezone found
+ERROR $BAR.AX: possibly delisted; no timezone found
+ERROR $CAL.AX: possibly delisted; no timezone found
+ERROR $CIM.AX: possibly delisted; no timezone found
+ERROR $AWR.AX: possibly delisted; no timezone found
+ERROR $ASS.AX: possibly delisted; no timezone found
+ERROR $CRA.AX: possibly delisted; no timezone found
+ERROR $AWV.AX: possibly delisted; no timezone found
+ERROR $BLD.AX: possibly delisted; no timezone found
+ERROR $DHG.AX: possibly delisted; no timezone found
+ERROR $AFT.AX: possibly delisted; no timezone found
+ERROR $APM.AX: possibly delisted; no timezone found
+ERROR $AFS.AX: possibly delisted; no timezone found
+ERROR $AAV.AX: possibly delisted; no timezone found
+ERROR $CAJ.AX: possibly delisted; no timezone found
+ERROR 
+50 Failed downloads:
+ERROR ['BME.AX', 'BER.AX', 'APS.AX', 'DEG.AX', 'BKL.AX', 'APT.AX', 'AST.AX', 'CL1.AX', 'CUC.AX', 'BPS.AX', 'ADJ.AX', 'AVJ.AX', 'APO.AX', 'AVN.AX', 'CSR.AX', 'AVZ.AX', 'COM.AX', 'BG8.AX', 'CWN.AX', 'AWC.AX', 'ABP.AX', 'AVP.AX', 'BDR.AX', 'BIG.AX', 'BYE.AX', 'CKS.AX', 'DCN.AX', 'COE.AX', 'CRZ.AX', 'AAT.AX', 'ACX.AX', 'CTX.AX', 'BTT.AX', 'AZL.AX', 'BKW.AX', 'CCT.AX', 'BAR.AX', 'CAL.AX', 'CIM.AX', 'AWR.AX', 'ASS.AX', 'CRA.AX', 'AWV.AX', 'BLD.AX', 'DHG.AX', 'AFT.AX', 'APM.AX', 'AFS.AX', 'AAV.AX', 'CAJ.AX']: possibly delisted; no timezone found
+ERROR $ICP.AX: possibly delisted; no timezone found
+ERROR $MOQ.AX: possibly delisted; no timezone found
+ERROR $NFG.AX: possibly delisted; no timezone found
+ERROR $ISX.AX: possibly delisted; no timezone found
+ERROR $ETH.AX: possibly delisted; no timezone found
+ERROR $QUB.AX: possibly delisted; no price data found  (1d 2000-01-01 -> 2026-09-30)
+ERROR $OVN.AX: possibly delisted; no timezone found
+ERROR $MSL.AX: possibly delisted; no timezone found
+ERROR $ELL.AX: possibly delisted; no timezone found
+ERROR $PGG.AX: possibly delisted; no timezone found
+ERROR $FNV.AX: possibly delisted; no timezone found
+ERROR $IPA.AX: possibly delisted; no timezone found
+ERROR $FXJ.AX: possibly delisted; no timezone found
+ERROR $GXL.AX: possibly delisted; no timezone found
+ERROR $FPO.AX: possibly delisted; no timezone found
+ERROR $MLT.AX: possibly delisted; no timezone found
+ERROR $LAS.AX: possibly delisted; no timezone found
+ERROR $DUI.AX: possibly delisted; no timezone found
+ERROR $GMA.AX: possibly delisted; no timezone found
+ERROR $LND.AX: possibly delisted; no timezone found
+ERROR $PAL.AX: possibly delisted; no timezone found
+ERROR $PTM.AX: possibly delisted; no timezone found
+ERROR $EPR.AX: possibly delisted; no timezone found
+ERROR $IFL.AX: possibly delisted; no timezone found
+ERROR $IPL.AX: possibly delisted; no timezone found
+ERROR $IOP.AX: possibly delisted; no timezone found
+ERROR $PGH.AX: possibly delisted; no timezone found
+ERROR $PDL.AX: possibly delisted; no timezone found
+ERROR $MKL.AX: possibly delisted; no timezone found
+ERROR $IBD.AX: possibly delisted; no timezone found
+ERROR $MNF.AX: possibly delisted; no timezone found
+ERROR $GJT.AX: possibly delisted; no timezone found
+ERROR $OZL.AX: possibly delisted; no timezone found
+ERROR $OSH.AX: possibly delisted; no timezone found
+ERROR $LNK.AX: possibly delisted; no timezone found
+ERROR $LHC.AX: possibly delisted; no timezone found
+ERROR $EUA.AX: possibly delisted; no timezone found
+ERROR $ITD.AX: possibly delisted; no timezone found
+ERROR $LAD.AX: possibly delisted; no timezone found
+ERROR $HPI.AX: possibly delisted; no timezone found
+ERROR $GUD.AX: possibly delisted; no timezone found
+ERROR $IDP.AX: possibly delisted; no timezone found
+ERROR $PHL.AX: possibly delisted; no timezone found
+ERROR $HXD.AX: possibly delisted; no timezone found
+ERROR $NCM.AX: possibly delisted; no timezone found
+ERROR $OHE.AX: possibly delisted; no timezone found
+ERROR $HBL.AX: possibly delisted; no timezone found
+ERROR $ILM.AX: possibly delisted; no timezone found
+ERROR $MGF.AX: possibly delisted; no timezone found
+ERROR $NSR.AX: possibly delisted; no timezone found
+ERROR 
+50 Failed downloads:
+ERROR ['ICP.AX', 'MOQ.AX', 'NFG.AX', 'ISX.AX', 'ETH.AX', 'OVN.AX', 'MSL.AX', 'ELL.AX', 'PGG.AX', 'FNV.AX', 'IPA.AX', 'FXJ.AX', 'GXL.AX', 'FPO.AX', 'MLT.AX', 'LAS.AX', 'DUI.AX', 'GMA.AX', 'LND.AX', 'PAL.AX', 'PTM.AX', 'EPR.AX', 'IFL.AX', 'IPL.AX', 'IOP.AX', 'PGH.AX', 'PDL.AX', 'MKL.AX', 'IBD.AX', 'MNF.AX', 'GJT.AX', 'OZL.AX', 'OSH.AX', 'LNK.AX', 'LHC.AX', 'EUA.AX', 'ITD.AX', 'LAD.AX', 'HPI.AX', 'GUD.AX', 'IDP.AX', 'PHL.AX', 'HXD.AX', 'NCM.AX', 'OHE.AX', 'HBL.AX', 'ILM.AX', 'MGF.AX', 'NSR.AX']: possibly delisted; no timezone found
+ERROR ['QUB.AX']: possibly delisted; no price data found  (1d 2000-01-01 -> 2026-09-30)
+ERROR $TLT.AX: possibly delisted; no timezone found
+ERROR $SAR.AX: possibly delisted; no timezone found
+ERROR $SLK.AX: possibly delisted; no timezone found
+ERROR $RAM.AX: possibly delisted; no timezone found
+ERROR $VGR.AX: possibly delisted; no timezone found
+ERROR $VGI.AX: possibly delisted; no timezone found
+ERROR $SYD.AX: possibly delisted; no timezone found
+ERROR $WPL.AX: possibly delisted; no timezone found
+ERROR $ZEL.AX: possibly delisted; no timezone found
+ERROR $VVR.AX: possibly delisted; no timezone found
+ERROR $TGR.AX: possibly delisted; no timezone found
+ERROR $SGT.AX: possibly delisted; no timezone found
+ERROR $SIR.AX: possibly delisted; no timezone found
+ERROR $SVW.AX: possibly delisted; no timezone found
+ERROR $WFD.AX: possibly delisted; no timezone found
+ERROR $WHA.AX: possibly delisted; no timezone found
+ERROR 
+16 Failed downloads:
+ERROR ['TLT.AX', 'SAR.AX', 'SLK.AX', 'RAM.AX', 'VGR.AX', 'VGI.AX', 'SYD.AX', 'WPL.AX', 'ZEL.AX', 'VVR.AX', 'TGR.AX', 'SGT.AX', 'SIR.AX', 'SVW.AX', 'WFD.AX', 'WHA.AX']: possibly delisted; no timezone found
+updated 235 tickers; 116 returned no data
+no data (delisted or bad symbol?): AAT.AX AAV.AX ABP.AX ACX.AX ADJ.AX AFS.AX AFT.AX APM.AX APO.AX APS.AX APT.AX ASS.AX AST.AX AVJ.AX AVN.AX AVP.AX AVZ.AX AWC.AX AWV.AX AWR.AX AZL.AX BAR.AX BDR.AX BER.AX BG8.AX BIG.AX BKL.AX BKW.AX BLD.AX BME.AX BPS.AX BTT.AX BYE.AX CAJ.AX CAL.AX CCT.AX CIM.AX CKS.AX CL1.AX COE.AX COM.AX CRA.AX CRZ.AX CSR.AX CTX.AX CUC.AX CWN.AX DCN.AX DEG.AX DHG.AX DUI.AX ELL.AX EPR.AX ETH.AX EUA.AX FNV.AX FPO.AX FXJ.AX GJT.AX GMA.AX GUD.AX GXL.AX HBL.AX HPI.AX HXD.AX IBD.AX ICP.AX IDP.AX IFL.AX ILM.AX IOP.AX IPA.AX IPL.AX ISX.AX ITD.AX LAD.AX LAS.AX LHC.AX LND.AX LNK.AX MGF.AX MKL.AX MLT.AX MNF.AX MOQ.AX MSL.AX NCM.AX NFG.AX NSR.AX OHE.AX OSH.AX OVN.AX OZL.AX PAL.AX PDL.AX PGG.AX PGH.AX PHL.AX PTM.AX QUB.AX RAM.AX SAR.AX SGT.AX SIR.AX SLK.AX SVW.AX SYD.AX TGR.AX TLT.AX VGI.AX VGR.AX VVR.AX WFD.AX WHA.AX WPL.AX ZEL.AX
