@@ -1,0 +1,68 @@
+import numpy as np
+import pandas as pd
+
+from asx_signals.config import StrategyConfig, load_settings, load_watchlist
+from asx_signals.data.store import DataStore
+from asx_signals.live.scan import format_report, scan
+from conftest import make_daily, v_shape
+
+
+class FakeYahoo:
+    """Stands in for Yahoo: serves slices of a fixed history and records calls."""
+
+    def __init__(self, frames):
+        self.frames, self.calls = frames, []
+
+    def __call__(self, tickers, start=None, period=None):
+        self.calls.append((tuple(tickers), start))
+        return {t: self.frames[t].loc[start:] for t in tickers if t in self.frames}
+
+
+def test_store_incremental_update(tmp_path):
+    full = make_daily(np.linspace(10, 20, 300))
+    store = DataStore(tmp_path)
+    store.update(["AAA.AX", "ZZZ.AX"], downloader=FakeYahoo({"AAA.AX": full.iloc[:250]}))
+    assert len(store.load("AAA.AX")) == 250 and store.load("ZZZ.AX") is None
+
+    yahoo = FakeYahoo({"AAA.AX": full})
+    status = store.update(["AAA.AX"], downloader=yahoo)
+    assert len(store.load("AAA.AX")) == 300 and status["AAA.AX"] == "+50 rows"
+    assert yahoo.calls[0][1] != "2000-01-01"  # only the recent tail was requested
+
+
+def test_store_refetches_when_dividend_rebases_history(tmp_path):
+    old = make_daily(np.linspace(10, 20, 250))
+    new = make_daily(np.linspace(10, 20, 300), div_factor=0.95)  # a dividend re-based AdjClose
+    store = DataStore(tmp_path)
+    store.update(["AAA.AX"], downloader=FakeYahoo({"AAA.AX": old}))
+    status = store.update(["AAA.AX"], downloader=FakeYahoo({"AAA.AX": new}))
+    assert status["AAA.AX"].startswith("re-downloaded")
+    assert np.allclose(store.load("AAA.AX")["AdjClose"] / store.load("AAA.AX")["Close"], 0.95)
+
+
+def test_scan_reports_cross_on_latest_bar_only(tmp_path):
+    prices = v_shape()
+    daily = make_daily(prices)
+    store = DataStore(tmp_path)
+    cfg = StrategyConfig(name="t", timeframe="daily", fast=5, slow=20)
+    from asx_signals.data.bars import adjust
+    from asx_signals.signals.golden_cross import golden_cross
+    i = int(np.flatnonzero(golden_cross(adjust(daily), cfg)["cross"] == 1)[0])
+
+    store.save("AAA.AX", daily.iloc[: i + 1])  # data ends on the cross bar
+    as_of = daily.index[i]
+    alerts, bar_date = scan(store, ["AAA.AX"], cfg, as_of)
+    assert [a.action for a in alerts] == ["BUY"] and bar_date == daily.index[i]
+
+    store.save("AAA.AX", daily.iloc[: i + 3])  # two bars later: no new alert
+    alerts, _ = scan(store, ["AAA.AX"], cfg, daily.index[i + 2])
+    assert alerts == []
+    title, body = format_report(cfg, alerts, daily.index[i + 2], 1)
+    assert "No crosses" in body
+
+
+def test_repo_config_loads():
+    settings = load_settings()
+    assert {"weekly_long", "daily_fast"} <= set(settings.strategies)
+    tickers = load_watchlist()
+    assert len(tickers) == len(set(tickers)) and all(t.endswith(".AX") for t in tickers)

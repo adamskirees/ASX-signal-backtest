@@ -1,0 +1,78 @@
+"""Load strategy/backtest settings from config/strategies.yaml."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = Path(os.environ.get("ASX_CONFIG_DIR", REPO_ROOT / "config"))
+DATA_DIR = Path(os.environ.get("ASX_DATA_DIR", REPO_ROOT / "data"))
+REPORTS_DIR = Path(os.environ.get("ASX_REPORTS_DIR", REPO_ROOT / "reports"))
+
+
+@dataclass
+class Costs:
+    commission_pct: float = 0.0008
+    commission_min: float = 6.0
+    slippage_pct: float = 0.001
+
+    def commission(self, notional: float) -> float:
+        return max(self.commission_min, abs(notional) * self.commission_pct)
+
+
+@dataclass
+class StrategyConfig:
+    name: str
+    timeframe: str  # "weekly" | "daily"
+    fast: int
+    slow: int
+    ma_type: str = "sma"
+    slope_bars: int = 0
+    min_turnover: float = 0.0
+    allow_short: bool = False
+    horizons: list[int] = field(default_factory=lambda: [5, 10, 20])
+    description: str = ""
+
+    def __post_init__(self):
+        if self.timeframe not in ("weekly", "daily"):
+            raise ValueError(f"{self.name}: timeframe must be 'weekly' or 'daily'")
+        if self.fast >= self.slow:
+            raise ValueError(f"{self.name}: fast MA ({self.fast}) must be shorter than slow ({self.slow})")
+
+
+@dataclass
+class Settings:
+    benchmark: str
+    train_test_split: str
+    costs: Costs
+    trade_size: float
+    max_positions: int
+    strategies: dict[str, StrategyConfig]
+
+
+def load_settings(path: Path | None = None) -> Settings:
+    path = path or CONFIG_DIR / "strategies.yaml"
+    raw = yaml.safe_load(Path(path).read_text())
+    strategies = {name: StrategyConfig(name=name, **cfg) for name, cfg in raw["strategies"].items()}
+    port = raw.get("portfolio", {})
+    return Settings(
+        benchmark=raw.get("benchmark", "^AXJO"),
+        train_test_split=str(raw.get("train_test_split", "2018-01-01")),
+        costs=Costs(**raw.get("costs", {})),
+        trade_size=float(port.get("trade_size", 10000)),
+        max_positions=int(port.get("max_positions", 25)),
+        strategies=strategies,
+    )
+
+
+def load_watchlist(path: Path | None = None) -> list[str]:
+    path = path or CONFIG_DIR / "watchlist.txt"
+    tickers: list[str] = []
+    for line in Path(path).read_text().splitlines():
+        t = line.split("#", 1)[0].strip().upper()
+        if t and t not in tickers:
+            tickers.append(t)
+    return tickers

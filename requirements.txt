@@ -1,0 +1,8 @@
+# Same as pyproject.toml - kept for Cloud Shell / Colab convenience:  pip install -r requirements.txt
+pandas>=2.0
+numpy>=1.24
+yfinance>=0.2.40
+pyarrow>=14
+pyyaml>=6
+requests>=2.31
+pytest>=8
