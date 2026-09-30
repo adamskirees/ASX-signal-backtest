@@ -1,0 +1,1 @@
+246 tickers checked: 246 trading, 0 stale, 0 no data
