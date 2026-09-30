@@ -21,6 +21,21 @@ All settings live in [`config/strategies.yaml`](config/strategies.yaml). Add a v
 * Filters only gate *entries*: `slope_bars` (the slow MA must be trending your way) and `min_turnover`
   (the median daily $ turnover must be large enough that a $10k order doesn't move the price).
 
+## Entry filters (confirmation)
+
+Any strategy can require extra evidence before buying. Set it under `filters:` in `config/strategies.yaml`
+([details](src/asx_signals/signals/filters.py)):
+
+| Filter | Meaning |
+|---|---|
+| `weekly_trend` | weekly fast MA above slow MA (`within_weeks: N` = weekly golden cross in the last N weeks; `exit: true` = also sell on a weekly death cross) |
+| `market_trend` | benchmark above its N-week average (bull market only) |
+| `relative_strength` | stock beating the benchmark over the last N bars |
+| `volume` | signal-bar volume at least `mult` × its recent average |
+
+`entry: cross` (default) buys only on the cross bar. `entry: state` buys on the first bar where the trend **and every
+filter** agree, whichever turns true last. For example, the weekly trend turns up while the daily is already up.
+
 ## How results are measured
 
 `backtest` writes four CSVs per strategy to `reports/<strategy>/`:
@@ -96,8 +111,9 @@ Dockerfile  Cloud Run Job image
 ## Roadmap
 
 1. ✅ Golden cross (weekly + daily), honest baseline backtest
-2. Walk-forward parameter selection (choose MA windows on past data only, test on the next window)
-3. ✅ Portfolio simulation: 25 slots × $10k, momentum ranking when more signals fire than slots are free
-4. Oversold-reversal (CSL-type) signals; candlestick pattern library; feature store + ML
-5. Signal tracking sheet (auto-updated), full-ASX universe, survivorship-free data
-6. Interactive Brokers paper trading, then live
+2. ✅ Entry filters: weekly confirmation, market trend, relative strength, volume
+3. Walk-forward parameter selection (choose MA windows on past data only, test on the next window)
+4. ✅ Portfolio simulation: 25 slots × $10k, momentum ranking when more signals fire than slots are free
+5. Oversold-reversal (CSL-type) signals; candlestick pattern library; feature store + ML
+6. Signal tracking sheet (auto-updated), full-ASX universe, survivorship-free data
+7. Interactive Brokers paper trading, then live
