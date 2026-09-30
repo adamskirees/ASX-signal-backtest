@@ -62,3 +62,12 @@ def test_expand_candidates_grid():
     assert len(c) == 5, names
     assert "b[fast=10,slow=50,weekly_trend.slow=60]" in names
     assert base.filters["weekly_trend"]["slow"] == 40      # base not mutated
+
+
+def test_combos_with_different_members_are_not_deduplicated():
+    a = StrategyConfig(name="a", timeframe="daily", fast=20, slow=50)
+    b = StrategyConfig(name="b", timeframe="weekly", fast=10, slow=40)
+    c1 = StrategyConfig(name="c1", timeframe="daily", kind="combo", combine=["a", "b"])
+    c2 = StrategyConfig(name="c2", timeframe="daily", kind="combo", combine=["b", "a"])
+    out = expand_candidates({"a": a, "b": b, "c1": c1, "c2": c2}, {"candidates": ["c1", "c2"]})
+    assert [c.name for c in out] == ["c1", "c2"]

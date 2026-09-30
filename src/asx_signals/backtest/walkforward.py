@@ -60,7 +60,8 @@ def expand_candidates(strategies: dict[str, StrategyConfig], family: dict) -> li
     seen, unique = set(), []
     for c in out:
         key = (c.kind, c.timeframe, c.fast, c.slow, c.ma_type, c.slope_bars, c.min_turnover, c.entry,
-               repr(sorted(c.filters.items())), repr(sorted(c.reversal.items())), repr(sorted(c.exits.items())))
+               repr(sorted(c.filters.items())), repr(sorted(c.reversal.items())), repr(sorted(c.exits.items())),
+               tuple(c.combine))
         if key not in seen:
             seen.add(key)
             unique.append(c)
