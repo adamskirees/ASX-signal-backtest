@@ -10,8 +10,12 @@ on:
   workflow_dispatch:
     inputs:
       strategy:
-        description: "Strategy name from config/strategies.yaml, or 'all'"
+        description: "Strategy name from config/strategies.yaml, 'all', or 'none' (walk-forward only)"
         default: "all"
+      walk_forward:
+        description: "Also run walk-forward selection (takes ~20-40 min)"
+        type: boolean
+        default: true
   schedule:
     - cron: "0 3 * * 6"   # Saturdays 03:00 UTC (1pm Brisbane) - refresh data + reports weekly
 
@@ -21,7 +25,7 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,14 +45,24 @@ jobs:
         run: python -m asx_signals -v update-data 2>&1 | tee update_output.txt
 
       - name: Backtest
+        if: github.event.inputs.strategy != 'none'
         run: python -m asx_signals backtest --strategy "${{ github.event.inputs.strategy || 'all' }}" | tee backtest_output.txt
+
+      - name: Walk-forward
+        if: github.event_name == 'schedule' || github.event.inputs.walk_forward != 'false'
+        run: python -m asx_signals walk-forward | tee walk_forward_output.txt
 
       - name: Show results on the run page
         if: always()
         run: |
           {
             echo "## Data update"; echo '```'; tail -n 5 update_output.txt; echo '```'
-            echo "## Backtest results"; echo '```'; cat backtest_output.txt; echo '```'
+            if [ -f walk_forward_output.txt ]; then
+              echo "## Walk-forward"; echo '```'; cat walk_forward_output.txt; echo '```'
+            fi
+            if [ -f backtest_output.txt ]; then
+              echo "## Backtest results"; echo '```'; cat backtest_output.txt; echo '```'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload reports
@@ -57,8 +71,7 @@ jobs:
           name: backtest-reports
           path: |
             reports/
-            backtest_output.txt
-            update_output.txt
+            *_output.txt
           retention-days: 30
 
       - name: Save reports to backtest-results branch
@@ -74,7 +87,8 @@ jobs:
           fi
           rm -rf /tmp/results/reports
           cp -r reports /tmp/results/reports
-          cp backtest_output.txt update_output.txt /tmp/results/
+          rm -f /tmp/results/*_output.txt
+          cp *_output.txt /tmp/results/
           cd /tmp/results
           git add -A
           git commit -qm "Backtest results $(date -u +%F) (${{ github.event.inputs.strategy || 'all' }}, run ${{ github.run_id }})" || exit 0

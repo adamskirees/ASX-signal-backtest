@@ -125,3 +125,15 @@ def _adjustment_changed(old: pd.DataFrame, fresh: pd.DataFrame, tol: float = 1e-
 def _chunks(items: list, n: int):
     for i in range(0, len(items), n):
         yield items[i:i + n]
+
+
+class CachedStore:
+    """Read-only wrapper that keeps loaded tickers in memory (for many backtests over the same data)."""
+
+    def __init__(self, store: DataStore):
+        self._store, self._cache = store, {}
+
+    def load(self, ticker: str) -> pd.DataFrame | None:
+        if ticker not in self._cache:
+            self._cache[ticker] = self._store.load(ticker)
+        return self._cache[ticker]

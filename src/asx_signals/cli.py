@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -136,6 +137,67 @@ def _comparison_row(cfg, res, settings) -> dict:
     }
 
 
+def cmd_walk_forward(args, settings):
+    import time
+
+    from .backtest.runner import run_backtest
+    from .backtest.walkforward import expand_candidates, to_weekly_returns, walk_forward
+    from .data.store import CachedStore
+
+    wf = settings.walk_forward
+    if not wf:
+        sys.exit("no walk_forward section in config/strategies.yaml")
+    fams = wf["families"]
+    names = list(fams) if args.family == "all_families" else [args.family]
+    store = CachedStore(DataStore(args.data_dir))
+    tickers = load_watchlist(args.watchlist)
+    as_of = _as_of(args.as_of)
+    bench_daily = store.load(settings.benchmark)
+    bench = None
+    if bench_daily is not None:
+        from .data.bars import make_bars
+        bench = make_bars(bench_daily, "daily", as_of)["Close"]
+
+    def members(fam_name):
+        fam = fams[fam_name]
+        if "include" in fam:
+            return [c for sub in fam["include"] for c in members(sub)]
+        return expand_candidates(settings.strategies, fam)
+
+    cache: dict[str, pd.Series] = {}
+    pd.set_option("display.width", 220, "display.max_columns", 20, "display.max_colwidth", 60,
+                  "display.float_format", "{:.3f}".format)
+    out_root = Path(args.reports_dir) / "walk_forward"
+    for fam_name in names:
+        cands = members(fam_name)
+        print(f"\n##### walk-forward family '{fam_name}': {len(cands)} candidates")
+        for c in cands:
+            if c.name not in cache:
+                t0 = time.time()
+                res = run_backtest(store, tickers, c, settings, as_of=as_of, portfolio_only=True)
+                if res.portfolio is None:
+                    continue
+                cache[c.name] = to_weekly_returns(res.portfolio.equity["equity"])
+                print(f"  simulated {c.name:<60} {time.time() - t0:5.0f}s")
+        rets = {c.name: cache[c.name] for c in cands if c.name in cache}
+        result = walk_forward(rets, bench, start_year=int(wf.get("start_year", 2013)),
+                              lookback_years=int(wf.get("lookback_years", 5)), score=wf.get("score", "sharpe"),
+                              switch_cost=float(wf.get("switch_cost", 0.004)),
+                              min_history_years=float(wf.get("min_history_years", 3)),
+                              include_index=bool(wf.get("include_index", True)))
+        d = out_root / fam_name
+        d.mkdir(parents=True, exist_ok=True)
+        result.selections.to_csv(d / "selections.csv", index=False)
+        result.returns.to_csv(d / "walk_forward_weekly_returns.csv")
+        result.summary.to_csv(d / "comparison.csv", index=False)
+        print(f"\nYear-by-year picks (chosen using only data before each year; score={wf.get('score', 'sharpe')}, "
+              f"lookback={wf.get('lookback_years', 5)}y):")
+        print(result.selections.to_string(index=False))
+        print(f"\nOut-of-sample {result.selections['year'].min()}-{result.selections['year'].max()}: "
+              f"walk-forward vs every fixed choice over the same period (ranked by Sharpe):")
+        print(result.summary.to_string(index=False))
+
+
 def cmd_scan(args, settings):
     from .live.notify import notify
     from .live.scan import format_report, scan
@@ -174,6 +236,10 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--strategy", default="all")
     b.add_argument("--as-of", default=None, help="ignore data after this date (YYYY-MM-DD)")
 
+    w = sub.add_parser("walk-forward", help="pick the best strategy each year using only past data")
+    w.add_argument("--family", default="all_families", help="family from walk_forward.families, or all_families")
+    w.add_argument("--as-of", default=None)
+
     s = sub.add_parser("scan")
     s.add_argument("--strategy", default="all")
     s.add_argument("--as-of", default=None)
@@ -185,7 +251,7 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
-    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers,
+    {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

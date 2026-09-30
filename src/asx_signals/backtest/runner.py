@@ -31,7 +31,9 @@ class BacktestResult:
 
 
 def run_backtest(store: DataStore, tickers: list[str], cfg: StrategyConfig, settings: Settings,
-                 as_of: pd.Timestamp | None = None, portfolio: bool = True) -> BacktestResult:
+                 as_of: pd.Timestamp | None = None, portfolio: bool = True,
+                 portfolio_only: bool = False) -> BacktestResult:
+    """portfolio_only=True skips the event study and per-stock trades (faster, for walk-forward)."""
     as_of = as_of if as_of is not None else default_as_of()
     bench_daily = store.load(settings.benchmark)
     bench = make_bars(bench_daily, cfg.timeframe, as_of) if bench_daily is not None else None
@@ -47,10 +49,11 @@ def run_backtest(store: DataStore, tickers: list[str], cfg: StrategyConfig, sett
         bars, sig = build_signals(daily, cfg, as_of, bench_daily)
         if len(bars) < cfg.slow + 2:
             continue
-        events.append(forward_returns(t, bars, sig["long_entry"], cfg.horizons, bench, direction=1))
-        if cfg.allow_short:
-            events.append(forward_returns(t, bars, sig["short_entry"], cfg.horizons, bench, direction=-1))
-        trades.append(simulate_trades(t, bars, sig, settings.costs, settings.trade_size, cfg.allow_short))
+        if not portfolio_only:
+            events.append(forward_returns(t, bars, sig["long_entry"], cfg.horizons, bench, direction=1))
+            if cfg.allow_short:
+                events.append(forward_returns(t, bars, sig["short_entry"], cfg.horizons, bench, direction=-1))
+            trades.append(simulate_trades(t, bars, sig, settings.costs, settings.trade_size, cfg.allow_short))
         for k in ("Open", "Close"):
             panel_cols[k][t] = bars[k]
         for k in ("long_entry", "long_exit"):
