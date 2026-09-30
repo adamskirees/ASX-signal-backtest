@@ -264,6 +264,20 @@ strategies:
     reversal: {min_discount: 0.30, lookback: 13, trigger: reclaim, quality_bars: 52, target_pct: 0.0}
     exits: {stop_loss_pct: 0.20, max_hold_bars: 104}
 
+  reversal_daily_candle:
+    description: "reversal_daily, but the turn must come with a bullish candlestick (last 3 bars)"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: 0.0}
+    exits: {stop_loss_pct: 0.15, max_hold_bars: 250}
+    filters:
+      candle: {patterns: [hammer, bullish_engulfing, morning_star, piercing_line, three_white_soldiers], within: 3}
+
   # ---------- COMBINED PORTFOLIOS (several strategies share the 25 slots) ----------
   # Listed first = first pick of free slots. Each position keeps its own strategy's exits.
   combo_trend_reversal:
@@ -312,7 +326,7 @@ walk_forward:
             fast: [5, 10, 15]
             slow: [40, 55, 60]
     reversal:
-      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_daily_selloff, reversal_weekly,
+      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_daily_selloff, reversal_daily_candle, reversal_weekly,
                    reversal_daily_rsi, combo_trend_reversal,
                    combo_reversal_first, combo_weekly_reversal]
       grids:

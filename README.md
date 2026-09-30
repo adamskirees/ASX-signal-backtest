@@ -36,6 +36,32 @@ Any strategy can require extra evidence before buying. Set it under `filters:` i
 `entry: cross` (default) buys only on the cross bar. `entry: state` buys on the first bar where the trend **and every
 filter** agree, whichever turns true last. For example, the weekly trend turns up while the daily is already up.
 
+## Strategy types
+
+| `kind:` | Idea | Key settings |
+|---|---|---|
+| `golden_cross` (default) | trend-following: fast MA crosses above slow MA | `fast`, `slow`, `ma_type`, `filters`, `entry` |
+| `oversold_reversal` | the "CSL setup": a stock with a prior long-term uptrend falls far below its long-term average, then turns | `reversal: {min_discount, lookback, trigger, quality_bars, target_pct}` ([details](src/asx_signals/signals/reversal.py)) |
+| `combo` | several strategies share one 25-slot portfolio; each position keeps its own strategy's exits | `combine: [strategy, strategy, ...]` (first = first pick of slots) |
+
+Any strategy can add price-based exits: `exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.2, max_hold_bars: 250}`.
+
+## Walk-forward testing (the honest scorecard)
+
+`python -m asx_signals walk-forward` runs every candidate in `walk_forward.families`: named strategies,
+parameter grids, and "just hold the index". Each January it picks the one with the best Sharpe ratio over the
+previous 5 years, using only past data, and trades it for that year. The chained years are a genuine
+out-of-sample record, compared with sticking to any single strategy. If the walk-forward line can't beat the
+index, the good-looking backtests were luck or hindsight.
+
+## Candlestick patterns
+
+[`signals/candles.py`](src/asx_signals/signals/candles.py) detects 17 patterns (hammer, engulfing, morning star,
+three white soldiers and more), each checked against the prior trend. Use them as an entry filter
+(`filters: {candle: {patterns: [...], within: 3}}`), or measure them:
+`python -m asx_signals candle-study --timeframe daily` pools every occurrence across the watchlist and reports
+returns vs the index afterwards, split into train and test periods.
+
 ## How results are measured
 
 `backtest` writes four CSVs per strategy to `reports/<strategy>/`:
@@ -70,6 +96,8 @@ python -m asx_signals backtest --strategy weekly_long
 python -m asx_signals backtest --strategy all
 python -m asx_signals scan --strategy weekly_long    # what crossed on the latest completed bar?
 python -m asx_signals check-tickers                  # any watchlist codes renamed/delisted?
+python -m asx_signals walk-forward                   # out-of-sample strategy selection (slow)
+python -m asx_signals candle-study                   # how candlestick patterns performed
 ```
 
 Later `update-data` runs only fetch the last few days.
@@ -99,8 +127,8 @@ config/watchlist.txt       tickers (one per line), auto-checked against Yahoo wh
 config/ticker_changes.yaml renamed / merged / delisted codes removed from the watchlist, and why
 src/asx_signals/
   data/     yahoo.py (download), store.py (local cache + incremental update), bars.py (adjust, weekly, completed-bar logic)
-  signals/  indicators.py, golden_cross.py
-  backtest/ events.py (forward returns vs index), trades.py (per-stock trades + costs), portfolio.py (25-slot account), runner.py
+  signals/  indicators.py, golden_cross.py, reversal.py, candles.py, filters.py, strategy.py (build_signals)
+  backtest/ events.py, trades.py, portfolio.py (25-slot account, multi-strategy sleeves), exits.py, walkforward.py, runner.py
   live/     scan.py (latest-bar alerts), notify.py (Discord, IFTTT)
   cli.py    command line
 tests/      unit tests on synthetic prices (crosses, no look-ahead, weekly completeness, costs, cache)
@@ -112,8 +140,8 @@ Dockerfile  Cloud Run Job image
 
 1. ✅ Golden cross (weekly + daily), honest baseline backtest
 2. ✅ Entry filters: weekly confirmation, market trend, relative strength, volume
-3. Walk-forward parameter selection (choose MA windows on past data only, test on the next window)
+3. ✅ Walk-forward selection (choose strategy/settings on past data only, trade the next year)
 4. ✅ Portfolio simulation: 25 slots × $10k, momentum ranking when more signals fire than slots are free
-5. Oversold-reversal (CSL-type) signals; candlestick pattern library; feature store + ML
+5. ✅ Oversold-reversal (CSL-type) signals, combo portfolios, candlestick library; next: feature store + ML
 6. Signal tracking sheet (auto-updated), full-ASX universe, survivorship-free data
 7. Interactive Brokers paper trading, then live
