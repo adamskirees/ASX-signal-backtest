@@ -27,8 +27,8 @@ class Costs:
 class StrategyConfig:
     name: str
     timeframe: str  # "weekly" | "daily"
-    fast: int
-    slow: int
+    fast: int = 0
+    slow: int = 0
     ma_type: str = "sma"
     slope_bars: int = 0
     min_turnover: float = 0.0
@@ -37,10 +37,25 @@ class StrategyConfig:
     description: str = ""
     filters: dict = field(default_factory=dict)  # see signals/filters.py
     entry: str = "cross"  # "cross": buy on the cross bar only; "state": buy when trend + all filters first agree
+    kind: str = "golden_cross"  # "golden_cross" | "oversold_reversal" | "combo"
+    reversal: dict = field(default_factory=dict)  # oversold_reversal settings, see signals/reversal.py
+    exits: dict = field(default_factory=dict)  # stop_loss_pct, trailing_stop_pct, max_hold_bars (0/absent = off)
+    combine: list = field(default_factory=list)  # combo only: strategy names sharing one portfolio, in priority order
 
     def __post_init__(self):
         if self.timeframe not in ("weekly", "daily"):
             raise ValueError(f"{self.name}: timeframe must be 'weekly' or 'daily'")
+        if self.kind not in ("golden_cross", "oversold_reversal", "combo"):
+            raise ValueError(f"{self.name}: kind must be golden_cross, oversold_reversal or combo")
+        if self.kind == "combo":
+            if self.timeframe != "daily" or len(self.combine) < 2:
+                raise ValueError(f"{self.name}: combo needs timeframe: daily and at least 2 strategies in combine")
+            return
+        unknown = set(self.exits) - {"stop_loss_pct", "trailing_stop_pct", "max_hold_bars"}
+        if unknown:
+            raise ValueError(f"{self.name}: unknown exits {sorted(unknown)}")
+        if self.kind == "oversold_reversal" and self.entry != "cross":
+            raise ValueError(f"{self.name}: oversold_reversal strategies use entry: cross")
         if self.entry not in ("cross", "state"):
             raise ValueError(f"{self.name}: entry must be 'cross' or 'state'")
         if self.fast >= self.slow:

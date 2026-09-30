@@ -9,6 +9,8 @@ All filters are optional and set per strategy under `filters:` in config/strateg
       exit                  true -> also sell when the weekly trend turns down (weekly death cross)
   market_trend:        only buy when the whole market is in an uptrend
       ma_weeks              benchmark weekly close must be above its N-week SMA (default 40)
+      below                 true -> the opposite: only buy when the market is BELOW its average
+                            (e.g. buying oversold stocks during a broad sell-off)
   relative_strength:   only buy stocks beating the market
       bars                  stock's return over the last N bars must exceed the benchmark's
   volume:              the cross must come with above-normal volume
@@ -62,9 +64,11 @@ def weekly_trend(daily_bars: pd.DataFrame, index: pd.DatetimeIndex, fast: int = 
     return ok, dc_once
 
 
-def market_trend(bench_daily_bars: pd.DataFrame, index: pd.DatetimeIndex, ma_weeks: int = 40) -> pd.Series:
+def market_trend(bench_daily_bars: pd.DataFrame, index: pd.DatetimeIndex, ma_weeks: int = 40,
+                 below: bool = False) -> pd.Series:
     w = to_weekly(bench_daily_bars)
-    ok_w = (w["Close"] > moving_average(w["Close"], ma_weeks, "sma")).astype(float)
+    ma = moving_average(w["Close"], ma_weeks, "sma")
+    ok_w = ((w["Close"] < ma) if below else (w["Close"] > ma)).where(ma.notna(), False).astype(float)
     return align_to(index, ok_w).fillna(0).astype(bool)
 
 

@@ -10,12 +10,13 @@ from ..config import StrategyConfig
 from ..data.bars import adjust, make_bars
 from .filters import apply_filters
 from .golden_cross import golden_cross
+from .reversal import oversold_reversal
 
 
 def build_signals(daily: pd.DataFrame, cfg: StrategyConfig, as_of: pd.Timestamp | None,
                   bench_daily: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     bars = make_bars(daily, cfg.timeframe, as_of)
-    sig = golden_cross(bars, cfg)
+    sig = oversold_reversal(bars, cfg) if cfg.kind == "oversold_reversal" else golden_cross(bars, cfg)
     if cfg.filters or cfg.entry == "state":
         daily_bars = adjust(daily)
         if as_of is not None:
