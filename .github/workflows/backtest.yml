@@ -16,6 +16,10 @@ on:
         description: "Also run walk-forward selection (takes ~20-40 min)"
         type: boolean
         default: true
+      candle_study:
+        description: "Also run the candlestick pattern study (~5 min)"
+        type: boolean
+        default: true
   schedule:
     - cron: "0 3 * * 6"   # Saturdays 03:00 UTC (1pm Brisbane) - refresh data + reports weekly
 
@@ -52,6 +56,12 @@ jobs:
         if: github.event_name == 'schedule' || github.event.inputs.walk_forward != 'false'
         run: python -m asx_signals walk-forward | tee walk_forward_output.txt
 
+      - name: Candlestick study
+        if: github.event_name == 'schedule' || github.event.inputs.candle_study != 'false'
+        run: |
+          python -m asx_signals candle-study --timeframe daily --horizons 5,10,20 | tee candle_study_output.txt
+          python -m asx_signals candle-study --timeframe weekly --horizons 4,13,26 | tee -a candle_study_output.txt
+
       - name: Show results on the run page
         if: always()
         run: |
@@ -59,6 +69,9 @@ jobs:
             echo "## Data update"; echo '```'; tail -n 5 update_output.txt; echo '```'
             if [ -f walk_forward_output.txt ]; then
               echo "## Walk-forward"; echo '```'; cat walk_forward_output.txt; echo '```'
+            fi
+            if [ -f candle_study_output.txt ]; then
+              echo "## Candlestick study"; echo '```'; cat candle_study_output.txt; echo '```'
             fi
             if [ -f backtest_output.txt ]; then
               echo "## Backtest results"; echo '```'; cat backtest_output.txt; echo '```'
