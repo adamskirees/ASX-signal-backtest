@@ -16,7 +16,7 @@ def build_signals(daily: pd.DataFrame, cfg: StrategyConfig, as_of: pd.Timestamp 
                   bench_daily: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     bars = make_bars(daily, cfg.timeframe, as_of)
     sig = golden_cross(bars, cfg)
-    if cfg.filters:
+    if cfg.filters or cfg.entry == "state":
         daily_bars = adjust(daily)
         if as_of is not None:
             daily_bars = daily_bars[daily_bars.index <= as_of]

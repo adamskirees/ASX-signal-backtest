@@ -36,10 +36,13 @@ class StrategyConfig:
     horizons: list[int] = field(default_factory=lambda: [5, 10, 20])
     description: str = ""
     filters: dict = field(default_factory=dict)  # see signals/filters.py
+    entry: str = "cross"  # "cross": buy on the cross bar only; "state": buy when trend + all filters first agree
 
     def __post_init__(self):
         if self.timeframe not in ("weekly", "daily"):
             raise ValueError(f"{self.name}: timeframe must be 'weekly' or 'daily'")
+        if self.entry not in ("cross", "state"):
+            raise ValueError(f"{self.name}: entry must be 'cross' or 'state'")
         if self.fast >= self.slow:
             raise ValueError(f"{self.name}: fast MA ({self.fast}) must be shorter than slow ({self.slow})")
 

@@ -47,9 +47,9 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
         latest = d if latest is None else max(latest, d)
         base = dict(ticker=t, strategy=cfg.name, bar_date=d, close=float(bars["Close"].iloc[-1]),
                     fast_ma=float(last["fast_ma"]), slow_ma=float(last["slow_ma"]))
-        if last["cross"] == 1:
+        if last["long_entry"] or last["cross"] == 1:
             alerts.append(Alert(action="BUY", filtered_out=not last["long_entry"], failed=failed, **base))
-            if cfg.allow_short:
+            if cfg.allow_short and last["cross"] == 1:
                 alerts.append(Alert(action="COVER", **base))
         elif last["cross"] == -1 or last["long_exit"]:
             alerts.append(Alert(action="SELL", **base))

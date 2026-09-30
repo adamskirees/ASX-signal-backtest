@@ -14,6 +14,11 @@ All filters are optional and set per strategy under `filters:` in config/strateg
   volume:              the cross must come with above-normal volume
       mult, bars            signal-bar volume >= mult x average of the previous `bars` bars
 
+Entry mode (strategy `entry:`):
+  cross   buy only on the bar the MAs cross, and only if every filter agrees on that bar
+  state   buy on the first bar where the fast MA is above the slow MA AND every filter agrees,
+          whichever became true last (e.g. the weekly trend turning up while the daily is already up)
+
 Timing: a weekly value only becomes usable at that week's Friday close, so a daily bar on
 Mon-Thu sees the PREVIOUS completed week, never the one still forming.
 """
@@ -112,5 +117,9 @@ def apply_filters(bars: pd.DataFrame, sig: pd.DataFrame, cfg: StrategyConfig, da
         ok &= f
 
     sig["cross_entry"] = sig["long_entry"]          # before these filters (for reporting)
-    sig["long_entry"] = sig["long_entry"] & ok
+    if cfg.entry == "state":
+        ready = (sig["state"] == 1) & sig["up_ok"] & sig["liquid"] & ok
+        sig["long_entry"] = ready & ~ready.shift(1, fill_value=False)
+    else:
+        sig["long_entry"] = sig["long_entry"] & ok
     return sig

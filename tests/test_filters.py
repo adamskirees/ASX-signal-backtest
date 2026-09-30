@@ -82,3 +82,30 @@ def test_unknown_filter_rejected():
     import pytest
     with pytest.raises(ValueError):
         build_signals(make_daily(np.linspace(10, 20, 100)), cfg(filters={"moon_phase": {}}), None)
+
+
+def test_state_entry_buys_when_weekly_turns_up_after_daily():
+    # gentle long recovery: the fast daily cross comes first, the slow weekly cross weeks later
+    prices = np.concatenate([np.linspace(30, 10, 500), np.linspace(10, 25, 500)])
+    daily = make_daily(prices)
+    wk = {"weekly_trend": {"fast": 10, "slow": 40}}
+    _, cross_mode = build_signals(daily, cfg(filters=wk), None)
+    _, state_mode = build_signals(daily, cfg(filters=wk, entry="state"), None)
+    assert cross_mode["long_entry"].sum() == 0          # daily crossed while weekly was still down
+    assert state_mode["long_entry"].sum() == 1
+    i = int(np.flatnonzero(state_mode["long_entry"])[0])
+    assert state_mode["f_weekly_trend"].iloc[i] and not state_mode["f_weekly_trend"].iloc[i - 1]
+    assert state_mode["state"].iloc[i - 1] == 1          # daily was already up
+
+
+def test_state_entry_no_lookahead():
+    rng = np.random.default_rng(11)
+    daily = make_daily(10 * np.exp(np.cumsum(rng.normal(0.0004, 0.02, 1500))))
+    bench = make_daily(100 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, 1500))))
+    c = cfg(entry="state", filters={"weekly_trend": {"fast": 4, "slow": 12, "within_weeks": 8},
+                                    "market_trend": {"ma_weeks": 10}})
+    _, full = build_signals(daily, c, None, bench)
+    for cut in (500, 901, 1333):
+        as_of = daily.index[cut]
+        _, part = build_signals(daily, c, as_of, bench)
+        pd.testing.assert_series_equal(part["long_entry"], full["long_entry"].loc[:as_of])
