@@ -56,6 +56,7 @@ class Settings:
     max_positions: int
     sizing: str
     strategies: dict[str, StrategyConfig]
+    walk_forward: dict = field(default_factory=dict)
 
 
 def load_settings(path: Path | None = None) -> Settings:
@@ -71,6 +72,7 @@ def load_settings(path: Path | None = None) -> Settings:
         max_positions=int(port.get("max_positions", 25)),
         sizing=str(port.get("sizing", "fixed")),
         strategies=strategies,
+        walk_forward=raw.get("walk_forward", {}) or {},
     )
 
 
