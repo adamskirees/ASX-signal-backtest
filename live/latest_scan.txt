@@ -6,7 +6,7 @@ Crosses blocked by filters: A4N.AX (blocked by weekly_trend), MGR.AX (blocked by
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last)
 246 tickers scanned, 4 paper positions open after these signals. Act at the next open.
 
-sent to: nothing (check env vars)
+sent to: discord
 logged 0 new row(s) to live/signal_log.csv
 
 reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 30 Sep 2026
@@ -15,6 +15,6 @@ No new signals on the daily bar ending Wed 30 Sep 2026.
 reversal_daily, only when the ASX 200 is BELOW its 40-week average (broad sell-off)
 246 tickers scanned, 2 paper positions open after these signals. Act at the next open.
 
-sent to: nothing (check env vars)
+sent to: discord
 logged 0 new row(s) to live/signal_log.csv
 
