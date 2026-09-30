@@ -238,6 +238,20 @@ strategies:
     filters:
       market_trend: {ma_weeks: 40}
 
+  reversal_daily_selloff:
+    description: "reversal_daily, only when the ASX 200 is BELOW its 40-week average (broad sell-off)"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: 0.0}
+    exits: {stop_loss_pct: 0.15, max_hold_bars: 250}
+    filters:
+      market_trend: {ma_weeks: 40, below: true}
+
   reversal_weekly:
     description: "Weekly: 30%+ below 40-week avg in last 13 weeks, prior uptrend, reclaims 4-week avg"
     kind: oversold_reversal
@@ -298,7 +312,8 @@ walk_forward:
             fast: [5, 10, 15]
             slow: [40, 55, 60]
     reversal:
-      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_weekly, combo_trend_reversal,
+      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_daily_selloff, reversal_weekly,
+                   reversal_daily_rsi, combo_trend_reversal,
                    combo_reversal_first, combo_weekly_reversal]
       grids:
         - base: reversal_daily
