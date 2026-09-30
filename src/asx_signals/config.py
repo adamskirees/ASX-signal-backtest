@@ -35,6 +35,7 @@ class StrategyConfig:
     allow_short: bool = False
     horizons: list[int] = field(default_factory=lambda: [5, 10, 20])
     description: str = ""
+    filters: dict = field(default_factory=dict)  # see signals/filters.py
 
     def __post_init__(self):
         if self.timeframe not in ("weekly", "daily"):

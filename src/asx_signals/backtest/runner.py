@@ -10,7 +10,7 @@ import pandas as pd
 from ..config import Settings, StrategyConfig
 from ..data.bars import default_as_of, make_bars
 from ..data.store import DataStore
-from ..signals.golden_cross import golden_cross
+from ..signals.strategy import build_signals
 from .events import forward_returns, summarise_events
 from .portfolio import PortfolioResult, simulate_portfolio, summarise_portfolio
 from .trades import simulate_trades, summarise_trades
@@ -44,10 +44,9 @@ def run_backtest(store: DataStore, tickers: list[str], cfg: StrategyConfig, sett
         daily = store.load(t)
         if daily is None or daily.empty:
             continue
-        bars = make_bars(daily, cfg.timeframe, as_of)
+        bars, sig = build_signals(daily, cfg, as_of, bench_daily)
         if len(bars) < cfg.slow + 2:
             continue
-        sig = golden_cross(bars, cfg)
         events.append(forward_returns(t, bars, sig["long_entry"], cfg.horizons, bench, direction=1))
         if cfg.allow_short:
             events.append(forward_returns(t, bars, sig["short_entry"], cfg.horizons, bench, direction=-1))
