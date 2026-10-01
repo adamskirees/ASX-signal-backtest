@@ -8,6 +8,7 @@ master copy, so the sheet can always be regenerated):
                    price that would trigger its exit on the next bar
   Closed trades    finished paper trades with their exit reason
   Signals          every logged row (BUY, SELL, BUY_FILTERED, BUY_SKIPPED), newest first
+  Radar            stocks set up for the reversal BUY but not triggered yet, with the trigger price
 
 Any other tabs you add yourself are left alone.
 
@@ -26,8 +27,8 @@ from datetime import date, datetime
 
 import pandas as pd
 
-SUMMARY, OPEN, CLOSED, SIGNALS = "Summary", "Open positions", "Closed trades", "Signals"
-TAB_ORDER = [SUMMARY, OPEN, CLOSED, SIGNALS]
+SUMMARY, OPEN, CLOSED, SIGNALS, RADAR = "Summary", "Open positions", "Closed trades", "Signals", "Radar"
+TAB_ORDER = [SUMMARY, OPEN, RADAR, CLOSED, SIGNALS]
 PCT = "+0.0%;-0.0%;0.0%"
 PRICE = "0.000"
 
@@ -163,6 +164,21 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
         price=["price"], empty_note="No signals logged yet.")
 
     return [summary, open_tab, closed_tab, signals_tab]
+
+
+def radar_tab(rows: list, preamble: list[str]) -> Tab:
+    """rows = radar.RadarRow list (closest to triggering first); preamble = title / market lines."""
+    df = pd.DataFrame([r.row() for r in rows]) if rows else pd.DataFrame()
+    if not df.empty:
+        df["note"] = ["turned up today - market filter blocked the BUY" if tr
+                      else "already above 20-day avg: needs a dip, then a reclaim" if ab else ""
+                      for tr, ab in zip(df["triggered"], df["above_fast"])]
+    return _table(RADAR, df, {
+        "ticker": "Ticker", "close": "Close", "trigger": "Trigger: close above", "gap": "Gap to trigger",
+        "vs_slow": "vs 200-day avg", "off_high": "vs 1-year high", "low_vs_slow": "Deepest vs 200-day",
+        "days_left": "Days left in setup", "note": "Note", "turnover": "Turnover $/day"},
+        pct=["gap", "vs_slow", "off_high", "low_vs_slow"], price=["close", "trigger"],
+        preamble=[[x] for x in preamble] + [[]], empty_note="Nothing set up right now.")
 
 
 # ---------------------------------------------------------------- writing
