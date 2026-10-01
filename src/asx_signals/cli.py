@@ -86,7 +86,7 @@ def cmd_backtest(args, settings):
     tickers = load_watchlist(args.watchlist)
     pd.set_option("display.width", 200, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
     comparison = []
-    for cfg in _strategies(settings, args.strategy):
+    for cfg in _strategy_list(settings, args.strategy):
         res = run_backtest(store, tickers, cfg, settings, as_of=_as_of(args.as_of))
         out = write_reports(res, args.reports_dir)
         print(f"\n=== {cfg.name}: {cfg.description} ===")

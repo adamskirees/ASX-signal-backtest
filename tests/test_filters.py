@@ -111,3 +111,18 @@ def test_state_entry_no_lookahead():
         as_of = daily.index[cut]
         _, part = build_signals(daily, c, as_of, bench)
         pd.testing.assert_series_equal(part["long_entry"], full["long_entry"].loc[:as_of])
+
+
+def test_momentum_cap_blocks_blow_off_entries():
+    # quiet base, then a 5x run-up (+400% in ~6 months), a dip and a re-cross: capped at +300%, it's skipped
+    prices = np.concatenate([np.full(300, 1.0), np.linspace(1, 5, 60), np.linspace(5, 4, 20), np.linspace(4, 4.6, 20)])
+    daily = make_daily(prices)
+    _, free = build_signals(daily, cfg(), None)
+    _, capped = build_signals(daily, cfg(filters={"momentum_cap": {"max": 3.0}}), None)
+    late = free.index[370:]
+    assert free.loc[late, "long_entry"].sum() >= 1
+    assert capped.loc[late, "long_entry"].sum() == 0
+    assert capped["long_entry"].sum() < free["long_entry"].sum()
+    import pytest
+    with pytest.raises(ValueError):
+        build_signals(daily, cfg(filters={"momentum_cap": {}}), None)
