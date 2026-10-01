@@ -30,10 +30,23 @@ class Alert:
     failed: tuple[str, ...] = ()  # which filters failed
     reason: str = "signal"      # for SELLs: signal / stop loss / trailing stop / time limit
     entry_price: float | None = None
+    rank: int | None = None         # BUYs: 1 = best score today
+    score: float | None = None      # 0..1, see ranking.py
+    momentum: float | None = None   # 6-month return
+    fundamentals: float | None = None
+    skipped: bool = False           # BUY ranked below the free slots: the backtest would not take it
 
     def line(self) -> str:
         if self.filtered_out:
             return f"{self.ticker} (blocked by {', '.join(self.failed) or 'filters'})"
+        if self.action == "BUY" and self.score is not None:
+            parts = [f"score {self.score:.2f}"]
+            if self.momentum is not None and self.momentum == self.momentum:
+                parts.append(f"6m {self.momentum:+.0%}")
+            if self.fundamentals is not None and self.fundamentals == self.fundamentals:
+                parts.append(f"fund {self.fundamentals:g}")
+            tag = "  [no free slot]" if self.skipped else ""
+            return f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
         extra = ""
         if self.action == "SELL" and self.entry_price:
             extra = f"  {self.close / self.entry_price - 1:+.1%} since signal"
@@ -44,8 +57,10 @@ class Alert:
 
 def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Timestamp,
          max_age_days: int = 7, benchmark: str | None = None,
-         held: dict[str, dict] | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
-    """Return alerts on each ticker's latest completed bar, plus the bar date scanned."""
+         held: dict[str, dict] | None = None,
+         closes: dict[str, pd.Series] | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
+    """Return alerts on each ticker's latest completed bar, plus the bar date scanned.
+    If `closes` is a dict, every ticker's close series is collected into it (for ranking)."""
     alerts: list[Alert] = []
     latest: pd.Timestamp | None = None
     bench_daily = store.load(benchmark) if benchmark else None
@@ -55,6 +70,8 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
         if daily is None or daily.empty:
             continue
         bars, sig = build_signals(daily, cfg, as_of, bench_daily)
+        if closes is not None:
+            closes[t] = bars["Close"]
         if len(bars) < cfg.slow + 2 or (as_of - bars.index[-1]).days > max_age_days:
             continue  # not enough history, or stale (suspended/delisted)
         last = sig.iloc[-1]
@@ -95,12 +112,34 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
     return alerts, latest
 
 
+def rank_and_allocate(alerts: list[Alert], scores: pd.DataFrame, open_positions: int | None,
+                      max_positions: int) -> list[Alert]:
+    """Attach scores to BUYs, order them best first, and mark those beyond the free slots as skipped."""
+    buys = [a for a in alerts if a.action == "BUY" and not a.filtered_out]
+    for a in buys:
+        if a.ticker in scores.index:
+            r = scores.loc[a.ticker]
+            a.score = float(r["score"]) if pd.notna(r["score"]) else 0.0
+            a.momentum = float(r["momentum"]) if pd.notna(r["momentum"]) else None
+            a.fundamentals = float(r["fundamentals"]) if pd.notna(r["fundamentals"]) else None
+        else:
+            a.score = 0.0
+    buys.sort(key=lambda a: -a.score)
+    sells = sum(a.action == "SELL" for a in alerts)
+    free = None if open_positions is None else max(0, max_positions - open_positions + sells)
+    for i, a in enumerate(buys, 1):
+        a.rank = i
+        a.skipped = free is not None and i > free
+    others = [a for a in alerts if a not in buys]
+    return buys + others
+
+
 def format_report(cfg: StrategyConfig, alerts: list[Alert], bar_date: pd.Timestamp | None,
-                  n_scanned: int, n_held: int | None = None) -> tuple[str, str]:
+                  n_scanned: int, n_held: int | None = None, max_positions: int | None = None) -> tuple[str, str]:
     when = bar_date.strftime("%a %d %b %Y") if bar_date is not None else "n/a"
     live = [a for a in alerts if not a.filtered_out]
     blocked = [a for a in alerts if a.filtered_out]
-    buys = sum(a.action == "BUY" for a in live)
+    buys = sum(a.action == "BUY" and not a.skipped for a in live)
     sells = sum(a.action == "SELL" for a in live)
     title = f"{cfg.name}: {buys} buy / {sells} sell - {cfg.timeframe} bar {when}"
     lines = [a.line() for a in live] or [f"No new signals on the {cfg.timeframe} bar ending {when}."]
@@ -109,6 +148,7 @@ def format_report(cfg: StrategyConfig, alerts: list[Alert], bar_date: pd.Timesta
     lines.append(f"\n{cfg.description}")
     footer = f"{n_scanned} tickers scanned"
     if n_held is not None:
-        footer += f", {n_held - sells + buys} paper positions open after these signals"
+        slots = f" of {max_positions} slots" if max_positions else ""
+        footer += f", {n_held - sells + buys}{slots} in use after these signals"
     lines.append(footer + ". Act at the next open.")
     return title, "\n".join(lines)

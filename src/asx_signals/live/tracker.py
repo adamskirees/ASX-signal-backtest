@@ -10,7 +10,8 @@ Columns:
   bar_date    the completed bar the signal is based on (act at the next open)
   strategy    strategy name from config/strategies.yaml
   ticker
-  action      BUY | SELL | BUY_FILTERED (a cross that the filters blocked; kept for later analysis)
+  action      BUY | SELL | BUY_FILTERED (a cross the filters blocked) | BUY_SKIPPED (ranked below the
+              free slots, so the backtest would not have bought it). Only BUY/SELL change positions.
   price       close of the signal bar (a reference, not a fill price)
   reason      e.g. "signal", "stop loss", "trailing stop", "time limit", or the filters that failed
 """

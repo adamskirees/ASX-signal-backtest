@@ -72,6 +72,7 @@ class Settings:
     sizing: str
     strategies: dict[str, StrategyConfig]
     walk_forward: dict = field(default_factory=dict)
+    ranking: dict = field(default_factory=dict)
 
 
 def load_settings(path: Path | None = None) -> Settings:
@@ -88,7 +89,13 @@ def load_settings(path: Path | None = None) -> Settings:
         sizing=str(port.get("sizing", "fixed")),
         strategies=strategies,
         walk_forward=raw.get("walk_forward", {}) or {},
+        ranking=_ranking_settings(raw.get("ranking")),
     )
+
+
+def _ranking_settings(raw):
+    from .ranking import settings
+    return settings(raw)
 
 
 def load_watchlist(path: Path | None = None) -> list[str]:
