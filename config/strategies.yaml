@@ -251,7 +251,24 @@ strategies:
       market_trend: {ma_weeks: 40}
 
   reversal_daily_selloff:
-    description: "reversal_daily, only when the ASX 200 is BELOW its 40-week average (broad sell-off)"
+    # LIVE. Changed 1 Oct 2026 from "sell at the 200-day average" (kept below as reversal_selloff_target)
+    # to a 20% trailing stop: better before AND after 2018, but most of the gain comes from big
+    # rebounds (2009, 2020) - in ordinary dips it is about the same or slightly worse. Wins less often (~50%).
+    description: "Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: null}
+    exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.20, max_hold_bars: 500}
+    filters:
+      market_trend: {ma_weeks: 40, below: true}
+
+  reversal_selloff_target:
+    description: "Previous live version of reversal_daily_selloff: same entry, sell when back at the 200-day avg"
     kind: oversold_reversal
     timeframe: daily
     fast: 20
@@ -338,7 +355,7 @@ walk_forward:
             fast: [5, 10, 15]
             slow: [40, 55, 60]
     reversal:
-      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_daily_selloff, reversal_daily_candle, reversal_weekly,
+      candidates: [reversal_daily_ride, reversal_daily_mkt, reversal_daily_selloff, reversal_selloff_target, reversal_daily_candle, reversal_weekly,
                    reversal_daily_rsi, combo_trend_reversal,
                    combo_reversal_first, combo_weekly_reversal]
       grids:

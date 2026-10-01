@@ -12,7 +12,8 @@ name: daily-scan
 
 on:
   schedule:
-    - cron: "30 8 * * 1-5"   # 08:30 UTC Mon-Fri = 6:30pm Brisbane (7:30pm Sydney in daylight saving)
+    - cron: "47 8 * * 1-5"   # 08:47 UTC Mon-Fri = 6:47pm Brisbane (7:47pm Sydney in daylight saving).
+                             # Odd minute on purpose: GitHub delays/skips more runs on :00 and :30.
   workflow_dispatch:
     inputs:
       notify:
