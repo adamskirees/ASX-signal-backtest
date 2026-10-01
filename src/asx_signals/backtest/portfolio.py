@@ -3,7 +3,8 @@
 Rules (per bar, in time order):
   1. At the bar's open, fill orders from the previous bar's signals:
        exits first (death cross, or a stop/time exit from `exits`), then entries (golden cross) while a slot and the cash are free.
-       When more stocks signal than there are free slots, the strongest 6-month momentum wins;
+       When more stocks signal than there are free slots, the best ranking score wins (ranking.py;
+       by default 6-month momentum);
        the rest are counted as "skipped".
   2. At the bar's close, value every position (mark to market) and record equity.
   3. Read this bar's signals; they become orders for the next bar's open.
@@ -48,9 +49,11 @@ class Sleeve:
 def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size: float = 10000.0,
                        max_positions: int = 25, sizing: str = "fixed", momentum_bars: int = 26,
                        stale_bars: int = 20, initial_cash: float | None = None,
-                       exits: dict | None = None, sleeves: list[Sleeve] | None = None) -> PortfolioResult:
+                       exits: dict | None = None, sleeves: list[Sleeve] | None = None,
+                       rank_panel: pd.DataFrame | None = None) -> PortfolioResult:
     """`panels` must hold aligned date x ticker frames: Open, Close (and long_entry, long_exit unless
-    `sleeves` is given)."""
+    `sleeves` is given). `rank_panel` (date x ticker, higher = better, see ranking.py) decides which
+    signals get the free slots; without it, raw 6-month momentum is used."""
     opens, closes = panels["Open"], panels["Close"]
     if sleeves is None:
         sleeves = [Sleeve("main", panels["long_entry"], panels["long_exit"], exits)]
@@ -62,7 +65,10 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
     E = [arr(sl.long_entry) for sl in sleeves]
     X = [arr(sl.long_exit) for sl in sleeves]
     R = [sl.exits or {} for sl in sleeves]
-    momentum = closes.ffill() / closes.ffill().shift(momentum_bars) - 1
+    if rank_panel is not None:
+        momentum = rank_panel.reindex(index=dates, columns=tickers)
+    else:
+        momentum = closes.ffill() / closes.ffill().shift(momentum_bars) - 1
     O, C, M = opens.to_numpy(), closes.to_numpy(), momentum.to_numpy()
 
     cash = float(initial_cash if initial_cash is not None else trade_size * max_positions)
@@ -102,7 +108,7 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
             close_position(j, t, last_px[j], "stopped trading")
             pend_exit.pop(j, None)
 
-        # 1c. entries at today's open: sleeve priority, then strongest momentum
+        # 1c. entries at today's open: sleeve priority, then best score (yesterday's, so no look-ahead)
         if pend_entry:
             equity_now = cash + sum(p["shares"] * last_px[j] for j, p in pos.items())
             size = trade_size if sizing == "fixed" else equity_now / max_positions

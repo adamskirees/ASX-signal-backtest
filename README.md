@@ -54,6 +54,27 @@ Setup: add `DISCORD_WEBHOOK_URL` and/or `IFTTT_KEY` (and optionally `IFTTT_EVENT
 variables → Actions**. To change which strategies are live, edit `DAILY_STRATEGIES` / `FRIDAY_STRATEGIES` at the top of
 the workflow. To run it now, use **Actions → daily-scan → Run workflow**.
 
+## Ranking (and your fundamentals score)
+
+When more stocks signal BUY than there are free slots, the best score wins, in both the backtest and the live
+alerts. The score is a weighted average of percentile ranks across the watchlist ([`ranking.py`](src/asx_signals/ranking.py)):
+
+```yaml
+ranking:
+  weights:
+    momentum: 1.0       # 6-month price return
+    fundamentals: 0.0   # your own score, see below
+```
+
+Live BUY alerts are listed best first, e.g. `#1 BUY WOW 39.200  score 0.81, 6m +12%, fund 72`. BUYs beyond the
+free slots (25 per strategy) are shown as `[no free slot]` and logged as `BUY_SKIPPED`, so the paper portfolio
+follows the backtest exactly.
+
+**Adding fundamentals:** put your scores in [`config/fundamentals.csv`](config/fundamentals.csv), one row per ticker
+per date (`date,ticker,score`, higher = better, any scale), then set `fundamentals` to a weight such as `0.5`. Scores
+are point-in-time: each applies from its date until that ticker's next row. If the file includes history, backtests
+can test whether your score adds value without any look-ahead.
+
 ## Strategy types
 
 | `kind:` | Idea | Key settings |

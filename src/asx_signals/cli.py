@@ -268,8 +268,9 @@ def cmd_scan(args, settings):
     from datetime import datetime, timezone
 
     from .live.notify import notify
-    from .live.scan import format_report, scan
+    from .live.scan import format_report, rank_and_allocate, scan
     from .live.tracker import append, load_log, open_positions
+    from .ranking import snapshot
 
     store = DataStore(args.data_dir)
     tickers = load_watchlist(args.watchlist)
@@ -280,8 +281,12 @@ def cmd_scan(args, settings):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     for cfg in _strategy_list(settings, args.strategy):
         held = open_positions(log, cfg.name) if log is not None else None
-        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held)
-        title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None)
+        closes: dict = {}
+        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held, closes=closes)
+        scores = snapshot(closes, cfg.timeframe, settings.ranking, as_of)
+        alerts = rank_and_allocate(alerts, scores, len(held) if held is not None else None, settings.max_positions)
+        title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None,
+                                    settings.max_positions)
         print(f"{title}\n{body}\n")
         live = [a for a in alerts if not a.filtered_out]
         if args.notify and (live or args.notify_empty):
@@ -289,8 +294,12 @@ def cmd_scan(args, settings):
             print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
         if args.log:
             rows = [{"logged_at": now, "bar_date": a.bar_date, "strategy": cfg.name, "ticker": a.ticker,
-                     "action": "BUY_FILTERED" if a.filtered_out else a.action, "price": round(a.close, 4),
-                     "reason": ", ".join(a.failed) if a.filtered_out else a.reason} for a in alerts]
+                     "action": "BUY_FILTERED" if a.filtered_out else "BUY_SKIPPED" if a.skipped else a.action,
+                     "price": round(a.close, 4),
+                     "reason": (", ".join(a.failed) if a.filtered_out
+                                else f"no free slot (rank {a.rank}, score {a.score:.2f})" if a.skipped
+                                else f"rank {a.rank}, score {a.score:.2f}" if a.rank else a.reason)}
+                    for a in alerts]
             added = append(args.log, rows)
             log = load_log(args.log)
             print(f"logged {added} new row(s) to {args.log}\n")

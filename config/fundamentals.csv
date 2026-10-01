@@ -1,0 +1,5 @@
+# Fundamentals scores, one row per ticker per date. Higher = better; any scale works.
+# A score applies from its date until that ticker's next row (point-in-time, so backtests
+# never see a score before it existed). Turn it on with ranking.weights.fundamentals in
+# config/strategies.yaml. Lines starting with # are ignored.
+date,ticker,score

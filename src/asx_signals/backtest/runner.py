@@ -78,9 +78,11 @@ def run_backtest(store: DataStore, tickers: list[str], cfg: StrategyConfig, sett
         start = panels["Close"].index[min(panels["Close"].index.searchsorted(start) + cfg.slow,
                                           len(panels["Close"]) - 1)]
         panels = {k: v.loc[start:] for k, v in panels.items()}
+        from ..ranking import rank_panel
         pres = simulate_portfolio(panels, settings.costs, settings.trade_size, settings.max_positions,
                                   sizing=settings.sizing,
-                                  momentum_bars=26 if cfg.timeframe == "weekly" else 126, exits=cfg.exits)
+                                  momentum_bars=26 if cfg.timeframe == "weekly" else 126, exits=cfg.exits,
+                                  rank_panel=rank_panel(panels["Close"], cfg.timeframe, settings.ranking))
         res.portfolio = pres
         res.portfolio_summary, res.portfolio_yearly = summarise_portfolio(
             pres, bench["Close"] if bench is not None else None, settings.train_test_split, cfg.timeframe)
@@ -139,8 +141,10 @@ def _run_combo(store: DataStore, tickers: list[str], cfg: StrategyConfig, settin
     O, C = O.loc[start:], C.loc[start:]
     sleeves = [Sleeve(sl.name, sl.long_entry.loc[start:], sl.long_exit.loc[start:], sl.exits, sl.priority)
                for sl in sleeves]
+    from ..ranking import rank_panel
     pres = simulate_portfolio({"Open": O, "Close": C}, settings.costs, settings.trade_size, settings.max_positions,
-                              sizing=settings.sizing, momentum_bars=126, sleeves=sleeves)
+                              sizing=settings.sizing, momentum_bars=126, sleeves=sleeves,
+                              rank_panel=rank_panel(C, "daily", settings.ranking))
     res.portfolio = pres
     res.portfolio_summary, res.portfolio_yearly = summarise_portfolio(
         pres, bench["Close"] if bench is not None else None, settings.train_test_split, "daily")
