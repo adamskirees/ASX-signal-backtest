@@ -15,6 +15,7 @@ from ..backtest.exits import risk_exit
 from ..config import StrategyConfig
 from ..data.store import DataStore
 from ..signals.strategy import build_signals
+from .levels import exit_plan, summary
 
 
 @dataclass
@@ -35,18 +36,35 @@ class Alert:
     momentum: float | None = None   # 6-month return
     fundamentals: float | None = None
     skipped: bool = False           # BUY ranked below the free slots: the backtest would not take it
+    shares: int | None = None       # BUYs: shares for one trade_size position at the signal close
+    sell_below: float | None = None  # BUYs: a close at/below this on the next bar would be an exit
+    sell_rule: str = ""             # which exit rule sets sell_below
+
+    def plan(self) -> str:
+        """Second line of a BUY: what to buy and where it would be sold."""
+        parts = []
+        if self.shares:
+            parts.append(f"~{self.shares:,} shares (${self.shares * self.close:,.0f})")
+        if self.sell_below:
+            pct = self.sell_below / self.close - 1
+            parts.append(f"sells if next close < {self.sell_below:.3f} ({pct:+.1%}, {self.sell_rule})")
+        return ("      " + " | ".join(parts)) if parts else ""
 
     def line(self) -> str:
         if self.filtered_out:
             return f"{self.ticker} (blocked by {', '.join(self.failed) or 'filters'})"
-        if self.action == "BUY" and self.score is not None:
-            parts = [f"score {self.score:.2f}"]
-            if self.momentum is not None and self.momentum == self.momentum:
-                parts.append(f"6m {self.momentum:+.0%}")
-            if self.fundamentals is not None and self.fundamentals == self.fundamentals:
-                parts.append(f"fund {self.fundamentals:g}")
-            tag = "  [no free slot]" if self.skipped else ""
-            return f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
+        if self.action == "BUY":
+            head = f"BUY  {self.ticker:<7} {self.close:>8.3f}"
+            if self.score is not None:
+                parts = [f"score {self.score:.2f}"]
+                if self.momentum is not None and self.momentum == self.momentum:
+                    parts.append(f"6m {self.momentum:+.0%}")
+                if self.fundamentals is not None and self.fundamentals == self.fundamentals:
+                    parts.append(f"fund {self.fundamentals:g}")
+                tag = "  [no free slot]" if self.skipped else ""
+                head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
+            plan = "" if self.skipped else self.plan()
+            return head + ("\n" + plan if plan else "")
         extra = ""
         if self.action == "SELL" and self.entry_price:
             extra = f"  {self.close / self.entry_price - 1:+.1%} since signal"
@@ -58,9 +76,11 @@ class Alert:
 def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Timestamp,
          max_age_days: int = 7, benchmark: str | None = None,
          held: dict[str, dict] | None = None,
-         closes: dict[str, pd.Series] | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
+         closes: dict[str, pd.Series] | None = None,
+         trade_size: float | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
     """Return alerts on each ticker's latest completed bar, plus the bar date scanned.
-    If `closes` is a dict, every ticker's close series is collected into it (for ranking)."""
+    If `closes` is a dict, every ticker's close series is collected into it (for ranking).
+    With `trade_size`, BUYs carry a share count; every BUY carries its exit price (levels.py)."""
     alerts: list[Alert] = []
     latest: pd.Timestamp | None = None
     bench_daily = store.load(benchmark) if benchmark else None
@@ -81,6 +101,20 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
         base = dict(ticker=t, strategy=cfg.name, bar_date=d, close=close,
                     fast_ma=float(last["fast_ma"]), slow_ma=float(last["slow_ma"]))
         failed = tuple(c[2:] for c in sig.columns if c.startswith("f_") and not last[c])
+        # the built-in entry rules, so a blocked signal always says why
+        if cfg.kind == "golden_cross" and cfg.slope_bars and not last["up_ok"]:
+            failed += (f"{cfg.slow}-{'week' if cfg.timeframe == 'weekly' else 'day'} avg not rising",)
+        if "liquid" in sig.columns and not last["liquid"]:
+            failed += (f"turnover < ${cfg.min_turnover / 1e3:,.0f}k/day",)
+
+        def buy(**kw) -> Alert:
+            a = Alert(action="BUY", **kw, **base)
+            if not a.filtered_out:
+                p = exit_plan(cfg, bars, close, d)
+                a.sell_below, a.sell_rule = p.price, p.rule
+                if trade_size:
+                    a.shares = int(trade_size // close) if close > 0 else None
+            return a
 
         if held is not None:
             if t in held:
@@ -93,14 +127,14 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
                 if reason:
                     alerts.append(Alert(action="SELL", reason=reason, entry_price=pos["entry_price"], **base))
             elif last["long_entry"]:
-                alerts.append(Alert(action="BUY", **base))
+                alerts.append(buy())
             elif last["cross"] == 1:
-                alerts.append(Alert(action="BUY", filtered_out=True, failed=failed, **base))
+                alerts.append(buy(filtered_out=True, failed=failed))
             continue
 
         # no position list: report every signal
         if last["long_entry"] or last["cross"] == 1:
-            alerts.append(Alert(action="BUY", filtered_out=not last["long_entry"], failed=failed, **base))
+            alerts.append(buy(filtered_out=not bool(last["long_entry"]), failed=failed))
             if cfg.allow_short and last["cross"] == 1:
                 alerts.append(Alert(action="COVER", **base))
         elif last["cross"] == -1 or last["long_exit"]:
@@ -146,6 +180,8 @@ def format_report(cfg: StrategyConfig, alerts: list[Alert], bar_date: pd.Timesta
     if blocked:
         lines.append(f"\nCrosses blocked by filters: {', '.join(a.line() for a in blocked)}")
     lines.append(f"\n{cfg.description}")
+    if any(a.action == "BUY" for a in live):
+        lines.append(summary(cfg) + ".")
     footer = f"{n_scanned} tickers scanned"
     if n_held is not None:
         slots = f" of {max_positions} slots" if max_positions else ""

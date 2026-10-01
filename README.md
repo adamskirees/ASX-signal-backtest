@@ -46,6 +46,18 @@ filter** agree, whichever turns true last. For example, the weekly trend turns u
 4. appends every signal to `live/signal_log.csv` on the `backtest-results` branch
 5. rebuilds the **Google Sheet** from that log (see below)
 
+Each BUY alert says how many shares make one $10k position and the next close that would sell it, for example:
+
+```
+#1 BUY ARG.AX     9.200  score 0.95, 6m +12%
+      ~1,086 shares ($9,991) | sells if next close < 8.950 (-2.7%, 20/50 EMA cross)
+```
+
+For trend strategies, that price is solved exactly from today's moving averages and moves daily. For reversal strategies, it's
+the stop loss, or the trailing stop once that is higher. The sheet's **Open positions** tab shows the same exit price
+for every position, and how far away it is. A signal blocked by the built-in rules now says which one blocked it
+(`50-day avg not rising`, `turnover < $500k/day`).
+
 The log works as a **paper portfolio**. SELL alerts are only sent for stocks the scan told you to BUY, either on the
 strategy's exit signal or on its stop-loss rules. Crosses blocked by filters are logged as `BUY_FILTERED`, so the filters
 can be judged live too. The run page shows the **live track record**: every paper position's return compared with STW
