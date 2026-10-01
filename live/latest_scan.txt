@@ -1,20 +1,30 @@
-daily_fast_wk_state: 0 buy / 1 sell - daily bar Thu 01 Oct 2026
-SELL WOW.AX    38.060  -2.9% since signal
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 01 Oct 2026
+No new signals on the daily bar ending Thu 01 Oct 2026.
 
-Crosses blocked by filters: MCY.AX (blocked by filters)
+Crosses blocked by filters: MCY.AX (blocked by turnover < $500k/day)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 246 tickers scanned, 3 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 2 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
 reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 01 Oct 2026
 No new signals on the daily bar ending Thu 01 Oct 2026.
 
-reversal_daily, only when the ASX 200 is BELOW its 40-week average (broad sell-off)
+Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 2 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
 logged 0 new row(s) to live/signal_log.csv
+
+weekly_long: 1 buy / 0 sell - weekly bar Fri 25 Sep 2026
+#1 BUY ORG.AX    10.840  score 0.30, 6m -11%
+      ~922 shares ($9,994) | sells if next close < 10.057 (-7.2%, 10/40 SMA cross)
+
+Crosses blocked by filters: GNC.AX (blocked by 40-week avg not rising), TAH.AX (blocked by 40-week avg not rising)
+
+Weekly 10/40 SMA golden cross (~ the classic 50/200-day cross on weekly bars)
+Sells when the 10-week avg closes below the 40-week avg.
+246 tickers scanned, 1 of 25 slots in use after these signals. Act at the next open.
+
+logged 3 new row(s) to live/signal_log.csv
 

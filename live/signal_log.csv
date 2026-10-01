@@ -10,3 +10,6 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-09-30 22:23,2026-09-30,reversal_daily_selloff,TPW.AX,BUY,4.49,signal
 2026-10-01 09:22,2026-10-01,daily_fast_wk_state,WOW.AX,SELL,38.06,signal
 2026-10-01 09:22,2026-10-01,daily_fast_wk_state,MCY.AX,BUY_FILTERED,5.65,
+2026-10-01 23:53,2026-09-25,weekly_long,ORG.AX,BUY,10.84,"rank 1, score 0.30"
+2026-10-01 23:53,2026-09-25,weekly_long,GNC.AX,BUY_FILTERED,6.57,40-week avg not rising
+2026-10-01 23:53,2026-09-25,weekly_long,TAH.AX,BUY_FILTERED,0.91,40-week avg not rising
