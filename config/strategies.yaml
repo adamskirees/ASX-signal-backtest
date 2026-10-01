@@ -109,7 +109,7 @@ strategies:
       weekly_trend: {fast: 10, slow: 40}
 
   daily_fast_wk_state:
-    description: "daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last)"
+    description: "daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m"
     timeframe: daily
     fast: 20
     slow: 50
@@ -120,6 +120,10 @@ strategies:
     entry: state
     filters:
       weekly_trend: {fast: 10, slow: 40}
+      # Risk rule: skip blow-off moves (already +200% in 6 months). Tested Oct 2026, caps of
+      # +100/150/200/300%: no reliable effect on returns (pre-2018 results tied with no cap),
+      # but it avoids entries like EGR 2012 / COB 2018 that fell ~90% within a year.
+      momentum_cap: {max: 2.0}
 
   daily_fast_wk13:
     description: "Weekly 10/40 golden cross in the last 13 weeks + daily 20/50 up (your 'weekly just signalled' idea)"

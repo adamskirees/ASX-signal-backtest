@@ -15,6 +15,9 @@ All filters are optional and set per strategy under `filters:` in config/strateg
       bars                  stock's return over the last N bars must exceed the benchmark's
   volume:              the cross must come with above-normal volume
       mult, bars            signal-bar volume >= mult x average of the previous `bars` bars
+  momentum_cap:        skip "too hot" stocks: blow-off moves that often reverse
+      max                   skip if the return over `bars` is above this, e.g. 3.0 = +300%
+      bars                  lookback in bars (default 126 daily / 26 weekly = 6 months)
   candle:              a candlestick pattern must confirm (see signals/candles.py)
       patterns              list of pattern names, default: all bullish patterns
       within                pattern on this bar or the previous `within - 1` bars (default 3)
@@ -36,7 +39,7 @@ from ..config import StrategyConfig
 from ..data.bars import to_weekly
 from .indicators import moving_average
 
-KNOWN = {"weekly_trend", "market_trend", "relative_strength", "volume", "candle"}
+KNOWN = {"weekly_trend", "market_trend", "relative_strength", "volume", "candle", "momentum_cap"}
 
 
 def align_to(index: pd.DatetimeIndex, weekly: pd.Series) -> pd.Series:
@@ -121,6 +124,16 @@ def apply_filters(bars: pd.DataFrame, sig: pd.DataFrame, cfg: StrategyConfig, da
         p = cfg.filters["volume"] or {}
         f = volume_surge(bars, float(p.get("mult", 1.5)), int(p.get("bars", 20)))
         sig["f_volume"] = f
+        ok &= f
+
+    if "momentum_cap" in cfg.filters:
+        p = cfg.filters["momentum_cap"] or {}
+        if "max" not in p:
+            raise ValueError(f"{cfg.name}: momentum_cap needs max (e.g. 3.0 for +300%)")
+        n = int(p.get("bars", 26 if cfg.timeframe == "weekly" else 126))
+        ret = bars["Close"] / bars["Close"].shift(n) - 1
+        f = ~(ret > float(p["max"]))          # not enough history yet -> allowed
+        sig["f_momentum_cap"] = f
         ok &= f
 
     if "candle" in cfg.filters:
