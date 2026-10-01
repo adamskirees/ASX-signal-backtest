@@ -5,6 +5,7 @@
     backtest --strategy NAME|all     event study + trade backtest, reports written to reports/
     scan --strategy NAME[,NAME] [--notify discord ifttt] [--update] [--log live/signal_log.csv]
     track-record --log live/signal_log.csv
+    sync-sheet --log live/signal_log.csv   (needs GOOGLE_SHEET_ID + GOOGLE_SERVICE_ACCOUNT_JSON)
 """
 from __future__ import annotations
 
@@ -305,15 +306,11 @@ def cmd_scan(args, settings):
             print(f"logged {added} new row(s) to {args.log}\n")
 
 
-def cmd_track_record(args, settings):
-    """How have the live (logged) signals done so far? Marks open positions to the latest close."""
+def _track(log, args, settings):
+    """Live paper positions from the log, marked to each ticker's latest cached close."""
     from .data.bars import make_bars
-    from .live.tracker import load_log, track_record
+    from .live.tracker import track_record
 
-    log = load_log(args.log)
-    if log.empty:
-        print(f"No signals logged yet in {args.log}.")
-        return
     store = DataStore(args.data_dir)
     as_of = _as_of(None)
     last_close = {}
@@ -323,7 +320,18 @@ def cmd_track_record(args, settings):
             last_close[t] = float(make_bars(d, "daily", as_of)["Close"].iloc[-1])
     bd = store.load(settings.benchmark)
     bench = make_bars(bd, "daily", as_of)["Close"] if bd is not None else None
-    tr = track_record(log, last_close, bench)
+    return track_record(log, last_close, bench)
+
+
+def cmd_track_record(args, settings):
+    """How have the live (logged) signals done so far? Marks open positions to the latest close."""
+    from .live.tracker import load_log
+
+    log = load_log(args.log)
+    if log.empty:
+        print(f"No signals logged yet in {args.log}.")
+        return
+    tr = _track(log, args, settings)
     pd.set_option("display.width", 200, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
     print(f"Live track record from {log['bar_date'].min().date()} ({len(log)} log rows). "
           "Prices are signal-bar closes (reference, not actual fills); index = " + settings.benchmark)
@@ -339,6 +347,41 @@ def cmd_track_record(args, settings):
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         tr.to_csv(args.out, index=False)
+
+
+def cmd_sync_sheet(args, settings):
+    """Rebuild the Google Sheet (Summary / Open positions / Closed trades / Signals) from the log."""
+    import os
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from .live.sheets import build_tabs, explain_error, write_tabs
+    from .live.tracker import load_log
+
+    log = load_log(args.log)
+    tr = _track(log, args, settings) if not log.empty else pd.DataFrame()
+    updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
+    tabs = build_tabs(log, tr, updated, settings.benchmark)
+    if args.dry_run:
+        out = Path(args.dry_run)
+        out.mkdir(parents=True, exist_ok=True)
+        for t in tabs:
+            pd.DataFrame(t.rows).to_csv(out / f"{t.name.lower().replace(' ', '_')}.csv", index=False, header=False)
+            print(f"{t.name}: {len(t.rows) - t.header_row - 1} row(s)")
+        print(f"dry run - tabs written as CSV to {out}")
+        return
+    sheet_id = args.sheet_id or os.environ.get("GOOGLE_SHEET_ID", "")
+    creds = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+    if not sheet_id or not creds:
+        print("Google Sheet not configured (GOOGLE_SHEET_ID / GOOGLE_SERVICE_ACCOUNT_JSON not set) - skipped.")
+        return
+    try:
+        url = write_tabs(tabs, sheet_id, creds)
+    except Exception as exc:  # noqa: BLE001 - report every failure the same way
+        sys.exit("Google Sheet update failed: " + explain_error(exc, creds))
+    print("Google Sheet updated: " + ", ".join(f"{t.name} ({len(t.rows) - t.header_row - 1})" for t in tabs))
+    if url:
+        print(url)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -385,10 +428,16 @@ def main(argv: list[str] | None = None) -> None:
     t.add_argument("--log", default="live/signal_log.csv")
     t.add_argument("--out", default=None, help="also write the positions table to this CSV")
 
+    g = sub.add_parser("sync-sheet", help="rebuild the Google Sheet from the signal log")
+    g.add_argument("--log", default="live/signal_log.csv")
+    g.add_argument("--sheet-id", default=None, help="default: $GOOGLE_SHEET_ID (an id or the sheet URL)")
+    g.add_argument("--dry-run", default=None, metavar="DIR", help="write the tabs as CSVs to DIR instead")
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
+     "sync-sheet": cmd_sync_sheet,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 
