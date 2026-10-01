@@ -264,6 +264,62 @@ strategies:
     filters:
       market_trend: {ma_weeks: 40, below: true}
 
+  selloff_ride:
+    description: "EXPERIMENT: selloff entry (25%+ drop), no 200-day target, 20% trailing stop"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: null}
+    exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.2, max_hold_bars: 500}
+    filters:
+      market_trend: {ma_weeks: 40, below: true}
+
+  selloff_ride35:
+    description: "EXPERIMENT: selloff entry with deeper 35%+ drop, 20% trailing stop"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.35, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: null}
+    exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.2, max_hold_bars: 500}
+    filters:
+      market_trend: {ma_weeks: 40, below: true}
+
+  selloff_ride_t15:
+    description: "EXPERIMENT: selloff entry, 15% trailing stop"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: null}
+    exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.15, max_hold_bars: 500}
+    filters:
+      market_trend: {ma_weeks: 40, below: true}
+
+  selloff_ride_t25:
+    description: "EXPERIMENT: selloff entry, 25% trailing stop"
+    kind: oversold_reversal
+    timeframe: daily
+    fast: 20
+    slow: 200
+    ma_type: sma
+    min_turnover: 500000
+    horizons: [20, 60, 120, 250]
+    reversal: {min_discount: 0.25, lookback: 60, trigger: reclaim, quality_bars: 250, target_pct: null}
+    exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.25, max_hold_bars: 500}
+    filters:
+      market_trend: {ma_weeks: 40, below: true}
+
   reversal_weekly:
     description: "Weekly: 30%+ below 40-week avg in last 13 weeks, prior uptrend, reclaims 4-week avg"
     kind: oversold_reversal
