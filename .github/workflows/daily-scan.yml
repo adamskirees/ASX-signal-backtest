@@ -2,10 +2,12 @@
 #   1. refresh prices (cached, so only the last few days are downloaded)
 #   2. scan the live strategies and send any BUY/SELL to Discord and IFTTT
 #   3. append every signal to live/signal_log.csv on the backtest-results branch (your live track record)
+#   4. rebuild the Google Sheet (Summary / Open positions / Closed trades / Signals) from that log
 #
 # Secrets (repo Settings -> Secrets and variables -> Actions):
 #   DISCORD_WEBHOOK_URL, IFTTT_KEY            (either or both)
 #   IFTTT_EVENT (optional, default asx_signal)
+#   GOOGLE_SERVICE_ACCOUNT_JSON, GOOGLE_SHEET_ID   (optional: the Google Sheet; skipped if not set)
 name: daily-scan
 
 on:
@@ -39,7 +41,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -e .
+      - run: pip install -e ".[sheets]"
 
       - name: Restore price cache
         uses: actions/cache@v4
@@ -116,3 +118,17 @@ jobs:
             sleep $((attempt * 10))
           done
           exit 1
+
+      - name: Update Google Sheet
+        if: always()
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          if [ ! -f $LOG ]; then echo "no signal log yet - nothing to put in the sheet"; exit 0; fi
+          set +e
+          python -m asx_signals sync-sheet --log $LOG > sheet_output.txt 2>&1
+          rc=$?
+          cat sheet_output.txt
+          { echo "## Google Sheet"; echo '```'; cat sheet_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

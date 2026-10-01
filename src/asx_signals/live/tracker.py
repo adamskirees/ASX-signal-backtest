@@ -78,10 +78,9 @@ def track_record(log: pd.DataFrame, last_close: dict[str, float], bench_close: p
                 b = opened.pop(r["ticker"])
                 rows.append(_row(strat, b, r["bar_date"], float(r["price"]), r["reason"], False, bench_close))
         for t, b in opened.items():
-            px = last_close.get(t)
-            if px is not None:
-                end = bench_close.index[-1] if bench_close is not None and len(bench_close) else pd.NaT
-                rows.append(_row(strat, b, end, px, "still open", True, bench_close))
+            px = last_close.get(t, float("nan"))  # no price -> still listed, return left blank
+            end = bench_close.index[-1] if bench_close is not None and len(bench_close) else pd.NaT
+            rows.append(_row(strat, b, end, px, "still open", True, bench_close))
     return pd.DataFrame(rows)
 
 

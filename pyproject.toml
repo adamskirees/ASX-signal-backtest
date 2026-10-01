@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+sheets = ["gspread>=6.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

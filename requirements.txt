@@ -6,3 +6,4 @@ pyarrow>=14
 pyyaml>=6
 requests>=2.31
 pytest>=8
+gspread>=6.0     # optional: Google Sheets sync

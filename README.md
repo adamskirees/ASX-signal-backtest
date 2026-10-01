@@ -44,6 +44,7 @@ filter** agree, whichever turns true last. For example, the weekly trend turns u
 2. scans the live strategies (`daily_fast_wk_state`, `reversal_daily_selloff`, plus `weekly_long` on Fridays)
 3. sends BUY/SELL alerts to Discord and IFTTT (on Fridays it always sends, as a heartbeat)
 4. appends every signal to `live/signal_log.csv` on the `backtest-results` branch
+5. rebuilds the **Google Sheet** from that log (see below)
 
 The log works as a **paper portfolio**. SELL alerts are only sent for stocks the scan told you to BUY, either on the
 strategy's exit signal or on its stop-loss rules. Crosses blocked by filters are logged as `BUY_FILTERED`, so the filters
@@ -53,6 +54,27 @@ over the same dates.
 Setup: add `DISCORD_WEBHOOK_URL` and/or `IFTTT_KEY` (and optionally `IFTTT_EVENT`) under **Settings → Secrets and
 variables → Actions**. To change which strategies are live, edit `DAILY_STRATEGIES` / `FRIDAY_STRATEGIES` at the top of
 the workflow. To run it now, use **Actions → daily-scan → Run workflow**.
+
+### Google Sheet tracking
+
+After each scan, `python -m asx_signals sync-sheet` rebuilds four tabs from the log:
+
+| Tab | What's in it |
+|---|---|
+| **Summary** | per strategy: open positions and their average return vs index; closed trades, win rate, average return vs index, average days held; how many BUYs were skipped (no free slot) or blocked by filters |
+| **Open positions** | every paper position marked to the latest close, with the index return over the same dates |
+| **Closed trades** | finished paper trades with return, vs index, days held and exit reason |
+| **Signals** | every logged row, newest first |
+
+Those four tabs are overwritten every run, because the log is the master copy. Other tabs you add are left alone, so
+build your own charts on a separate tab. Setup:
+
+1. Google Cloud Console → enable the **Google Sheets API**, then create a **service account** and download a JSON key.
+2. Share the sheet with the service account's email (`...@...iam.gserviceaccount.com`) as **Editor**.
+3. Add repo secrets `GOOGLE_SERVICE_ACCOUNT_JSON` (the whole key file) and `GOOGLE_SHEET_ID` (the id from the sheet's URL; the
+   full URL works too).
+
+If the secrets aren't set, the step is skipped. `sync-sheet --dry-run DIR` writes the tabs as CSVs instead.
 
 ## Ranking (and your fundamentals score)
 
@@ -184,5 +206,5 @@ Dockerfile  Cloud Run Job image
 3. ✅ Walk-forward selection (choose strategy/settings on past data only, trade the next year)
 4. ✅ Portfolio simulation: 25 slots × $10k, momentum ranking when more signals fire than slots are free
 5. ✅ Oversold-reversal (CSL-type) signals, combo portfolios, candlestick library; next: feature store + ML
-6. Signal tracking sheet (auto-updated), full-ASX universe, survivorship-free data
+6. ✅ Signal tracking sheet (auto-updated Google Sheet); next: full-ASX universe, survivorship-free data
 7. Interactive Brokers paper trading, then live
