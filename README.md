@@ -38,7 +38,7 @@ filter** agree, whichever turns true last. For example, the weekly trend turns u
 
 ## Daily live signals (GitHub Actions)
 
-[`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) runs every weekday at 6:30pm Brisbane time:
+[`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) runs every weekday at 6:47pm Brisbane time:
 
 1. refreshes prices
 2. scans the live strategies (`daily_fast_wk_state`, `reversal_daily_selloff`, plus `weekly_long` on Fridays)
