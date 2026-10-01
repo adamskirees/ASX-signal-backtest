@@ -4,7 +4,8 @@ Four tabs are rebuilt from scratch every run (the log on the backtest-results br
 master copy, so the sheet can always be regenerated):
 
   Summary          one row per strategy: open / closed positions, win rate, average return, vs index
-  Open positions   every paper position still open, marked to the latest close
+  Open positions   every paper position still open, marked to the latest close, with the closing
+                   price that would trigger its exit on the next bar
   Closed trades    finished paper trades with their exit reason
   Signals          every logged row (BUY, SELL, BUY_FILTERED, BUY_SKIPPED), newest first
 
@@ -80,11 +81,18 @@ def _days(a, b) -> float:
     return float((pd.Timestamp(b) - pd.Timestamp(a)).days)
 
 
-def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name: str) -> list[Tab]:
-    """log = signal log (tracker.load_log); record = tracker.track_record output."""
+def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name: str,
+               exit_levels: dict | None = None) -> list[Tab]:
+    """log = signal log (tracker.load_log); record = tracker.track_record output;
+    exit_levels = {(strategy, ticker): (price, rule)} for open positions (see levels.py)."""
     rec = record.copy() if record is not None else pd.DataFrame()
     if not rec.empty:
         rec["days_held"] = [_days(a, b) for a, b in zip(rec["entry_date"], rec["exit_date"])]
+        lv = exit_levels or {}
+        rec["sell_below"] = [lv.get((s, t), (None, ""))[0] for s, t in zip(rec["strategy"], rec["ticker"])]
+        rec["exit_rule"] = [lv.get((s, t), (None, ""))[1] for s, t in zip(rec["strategy"], rec["ticker"])]
+        rec["distance"] = [b / px - 1 if b and px and px == px else float("nan")
+                           for b, px in zip(rec["sell_below"], rec["exit_price"])]
     opened = rec[rec["status"] == "open"] if not rec.empty else rec
     closed = rec[rec["status"] == "closed"] if not rec.empty else rec
 
@@ -133,8 +141,9 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
     open_tab = _table(OPEN, o, {
         "strategy": "Strategy", "ticker": "Ticker", "entry_date": "Signal date", "entry_price": "Signal price",
         "exit_price": "Last price", "exit_date": "Last date", "return": "Return", "index_return": "Index return",
-        "vs_index": "vs index", "days_held": "Days held"},
-        pct=["return", "index_return", "vs_index"], price=["entry_price", "exit_price"],
+        "vs_index": "vs index", "days_held": "Days held", "sell_below": "Sells if close below",
+        "distance": "Distance to exit", "exit_rule": "Exit rule"},
+        pct=["return", "index_return", "vs_index", "distance"], price=["entry_price", "exit_price", "sell_below"],
         empty_note="No open paper positions yet.")
 
     # ---- Closed trades

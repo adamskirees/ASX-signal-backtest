@@ -283,7 +283,8 @@ def cmd_scan(args, settings):
     for cfg in _strategy_list(settings, args.strategy):
         held = open_positions(log, cfg.name) if log is not None else None
         closes: dict = {}
-        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held, closes=closes)
+        alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held, closes=closes,
+                                trade_size=settings.trade_size)
         scores = snapshot(closes, cfg.timeframe, settings.ranking, as_of)
         alerts = rank_and_allocate(alerts, scores, len(held) if held is not None else None, settings.max_positions)
         title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None,
@@ -349,6 +350,26 @@ def cmd_track_record(args, settings):
         tr.to_csv(args.out, index=False)
 
 
+def _exit_levels(tr, args, settings) -> dict:
+    """{(strategy, ticker): (price, rule)}: the next close that would trigger each open position's exit."""
+    from .data.bars import make_bars
+    from .live.levels import exit_plan
+
+    out: dict = {}
+    if tr is None or tr.empty:
+        return out
+    store = DataStore(args.data_dir)
+    as_of = _as_of(None)
+    for _, r in tr[tr["status"] == "open"].iterrows():
+        cfg = settings.strategies.get(r["strategy"])
+        daily = store.load(r["ticker"])
+        if cfg is None or cfg.kind == "combo" or daily is None or daily.empty:
+            continue
+        p = exit_plan(cfg, make_bars(daily, cfg.timeframe, as_of), float(r["entry_price"]), pd.Timestamp(r["entry_date"]))
+        out[(r["strategy"], r["ticker"])] = (p.price, p.rule)
+    return out
+
+
 def cmd_sync_sheet(args, settings):
     """Rebuild the Google Sheet (Summary / Open positions / Closed trades / Signals) from the log."""
     import os
@@ -361,7 +382,7 @@ def cmd_sync_sheet(args, settings):
     log = load_log(args.log)
     tr = _track(log, args, settings) if not log.empty else pd.DataFrame()
     updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
-    tabs = build_tabs(log, tr, updated, settings.benchmark)
+    tabs = build_tabs(log, tr, updated, settings.benchmark, _exit_levels(tr, args, settings))
     if args.dry_run:
         out = Path(args.dry_run)
         out.mkdir(parents=True, exist_ok=True)

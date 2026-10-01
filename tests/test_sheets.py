@@ -28,7 +28,8 @@ def _bench():
 def _tabs():
     log = _log()
     rec = track_record(log, {"AAA.AX": 11.0, "EEE.AX": 2.5}, _bench())
-    return {t.name: t for t in build_tabs(log, rec, "Thu 01 Oct 2026", "STW.AX")}
+    levels = {("trend", "AAA.AX"): (9.9, "20/50 EMA cross"), ("reversal", "EEE.AX"): (1.7, "stop loss")}
+    return {t.name: t for t in build_tabs(log, rec, "Thu 01 Oct 2026", "STW.AX", levels)}
 
 
 def test_tabs_and_contents():
@@ -41,6 +42,9 @@ def test_tabs_and_contents():
     assert sorted(r[1] for r in body) == ["AAA.AX", "EEE.AX"]
     aaa = next(r for r in body if r[1] == "AAA.AX")
     assert math.isclose(aaa[op.rows[0].index("Return")], 0.10)
+    h = op.rows[0]
+    assert aaa[h.index("Sells if close below")] == 9.9 and aaa[h.index("Exit rule")] == "20/50 EMA cross"
+    assert math.isclose(aaa[h.index("Distance to exit")], 9.9 / 11.0 - 1)
 
     cl = tabs[CLOSED]
     assert len(cl.rows) == 2 and cl.rows[1][1] == "BBB.AX"
