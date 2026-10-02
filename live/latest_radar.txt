@@ -18,4 +18,3 @@ RSG.AX      1.130    1.270 +12.4%    -10%    -31%   14d
 VUL.AX      1.730    2.147 +24.1%    -48%    -77%   60d
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 
-sent to: discord

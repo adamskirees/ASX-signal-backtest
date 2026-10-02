@@ -1,39 +1,16 @@
-daily_fast_wk_state: 4 buy / 0 sell - daily bar Fri 02 Oct 2026
-#1 BUY GL1.AX     0.990  score 0.99, 6m +98%
-      ~10,101 shares ($10,000)
-#2 BUY MGR.AX     1.780  score 0.70, 6m +4%
-      ~5,617 shares ($9,998) | sells if next close < 1.750 (-1.7%, 20/50 EMA cross)
-#3 BUY EQT.AX    21.000  score 0.68, 6m +3%
-      ~476 shares ($9,996) | sells if next close < 4.484 (-78.6%, 20/50 EMA cross)
-#4 BUY NST.AX    24.020  score 0.67, 6m +2%
-      ~416 shares ($9,992) | sells if next close < 13.144 (-45.3%, 20/50 EMA cross)
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 02 Oct 2026
+No new signals on the daily bar ending Fri 02 Oct 2026.
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-Sells when the 20-day avg closes below the 50-day avg.
 246 tickers scanned, 7 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 4 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 1 buy / 0 sell - daily bar Fri 02 Oct 2026
-#1 BUY WTC.AX    33.430  score 0.18, 6m -23%
-      ~299 shares ($9,996) | sells if next close < 28.416 (-15.0%, stop loss)
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 02 Oct 2026
+No new signals on the daily bar ending Fri 02 Oct 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-Sells when 15% stop loss, or 20% trailing stop from the highest close, or after 500 days.
 246 tickers scanned, 3 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 1 new row(s) to live/signal_log.csv
-
-weekly_long: 0 buy / 0 sell - weekly bar Fri 02 Oct 2026
-No new signals on the weekly bar ending Fri 02 Oct 2026.
-
-Crosses blocked by filters: CAR.AX (blocked by 40-week avg not rising), EQT.AX (blocked by 40-week avg not rising), MGR.AX (blocked by 40-week avg not rising), NST.AX (blocked by 40-week avg not rising), PRN.AX (blocked by 40-week avg not rising)
-
-Weekly 10/40 SMA golden cross (~ the classic 50/200-day cross on weekly bars)
-246 tickers scanned, 1 of 25 slots in use after these signals. Act at the next open.
-
-sent to: discord
-logged 5 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
