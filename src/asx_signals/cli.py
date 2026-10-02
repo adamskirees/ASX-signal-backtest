@@ -6,6 +6,7 @@
     scan --strategy NAME[,NAME] [--notify discord ifttt] [--update] [--log live/signal_log.csv]
     track-record --log live/signal_log.csv
     sync-sheet --log live/signal_log.csv   (needs GOOGLE_SHEET_ID + GOOGLE_SERVICE_ACCOUNT_JSON)
+    radar [--strategy reversal_daily_selloff] [--notify discord]   reversal setups not yet triggered
 """
 from __future__ import annotations
 
@@ -370,6 +371,40 @@ def _exit_levels(tr, args, settings) -> dict:
     return out
 
 
+def _radar(strategy: str, log, args, settings):
+    """(title, body, rows) for the reversal radar of `strategy`, skipping stocks it already holds."""
+    from .live.radar import format_radar, market_state, radar
+    from .live.tracker import open_positions
+
+    if strategy not in settings.strategies:
+        sys.exit(f"unknown strategy {strategy!r}")
+    cfg = settings.strategies[strategy]
+    store = DataStore(args.data_dir)
+    as_of = _as_of(getattr(args, "as_of", None))
+    market = market_state(cfg, store.load(settings.benchmark), as_of)
+    held = set(open_positions(log, cfg.name)) if log is not None and not log.empty else set()
+    rows = radar(store, load_watchlist(args.watchlist), cfg, as_of, held=held, market_ok=market.ok)
+    bar_date = None
+    bench = store.load(settings.benchmark)
+    if bench is not None and not bench.empty:
+        bar_date = bench.index[bench.index <= as_of].max()
+    title, body = format_radar(cfg, rows, market, bar_date, top=args.top if hasattr(args, "top") else 15)
+    return title, body, rows
+
+
+def cmd_radar(args, settings):
+    """Stocks set up for the reversal BUY but not yet triggered; optionally send to Discord/IFTTT."""
+    from .live.notify import notify
+    from .live.tracker import load_log
+
+    log = load_log(args.log) if args.log else None
+    title, body, rows = _radar(args.strategy, log, args, settings)
+    print(f"{title}\n{body}\n")
+    if args.notify:
+        sent = notify(title, body, f"radar:{args.strategy}", args.notify)
+        print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
+
+
 def cmd_sync_sheet(args, settings):
     """Rebuild the Google Sheet (Summary / Open positions / Closed trades / Signals) from the log."""
     import os
@@ -383,6 +418,11 @@ def cmd_sync_sheet(args, settings):
     tr = _track(log, args, settings) if not log.empty else pd.DataFrame()
     updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
     tabs = build_tabs(log, tr, updated, settings.benchmark, _exit_levels(tr, args, settings))
+    if args.radar_strategy:
+        from .live.sheets import radar_tab
+        title, body, rows = _radar(args.radar_strategy, log, args, settings)
+        preamble = [title, f"Updated {updated}"] + [ln for ln in body.splitlines()[:2]]
+        tabs.insert(2, radar_tab(rows, preamble))
     if args.dry_run:
         out = Path(args.dry_run)
         out.mkdir(parents=True, exist_ok=True)
@@ -454,11 +494,20 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--sheet-id", default=None, help="default: $GOOGLE_SHEET_ID (an id or the sheet URL)")
     g.add_argument("--dry-run", default=None, metavar="DIR", help="write the tabs as CSVs to DIR instead")
 
+    g.add_argument("--radar-strategy", default=None, help="also rebuild the Radar tab for this reversal strategy")
+
+    r = sub.add_parser("radar", help="stocks set up for a reversal BUY that haven't triggered yet")
+    r.add_argument("--strategy", default="reversal_daily_selloff")
+    r.add_argument("--log", default=None, help="signal log, to skip stocks already held")
+    r.add_argument("--as-of", default=None)
+    r.add_argument("--top", type=int, default=15, help="rows in the message (the sheet gets all)")
+    r.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
-     "sync-sheet": cmd_sync_sheet,
+     "sync-sheet": cmd_sync_sheet, "radar": cmd_radar,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

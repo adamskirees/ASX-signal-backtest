@@ -67,6 +67,23 @@ Setup: add `DISCORD_WEBHOOK_URL` and/or `IFTTT_KEY` (and optionally `IFTTT_EVENT
 variables → Actions**. To change which strategies are live, edit `DAILY_STRATEGIES` / `FRIDAY_STRATEGIES` at the top of
 the workflow. To run it now, use **Actions → daily-scan → Run workflow**.
 
+### Friday reversal radar
+
+Every Friday (and on manual runs) a second Discord message lists the stocks that are **set up** for the reversal BUY but
+haven't triggered yet. "Set up" means the stock fell 25%+ below its 200-day average in the last 60 days after a long
+uptrend, and is still below that average. For each one it gives the exact **trigger price**: tomorrow's close above
+this puts the stock back over its 20-day average, which is the BUY signal. It also gives how far away that is, how far
+the stock is off its 1-year high, and how many days are left before the setup lapses. The top line says whether the
+market filter is on (ASX 200 below its 40-week average). If it isn't, a trigger doesn't count, so the list is watch-only.
+
+```
+Ticker      Close  Trigger    Gap vs 200d  off hi  left
+CSL.AX    142.100  149.338  +5.1%    -35%    -43%   60d
+```
+
+The sheet's **Radar** tab is rebuilt every day with the full list. Run it any time with
+`python -m asx_signals radar --log live/signal_log.csv`.
+
 ### Google Sheet tracking
 
 After each scan, `python -m asx_signals sync-sheet` rebuilds four tabs from the log:
@@ -76,6 +93,7 @@ After each scan, `python -m asx_signals sync-sheet` rebuilds four tabs from the 
 | **Summary** | per strategy: open positions and their average return vs index; closed trades, win rate, average return vs index, average days held; how many BUYs were skipped (no free slot) or blocked by filters |
 | **Open positions** | every paper position marked to the latest close, with the index return over the same dates |
 | **Closed trades** | finished paper trades with return, vs index, days held and exit reason |
+| **Radar** | reversal setups not triggered yet, with trigger prices (see above) |
 | **Signals** | every logged row, newest first |
 
 Those four tabs are overwritten every run, because the log is the master copy. Other tabs you add are left alone, so
