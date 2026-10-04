@@ -82,12 +82,34 @@ def _days(a, b) -> float:
     return float((pd.Timestamp(b) - pd.Timestamp(a)).days)
 
 
+def _summary_row(rows: list, label: str, o: pd.DataFrame, c: pd.DataFrame, lg: pd.DataFrame) -> None:
+    o = o if o is not None else pd.DataFrame()
+    c = c if c is not None else pd.DataFrame()
+    rows.append({
+        "strategy": label,
+        "open": len(o),
+        "open_avg": o["return"].mean() if len(o) else float("nan"),
+        "open_vs": o["vs_index"].mean() if len(o) else float("nan"),
+        "closed": len(c),
+        "win_rate": (c["return"] > 0).mean() if len(c) else float("nan"),
+        "closed_avg": c["return"].mean() if len(c) else float("nan"),
+        "closed_vs": c["vs_index"].mean() if len(c) else float("nan"),
+        "avg_days": c["days_held"].mean() if len(c) else float("nan"),
+        "buys": int((lg["action"] == "BUY").sum()),
+        "skipped": int((lg["action"] == "BUY_SKIPPED").sum()),
+        "filtered": int((lg["action"] == "BUY_FILTERED").sum()),
+        "first": lg["bar_date"].min() if len(lg) else None,
+    })
+
+
 def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name: str,
                exit_levels: dict | None = None) -> list[Tab]:
     """log = signal log (tracker.load_log); record = tracker.track_record output;
     exit_levels = {(strategy, ticker): (price, rule)} for open positions (see levels.py)."""
     rec = record.copy() if record is not None else pd.DataFrame()
     if not rec.empty:
+        if "origin" not in rec:
+            rec["origin"] = "live"
         rec["days_held"] = [_days(a, b) for a, b in zip(rec["entry_date"], rec["exit_date"])]
         lv = exit_levels or {}
         rec["sell_below"] = [lv.get((s, t), (None, ""))[0] for s, t in zip(rec["strategy"], rec["ticker"])]
@@ -97,29 +119,27 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
     opened = rec[rec["status"] == "open"] if not rec.empty else rec
     closed = rec[rec["status"] == "closed"] if not rec.empty else rec
 
-    # ---- Summary
+    # ---- Summary: one row per strategy; if some positions were seeded from the backtest, a second
+    # row counts only the signals that were actually sent live
     strategies = sorted(set(log["strategy"]) | (set(rec["strategy"]) if not rec.empty else set()))
+    seeded_log = log["reason"].astype(str).str.startswith("seeded") if not log.empty else pd.Series(dtype=bool)
+    has_seeded = bool(seeded_log.any()) if len(seeded_log) else False
     rows = []
     for s in strategies + ["All strategies"]:
-        pick = (lambda d: d) if s == "All strategies" else (lambda d, s=s: d[d["strategy"] == s])
-        o = pick(opened) if not opened.empty else opened
-        c = pick(closed) if not closed.empty else closed
-        lg = pick(log)
-        rows.append({
-            "strategy": s,
-            "open": len(o),
-            "open_avg": o["return"].mean() if len(o) else float("nan"),
-            "open_vs": o["vs_index"].mean() if len(o) else float("nan"),
-            "closed": len(c),
-            "win_rate": (c["return"] > 0).mean() if len(c) else float("nan"),
-            "closed_avg": c["return"].mean() if len(c) else float("nan"),
-            "closed_vs": c["vs_index"].mean() if len(c) else float("nan"),
-            "avg_days": c["days_held"].mean() if len(c) else float("nan"),
-            "buys": int((lg["action"] == "BUY").sum()),
-            "skipped": int((lg["action"] == "BUY_SKIPPED").sum()),
-            "filtered": int((lg["action"] == "BUY_FILTERED").sum()),
-            "first": lg["bar_date"].min() if len(lg) else None,
-        })
+        for live_only in ((False, True) if has_seeded else (False,)):
+            def pick(d, s=s, live_only=live_only, is_log=False):
+                if d is None or d.empty:
+                    return d
+                out = d if s == "All strategies" else d[d["strategy"] == s]
+                if live_only:
+                    keep = ~out["reason"].astype(str).str.startswith("seeded") if is_log else out["origin"] == "live"
+                    out = out[keep]
+                return out
+            if live_only and s != "All strategies" and not (log[(log["strategy"] == s)]["reason"].astype(str)
+                                                           .str.startswith("seeded").any()):
+                continue
+            o, c, lg = pick(opened), pick(closed), pick(log, is_log=True)
+            _summary_row(rows, f"{s} - live signals only" if live_only else s, o, c, lg)
     first = log["bar_date"].min() if not log.empty else None
     last = log["bar_date"].max() if not log.empty else None
     preamble = [
@@ -140,8 +160,8 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
     # ---- Open positions
     o = opened.sort_values(["strategy", "return"], ascending=[True, False]) if not opened.empty else opened
     open_tab = _table(OPEN, o, {
-        "strategy": "Strategy", "ticker": "Ticker", "entry_date": "Signal date", "entry_price": "Signal price",
-        "exit_price": "Last price", "exit_date": "Last date", "return": "Return", "index_return": "Index return",
+        "strategy": "Strategy", "ticker": "Ticker", "origin": "Origin", "entry_date": "Signal date",
+        "entry_price": "Signal price", "exit_price": "Last price", "exit_date": "Last date", "return": "Return", "index_return": "Index return",
         "vs_index": "vs index", "days_held": "Days held", "sell_below": "Sells if close below",
         "distance": "Distance to exit", "exit_rule": "Exit rule"},
         pct=["return", "index_return", "vs_index", "distance"], price=["entry_price", "exit_price", "sell_below"],
@@ -150,8 +170,8 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
     # ---- Closed trades
     c = closed.sort_values("exit_date", ascending=False) if not closed.empty else closed
     closed_tab = _table(CLOSED, c, {
-        "strategy": "Strategy", "ticker": "Ticker", "entry_date": "Signal date", "entry_price": "Signal price",
-        "exit_date": "Exit date", "exit_price": "Exit price", "return": "Return", "index_return": "Index return",
+        "strategy": "Strategy", "ticker": "Ticker", "origin": "Origin", "entry_date": "Signal date",
+        "entry_price": "Signal price", "exit_date": "Exit date", "exit_price": "Exit price", "return": "Return", "index_return": "Index return",
         "vs_index": "vs index", "days_held": "Days held", "exit_reason": "Exit reason"},
         pct=["return", "index_return", "vs_index"], price=["entry_price", "exit_price"],
         empty_note="No closed trades yet.")

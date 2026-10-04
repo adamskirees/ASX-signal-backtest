@@ -103,6 +103,16 @@ CSL.AX    142.100  149.338  +5.1%    -35%    -43%   60d
 The sheet's **Radar** tab is rebuilt every day with the full list. Run it any time with
 `python -m asx_signals radar --log live/signal_log.csv`.
 
+### Seeding the paper portfolio from the backtest
+
+Live tracking began on 30 Sep 2026, so stocks bought before that (Domino's, GrainCorp, ...) were never logged.
+`python -m asx_signals seed --reports reports --strategy daily_fast_wk_state,reversal_daily_selloff,weekly_long`
+copies the backtest portfolio's still-open positions into the log as BUYs with reason `seeded from backtest`. The
+signal date is the original one, and the price is the backtest fill. Stocks already held live, and slots beyond 25,
+are left out. From then on they're managed like any other position: SELL alerts, stops, and the exit price in the
+sheet. The sheet marks each position's **Origin** (live or seeded). The Summary has an extra
+"… - live signals only" row, so the record of signals actually sent stays separate.
+
 ### Google Sheet tracking
 
 After each scan, `python -m asx_signals sync-sheet` rebuilds four tabs from the log:

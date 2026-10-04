@@ -152,3 +152,17 @@ def test_write_tabs_rebuilds_ours_and_keeps_yours():
     assert sig.calls[0] == "clear" and sig.values[0][0] == "Bar date"
     assert next(w for w in client.sheet.tabs if w.title == "My notes").values == [["keep me"]]
     assert url == "https://example/sheet"
+
+
+def test_summary_splits_live_from_seeded():
+    log = _log()
+    extra = pd.DataFrame([("2026-10-02 09:00", "2026-08-01", "trend", "ZZZ.AX", "BUY", 5.0, "seeded from backtest")],
+                         columns=COLUMNS)
+    extra["bar_date"] = pd.to_datetime(extra["bar_date"])
+    log = pd.concat([log, extra], ignore_index=True)
+    rec = track_record(log, {"AAA.AX": 11.0, "EEE.AX": 2.5, "ZZZ.AX": 6.0}, _bench())
+    sm = {t.name: t for t in build_tabs(log, rec, "now", "STW.AX")}[SUMMARY]
+    head = sm.rows[sm.header_row]
+    by = {r[0]: dict(zip(head, r)) for r in sm.rows[sm.header_row + 1:]}
+    assert by["trend"]["Open positions"] == 2 and by["trend - live signals only"]["Open positions"] == 1
+    assert "reversal - live signals only" not in by and "All strategies - live signals only" in by

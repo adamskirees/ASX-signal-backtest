@@ -68,3 +68,25 @@ def test_scan_applies_stop_loss_to_held_position(tmp_path):
     held = {"AAA.AX": {"entry_date": d.index[100], "entry_price": 20.0}}
     alerts, _ = scan(store, ["AAA.AX"], cfg, d.index[-1], held=held)
     assert [(a.action, a.reason) for a in alerts] == [("SELL", "stop loss")]
+
+
+def test_seed_rows_respects_held_and_slots():
+    import pandas as pd
+    from asx_signals.live.tracker import COLUMNS, open_positions, seed_rows, track_record
+
+    log = pd.DataFrame([("2026-10-01 08:00", "2026-09-30", "trend", "AAA.AX", "BUY", 10.0, "signal")], columns=COLUMNS)
+    log["bar_date"] = pd.to_datetime(log["bar_date"])
+    pt = pd.DataFrame({"ticker": ["AAA.AX", "BBB.AX", "CCC.AX", "DDD.AX"],
+                       "entry_date": ["2026-09-01", "2026-08-01", "2026-09-21", "2026-09-28"],
+                       "entry_price": [9.0, 5.0, 18.83, 6.58], "open": [True, True, True, False]})
+    tr = pd.DataFrame({"ticker": ["CCC.AX"], "entry_date": ["2026-09-21"], "signal_date": ["2026-09-18"]})
+    rows, notes = seed_rows(log, "trend", pt, tr, max_positions=2, logged_at="now")
+    assert [r["ticker"] for r in rows] == ["BBB.AX"]          # AAA already held; one free slot; DDD closed
+    assert any("CCC.AX not seeded" in n for n in notes)
+    rows, _ = seed_rows(log, "trend", pt, tr, max_positions=25, logged_at="now")
+    ccc = next(r for r in rows if r["ticker"] == "CCC.AX")
+    assert ccc["bar_date"] == pd.Timestamp("2026-09-18") and ccc["reason"].startswith("seeded")
+    new = pd.concat([log, pd.DataFrame(rows, columns=COLUMNS)], ignore_index=True)
+    assert set(open_positions(new, "trend")) == {"AAA.AX", "BBB.AX", "CCC.AX"}
+    rec = track_record(new, {"AAA.AX": 11, "BBB.AX": 6, "CCC.AX": 20}, None)
+    assert dict(zip(rec["ticker"], rec["origin"])) == {"AAA.AX": "live", "BBB.AX": "seeded", "CCC.AX": "seeded"}
