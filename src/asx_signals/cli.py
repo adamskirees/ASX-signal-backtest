@@ -88,10 +88,14 @@ def cmd_backtest(args, settings):
     tickers = load_watchlist(args.watchlist)
     pd.set_option("display.width", 200, "display.max_columns", 20, "display.float_format", "{:.3f}".format)
     comparison = []
-    for cfg in _strategy_list(settings, args.strategy):
-        res = run_backtest(store, tickers, cfg, settings, as_of=_as_of(args.as_of))
-        out = write_reports(res, args.reports_dir)
-        print(f"\n=== {cfg.name}: {cfg.description} ===")
+    sizings = [x.strip() for x in args.sizing.split(",")] if args.sizing else [None]
+    runs = [(cfg, sz) for cfg in _strategy_list(settings, args.strategy) for sz in sizings]
+    for cfg, sz in runs:
+        res = run_backtest(store, tickers, cfg, settings, as_of=_as_of(args.as_of), sizing=sz)
+        label = cfg.name if sz in (None, settings.sizing) and len(sizings) == 1 else f"{cfg.name} [{sz or settings.sizing}]"
+        rdir = Path(args.reports_dir) / f"sizing_{sz}" if sz and sz != settings.sizing else args.reports_dir
+        out = write_reports(res, rdir)
+        print(f"\n=== {label}: {cfg.description} ===")
         if res.event_summary.empty and res.portfolio is None:
             print("no signals (is the data cache populated? run update-data)")
             continue
@@ -104,7 +108,7 @@ def cmd_backtest(args, settings):
         if res.portfolio_summary is not None and not res.portfolio_summary.empty:
             p = res.portfolio
             print(f"\nPortfolio: ${settings.trade_size * settings.max_positions:,.0f} start, "
-                  f"{settings.max_positions} slots x ${settings.trade_size:,.0f} ({settings.sizing} sizing), "
+                  f"{settings.max_positions} slots x ${settings.trade_size:,.0f} ({sz or settings.sizing} sizing), "
                   f"benchmark {settings.benchmark}")
             print(res.portfolio_summary.to_string(index=False))
             n_taken = len(p.trades)
@@ -118,7 +122,9 @@ def cmd_backtest(args, settings):
                 print(by.to_string())
             print("\nCalendar-year returns:")
             print(res.portfolio_yearly.to_string())
-            comparison.append(_comparison_row(cfg, res, settings))
+            row = _comparison_row(cfg, res, settings)
+            row["strategy"] = label
+            comparison.append(row)
         print(f"\nreports -> {out}")
     if len(comparison) > 1:
         test = next(c for c in comparison[0] if c.startswith("test"))  # period label
@@ -464,6 +470,7 @@ def main(argv: list[str] | None = None) -> None:
     b = sub.add_parser("backtest")
     b.add_argument("--strategy", default="all")
     b.add_argument("--as-of", default=None, help="ignore data after this date (YYYY-MM-DD)")
+    b.add_argument("--sizing", default=None, help="override portfolio sizing, e.g. risk or equal_weight,risk")
 
     w = sub.add_parser("walk-forward", help="pick the best strategy each year using only past data")
     w.add_argument("--family", default="all_families", help="family from walk_forward.families, or all_families")

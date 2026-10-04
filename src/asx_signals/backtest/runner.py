@@ -32,11 +32,12 @@ class BacktestResult:
 
 def run_backtest(store: DataStore, tickers: list[str], cfg: StrategyConfig, settings: Settings,
                  as_of: pd.Timestamp | None = None, portfolio: bool = True,
-                 portfolio_only: bool = False) -> BacktestResult:
+                 portfolio_only: bool = False, sizing: str | None = None) -> BacktestResult:
     """portfolio_only=True skips the event study and per-stock trades (faster, for walk-forward)."""
     as_of = as_of if as_of is not None else default_as_of()
+    sizing = sizing or settings.sizing
     if cfg.kind == "combo":
-        return _run_combo(store, tickers, cfg, settings, as_of)
+        return _run_combo(store, tickers, cfg, settings, as_of, sizing)
     bench_daily = store.load(settings.benchmark)
     bench = make_bars(bench_daily, cfg.timeframe, as_of) if bench_daily is not None else None
     if bench is None:
@@ -80,7 +81,7 @@ def run_backtest(store: DataStore, tickers: list[str], cfg: StrategyConfig, sett
         panels = {k: v.loc[start:] for k, v in panels.items()}
         from ..ranking import rank_panel
         pres = simulate_portfolio(panels, settings.costs, settings.trade_size, settings.max_positions,
-                                  sizing=settings.sizing,
+                                  sizing=sizing, risk_bars=26 if cfg.timeframe == "weekly" else 60,
                                   momentum_bars=26 if cfg.timeframe == "weekly" else 126, exits=cfg.exits,
                                   rank_panel=rank_panel(panels["Close"], cfg.timeframe, settings.ranking))
         res.portfolio = pres
@@ -100,7 +101,7 @@ def _to_daily(flags: pd.Series, daily_index: pd.DatetimeIndex) -> pd.Series:
 
 
 def _run_combo(store: DataStore, tickers: list[str], cfg: StrategyConfig, settings: Settings,
-               as_of: pd.Timestamp) -> BacktestResult:
+               as_of: pd.Timestamp, sizing: str | None = None) -> BacktestResult:
     """Several strategies share one portfolio (e.g. trend-following + oversold reversal)."""
     members = [settings.strategies[n] for n in cfg.combine]
     bench_daily = store.load(settings.benchmark)
@@ -143,7 +144,7 @@ def _run_combo(store: DataStore, tickers: list[str], cfg: StrategyConfig, settin
                for sl in sleeves]
     from ..ranking import rank_panel
     pres = simulate_portfolio({"Open": O, "Close": C}, settings.costs, settings.trade_size, settings.max_positions,
-                              sizing=settings.sizing, momentum_bars=126, sleeves=sleeves,
+                              sizing=sizing or settings.sizing, momentum_bars=126, sleeves=sleeves,
                               rank_panel=rank_panel(C, "daily", settings.ranking))
     res.portfolio = pres
     res.portfolio_summary, res.portfolio_yearly = summarise_portfolio(
