@@ -13,7 +13,9 @@ Columns:
   action      BUY | SELL | BUY_FILTERED (a cross the filters blocked) | BUY_SKIPPED (ranked below the
               free slots, so the backtest would not have bought it). Only BUY/SELL change positions.
   price       close of the signal bar (a reference, not a fill price)
-  reason      e.g. "signal", "stop loss", "trailing stop", "time limit", or the filters that failed
+  reason      e.g. "signal", "stop loss", "trailing stop", "time limit", or the filters that failed.
+              A BUY whose reason starts with "seeded" was copied from the backtest's open positions
+              (see `seed`), not sent live; the track record marks it origin="seeded".
 """
 from __future__ import annotations
 
@@ -96,4 +98,42 @@ def _row(strat, buy, exit_date, exit_px, reason, is_open, bench):
     return {"strategy": strat, "ticker": buy["ticker"], "entry_date": pd.Timestamp(buy["bar_date"]).date(),
             "entry_price": float(buy["price"]), "exit_date": pd.Timestamp(exit_date).date() if pd.notna(exit_date) else None,
             "exit_price": exit_px, "return": ret, "index_return": idx_ret, "vs_index": ret - idx_ret,
-            "status": "open" if is_open else "closed", "exit_reason": reason}
+            "status": "open" if is_open else "closed", "exit_reason": reason, "origin": origin(buy)}
+
+
+def origin(buy_row) -> str:
+    return "seeded" if str(buy_row.get("reason", "")).startswith("seeded") else "live"
+
+
+def seed_rows(log: pd.DataFrame, strategy: str, portfolio_trades: pd.DataFrame, trades: pd.DataFrame | None,
+              max_positions: int, logged_at: str) -> tuple[list[dict], list[str]]:
+    """BUY rows that copy the backtest portfolio's still-open positions into the live paper portfolio.
+
+    Positions already open in the log are left alone, and the strategy's slot limit is respected
+    (the longest-held backtest positions are kept first). bar_date is the signal date and price
+    is the backtest fill (next open, dividend-adjusted). Returns (rows, notes)."""
+    held = open_positions(log, strategy)
+    if portfolio_trades is None or portfolio_trades.empty:
+        return [], [f"{strategy}: no backtest positions"]
+    pt = portfolio_trades[portfolio_trades["open"].astype(str).str.lower() == "true"].copy()
+    pt["entry_date"] = pd.to_datetime(pt["entry_date"])
+    pt = pt.sort_values("entry_date")
+    sig_date = {}
+    if trades is not None and not trades.empty:
+        tr = trades.copy()
+        tr["entry_date"] = pd.to_datetime(tr["entry_date"])
+        sig_date = {(r.ticker, r.entry_date): pd.Timestamp(r.signal_date) for r in tr.itertuples()}
+    rows, notes, free = [], [], max_positions - len(held)
+    for r in pt.itertuples():
+        if r.ticker in held:
+            notes.append(f"{strategy}: {r.ticker} already held live - kept as is")
+            continue
+        if free <= 0:
+            notes.append(f"{strategy}: {r.ticker} not seeded - all {max_positions} slots used")
+            continue
+        sd = sig_date.get((r.ticker, r.entry_date), r.entry_date - pd.offsets.BDay())
+        rows.append({"logged_at": logged_at, "bar_date": sd, "strategy": strategy, "ticker": r.ticker,
+                     "action": "BUY", "price": round(float(r.entry_price), 4),
+                     "reason": f"seeded from backtest (filled {r.entry_date.date()})"})
+        free -= 1
+    return rows, notes

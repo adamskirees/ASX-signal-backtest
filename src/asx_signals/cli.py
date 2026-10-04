@@ -405,6 +405,31 @@ def cmd_radar(args, settings):
         print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
 
 
+def cmd_seed(args, settings):
+    """Copy the backtest portfolio's open positions into the live paper portfolio (labelled "seeded")."""
+    from datetime import datetime, timezone
+
+    from .live.tracker import append, load_log, seed_rows
+
+    log = load_log(args.log)
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    all_rows = []
+    for name in [x.strip() for x in args.strategy.split(",")]:
+        d = Path(args.reports) / name
+        pt = pd.read_csv(d / "portfolio_trades.csv") if (d / "portfolio_trades.csv").exists() else None
+        tr = pd.read_csv(d / "trades.csv") if (d / "trades.csv").exists() else None
+        rows, notes = seed_rows(log, name, pt, tr, settings.max_positions, now)
+        for n in notes:
+            print(n)
+        for r in rows:
+            print(f"{name}: seed {r['ticker']:<8} signal {pd.Timestamp(r['bar_date']).date()}  price {r['price']:.3f}")
+        all_rows += rows
+    if args.dry_run:
+        print(f"dry run - {len(all_rows)} position(s) would be seeded")
+        return
+    print(f"seeded {append(args.log, all_rows)} position(s) into {args.log}")
+
+
 def cmd_sync_sheet(args, settings):
     """Rebuild the Google Sheet (Summary / Open positions / Closed trades / Signals) from the log."""
     import os
@@ -503,11 +528,17 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--top", type=int, default=15, help="rows in the message (the sheet gets all)")
     r.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
 
+    sd = sub.add_parser("seed", help="copy the backtest portfolio's open positions into the live log")
+    sd.add_argument("--reports", default=str(REPORTS_DIR), help="backtest reports folder")
+    sd.add_argument("--strategy", required=True, help="comma list of strategies to seed")
+    sd.add_argument("--log", default="live/signal_log.csv")
+    sd.add_argument("--dry-run", action="store_true")
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
-     "sync-sheet": cmd_sync_sheet, "radar": cmd_radar,
+     "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 
