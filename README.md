@@ -38,7 +38,7 @@ filter** agree, whichever turns true last. For example, the weekly trend turns u
 
 ## Daily live signals (GitHub Actions)
 
-[`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) runs every weekday at 6:47pm Brisbane time:
+[`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) runs every weekday evening (6:47pm Brisbane via the exact-time trigger below):
 
 1. refreshes prices
 2. scans the live strategies (`daily_fast_wk_state`, `reversal_daily_selloff`, plus `weekly_long` on Fridays)
@@ -66,6 +66,25 @@ over the same dates.
 Setup: add `DISCORD_WEBHOOK_URL` and/or `IFTTT_KEY` (and optionally `IFTTT_EVENT`) under **Settings → Secrets and
 variables → Actions**. To change which strategies are live, edit `DAILY_STRATEGIES` / `FRIDAY_STRATEGIES` at the top of
 the workflow. To run it now, use **Actions → daily-scan → Run workflow**.
+
+### Exact-time trigger (recommended)
+
+GitHub starts scheduled runs late, sometimes by hours. So an external timer starts the scan at an exact
+time, and GitHub's own schedule is kept only as a fallback. Whichever arrives second sees that the bar was
+already scanned (`live/last_scan.txt`) and stops, so alerts never come twice.
+
+1. **GitHub token:** GitHub → your profile → Settings → Developer settings → Personal access tokens →
+   *Fine-grained tokens* → Generate. Repository access: only `ASX-signal-backtest`. Permissions: **Actions: Read
+   and write**. Set an expiry, then copy the token.
+2. **Timer:** Google Cloud Scheduler (in your existing Google Cloud project; a few jobs are free) or cron-job.org:
+   - schedule `47 18 * * 1-5`, timezone `Australia/Brisbane`
+   - **POST** `https://api.github.com/repos/adamskirees/ASX-signal-backtest/actions/workflows/daily-scan.yml/dispatches`
+   - headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`,
+     `Content-Type: application/json`
+   - body: `{"ref": "main", "inputs": {"timer": "true"}}`
+
+`timer: true` makes the run behave like the scheduled one: there's no "nothing new" message on quiet weekdays,
+and it skips if the bar was already scanned. Runs started by hand from the Actions tab always run and always send.
 
 ### Friday reversal radar
 
