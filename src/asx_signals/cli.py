@@ -358,7 +358,7 @@ def cmd_track_record(args, settings):
 
 
 def _exit_levels(tr, args, settings) -> dict:
-    """{(strategy, ticker): (price, rule)}: the next close that would trigger each open position's exit."""
+    """{(strategy, ticker): (price, rule, trend gap)}: the close that would trigger each open position's exit."""
     from .data.bars import make_bars
     from .live.levels import exit_plan
 
@@ -373,7 +373,7 @@ def _exit_levels(tr, args, settings) -> dict:
         if cfg is None or cfg.kind == "combo" or daily is None or daily.empty:
             continue
         p = exit_plan(cfg, make_bars(daily, cfg.timeframe, as_of), float(r["entry_price"]), pd.Timestamp(r["entry_date"]))
-        out[(r["strategy"], r["ticker"])] = (p.price, p.rule)
+        out[(r["strategy"], r["ticker"])] = (p.price, p.rule, p.gap)
     return out
 
 
