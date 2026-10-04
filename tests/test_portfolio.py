@@ -97,3 +97,22 @@ def test_weekly_flags_land_on_last_trading_day_of_week():
     weekly = pd.Series([True, True], index=pd.to_datetime(["2024-03-29", "2024-04-05"]))
     out = _to_daily(weekly, days)
     assert list(out[out].index) == [pd.Timestamp("2024-03-28"), pd.Timestamp("2024-04-05")]
+
+
+
+def test_risk_sizing_gives_calm_stocks_more_money():
+    rng = np.random.default_rng(0)
+    n = 80
+    path = lambda vol: list(10 * np.cumprod(1 + vol * rng.standard_normal(n)))  # noqa: E731
+    p = panel({"CALM": path(0.005), "MID": path(0.010), "WILD": path(0.040)},
+              {"CALM": [70], "MID": [70], "WILD": [70]})
+
+    def sizes(sizing):
+        res = simulate_portfolio(p, NO_COSTS, max_positions=6, initial_cash=6000, sizing=sizing, risk_bars=40)
+        tr = res.trades.set_index("ticker")
+        return (tr["pnl"] / tr["ret"]).to_dict()   # cost basis of each position
+
+    eq, rk = sizes("equal_weight"), sizes("risk")
+    assert all(np.isclose(v, 1000) for v in eq.values())
+    # MID has the median volatility -> normal size; CALM ~half the volatility -> ~2x; WILD hits the 0.5x floor
+    assert np.isclose(rk["MID"], 1000) and 1500 < rk["CALM"] <= 2000 and np.isclose(rk["WILD"], 500)

@@ -10,7 +10,10 @@ Rules (per bar, in time order):
   3. Read this bar's signals; they become orders for the next bar's open.
 
 Positions are a fixed dollar size (portfolio.trade_size) unless sizing="equal_weight", which
-sizes each new position at equity / max_positions so profits compound. A stock that stops
+sizes each new position at equity / max_positions so profits compound, or sizing="risk": the
+equal-weight size scaled by (typical volatility / this stock's volatility), so a stock that moves
+twice as much as usual gets about half the money. "Typical" is the median volatility across the
+universe that day, and the scale is capped to [risk_min, risk_max] (default 0.5x-2x). A stock that stops
 trading for `stale_bars` bars is closed at its last price (delisting / long suspension).
 """
 from __future__ import annotations
@@ -50,7 +53,8 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
                        max_positions: int = 25, sizing: str = "fixed", momentum_bars: int = 26,
                        stale_bars: int = 20, initial_cash: float | None = None,
                        exits: dict | None = None, sleeves: list[Sleeve] | None = None,
-                       rank_panel: pd.DataFrame | None = None) -> PortfolioResult:
+                       rank_panel: pd.DataFrame | None = None, risk_bars: int = 60,
+                       risk_min: float = 0.5, risk_max: float = 2.0) -> PortfolioResult:
     """`panels` must hold aligned date x ticker frames: Open, Close (and long_entry, long_exit unless
     `sleeves` is given). `rank_panel` (date x ticker, higher = better, see ranking.py) decides which
     signals get the free slots; without it, raw 6-month momentum is used."""
@@ -70,6 +74,12 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
     else:
         momentum = closes.ffill() / closes.ffill().shift(momentum_bars) - 1
     O, C, M = opens.to_numpy(), closes.to_numpy(), momentum.to_numpy()
+    if sizing not in ("fixed", "equal_weight", "risk"):
+        raise ValueError(f"unknown sizing {sizing!r}")
+    if sizing == "risk":
+        vol = closes.ffill().pct_change(fill_method=None).rolling(risk_bars, min_periods=max(10, risk_bars // 2)).std()
+        V = vol.to_numpy()
+        REF = vol.median(axis=1, skipna=True).to_numpy()
 
     cash = float(initial_cash if initial_cash is not None else trade_size * max_positions)
     pos: dict[int, dict] = {}                      # column index -> position
@@ -111,7 +121,7 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
         # 1c. entries at today's open: sleeve priority, then best score (yesterday's, so no look-ahead)
         if pend_entry:
             equity_now = cash + sum(p["shares"] * last_px[j] for j, p in pos.items())
-            size = trade_size if sizing == "fixed" else equity_now / max_positions
+            base = trade_size if sizing == "fixed" else equity_now / max_positions
 
             def rank(j):
                 m = M[t - 1, j] if t else 0.0
@@ -121,12 +131,21 @@ def simulate_portfolio(panels: dict[str, pd.DataFrame], costs: Costs, trade_size
                 if j in pos or not (np.isfinite(o_row[j]) and o_row[j] > 0):
                     continue
                 px = o_row[j] * (1 + costs.slippage_pct)
+                size = base
+                if sizing == "risk" and t:
+                    v, ref = V[t - 1, j], REF[t - 1]
+                    if np.isfinite(v) and v > 0 and np.isfinite(ref):
+                        size = base * float(np.clip(ref / v, risk_min, risk_max))
                 comm = costs.commission(size)
                 reason = None
                 if len(pos) >= max_positions:
                     reason = "no free slot"
                 elif cash < size + comm:
-                    reason = "not enough cash"
+                    if sizing == "risk" and cash - costs.commission(cash) >= 0.25 * base:
+                        size = cash - costs.commission(cash)   # take what's left rather than nothing
+                        comm = costs.commission(size)
+                    else:
+                        reason = "not enough cash"
                 if reason:
                     skip_rows.append({"ticker": tickers[j], "sleeve": sleeves[k].name,
                                       "signal_date": sig_date, "reason": reason})

@@ -47,6 +47,18 @@ strategies:
     allow_short: false
     horizons: [26, 52, 104, 156]   # forward returns measured in weeks (6m, 1y, 2y, 3y)
 
+  weekly_long_state:
+    description: "weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last"
+    timeframe: weekly
+    fast: 10
+    slow: 40
+    ma_type: sma
+    slope_bars: 4
+    min_turnover: 500000
+    allow_short: false
+    entry: state
+    horizons: [26, 52, 104, 156]
+
   weekly_15_60:
     description: "Legacy Colab weekly 15/60 SMA cross"
     timeframe: weekly

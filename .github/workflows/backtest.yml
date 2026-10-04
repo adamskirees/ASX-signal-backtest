@@ -12,6 +12,9 @@ on:
       strategy:
         description: "Strategy name from config/strategies.yaml, 'all', or 'none' (walk-forward only)"
         default: "all"
+      sizing:
+        description: "Position sizing override, e.g. 'risk' or 'equal_weight,risk' (blank = config)"
+        default: ""
       walk_forward:
         description: "Also run walk-forward selection (takes ~20-40 min)"
         type: boolean
@@ -50,7 +53,10 @@ jobs:
 
       - name: Backtest
         if: github.event.inputs.strategy != 'none'
-        run: python -m asx_signals backtest --strategy "${{ github.event.inputs.strategy || 'all' }}" | tee backtest_output.txt
+        run: |
+          SIZING=""
+          if [ -n "${{ github.event.inputs.sizing }}" ]; then SIZING="--sizing ${{ github.event.inputs.sizing }}"; fi
+          python -m asx_signals backtest --strategy "${{ github.event.inputs.strategy || 'all' }}" $SIZING | tee backtest_output.txt
 
       - name: Walk-forward
         if: github.event_name == 'schedule' || github.event.inputs.walk_forward != 'false'
