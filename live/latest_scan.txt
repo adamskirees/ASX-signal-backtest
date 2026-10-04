@@ -14,3 +14,13 @@ Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week a
 
 logged 0 new row(s) to live/signal_log.csv
 
+weekly_long: 0 buy / 0 sell - weekly bar Fri 02 Oct 2026
+No new signals on the weekly bar ending Fri 02 Oct 2026.
+
+Crosses blocked by filters: CAR.AX (blocked by 40-week avg not rising), EQT.AX (blocked by 40-week avg not rising), MGR.AX (blocked by 40-week avg not rising), NST.AX (blocked by 40-week avg not rising), PRN.AX (blocked by 40-week avg not rising)
+
+Weekly 10/40 SMA golden cross (~ the classic 50/200-day cross on weekly bars)
+246 tickers scanned, 1 of 25 slots in use after these signals. Act at the next open.
+
+logged 0 new row(s) to live/signal_log.csv
+
