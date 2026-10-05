@@ -1,0 +1,21 @@
+daily_fast_wk_state: 1 buy / 2 sell - daily bar Mon 05 Oct 2026
+#1 BUY QBE.AX    23.570  score 0.74, 6m +6%
+      ~424 shares ($9,994) | sells if next close < 23.080 (-2.1%, 20/50 EMA cross)
+      yield 4.7% | next ex-div ~Mar 2027 (5 mo)
+SELL GDI.AX     0.615
+SELL KCN.AX     4.750
+
+Crosses blocked by filters: APX.AX (blocked by weekly_trend)
+
+daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
+Sells when the 20-day avg closes below the 50-day avg.
+246 tickers scanned. Act at the next open.
+
+Price            Open       High        Low      Close   Volume
+Date                                                           
+2026-09-28  23.059999  23.315001  22.730000  23.110001  4333682
+2026-09-29  23.110001  23.580000  23.100000  23.389999  6165889
+2026-09-30  23.250000  23.530001  23.139999  23.360001  4726455
+2026-10-01  23.110001  23.290001  22.700001  22.850000  2744071
+2026-10-02  23.110001  23.830000  23.080000  23.809999  4362469
+2026-10-05  23.860001  23.860001  23.379999  23.570000  1826801
