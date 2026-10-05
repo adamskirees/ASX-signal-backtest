@@ -101,6 +101,10 @@ jobs:
           else
             echo "no signal log yet - starting a new one"
           fi
+          # latest fundamentals scores (from the fundamentals workflow), shown on BUYs, radar and Sheet
+          git show FETCH_HEAD:analysis/fundamental_scores.csv > live/fundamental_scores.csv 2>/dev/null \
+            && echo "fundamentals scores: $(($(wc -l < live/fundamental_scores.csv) - 1)) stocks" \
+            || { rm -f live/fundamental_scores.csv; echo "no fundamentals scores yet"; }
 
       - name: Scan and alert
         if: steps.plan.outputs.skip != 'true'

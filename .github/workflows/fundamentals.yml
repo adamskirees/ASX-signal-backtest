@@ -12,6 +12,8 @@ on:
         description: "Write the Fundamentals tabs to the Google Sheet"
         type: boolean
         default: true
+  schedule:
+    - cron: "13 21 * * 5"     # Saturday 7:13am Brisbane: refresh scores with Friday's closes
 
 permissions:
   contents: write
@@ -55,7 +57,7 @@ jobs:
           if ! python -m asx_signals fundamentals --source drive --out fundamentals_coverage.txt \
                  --log live/signal_log.csv --radar live/latest_radar.txt \
                  --scores-out fundamental_scores.csv --history-out fundamental_score_history.csv \
-                 ${{ inputs.sheet && '--sheet' || '' }} 2> err.txt; then
+                 ${{ (github.event_name == 'schedule' || inputs.sheet) && '--sheet' || '' }} 2> err.txt; then
             cat err.txt
             # show the reason as an annotation on the run page (last line = the explained error)
             echo "::error title=Fundamentals import failed::$(tail -n 3 err.txt | tr '\n' ' ' | cut -c1-900)"
