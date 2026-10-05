@@ -81,3 +81,23 @@ def test_blocked_signal_says_why(tmp_path):
 def test_summary_text():
     cfg = StrategyConfig(name="t", timeframe="daily", fast=20, slow=50, ma_type="ema")
     assert summary(cfg) == "Sells when the 20-day avg closes below the 50-day avg"
+
+
+def test_week_level_is_exact_and_used_for_strong_trends():
+    from asx_signals.live.levels import cross_level_within
+    c = _uptrend(n=200, seed=3, drift=0.004)          # strong trend: a one-day cross is out of reach
+    for kind in ("ema", "sma"):
+        one = cross_level(c, 20, 50, kind)
+        assert one is None or one < c.iloc[-1] * 0.9
+        wk = cross_level_within(c, 20, 50, kind, days=5)
+        assert wk is not None and wk < c.iloc[-1]
+        idx = pd.bdate_range(c.index[-1] + pd.offsets.BDay(), periods=5)
+        below = pd.concat([c, pd.Series([wk * 0.999] * 5, index=idx)])
+        above = pd.concat([c, pd.Series([wk * 1.001] * 5, index=idx)])
+        assert _crossed(below, 20, 50, kind) and not _crossed(above, 20, 50, kind), kind
+        # with days=1 it is the same as the next-day level
+        nd = cross_level_within(c, 20, 50, kind, days=1)
+        assert (one is None and nd is None) or abs(nd - one) < 1e-6 * max(1, one)
+    cfg = StrategyConfig(name="t", timeframe="daily", fast=20, slow=50, ma_type="ema")
+    p = exit_plan(cfg, pd.DataFrame({"Close": c}), entry_price=float(c.iloc[0]))
+    assert p.days == 5 and "5 days running" in p.rule and p.gap is not None and p.gap > 0

@@ -39,6 +39,7 @@ class Alert:
     shares: int | None = None       # BUYs: shares for one trade_size position at the signal close
     sell_below: float | None = None  # BUYs: a close at/below this on the next bar would be an exit
     sell_rule: str = ""             # which exit rule sets sell_below
+    sell_days: int = 1              # 1 = next close; 5 = closes at/below it for a week (strong trends)
 
     def plan(self) -> str:
         """Second line of a BUY: what to buy and where it would be sold."""
@@ -47,7 +48,9 @@ class Alert:
             parts.append(f"~{self.shares:,} shares (${self.shares * self.close:,.0f})")
         if self.sell_below:
             pct = self.sell_below / self.close - 1
-            parts.append(f"sells if next close < {self.sell_below:.3f} ({pct:+.1%}, {self.sell_rule})")
+            when = "next close" if self.sell_days == 1 else f"{self.sell_days} closes"
+            rule = self.sell_rule.split(" if it closes")[0]
+            parts.append(f"sells if {when} < {self.sell_below:.3f} ({pct:+.1%}, {rule})")
         return ("      " + " | ".join(parts)) if parts else ""
 
     def line(self) -> str:
@@ -111,7 +114,7 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
             a = Alert(action="BUY", **kw, **base)
             if not a.filtered_out:
                 p = exit_plan(cfg, bars, close, d)
-                a.sell_below, a.sell_rule = p.price, p.rule
+                a.sell_below, a.sell_rule, a.sell_days = p.price, p.rule, p.days
                 if trade_size:
                     a.shares = int(trade_size // close) if close > 0 else None
             return a
