@@ -1,26 +1,20 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 02 Oct 2026
-No new signals on the daily bar ending Fri 02 Oct 2026.
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 05 Oct 2026
+#1 BUY QBE.AX    23.570  score 0.74, 6m +6%  [no free slot]
+
+Crosses blocked by filters: APX.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
+Sells when the 20-day avg closes below the 50-day avg.
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+sent to: discord
+logged 2 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 02 Oct 2026
-No new signals on the daily bar ending Fri 02 Oct 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 05 Oct 2026
+No new signals on the daily bar ending Mon 05 Oct 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
-
-logged 0 new row(s) to live/signal_log.csv
-
-weekly_long: 0 buy / 0 sell - weekly bar Fri 02 Oct 2026
-No new signals on the weekly bar ending Fri 02 Oct 2026.
-
-Crosses blocked by filters: CAR.AX (blocked by 40-week avg not rising), EQT.AX (blocked by 40-week avg not rising), MGR.AX (blocked by 40-week avg not rising), NST.AX (blocked by 40-week avg not rising), PRN.AX (blocked by 40-week avg not rising)
-
-Weekly 10/40 SMA golden cross (~ the classic 50/200-day cross on weekly bars)
-246 tickers scanned, 1 of 25 slots in use after these signals. Act at the next open.
 
 logged 0 new row(s) to live/signal_log.csv
 

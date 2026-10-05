@@ -56,3 +56,5 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-04 04:23,2026-05-25,reversal_daily_selloff,ARB.AX,BUY,18.3984,seeded from backtest (filled 2026-05-26)
 2026-10-04 04:23,2026-05-27,reversal_daily_selloff,ADH.AX,BUY,1.2445,seeded from backtest (filled 2026-05-28)
 2026-10-04 04:23,2026-06-08,reversal_daily_selloff,SUL.AX,BUY,11.1503,seeded from backtest (filled 2026-06-09)
+2026-10-05 08:47,2026-10-05,daily_fast_wk_state,QBE.AX,BUY_SKIPPED,23.57,"no free slot (rank 1, score 0.74)"
+2026-10-05 08:47,2026-10-05,daily_fast_wk_state,APX.AX,BUY_FILTERED,1.215,weekly_trend
