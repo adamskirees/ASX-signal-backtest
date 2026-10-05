@@ -1,4 +1,4 @@
-Fundamentals import: 292 file(s) read - 42 announcements, 34 dividends, 216 financials
+Fundamentals import: 288 file(s) read - 41 announcements, 33 dividends, 214 financials
 Stocks with financials: 102  |  watchlist stocks with no file yet: 187
 
 Ticker   WL  Layout     Annual       Half-year    Dividends                            Status
@@ -53,7 +53,7 @@ QBE.AX   yes insurer    12/2025 (10) 06/2026 (11) yes, 89 dividends, last ex 08/
          ! FY 12/2017: Net Earned Premium looks 10x its neighbouring periods - units error?
 REA.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 RSG.AX   yes industrial 12/2025 (11) 06/2026 (11) yes, 18 dividends, last ex 08/2018   ok
-RWC.AX   yes industrial 06/2026 (11) 12/2025 (10) MISSING (financials show dividends)  dividend file missing
+RWC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 19 dividends, last ex 03/2026   ok
 SEK.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 42 dividends, last ex 09/2026   ok
 SKC.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 SOL.AX   yes industrial 07/2026 (11) 01/2026 (11) yes, 97 dividends, last ex 10/2026   ok
@@ -107,11 +107,5 @@ VGL.AX   NO  industrial 12/2024 (10) 06/2025 (11) MISSING (financials show divid
 WBT.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 WHF.AX   NO  industrial 03/2025 (11) 09/2024 (10) MISSING (financials show dividends)  FY stale (latest 03/2025); HY stale (latest 09/2024); dividend file missing
 WIA.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
-
-Files needing attention:
-  RWD Dividends.xls: dividends file, but no known stock code in the name - rename e.g. WTC_dividends.xls
-  NWC dIVidends.xls: dividends file, but no known stock code in the name - rename e.g. WTC_dividends.xls
-  RWD Announcements.xlsx: announcements file, but no known stock code in the name - rename e.g. WTC_announcements.xlsx
-  NWC Announcements.xlsx: announcements file, but no known stock code in the name - rename e.g. WTC_announcements.xlsx
 
 File names: dividend and announcement exports need the stock code first, e.g. WTC_dividends.xls, WTC_announcements.xlsx (financial downloads can have any name).
