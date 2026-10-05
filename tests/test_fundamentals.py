@@ -175,3 +175,63 @@ def test_off_watchlist_file_names_and_no_false_units_flags(tmp_path):
     parsed = parse_folder(sorted(tmp_path.iterdir()), {"WTC.AX"})       # OFF is not on the watchlist
     assert parsed.announcements["ticker"].tolist() == ["OFF.AX"]
     assert sanity_issues(parsed.financials) == []
+
+
+def _fin_rows(t, pe, ptype, items, layout="industrial"):
+    return [{"ticker": t, "period_end": pd.Timestamp(pe), "period_type": ptype, "layout": layout, "sheet": sh,
+             "item": it, "value": v, "source": "x", "modified": ""} for (sh, it), v in items.items()]
+
+
+def _co(t, roe, eps_prev, eps, gearing, hy=None):
+    from asx_signals.fundamentals import score as fs
+    base = {(fs.RA, "ROE (%)"): roe, (fs.PL, "EPS Adjusted (cents/share)"): eps, (fs.RA, "Net Gearing (%)"): gearing,
+            (fs.RA, "BV per Share ($)"): 1.0, (fs.GR, "EPS Adj 1 Year (%)"): (eps / eps_prev - 1) * 100,
+            (fs.BS, "Total Assets"): 100, (fs.BS, "Total Equity"): 50, (fs.PL, "Operating Revenue"): 80,
+            (fs.PL, "EBIT"): 10 + roe / 10, (fs.PL, "Net Profit after Tax Before Abnormals"): roe / 2,
+            (fs.CF, "Net Operating Cashflows"): roe}
+    prev = {**base, (fs.PL, "EPS Adjusted (cents/share)"): eps_prev, (fs.RA, "ROE (%)"): roe - 1,
+            (fs.PL, "Net Profit after Tax Before Abnormals"): roe / 2 - 1, (fs.PL, "EBIT"): 10}
+    rows = _fin_rows(t, "2024-06-30", "FY", prev) + _fin_rows(t, "2025-06-30", "FY", base)
+    if hy:
+        rows += _fin_rows(t, "2024-12-31", "HY", {(fs.PL, "EPS Adjusted (cents/share)"): hy[0]})
+        rows += _fin_rows(t, "2025-12-31", "HY", {(fs.PL, "EPS Adjusted (cents/share)"): hy[1]})
+    return rows
+
+
+def test_score_ranks_point_in_time_and_ttm():
+    from asx_signals.fundamentals import score as fs
+    rows = []
+    for i, t in enumerate(["A.AX", "B.AX", "C.AX", "D.AX", "E.AX"]):
+        rows += _co(t, roe=5 + 5 * i, eps_prev=10, eps=10 + i, gearing=50 - 10 * i, hy=(5, 5 + 2 * i))
+    w = fs.wide(pd.DataFrame(rows))
+    prices = {t: 1.0 for t in ["A.AX", "B.AX", "C.AX", "D.AX", "E.AX"]}
+    # before the Dec-25 half is known (period end + 2 months = end Feb 26): FY EPS only
+    m = fs.metrics_at(w, pd.Timestamp("2026-01-15"), prices).set_index("ticker")
+    assert abs(m.loc["E.AX", "earn_yield"] - 14) < 1e-9 and m["hy_eps_g"].isna().all()
+    # after: TTM EPS = FY 14 + new half 13 - old half 5 = 22 -> 22% earnings yield at $1
+    m = fs.metrics_at(w, pd.Timestamp("2026-03-15"), prices).set_index("ticker")
+    assert abs(m.loc["E.AX", "earn_yield"] - 22) < 1e-9 and abs(m.loc["E.AX", "hy_eps_g"] - 160) < 1e-9
+    s = fs.current_scores(w, prices, pd.Timestamp("2026-03-15"))
+    assert list(s["ticker"])[0] == "E.AX" and list(s["ticker"])[-1] == "A.AX"
+    assert s[fs.SUBSCORES + ["total"]].max().max() <= 100 and s["fscore"].between(0, 9).all()
+    # nothing is known before the first annual result
+    assert fs.metrics_at(w, pd.Timestamp("2024-07-01"), prices).empty
+    h = fs.history(w, pd.DataFrame({t: [1.0] for t in prices}, index=[pd.Timestamp("2024-01-01")]),
+                   start="2025-06-30", end="2026-03-31")
+    assert h["date"].min() == pd.Timestamp("2025-06-30") and set(h["ticker"]) == set(prices)
+    tab = fs.score_tab(s, "now", {"E.AX": "held trend"})
+    assert tab.rows[tab.header_row + 1][:2] == ["E.AX", "held trend"]
+    assert "ROE 25%" in fs.reasons(s.iloc[0])
+
+
+def test_banks_with_few_peers_use_shared_measures_only():
+    from asx_signals.fundamentals import score as fs
+    rows = []
+    for i, t in enumerate(["A.AX", "B.AX", "C.AX", "D.AX", "E.AX"]):
+        rows += _co(t, roe=5 + 5 * i, eps_prev=10, eps=10 + i, gearing=20)
+    rows += _co("BNK.AX", roe=12, eps_prev=10, eps=11, gearing=0)
+    df = pd.DataFrame(rows)
+    df.loc[df["ticker"] == "BNK.AX", "layout"] = "bank"
+    s = fs.score(fs.metrics_at(fs.wide(df), pd.Timestamp("2026-01-15"), {})).set_index("ticker")
+    assert s.loc["BNK.AX", "quality"] == s.loc["BNK.AX", "quality"]      # ROE ranked against everyone
+    assert pd.isna(s.loc["BNK.AX", "safety"])                            # no bank peers for equity/assets

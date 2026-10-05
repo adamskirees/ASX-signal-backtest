@@ -1,8 +1,8 @@
 # Imports the broker exports (financial downloads, dividend history, announcements) from the Google
 # Drive folder and reports what we have per stock. Run it from the Actions tab after adding files.
 #
-# The files are downloaded for this run only: nothing from them is committed, and the report shows
-# periods and flags only - never the figures (this repository's run logs are public).
+# The files are downloaded for this run only and never committed. The coverage report shows periods
+# and flags only; the scores (percentiles 0-100) go to the Sheet and to backtest-results/analysis/.
 name: fundamentals
 
 on:
@@ -32,6 +32,20 @@ jobs:
           cache: pip
       - run: pip install -e ".[sheets,fundamentals]"
 
+      - name: Restore price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: prices-none
+          restore-keys: prices-
+
+      - name: Fetch signal log and radar
+        run: |
+          mkdir -p live
+          git fetch --depth 1 origin backtest-results
+          git show FETCH_HEAD:live/signal_log.csv > live/signal_log.csv || true
+          git show FETCH_HEAD:live/latest_radar.txt > live/latest_radar.txt || true
+
       - name: Import from Drive
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -39,6 +53,8 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: |
           if ! python -m asx_signals fundamentals --source drive --out fundamentals_coverage.txt \
+                 --log live/signal_log.csv --radar live/latest_radar.txt \
+                 --scores-out fundamental_scores.csv --history-out fundamental_score_history.csv \
                  ${{ inputs.sheet && '--sheet' || '' }} 2> err.txt; then
             cat err.txt
             # show the reason as an annotation on the run page (last line = the explained error)
@@ -62,6 +78,7 @@ jobs:
             git worktree add /tmp/results FETCH_HEAD
             mkdir -p /tmp/results/analysis
             cp fundamentals_coverage.txt /tmp/results/analysis/fundamentals_coverage.txt
+            for f in fundamental_scores.csv fundamental_score_history.csv; do [ -f $f ] && cp $f /tmp/results/analysis/; done
             git -C /tmp/results add -A
             git -C /tmp/results commit -qm "Fundamentals coverage $(date -u +%F)" || exit 0
             git -C /tmp/results push origin HEAD:refs/heads/backtest-results && exit 0
