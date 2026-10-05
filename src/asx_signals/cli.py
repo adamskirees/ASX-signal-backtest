@@ -7,6 +7,7 @@
     track-record --log live/signal_log.csv
     sync-sheet --log live/signal_log.csv   (needs GOOGLE_SHEET_ID + GOOGLE_SERVICE_ACCOUNT_JSON)
     radar [--strategy reversal_daily_selloff] [--notify discord]   reversal setups not yet triggered
+    fundamentals [--source drive|DIR] [--sheet]   import the broker exports, report coverage per stock
 """
 from __future__ import annotations
 
@@ -493,6 +494,63 @@ def cmd_sync_sheet(args, settings):
         print(url)
 
 
+def cmd_fundamentals(args, settings):
+    """Import the broker exports (Drive folder or a local folder) and report what we have per stock.
+    Prints and publishes metadata only (periods, flags) - never the figures."""
+    import os
+    import tempfile
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from .fundamentals.coverage import coverage, coverage_tabs, report_text
+    from .fundamentals.parse import parse_folder
+
+    watch = load_watchlist(args.watchlist)
+    creds = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+    skipped: list[dict] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        if args.source == "drive":
+            from .fundamentals import drive
+            folder = args.folder or os.environ.get("GOOGLE_DRIVE_FOLDER_ID", "")
+            if not folder or not creds:
+                sys.exit("Drive not configured: set GOOGLE_DRIVE_FOLDER_ID and GOOGLE_SERVICE_ACCOUNT_JSON")
+            try:
+                paths, modified, skipped = drive.download(creds, folder, Path(tmp))
+            except Exception as exc:  # noqa: BLE001
+                sys.exit("Drive download failed: " + drive.explain_error(exc, creds))
+            if not paths and not skipped:
+                sys.exit("The Drive folder looks empty - check GOOGLE_DRIVE_FOLDER_ID and that the folder is "
+                         "shared with the service account's email.")
+        else:
+            root = Path(args.source)
+            paths = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in (".xls", ".xlsx", ".xml"))
+            modified = {str(p): datetime.fromtimestamp(p.stat().st_mtime).isoformat() for p in paths}
+        parsed = parse_folder(paths, set(watch), modified)
+    cov = coverage(parsed, watch)
+    text = report_text(cov, parsed.files, skipped)
+    print(text)
+    if args.out:
+        Path(args.out).write_text(text + "\n")
+    updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
+    tabs = coverage_tabs(cov, parsed.files, skipped, updated)
+    if args.dry_run:
+        out = Path(args.dry_run)
+        out.mkdir(parents=True, exist_ok=True)
+        for t in tabs:
+            pd.DataFrame(t.rows).to_csv(out / f"{t.name.lower().replace(' ', '_')}.csv", index=False, header=False)
+        print(f"dry run - tabs written as CSV to {out}")
+        return
+    sheet_id = args.sheet_id or os.environ.get("GOOGLE_SHEET_ID", "")
+    if not args.sheet or not sheet_id or not creds:
+        return
+    from .live.sheets import explain_error, write_tabs
+    try:
+        write_tabs(tabs, sheet_id, creds)
+    except Exception as exc:  # noqa: BLE001
+        sys.exit("Google Sheet update failed: " + explain_error(exc, creds))
+    print("Google Sheet updated: " + ", ".join(t.name for t in tabs))
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="asx_signals")
     p.add_argument("--data-dir", default=str(DATA_DIR))
@@ -558,11 +616,19 @@ def main(argv: list[str] | None = None) -> None:
     sd.add_argument("--log", default="live/signal_log.csv")
     sd.add_argument("--dry-run", action="store_true")
 
+    fu = sub.add_parser("fundamentals", help="import the broker exports and report coverage per stock")
+    fu.add_argument("--source", default="drive", help="'drive' (GOOGLE_DRIVE_FOLDER_ID) or a local folder")
+    fu.add_argument("--folder", default=None, help="Drive folder id or URL (default $GOOGLE_DRIVE_FOLDER_ID)")
+    fu.add_argument("--sheet", action="store_true", help="also write the Fundamentals tabs to the Google Sheet")
+    fu.add_argument("--sheet-id", default=None)
+    fu.add_argument("--out", default=None, help="also write the text report to this file")
+    fu.add_argument("--dry-run", default=None, metavar="DIR", help="write the Sheet tabs as CSVs to DIR")
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
-     "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed,
+     "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed, "fundamentals": cmd_fundamentals,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

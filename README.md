@@ -170,6 +170,25 @@ per date (`date,ticker,score`, higher = better, any scale), then set `fundamenta
 are point-in-time: each applies from its date until that ticker's next row. If the file includes history, backtests
 can test whether your score adds value without any look-ahead.
 
+### Importing the broker exports from Google Drive
+
+The **fundamentals** workflow (Actions tab → fundamentals → Run workflow) reads every spreadsheet in your Drive
+folder ([`fundamentals/`](src/asx_signals/fundamentals)) and writes two Sheet tabs: **Fundamentals** (one row per
+stock: latest annual and half-year periods, dividend file, results dates, status, anything that looks wrong) and
+**Fundamentals files** (how each file was recognised). Setup: the Drive API enabled in the service account's
+project, the folder shared with the service account's email, and its id in the `GOOGLE_DRIVE_FOLDER_ID` secret.
+
+- `.xls` (Excel 2003 XML or old binary) and `.xlsx` both work; the type is read from the file contents.
+- Financial downloads can have any name - the stock code is inside the file. Annual vs half-year is read from the
+  ratio sheet (`Year End` vs `Interim`). Bank and insurer layouts are recognised.
+- **Dividend and announcement exports must start with the stock code**: `WTC_dividends.xls`,
+  `WTC_announcements.xlsx`. No dividend file = the company pays nil (checked against the DPS line).
+- Several downloads of the same stock are fine: the one covering the latest period wins (restatements).
+- Results dates: the price-sensitive results announcement when the announcements file has it, otherwise
+  period end + 2 months (the ASX deadline), so backtests only use a result once it was public.
+- The files are only downloaded for the run; nothing from them is committed and the run log shows periods and
+  flags only, never the figures. Locally: `python -m asx_signals fundamentals --source path/to/folder`.
+
 ## Strategy types
 
 | `kind:` | Idea | Key settings |
