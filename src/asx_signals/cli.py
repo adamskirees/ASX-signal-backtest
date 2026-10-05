@@ -494,6 +494,20 @@ def cmd_sync_sheet(args, settings):
         print(url)
 
 
+def _held_labels(log_path) -> dict[str, str]:
+    """ticker -> 'held trend, held reversal' for open paper positions in the signal log."""
+    from .live.tracker import load_log, open_positions
+    log = load_log(log_path)
+    if log.empty:
+        return {}
+    short = {"daily_fast_wk_state": "trend", "reversal_daily_selloff": "reversal", "weekly_long": "weekly"}
+    out: dict[str, list[str]] = {}
+    for strat in log["strategy"].dropna().unique():
+        for t in open_positions(log, strat):
+            out.setdefault(t, []).append("held " + short.get(strat, strat))
+    return {t: ", ".join(v) for t, v in out.items()}
+
+
 def cmd_fundamentals(args, settings):
     """Import the broker exports (Drive folder or a local folder) and report what we have per stock.
     Prints and publishes metadata only (periods, flags) - never the figures."""
@@ -533,6 +547,36 @@ def cmd_fundamentals(args, settings):
         Path(args.out).write_text(text + "\n")
     updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
     tabs = coverage_tabs(cov, parsed.files, skipped, updated)
+
+    # scores: today's (with the latest close from the price cache) and month-end history for backtests
+    from .fundamentals import score as fs
+    w = fs.wide(parsed.financials, parsed.announcements)
+    if not w.empty:
+        store = DataStore(args.data_dir)
+        closes = {}
+        for t in w["ticker"].unique():
+            d = store.load(t)
+            if d is not None and not d.empty:
+                closes[t] = d["Close"]
+        closes = pd.DataFrame(closes)
+        as_of = closes.index.max() if not closes.empty else pd.Timestamp.today().normalize()
+        prices = closes.ffill().iloc[-1].dropna().to_dict() if not closes.empty else {}
+        cur = fs.current_scores(w, prices, as_of)
+        held = _held_labels(args.log) if args.log else {}
+        if args.radar and Path(args.radar).exists():
+            import re
+            for line in Path(args.radar).read_text().splitlines():
+                m = re.match(r"^([A-Z0-9]{2,5}\.AX)\s+\d", line)
+                if m:
+                    held[m.group(1)] = ", ".join(x for x in (held.get(m.group(1)), "radar") if x)
+        tabs.insert(0, fs.score_tab(cur, updated, held))
+        print(f"\nScored {len(cur)} stock(s) as of {as_of:%d %b %Y} ({len(prices)} with a current price).")
+        if args.scores_out:
+            cur.to_csv(args.scores_out, index=False, float_format="%.4g")
+        if args.history_out:
+            h = fs.history(w, closes if not closes.empty else pd.DataFrame(index=[as_of]))
+            h.to_csv(args.history_out, index=False, float_format="%.4g")
+            print(f"History: {len(h)} month-end scores, {h['date'].min():%m/%Y}-{h['date'].max():%m/%Y}" if len(h) else "History: none")
     if args.dry_run:
         out = Path(args.dry_run)
         out.mkdir(parents=True, exist_ok=True)
@@ -623,6 +667,10 @@ def main(argv: list[str] | None = None) -> None:
     fu.add_argument("--sheet-id", default=None)
     fu.add_argument("--out", default=None, help="also write the text report to this file")
     fu.add_argument("--dry-run", default=None, metavar="DIR", help="write the Sheet tabs as CSVs to DIR")
+    fu.add_argument("--log", default=None, help="signal log, to mark held stocks on the scores tab")
+    fu.add_argument("--radar", default=None, help="latest radar text, to mark radar stocks on the scores tab")
+    fu.add_argument("--scores-out", default=None, help="write today's scores (CSV)")
+    fu.add_argument("--history-out", default=None, help="write month-end score history (CSV) for backtests")
 
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s %(message)s")
