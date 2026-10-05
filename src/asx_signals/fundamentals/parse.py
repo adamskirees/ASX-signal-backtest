@@ -169,12 +169,23 @@ def parse_folder(paths: list[Path], known: set[str] | None = None,
     """`modified` = {path (or file name): ISO time} (from Drive) to pick the newest duplicate; else
     the download with the latest periods wins."""
     fins, divs, anns, files = [], [], [], []
+    books = []
     for p in sorted(paths):
-        rec = {"file": p.name, "kind": "unknown", "ticker": "", "note": ""}
         try:
             wb = read_workbook(p)
-            kind = classify(wb)
-            rec["kind"] = kind
+            books.append((p, wb, classify(wb), None))
+        except Exception as exc:  # noqa: BLE001 - one bad file must not stop the import
+            books.append((p, None, "error", f"{type(exc).__name__}: {exc}"))
+    # financial files first, so a dividend/announcement file can name a stock that has financials but
+    # is not on the watchlist
+    books.sort(key=lambda b: b[2] != "financials")
+    known = set(known) if known is not None else None
+    for p, wb, kind, err in books:
+        rec = {"file": p.name, "kind": kind, "ticker": "", "note": err or ""}
+        if err:
+            files.append(rec)
+            continue
+        try:
             if kind == "financials":
                 df = parse_financials(wb, p.name)
                 if df.empty or df["ticker"].isna().all():
@@ -184,6 +195,8 @@ def parse_folder(paths: list[Path], known: set[str] | None = None,
                     df["modified"] = m.get(str(p), m.get(p.name, ""))
                     df["path"] = str(p)
                     rec["ticker"] = df["ticker"].iloc[0]
+                    if known is not None:
+                        known.add(rec["ticker"])
                     rec["note"] = (f"{df['period_type'].iloc[0] or '?'} {df['layout'].iloc[0]}, "
                                    f"{df['period_end'].min():%m/%Y}-{df['period_end'].max():%m/%Y}")
                     if df["period_type"].isna().all():
@@ -193,7 +206,7 @@ def parse_folder(paths: list[Path], known: set[str] | None = None,
                 t = ticker_from_name(p.name, known)
                 if t is None:
                     eg = "WTC_dividends.xls" if kind == "dividends" else "WTC_announcements.xlsx"
-                    rec["note"] = f"{kind} file, but no watchlist stock code in the name - rename e.g. {eg}"
+                    rec["note"] = f"{kind} file, but no known stock code in the name - rename e.g. {eg}"
                 else:
                     rec["ticker"] = t
                     df = (parse_dividends if kind == "dividends" else parse_announcements)(wb, t, p.name)

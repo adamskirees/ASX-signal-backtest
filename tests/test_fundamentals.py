@@ -166,3 +166,12 @@ def test_drive_download_with_fake_session(tmp_path):
     assert gs.read_bytes().endswith(b"/g1/export") and modified[str(gs)] == "2025-01-01T00:00:00Z"
     assert drive.folder_id_from("abc123") == "abc123"
     assert "Enable the Google Drive API" in drive.explain_error(Exception("SERVICE_DISABLED"), json.dumps({}))
+
+
+def test_off_watchlist_file_names_and_no_false_units_flags(tmp_path):
+    # profit swings are normal; only slow-moving lines with steady neighbours are checked
+    (tmp_path / "f.xls").write_text(_financials("OFF", revenue=(100, 110, 120, 130, 140)))
+    _xlsx(tmp_path / "OFF_announcements.xlsx", [["", "20/08/2026", "08:00", "12", "!", "", "Annual Report"]])
+    parsed = parse_folder(sorted(tmp_path.iterdir()), {"WTC.AX"})       # OFF is not on the watchlist
+    assert parsed.announcements["ticker"].tolist() == ["OFF.AX"]
+    assert sanity_issues(parsed.financials) == []

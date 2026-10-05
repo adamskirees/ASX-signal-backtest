@@ -10,17 +10,17 @@ import pandas as pd
 
 from .parse import ParsedFolder, known_by_dates
 
-KEY_ITEMS = {
-    "industrial": ["Operating Revenue", "Reported NPAT After Abnormals", "Total Assets", "Total Equity"],
-    "bank": ["Net Interest Income", "Reported NPAT After Abnormals", "Total Assets", "Total Equity"],
-    "insurer": ["Net Earned Premium", "Reported NPAT After Abnormals", "Total Assets", "Total Equity"],
+KEY_ITEMS = {        # lines that normally move slowly, so a units slip stands out (profit can swing for real)
+    "industrial": ["Operating Revenue", "Total Assets"],
+    "bank": ["Net Interest Income", "Total Assets"],
+    "insurer": ["Net Earned Premium", "Total Assets"],
 }
 STALE_MONTHS = {"FY": 14, "HY": 14}    # each comes once a year: the next one is due 12 months + 2 to report
 
 
 def sanity_issues(fin: pd.DataFrame, jump: float = 5.0) -> list[dict]:
-    """Flag a value that is more than `jump` x BOTH neighbouring periods (or under 1/jump of both):
-    the classic units error (QBE Dec 2017 looks 10x too big)."""
+    """Flag a value that is more than `jump` x BOTH neighbouring periods (or under 1/jump of both)
+    while those neighbours agree with each other: the classic units error (QBE Dec 2017 looks 10x)."""
     issues = []
     if fin.empty:
         return issues
@@ -30,10 +30,12 @@ def sanity_issues(fin: pd.DataFrame, jump: float = 5.0) -> list[dict]:
             v = s["value"].abs().to_numpy()
             for i in range(1, len(v) - 1):
                 a, b, c = v[i - 1], v[i], v[i + 1]
-                if min(a, b, c) > 0 and ((b > jump * a and b > jump * c) or (b * jump < a and b * jump < c)):
+                steady = max(a, c) <= 2 * min(a, c)          # the neighbours agree with each other
+                if min(a, b, c) > 0 and steady and ((b > jump * a and b > jump * c) or (b * jump < a and b * jump < c)):
                     ratio = b / np.sqrt(a * c)
+                    size = f"{ratio:.0f}x" if ratio >= 1 else f"1/{1 / ratio:.0f} of"
                     issues.append({"ticker": t, "period_type": pt, "period_end": s["period_end"].iloc[i],
-                                   "issue": f"{item} looks {ratio:.0f}x its neighbouring periods - units error?"})
+                                   "issue": f"{item} looks {size} its neighbouring periods - units error?"})
     return issues
 
 
