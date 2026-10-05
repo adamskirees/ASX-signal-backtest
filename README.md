@@ -113,6 +113,20 @@ are left out. From then on they're managed like any other position: SELL alerts,
 sheet. The sheet marks each position's **Origin** (live or seeded). The Summary has an extra
 "… - live signals only" row, so the record of signals actually sent stays separate.
 
+### Dividends and franking (reversal and weekly strategies)
+
+Dividends are worked out from the stored prices: each ex-dividend date shows up as a step in AdjClose/Close.
+- **Reversal and weekly BUY alerts** get an extra line, for example
+  `yield 5.3% (gross 7.5%) | next ex-div ~Dec 2026 (3 mo) *window*`.
+- The **Open positions** and **Radar** tabs get columns for yield, grossed-up yield, the estimated next ex-date and
+  "Within 3 months".
+- The **next ex-date** is last year's matching ex-date moved forward a year, so each company's own cycle is used.
+- **Franking** comes from `config/franking.csv` (one row per watchlist stock, blank = unknown). Fill in the % to see
+  the grossed-up yield (30% company tax rate).
+
+These are estimates: check the company's announcements for the real dates. Special dividends inflate the trailing
+yield.
+
 ### Google Sheet tracking
 
 After each scan, `python -m asx_signals sync-sheet` rebuilds four tabs from the log:

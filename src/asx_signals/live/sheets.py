@@ -102,14 +102,30 @@ def _summary_row(rows: list, label: str, o: pd.DataFrame, c: pd.DataFrame, lg: p
     })
 
 
+def _div_cols(df: pd.DataFrame, dividends: dict | None) -> pd.DataFrame:
+    """Add yield / gross yield / next ex-div columns from {ticker: dividends.DividendInfo}."""
+    dv = dividends or {}
+    get = lambda t, a: getattr(dv[t], a) if t in dv else None  # noqa: E731
+    df["div_yield"] = [get(t, "trailing_yield") for t in df["ticker"]]
+    df["gross_yield"] = [get(t, "gross_yield") for t in df["ticker"]]
+    df["next_ex"] = [get(t, "next_ex") for t in df["ticker"]]
+    df["div_window"] = ["yes" if t in dv and dv[t].in_window else "" for t in df["ticker"]]
+    return df
+
+
+DIV_COLUMNS = {"div_yield": "Yield (12m)", "gross_yield": "Gross yield (franked)",
+               "next_ex": "Next ex-div (est.)", "div_window": "Within 3 months"}
+
+
 def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name: str,
-               exit_levels: dict | None = None) -> list[Tab]:
+               exit_levels: dict | None = None, dividends: dict | None = None) -> list[Tab]:
     """log = signal log (tracker.load_log); record = tracker.track_record output;
     exit_levels = {(strategy, ticker): (price, rule[, trend gap])} for open positions (see levels.py)."""
     rec = record.copy() if record is not None else pd.DataFrame()
     if not rec.empty:
         if "origin" not in rec:
             rec["origin"] = "live"
+        rec = _div_cols(rec, dividends)
         rec["days_held"] = [_days(a, b) for a, b in zip(rec["entry_date"], rec["exit_date"])]
         lv = exit_levels or {}
         rec["sell_below"] = [lv.get((s, t), (None, ""))[0] for s, t in zip(rec["strategy"], rec["ticker"])]
@@ -165,8 +181,10 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
         "strategy": "Strategy", "ticker": "Ticker", "origin": "Origin", "entry_date": "Signal date",
         "entry_price": "Signal price", "exit_price": "Last price", "exit_date": "Last date", "return": "Return", "index_return": "Index return",
         "vs_index": "vs index", "days_held": "Days held", "sell_below": "Sells if close below",
-        "distance": "Distance to exit", "exit_rule": "Exit rule", "trend_gap": "Trend gap (fast vs slow avg)"},
-        pct=["return", "index_return", "vs_index", "distance", "trend_gap"], price=["entry_price", "exit_price", "sell_below"],
+        "distance": "Distance to exit", "exit_rule": "Exit rule", "trend_gap": "Trend gap (fast vs slow avg)",
+        **DIV_COLUMNS},
+        pct=["return", "index_return", "vs_index", "distance", "trend_gap", "div_yield", "gross_yield"],
+        price=["entry_price", "exit_price", "sell_below"],
         empty_note="No open paper positions yet.")
 
     # ---- Closed trades
@@ -188,18 +206,19 @@ def build_tabs(log: pd.DataFrame, record: pd.DataFrame, updated: str, index_name
     return [summary, open_tab, closed_tab, signals_tab]
 
 
-def radar_tab(rows: list, preamble: list[str]) -> Tab:
+def radar_tab(rows: list, preamble: list[str], dividends: dict | None = None) -> Tab:
     """rows = radar.RadarRow list (closest to triggering first); preamble = title / market lines."""
     df = pd.DataFrame([r.row() for r in rows]) if rows else pd.DataFrame()
     if not df.empty:
+        df = _div_cols(df, dividends)
         df["note"] = ["turned up today - market filter blocked the BUY" if tr
                       else "already above 20-day avg: needs a dip, then a reclaim" if ab else ""
                       for tr, ab in zip(df["triggered"], df["above_fast"])]
     return _table(RADAR, df, {
         "ticker": "Ticker", "close": "Close", "trigger": "Trigger: close above", "gap": "Gap to trigger",
         "vs_slow": "vs 200-day avg", "off_high": "vs 1-year high", "low_vs_slow": "Deepest vs 200-day",
-        "days_left": "Days left in setup", "note": "Note", "turnover": "Turnover $/day"},
-        pct=["gap", "vs_slow", "off_high", "low_vs_slow"], price=["close", "trigger"],
+        "days_left": "Days left in setup", "note": "Note", "turnover": "Turnover $/day", **DIV_COLUMNS},
+        pct=["gap", "vs_slow", "off_high", "low_vs_slow", "div_yield", "gross_yield"], price=["close", "trigger"],
         preamble=[[x] for x in preamble] + [[]], empty_note="Nothing set up right now.")
 
 

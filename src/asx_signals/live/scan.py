@@ -16,6 +16,7 @@ from ..config import StrategyConfig
 from ..data.store import DataStore
 from ..signals.strategy import build_signals
 from .levels import exit_plan, summary
+from .. import dividends as divs
 
 
 @dataclass
@@ -40,6 +41,7 @@ class Alert:
     sell_below: float | None = None  # BUYs: a close at/below this on the next bar would be an exit
     sell_rule: str = ""             # which exit rule sets sell_below
     sell_days: int = 1              # 1 = next close; 5 = closes at/below it for a week (strong trends)
+    div_info: str = ""              # reversal / weekly BUYs: yield, franking, next ex-dividend (estimate)
 
     def plan(self) -> str:
         """Second line of a BUY: what to buy and where it would be sold."""
@@ -67,7 +69,10 @@ class Alert:
                 tag = "  [no free slot]" if self.skipped else ""
                 head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
             plan = "" if self.skipped else self.plan()
-            return head + ("\n" + plan if plan else "")
+            out = head + ("\n" + plan if plan else "")
+            if self.div_info and not self.skipped:
+                out += "\n      " + self.div_info
+            return out
         extra = ""
         if self.action == "SELL" and self.entry_price:
             extra = f"  {self.close / self.entry_price - 1:+.1%} since signal"
@@ -86,6 +91,8 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
     With `trade_size`, BUYs carry a share count; every BUY carries its exit price (levels.py)."""
     alerts: list[Alert] = []
     latest: pd.Timestamp | None = None
+    show_divs = cfg.kind == "oversold_reversal" or cfg.timeframe == "weekly"
+    franking = divs.load_franking() if show_divs else {}
     bench_daily = store.load(benchmark) if benchmark else None
     universe = list(dict.fromkeys(list(tickers) + list(held or {})))
     for t in universe:
@@ -117,6 +124,8 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
                 a.sell_below, a.sell_rule, a.sell_days = p.price, p.rule, p.days
                 if trade_size:
                     a.shares = int(trade_size // close) if close > 0 else None
+                if show_divs:
+                    a.div_info = divs.info(daily, d, franking.get(t)).short()
             return a
 
         if held is not None:
