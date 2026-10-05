@@ -1,0 +1,125 @@
+Fundamentals import: 167 file(s) read - 10 announcements, 7 dividends, 150 financials
+Stocks with financials: 77  |  watchlist stocks with no file yet: 211
+
+Ticker   WL  Layout     Annual       Half-year    Dividends                            Status
+A4N.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+AEF.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! HY 12/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+AFG.AX   yes bank       06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+ARU.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2016: Reported NPAT After Abnormals looks 8x its neighbouring periods - units error?
+AVA.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! HY 12/2017: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2023: Reported NPAT After Abnormals looks 33x its neighbouring periods - units error?
+AX1.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+BOE.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2021: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2018: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2021: Reported NPAT After Abnormals looks 8x its neighbouring periods - units error?; HY 12/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2023: Reported NPAT After Abnormals looks 12x its neighbouring periods - units error?
+CAR.AX   yes industrial 06/2026 (11) -            yes, 36 dividends, last ex 09/2026   no half-year file
+COF.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+CSL.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 66 dividends, last ex 09/2026   ok
+CUV.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+DMP.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 45 dividends, last ex 09/2026   ok
+         ! FY 06/2025: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+DXI.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! FY 06/2023: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+EHL.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! FY 06/2016: Total Equity looks 0x its neighbouring periods - units error?; HY 12/2017: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2020: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2021: Reported NPAT After Abnormals looks 10x its neighbouring periods - units error?; HY 12/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+EQT.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+FGG.AX   yes industrial 12/2024 (10) 06/2025 (10) MISSING (financials show dividends)  FY stale (latest 12/2024); HY stale (latest 06/2025); dividend file missing
+         ! FY 12/2016: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+GEM.AX   yes industrial -            06/2025 (11) MISSING (financials show dividends)  no annual file; HY stale (latest 06/2025); dividend file missing
+         ! HY 06/2020: Reported NPAT After Abnormals looks 11x its neighbouring periods - units error?
+GWA.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+HLS.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! FY 06/2017: Reported NPAT After Abnormals looks 20x its neighbouring periods - units error?; FY 06/2018: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2023: Reported NPAT After Abnormals looks 33x its neighbouring periods - units error?
+KCN.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2024: Reported NPAT After Abnormals looks 17x its neighbouring periods - units error?; HY 12/2021: Total Equity looks 0x its neighbouring periods - units error?
+LIC.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+MAH.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! FY 06/2016: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2021: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+MP1.AX   yes industrial 06/2026 (11) 12/2025 (10) none (pays nil)                      ok
+         ! FY 06/2025: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2024: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+NAN.AX   yes industrial 06/2026 (11) 12/2025 (11) none (pays nil)                      ok
+NUF.AX   yes industrial 09/2024 (11) 03/2025 (12) MISSING (financials show dividends)  FY stale (latest 09/2024); HY stale (latest 03/2025); dividend file missing
+         ! FY 09/2020: Operating Revenue looks 0x its neighbouring periods - units error?
+OML.AX   yes industrial 12/2024 (10) 06/2025 (11) MISSING (financials show dividends)  FY stale (latest 12/2024); HY stale (latest 06/2025); dividend file missing
+         ! HY 06/2019: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+PNV.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+QBE.AX   yes insurer    12/2025 (10) 06/2026 (11) yes, 89 dividends, last ex 08/2026   ok
+         ! FY 12/2017: Net Earned Premium looks 10x its neighbouring periods - units error?
+REA.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! HY 12/2018: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+SEK.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 42 dividends, last ex 09/2026   ok
+         ! FY 06/2023: Reported NPAT After Abnormals looks 8x its neighbouring periods - units error?; HY 12/2022: Reported NPAT After Abnormals looks 17x its neighbouring periods - units error?
+SKC.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+SOL.AX   yes industrial 07/2026 (11) 01/2026 (11) yes, 97 dividends, last ex 10/2026   ok
+SRV.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+WTC.AX   yes industrial 06/2026 (11) -            yes, 18 dividends, last ex 09/2026   no half-year file
+AEL.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! HY 12/2023: Reported NPAT After Abnormals looks 13x its neighbouring periods - units error?
+AAC.AX   NO  industrial 03/2025 (11) 09/2024 (10) none (pays nil)                      FY stale (latest 03/2025); HY stale (latest 09/2024)
+         ! FY 03/2023: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; FY 03/2024: Reported NPAT After Abnormals looks 43x its neighbouring periods - units error?; HY 09/2020: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+ART.AX   NO  industrial 06/2025 (6)  12/2024 (4)  none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! HY 12/2023: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+BLX.AX   NO  industrial 06/2025 (11) -            MISSING (financials show dividends)  FY stale (latest 06/2025); no half-year file; dividend file missing
+BMN.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2016: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+CIN.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+CWP.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+DJW.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+ELV.AX   NO  industrial -            12/2024 (10) none (pays nil)                      no annual file; HY stale (latest 12/2024)
+EOL.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+ERA.AX   NO  industrial 12/2024 (10) 06/2025 (11) none (pays nil)                      FY stale (latest 12/2024); HY stale (latest 06/2025)
+         ! FY 12/2017: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; FY 12/2018: Reported NPAT After Abnormals looks 26x its neighbouring periods - units error?; FY 12/2023: Reported NPAT After Abnormals looks 7x its neighbouring periods - units error?; HY 06/2017: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 06/2021: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+FFM.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+FGX.AX   NO  industrial 12/2024 (11) 06/2025 (10) MISSING (financials show dividends)  FY stale (latest 12/2024); HY stale (latest 06/2025); dividend file missing
+         ! FY 12/2016: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+FPR.AX   NO  industrial 09/2025 (11) 03/2025 (10) MISSING (financials show dividends)  HY stale (latest 03/2025); dividend file missing
+         ! FY 09/2019: Reported NPAT After Abnormals looks 10x its neighbouring periods - units error?
+FWD.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+GNG.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+GTK.AX   NO  industrial 09/2024 (10) 03/2025 (11) MISSING (financials show dividends)  FY stale (latest 09/2024); HY stale (latest 03/2025); dividend file missing
+         ! FY 09/2020: Reported NPAT After Abnormals looks 10x its neighbouring periods - units error?; HY 03/2021: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+IFM.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+IPH.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+JDO.AX   NO  bank       06/2026 (6)  12/2025 (5)  none (pays nil)                      ok
+JIN.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+LOT.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2016: Total Equity looks 0x its neighbouring periods - units error?; HY 12/2016: Operating Revenue looks 0x its neighbouring periods - units error?
+MBH.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! FY 06/2021: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; FY 06/2022: Reported NPAT After Abnormals looks 14x its neighbouring periods - units error?; FY 06/2023: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2016: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2020: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+MEK.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+MIR.AX   NO  industrial 06/2025 (11) -            MISSING (financials show dividends)  FY stale (latest 06/2025); no half-year file; dividend file missing
+MLX.AX   NO  industrial 12/2024 (11) 06/2025 (10) MISSING (financials show dividends)  FY stale (latest 12/2024); HY stale (latest 06/2025); dividend file missing
+         ! FY 06/2017: Reported NPAT After Abnormals looks 5x its neighbouring periods - units error?; HY 12/2016: Reported NPAT After Abnormals looks 38x its neighbouring periods - units error?
+MMI.AX   NO  industrial 12/2024 (11) 06/2025 (11) none (pays nil)                      FY stale (latest 12/2024); HY stale (latest 06/2025)
+MPW.AX   NO  industrial 06/2025 (12) 12/2023 (9)  none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2023)
+         ! FY 06/2024: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; FY 12/2016: Total Assets looks 40x its neighbouring periods - units error?; FY 12/2016: Total Equity looks 36x its neighbouring periods - units error?; HY 12/2016: Operating Revenue looks 8x its neighbouring periods - units error?
+MYR.AX   NO  industrial 07/2025 (11) 01/2025 (11) MISSING (financials show dividends)  FY stale (latest 07/2025); HY stale (latest 01/2025); dividend file missing
+         ! FY 07/2017: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; FY 07/2018: Reported NPAT After Abnormals looks 28x its neighbouring periods - units error?; FY 07/2019: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 01/2018: Reported NPAT After Abnormals looks 10x its neighbouring periods - units error?
+MYS.AX   NO  bank       06/2025 (11) -            MISSING (financials show dividends)  FY stale (latest 06/2025); no half-year file; dividend file missing
+PWH.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+PYC.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+RFF.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+SBM.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! HY 12/2022: Reported NPAT After Abnormals looks 17x its neighbouring periods - units error?
+SHV.AX   NO  industrial 09/2025 (11) 03/2025 (10) MISSING (financials show dividends)  HY stale (latest 03/2025); dividend file missing
+         ! FY 09/2023: Reported NPAT After Abnormals looks 43x its neighbouring periods - units error?; FY 09/2024: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 03/2023: Reported NPAT After Abnormals looks 47x its neighbouring periods - units error?; HY 03/2024: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+SMI.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2018: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2020: Reported NPAT After Abnormals looks 9x its neighbouring periods - units error?
+SRL.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2020: Reported NPAT After Abnormals looks 10x its neighbouring periods - units error?; FY 06/2022: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?; HY 12/2018: Operating Revenue looks 18x its neighbouring periods - units error?; HY 12/2019: Operating Revenue looks 0x its neighbouring periods - units error?
+SXE.AX   NO  industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+         ! FY 06/2017: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+TWR.AX   NO  insurer    09/2025 (11) 03/2025 (11) MISSING (financials show dividends)  HY stale (latest 03/2025); dividend file missing
+         ! FY 09/2023: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+VGL.AX   NO  industrial 12/2024 (10) 06/2025 (11) MISSING (financials show dividends)  FY stale (latest 12/2024); HY stale (latest 06/2025); dividend file missing
+         ! FY 12/2016: Reported NPAT After Abnormals looks 7x its neighbouring periods - units error?; HY 06/2020: Reported NPAT After Abnormals looks 13x its neighbouring periods - units error?; HY 06/2021: Reported NPAT After Abnormals looks 0x its neighbouring periods - units error?
+WBT.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+         ! FY 06/2017: Reported NPAT After Abnormals looks 5x its neighbouring periods - units error?; FY 06/2016: Total Equity looks 0x its neighbouring periods - units error?; HY 12/2016: Reported NPAT After Abnormals looks 12x its neighbouring periods - units error?
+WHF.AX   NO  industrial 03/2025 (11) 09/2024 (10) MISSING (financials show dividends)  FY stale (latest 03/2025); HY stale (latest 09/2024); dividend file missing
+WIA.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+
+Files needing attention:
+  JDO_announcements.xlsx: announcements file, but no watchlist stock code in the name - rename e.g. WTC_announcements.xlsx
+
+File names: dividend and announcement exports need the stock code first, e.g. WTC_dividends.xls, WTC_announcements.xlsx (financial downloads can have any name).
