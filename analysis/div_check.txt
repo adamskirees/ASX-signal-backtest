@@ -1,0 +1,19 @@
+as of 2026-10-05
+WDS.AX   close    31.24 | yield 5.2% (gross 7.5%) | next ex-div ~Mar 2027 (5 mo)       | last ex-dates: 06 Mar 25 0.849, 28 Aug 25 0.818, 05 Mar 26 0.835, 03 Sep 26 0.795
+CBA.AX   close   151.45 | yield 3.3% (gross 4.8%) | next ex-div ~Feb 2027 (4 mo)       | last ex-dates: 19 Feb 25 2.250, 20 Aug 25 2.600, 18 Feb 26 2.350, 19 Aug 26 2.700
+ANZ.AX   close    37.37 | yield 4.4% (gross 6.3%) | next ex-div ~Nov 2026 (1 mo) *window* | last ex-dates: 13 Nov 24 0.830, 13 May 25 0.830, 13 Nov 25 0.830, 11 May 26 0.830
+NAB.AX   close    38.50 | yield 4.4% (gross 6.3%) | next ex-div ~Nov 2026 (1 mo) *window* | last ex-dates: 12 Nov 24 0.850, 12 May 25 0.850, 11 Nov 25 0.850, 07 May 26 0.850
+TCL.AX   close    13.11 | yield 5.3% (gross 7.5%) | next ex-div ~Dec 2026 (3 mo) *window* | last ex-dates: 30 Dec 24 0.320, 27 Jun 25 0.330, 30 Dec 25 0.340, 29 Jun 26 0.350
+BHP.AX   close    61.21 | yield 4.0% (gross 5.6%) | next ex-div ~Mar 2027 (5 mo)       | last ex-dates: 12 Sep 24 1.110, 06 Mar 25 0.791, 04 Sep 25 0.919, 05 Mar 26 1.038, 03 Sep 26 1.380
+TLS.AX   close     4.83 | yield 4.3% (gross 6.2%) | next ex-div ~Feb 2027 (5 mo)       | last ex-dates: 26 Feb 25 0.095, 27 Aug 25 0.095, 25 Feb 26 0.105, 26 Aug 26 0.105
+CSL.AX   close   175.35 | yield 2.3% (gross 3.3%) | next ex-div ~Mar 2027 (5 mo)       | last ex-dates: 09 Sep 24 2.175, 10 Mar 25 2.073, 09 Sep 25 2.451, 10 Mar 26 1.810, 09 Sep 26 2.244
+WTC.AX   close    33.43 | yield 0.7% (gross 0.9%) | next ex-div ~Mar 2027 (5 mo)       | last ex-dates: 14 Mar 25 0.106, 12 Sep 25 0.116, 13 Mar 26 0.097, 11 Sep 26 0.123
+ASB.AX   close     4.39 | no dividend in the last 12 months                            | last ex-dates: 
+ORG.AX   close    10.90 | yield 5.5% (gross 7.9%) | next ex-div ~Mar 2027 (5 mo)       | last ex-dates: 04 Mar 25 0.300, 03 Sep 25 0.300, 02 Mar 26 0.300, 02 Sep 26 0.300
+GNC.AX   close     6.43 | yield 5.9% (gross 8.4%) | next ex-div ~Nov 2026 (2 mo) *window* | last ex-dates: 27 Nov 24 0.240, 02 Jul 25 0.240, 26 Nov 25 0.240, 01 Jul 26 0.140
+AMP.AX   close     2.55 | yield 2.0% (gross 2.8%) | next ex-div ~Feb 2027 (5 mo)       | last ex-dates: 28 Feb 25 0.010, 21 Aug 25 0.020, 27 Feb 26 0.020, 20 Aug 26 0.030
+XRO.AX   close    57.85 | no dividend in the last 12 months                            | last ex-dates: 
+GL1.AX   close     0.99 | no dividend in the last 12 months                            | last ex-dates: 
+SUN.AX   close    18.35 | yield 4.3% (gross 6.2%) | next ex-div ~Feb 2027 (5 mo)       | last ex-dates: 17 Feb 25 0.740, 19 Aug 25 0.490, 23 Feb 26 0.170, 17 Aug 26 0.620
+ALD.AX   close    44.22 | yield 5.5% (gross 7.9%) | next ex-div ~Mar 2027 (5 mo)       | last ex-dates: 07 Mar 25 0.050, 29 Aug 25 0.400, 06 Mar 26 0.600, 04 Sep 26 1.850
+TWE.AX   close     5.61 | no dividend in the last 12 months                            | last ex-dates: 05 Mar 25 0.200, 27 Aug 25 0.200
