@@ -20,6 +20,22 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 SKIP_EXT = {".pdf", ".png", ".jpg", ".jpeg", ".txt", ".doc", ".docx", ".csv", ".zip"}
 
 
+class DriveError(Exception):
+    def __init__(self, status: int, reason: str):
+        super().__init__(f"HTTP {status}: {reason}")
+        self.status = status
+
+
+def _reason(r) -> str:
+    """Google's own explanation from the error body, e.g. 'Google Drive API has not been used in project ...'."""
+    try:
+        err = r.json().get("error", {})
+        why = ", ".join(e.get("reason", "") for e in err.get("errors", []) if e.get("reason"))
+        return f"{err.get('message', '')}" + (f" ({why})" if why else "")
+    except Exception:
+        return (getattr(r, "text", "") or "")[:300]
+
+
 def folder_id_from(value: str) -> str:
     """Accept a bare id or a https://drive.google.com/drive/folders/<id>?... URL."""
     m = re.search(r"/folders/([A-Za-z0-9_-]+)", value or "") or re.search(r"[?&]id=([A-Za-z0-9_-]+)", value or "")
@@ -45,7 +61,8 @@ def _list(sess, folder_id: str) -> list[dict]:
         if token:
             params["pageToken"] = token
         r = sess.get(API, params=params, timeout=60)
-        r.raise_for_status()
+        if r.status_code != 200:
+            raise DriveError(r.status_code, _reason(r))
         js = r.json()
         out += js.get("files", [])
         token = js.get("nextPageToken")
@@ -105,6 +122,8 @@ def explain_error(exc: Exception, credentials: dict | str | None) -> str:
     msg = f"{type(exc).__name__}: {exc}"
     if "has not been used" in msg or "is disabled" in msg or "SERVICE_DISABLED" in msg or "accessNotConfigured" in msg:
         return msg + "\n-> Enable the Google Drive API in the same Google Cloud project as the service account."
+    if "insufficient" in msg.lower() or "scope" in msg.lower():
+        return msg + "\n-> The service account key needs Drive read access (scope drive.readonly)."
     if "404" in msg or "notFound" in msg:
         return msg + f"\n-> Check GOOGLE_DRIVE_FOLDER_ID, and that the folder is shared with {email}."
     if "403" in msg:
