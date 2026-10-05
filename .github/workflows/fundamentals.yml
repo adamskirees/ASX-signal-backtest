@@ -1,0 +1,65 @@
+# Imports the broker exports (financial downloads, dividend history, announcements) from the Google
+# Drive folder and reports what we have per stock. Run it from the Actions tab after adding files.
+#
+# The files are downloaded for this run only: nothing from them is committed, and the report shows
+# periods and flags only - never the figures (this repository's run logs are public).
+name: fundamentals
+
+on:
+  workflow_dispatch:
+    inputs:
+      sheet:
+        description: "Write the Fundamentals tabs to the Google Sheet"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundamentals
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[sheets,fundamentals]"
+
+      - name: Import from Drive
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          python -m asx_signals fundamentals --source drive --out fundamentals_coverage.txt \
+            ${{ inputs.sheet && '--sheet' || '' }}
+
+      - name: Show results on the run page
+        if: always()
+        run: |
+          [ -f fundamentals_coverage.txt ] || exit 0
+          { echo "## Fundamentals coverage (${GITHUB_REF_NAME})"; echo '```'; cat fundamentals_coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save to backtest-results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/results; git worktree prune
+            git fetch --depth 1 origin backtest-results
+            git worktree add /tmp/results FETCH_HEAD
+            mkdir -p /tmp/results/analysis
+            cp fundamentals_coverage.txt /tmp/results/analysis/fundamentals_coverage.txt
+            git -C /tmp/results add -A
+            git -C /tmp/results commit -qm "Fundamentals coverage $(date -u +%F)" || exit 0
+            git -C /tmp/results push origin HEAD:refs/heads/backtest-results && exit 0
+            sleep 5
+          done
+          exit 1
