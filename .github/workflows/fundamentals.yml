@@ -12,6 +12,8 @@ on:
         description: "Write the Fundamentals tabs to the Google Sheet"
         type: boolean
         default: true
+  push:                       # TEMPORARY: first run from the PR branch (removed before merge)
+    branches: [fundamentals-import]
 
 permissions:
   contents: write
@@ -39,7 +41,7 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: |
           python -m asx_signals fundamentals --source drive --out fundamentals_coverage.txt \
-            ${{ inputs.sheet && '--sheet' || '' }}
+            ${{ (github.event_name == 'push' || inputs.sheet) && '--sheet' || '' }}
 
       - name: Show results on the run page
         if: always()
