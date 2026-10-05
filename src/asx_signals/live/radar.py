@@ -121,7 +121,8 @@ def radar(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.T
 
 
 def format_radar(cfg: StrategyConfig, rows: list[RadarRow], market: Market, bar_date: pd.Timestamp | None,
-                 top: int = 15) -> tuple[str, str]:
+                 top: int = 15, extras: dict | None = None) -> tuple[str, str]:
+    """extras = {ticker: (fundamentals score or None, 12-month yield or None)} adds Fund / Yield columns."""
     when = bar_date.strftime("%a %d %b %Y") if bar_date is not None else "n/a"
     title = f"Reversal radar: {len(rows)} stock(s) set up - {when}"
     lines = []
@@ -137,12 +138,19 @@ def format_radar(cfg: StrategyConfig, rows: list[RadarRow], market: Market, bar_
         lines.append("\nNothing set up right now.")
         return title, "\n".join(lines)
     lines.append("")
-    lines.append(f"{'Ticker':<8}{'Close':>9}{'Trigger':>9}{'Gap':>7}{'vs ' + str(cfg.slow) + 'd':>8}{'off hi':>8}{'left':>6}")
+    head = f"{'Ticker':<8}{'Close':>9}{'Trigger':>9}{'Gap':>7}{'vs ' + str(cfg.slow) + 'd':>8}{'off hi':>8}{'left':>6}"
+    if extras is not None:
+        head += f"{'Fund':>6}{'Yield':>7}"
+    lines.append(head)
     for r in rows[:top]:
         trig = f"{r.trigger:9.3f}" if r.trigger else f"{'-':>9}"
         gap = f"{r.gap:+7.1%}" if r.gap is not None else f"{'-':>7}"
         flag = "  !" if r.triggered else "  *" if r.above_fast else ""
-        lines.append(f"{r.ticker:<8}{r.close:9.3f}{trig}{gap}{r.vs_slow:8.0%}{r.off_high:8.0%}{r.days_left:5d}d{flag}")
+        ext = ""
+        if extras is not None:
+            fs, yld = extras.get(r.ticker, (None, None))
+            ext = (f"{fs:6.0f}" if fs is not None else f"{'-':>6}") + (f"{yld:7.1%}" if yld is not None else f"{'-':>7}")
+        lines.append(f"{r.ticker:<8}{r.close:9.3f}{trig}{gap}{r.vs_slow:8.0%}{r.off_high:8.0%}{r.days_left:5d}d{ext}{flag}")
     if len(rows) > top:
         lines.append(f"... and {len(rows) - top} more in the sheet (Radar tab)")
     if any(r.triggered for r in rows[:top]):
@@ -150,4 +158,7 @@ def format_radar(cfg: StrategyConfig, rows: list[RadarRow], market: Market, bar_
     if any(r.above_fast and not r.triggered for r in rows[:top]):
         lines.append("* already above its 20-day avg: it needs to dip back below, then reclaim it, to trigger")
     lines.append("Gap = rise needed from today's close. 'left' = days until the setup lapses.")
+    if extras is not None:
+        lines.append("Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: "
+                     "payers have done far better on reversal trades.")
     return title, "\n".join(lines)

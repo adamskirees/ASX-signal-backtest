@@ -288,11 +288,13 @@ def cmd_scan(args, settings):
     as_of = _as_of(args.as_of)
     log = load_log(args.log) if args.log else None
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    from .fundamentals.live import load as load_fund
+    fund = load_fund(args.fund_scores)
     for cfg in _strategy_list(settings, args.strategy):
         held = open_positions(log, cfg.name) if log is not None else None
         closes: dict = {}
         alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held, closes=closes,
-                                trade_size=settings.trade_size)
+                                trade_size=settings.trade_size, fund=fund)
         scores = snapshot(closes, cfg.timeframe, settings.ranking, as_of)
         alerts = rank_and_allocate(alerts, scores, len(held) if held is not None else None, settings.max_positions)
         title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None,
@@ -395,7 +397,16 @@ def _radar(strategy: str, log, args, settings):
     bench = store.load(settings.benchmark)
     if bench is not None and not bench.empty:
         bar_date = bench.index[bench.index <= as_of].max()
-    title, body = format_radar(cfg, rows, market, bar_date, top=args.top if hasattr(args, "top") else 15)
+    from . import dividends as divs
+    from .fundamentals.live import load as load_fund
+    fund = load_fund(getattr(args, "fund_scores", None))
+    extras = {}
+    for r in rows:
+        d = store.load(r.ticker)
+        y = divs.info(d, as_of).trailing_yield if d is not None and not d.empty else None
+        extras[r.ticker] = (fund[r.ticker].total if r.ticker in fund else None, y)
+    title, body = format_radar(cfg, rows, market, bar_date, top=args.top if hasattr(args, "top") else 15,
+                               extras=extras)
     return title, body, rows
 
 
@@ -465,13 +476,15 @@ def cmd_sync_sheet(args, settings):
     tr = _track(log, args, settings) if not log.empty else pd.DataFrame()
     updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
     open_tickers = list(tr.loc[tr["status"] == "open", "ticker"]) if not tr.empty else []
+    from .fundamentals.live import load as load_fund
+    fund = load_fund(args.fund_scores)
     tabs = build_tabs(log, tr, updated, settings.benchmark, _exit_levels(tr, args, settings),
-                      _dividend_info(open_tickers, args))
+                      _dividend_info(open_tickers, args), fund)
     if args.radar_strategy:
         from .live.sheets import radar_tab
         title, body, rows = _radar(args.radar_strategy, log, args, settings)
         preamble = [title, f"Updated {updated}"] + [ln for ln in body.splitlines()[:2]]
-        tabs.insert(2, radar_tab(rows, preamble, _dividend_info([r.ticker for r in rows], args)))
+        tabs.insert(2, radar_tab(rows, preamble, _dividend_info([r.ticker for r in rows], args), fund))
     if args.dry_run:
         out = Path(args.dry_run)
         out.mkdir(parents=True, exist_ok=True)
@@ -635,6 +648,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
     s.add_argument("--notify-empty", action="store_true", help="also send when there are no signals")
     s.add_argument("--log", default=None, help="signal log CSV: record signals and only SELL what was bought")
+    s.add_argument("--fund-scores", default="live/fundamental_scores.csv", help="fundamentals scores CSV (shown if present)")
 
     t = sub.add_parser("track-record", help="how the logged live signals have performed")
     t.add_argument("--log", default="live/signal_log.csv")
@@ -646,6 +660,7 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--dry-run", default=None, metavar="DIR", help="write the tabs as CSVs to DIR instead")
 
     g.add_argument("--radar-strategy", default=None, help="also rebuild the Radar tab for this reversal strategy")
+    g.add_argument("--fund-scores", default="live/fundamental_scores.csv", help="fundamentals scores CSV (shown if present)")
 
     r = sub.add_parser("radar", help="stocks set up for a reversal BUY that haven't triggered yet")
     r.add_argument("--strategy", default="reversal_daily_selloff")
@@ -653,6 +668,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--as-of", default=None)
     r.add_argument("--top", type=int, default=15, help="rows in the message (the sheet gets all)")
     r.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
+    r.add_argument("--fund-scores", default="live/fundamental_scores.csv", help="fundamentals scores CSV (shown if present)")
 
     sd = sub.add_parser("seed", help="copy the backtest portfolio's open positions into the live log")
     sd.add_argument("--reports", default=str(REPORTS_DIR), help="backtest reports folder")

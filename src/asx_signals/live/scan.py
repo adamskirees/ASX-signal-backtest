@@ -17,6 +17,7 @@ from ..data.store import DataStore
 from ..signals.strategy import build_signals
 from .levels import exit_plan, summary
 from .. import dividends as divs
+from ..fundamentals.live import LEGEND, short as fund_short
 
 
 @dataclass
@@ -41,7 +42,8 @@ class Alert:
     sell_below: float | None = None  # BUYs: a close at/below this on the next bar would be an exit
     sell_rule: str = ""             # which exit rule sets sell_below
     sell_days: int = 1              # 1 = next close; 5 = closes at/below it for a week (strong trends)
-    div_info: str = ""              # reversal / weekly BUYs: yield, franking, next ex-dividend (estimate)
+    div_info: str = ""              # BUYs: yield, franking, next ex-dividend (estimate)
+    fund_info: str = ""             # BUYs: fundamentals score (fundamentals/live.py)
 
     def plan(self) -> str:
         """Second line of a BUY: what to buy and where it would be sold."""
@@ -70,8 +72,9 @@ class Alert:
                 head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
             plan = "" if self.skipped else self.plan()
             out = head + ("\n" + plan if plan else "")
-            if self.div_info and not self.skipped:
-                out += "\n      " + self.div_info
+            for info in (self.fund_info, self.div_info):    # shown for skipped BUYs too: still worth knowing
+                if info:
+                    out += "\n      " + info
             return out
         extra = ""
         if self.action == "SELL" and self.entry_price:
@@ -85,14 +88,15 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
          max_age_days: int = 7, benchmark: str | None = None,
          held: dict[str, dict] | None = None,
          closes: dict[str, pd.Series] | None = None,
-         trade_size: float | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
+         trade_size: float | None = None,
+         fund: dict | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
     """Return alerts on each ticker's latest completed bar, plus the bar date scanned.
     If `closes` is a dict, every ticker's close series is collected into it (for ranking).
-    With `trade_size`, BUYs carry a share count; every BUY carries its exit price (levels.py)."""
+    With `trade_size`, BUYs carry a share count; every BUY carries its exit price (levels.py), its
+    dividend line and, with `fund` (fundamentals/live.load()), its fundamentals score."""
     alerts: list[Alert] = []
     latest: pd.Timestamp | None = None
-    show_divs = cfg.kind == "oversold_reversal" or cfg.timeframe == "weekly"
-    franking = divs.load_franking() if show_divs else {}
+    franking = divs.load_franking()
     bench_daily = store.load(benchmark) if benchmark else None
     universe = list(dict.fromkeys(list(tickers) + list(held or {})))
     for t in universe:
@@ -124,8 +128,8 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
                 a.sell_below, a.sell_rule, a.sell_days = p.price, p.rule, p.days
                 if trade_size:
                     a.shares = int(trade_size // close) if close > 0 else None
-                if show_divs:
-                    a.div_info = divs.info(daily, d, franking.get(t)).short()
+                a.div_info = divs.info(daily, d, franking.get(t)).short()
+                a.fund_info = fund_short(fund, t)
             return a
 
         if held is not None:
@@ -194,6 +198,8 @@ def format_report(cfg: StrategyConfig, alerts: list[Alert], bar_date: pd.Timesta
     lines.append(f"\n{cfg.description}")
     if any(a.action == "BUY" for a in live):
         lines.append(summary(cfg) + ".")
+        if any(a.fund_info.startswith("fund ") for a in live):
+            lines.append(LEGEND + ".")
     footer = f"{n_scanned} tickers scanned"
     if n_held is not None:
         slots = f" of {max_positions} slots" if max_positions else ""
