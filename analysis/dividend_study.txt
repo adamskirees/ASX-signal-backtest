@@ -1,0 +1,64 @@
+
+=========== reversal_daily_selloff  (trades: whole-trade return incl. dividends; events: excess_250 vs index) ===========
+  train <2018
+    yield none : trades n=  36 win=0.22 avg=-0.025 pf=0.79 | events n=  79 excess=-0.101
+    yield 0-3% : trades n=  23 win=0.35 avg=+0.015 pf=1.21 | events n=  74 excess=+0.084
+    yield 3-5% : trades n=  39 win=0.46 avg=+0.126 pf=2.62 | events n= 115 excess=+0.196
+    yield 5%+  : trades n= 137 win=0.31 avg=+0.068 pf=1.64 | events n= 314 excess=+0.186
+    IN dividend window : trades n= 110 win=0.40 avg=+0.132 pf=2.48 | events n= 288 excess=+0.163
+    not in window      : trades n= 125 win=0.26 avg=-0.006 pf=0.94 | events n= 294 excess=+0.110
+  test 2018+
+    yield none : trades n= 106 win=0.39 avg=+0.016 pf=1.18 | events n= 187 excess=+0.034
+    yield 0-3% : trades n=  87 win=0.47 avg=+0.186 pf=3.98 | events n= 246 excess=-0.009
+    yield 3-5% : trades n=  66 win=0.58 avg=+0.298 pf=7.89 | events n= 186 excess=+0.179
+    yield 5%+  : trades n=  88 win=0.61 avg=+0.277 pf=7.20 | events n= 261 excess=+0.058
+    IN dividend window : trades n= 102 win=0.59 avg=+0.254 pf=6.55 | events n= 370 excess=+0.023
+    not in window      : trades n= 245 win=0.47 avg=+0.147 pf=3.07 | events n= 510 excess=+0.087
+
+=========== weekly_long_state  (trades: whole-trade return incl. dividends; events: excess_156 vs index) ===========
+  train <2018
+    yield none : trades n= 177 win=0.47 avg=+0.373 pf=4.76 | events n= 217 excess=+0.572
+    yield 0-3% : trades n= 289 win=0.52 avg=+0.236 pf=4.97 | events n= 329 excess=+0.578
+    yield 3-5% : trades n= 325 win=0.54 avg=+0.243 pf=6.22 | events n= 350 excess=+0.225
+    yield 5%+  : trades n= 283 win=0.58 avg=+0.229 pf=6.95 | events n= 324 excess=+0.303
+    IN dividend window : trades n= 418 win=0.55 avg=+0.218 pf=5.97 | events n= 515 excess=+0.312
+    not in window      : trades n= 656 win=0.53 avg=+0.285 pf=5.41 | events n= 705 excess=+0.469
+  test 2018+
+    yield none : trades n= 211 win=0.37 avg=+0.257 pf=2.74 | events n= 219 excess=+0.468
+    yield 0-3% : trades n= 374 win=0.39 avg=+0.056 pf=1.61 | events n= 369 excess=+0.132
+    yield 3-5% : trades n= 263 win=0.38 avg=+0.034 pf=1.47 | events n= 265 excess=+0.070
+    yield 5%+  : trades n= 238 win=0.30 avg=-0.009 pf=0.88 | events n= 239 excess=-0.074
+    IN dividend window : trades n= 507 win=0.37 avg=+0.030 pf=1.37 | events n= 503 excess=+0.098
+    not in window      : trades n= 579 win=0.36 avg=+0.115 pf=2.09 | events n= 589 excess=+0.174
+
+=========== weekly_long  (trades: whole-trade return incl. dividends; events: excess_156 vs index) ===========
+  train <2018
+    yield none : trades n=  56 win=0.46 avg=+0.368 pf=5.30 | events n=  37 excess=+0.499
+    yield 0-3% : trades n= 126 win=0.50 avg=+0.245 pf=5.56 | events n=  95 excess=+0.335
+    yield 3-5% : trades n= 157 win=0.48 avg=+0.197 pf=5.39 | events n= 110 excess=+0.188
+    yield 5%+  : trades n= 119 win=0.54 avg=+0.158 pf=5.97 | events n=  90 excess=+0.137
+    IN dividend window : trades n= 196 win=0.50 avg=+0.169 pf=5.17 | events n= 147 excess=+0.231
+    not in window      : trades n= 262 win=0.50 avg=+0.260 pf=5.71 | events n= 185 excess=+0.267
+  test 2018+
+    yield none : trades n=  86 win=0.30 avg=-0.011 pf=0.93 | events n=  56 excess=-0.224
+    yield 0-3% : trades n= 193 win=0.41 avg=+0.068 pf=1.77 | events n= 132 excess=+0.229
+    yield 3-5% : trades n= 163 win=0.39 avg=+0.051 pf=1.71 | events n= 109 excess=+0.062
+    yield 5%+  : trades n= 132 win=0.27 avg=-0.037 pf=0.53 | events n=  91 excess=-0.020
+    IN dividend window : trades n= 279 win=0.39 avg=+0.051 pf=1.67 | events n= 188 excess=+0.199
+    not in window      : trades n= 295 win=0.33 avg=+0.006 pf=1.05 | events n= 200 excess=-0.074
+
+=========== daily_fast_wk_state  (trades: whole-trade return incl. dividends; events: excess_60 vs index) ===========
+  train <2018
+    yield none : trades n= 290 win=0.40 avg=+0.102 pf=2.73 | events n= 413 excess=+0.065
+    yield 0-3% : trades n= 733 win=0.42 avg=+0.061 pf=2.58 | events n= 963 excess=+0.028
+    yield 3-5% : trades n= 792 win=0.41 avg=+0.046 pf=2.47 | events n= 956 excess=+0.014
+    yield 5%+  : trades n= 655 win=0.43 avg=+0.047 pf=2.77 | events n= 819 excess=+0.024
+    IN dividend window : trades n=1201 win=0.43 avg=+0.057 pf=2.90 | events n=1463 excess=+0.024
+    not in window      : trades n=1269 win=0.40 avg=+0.058 pf=2.42 | events n=1688 excess=+0.031
+  test 2018+
+    yield none : trades n= 452 win=0.32 avg=+0.072 pf=1.83 | events n= 814 excess=+0.027
+    yield 0-3% : trades n= 967 win=0.32 avg=+0.019 pf=1.39 | events n=1624 excess=+0.004
+    yield 3-5% : trades n= 635 win=0.33 avg=+0.011 pf=1.27 | events n=1039 excess=-0.005
+    yield 5%+  : trades n= 579 win=0.28 avg=+0.005 pf=1.13 | events n= 911 excess=-0.008
+    IN dividend window : trades n=1199 win=0.32 avg=+0.018 pf=1.39 | events n=1935 excess=-0.003
+    not in window      : trades n=1434 win=0.32 avg=+0.028 pf=1.49 | events n=2453 excess=+0.009
