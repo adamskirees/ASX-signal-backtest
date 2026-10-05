@@ -436,6 +436,21 @@ def cmd_seed(args, settings):
     print(f"seeded {append(args.log, all_rows)} position(s) into {args.log}")
 
 
+def _dividend_info(tickers, args) -> dict:
+    """{ticker: DividendInfo} as of the latest bar, with franking from config/franking.csv."""
+    from . import dividends as divs
+
+    store = DataStore(args.data_dir)
+    fr = divs.load_franking()
+    as_of = _as_of(None)
+    out = {}
+    for t in dict.fromkeys(tickers):
+        d = store.load(t)
+        if d is not None and not d.empty:
+            out[t] = divs.info(d, as_of, fr.get(t))
+    return out
+
+
 def cmd_sync_sheet(args, settings):
     """Rebuild the Google Sheet (Summary / Open positions / Closed trades / Signals) from the log."""
     import os
@@ -448,12 +463,14 @@ def cmd_sync_sheet(args, settings):
     log = load_log(args.log)
     tr = _track(log, args, settings) if not log.empty else pd.DataFrame()
     updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
-    tabs = build_tabs(log, tr, updated, settings.benchmark, _exit_levels(tr, args, settings))
+    open_tickers = list(tr.loc[tr["status"] == "open", "ticker"]) if not tr.empty else []
+    tabs = build_tabs(log, tr, updated, settings.benchmark, _exit_levels(tr, args, settings),
+                      _dividend_info(open_tickers, args))
     if args.radar_strategy:
         from .live.sheets import radar_tab
         title, body, rows = _radar(args.radar_strategy, log, args, settings)
         preamble = [title, f"Updated {updated}"] + [ln for ln in body.splitlines()[:2]]
-        tabs.insert(2, radar_tab(rows, preamble))
+        tabs.insert(2, radar_tab(rows, preamble, _dividend_info([r.ticker for r in rows], args)))
     if args.dry_run:
         out = Path(args.dry_run)
         out.mkdir(parents=True, exist_ok=True)
