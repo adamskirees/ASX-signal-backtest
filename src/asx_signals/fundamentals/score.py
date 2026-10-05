@@ -233,13 +233,15 @@ def history(w: pd.DataFrame, closes: pd.DataFrame, start="2010-01-01", end=None)
 
 def reasons(r) -> str:
     """Short plain-English summary of the headline figures for one scored row."""
+    def pct(v):
+        return ">+200%" if v > 200 else ("<-100%" if v < -100 else f"{v:+.0f}%")
     bits = []
     if r["roe"] == r["roe"]:
         bits.append(f"ROE {r['roe']:.0f}%")
     if r["eps_g3"] == r["eps_g3"]:
-        bits.append(f"EPS {r['eps_g3']:+.0f}%/yr (3y)")
+        bits.append(f"EPS {pct(r['eps_g3'])}/yr (3y)")
     if r["hy_eps_g"] == r["hy_eps_g"]:
-        bits.append(f"last half EPS {r['hy_eps_g']:+.0f}%")
+        bits.append(f"last half EPS {pct(r['hy_eps_g'])}")
     if r["layout"] == "industrial" and r["net_gearing"] == r["net_gearing"]:
         bits.append("net cash" if r["net_gearing"] < 0 else f"net gearing {r['net_gearing']:.0f}%")
     if r["layout"] != "industrial" and r["equity_assets"] == r["equity_assets"]:
