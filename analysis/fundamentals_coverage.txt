@@ -1,4 +1,4 @@
-Fundamentals import: 243 file(s) read - 30 announcements, 22 dividends, 191 financials
+Fundamentals import: 248 file(s) read - 31 announcements, 23 dividends, 194 financials
 Stocks with financials: 91  |  watchlist stocks with no file yet: 198
 
 Ticker   WL  Layout     Annual       Half-year    Dividends                            Status
@@ -11,7 +11,7 @@ AMP.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 51 dividends, last ex 08/
 APA.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 70 dividends, last ex 06/2026   ok
 ARB.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 80 dividends, last ex 10/2026   ok
 ARU.AX   yes industrial 06/2026 (12) 12/2025 (11) none (pays nil)                      ok
-ASX.AX   yes industrial 06/2026 (11) -            yes, 60 dividends, last ex 08/2026   no half-year file
+ASX.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 60 dividends, last ex 08/2026   ok
 AVA.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 AX1.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 BOE.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
@@ -37,7 +37,7 @@ NAN.AX   yes industrial 06/2026 (11) 12/2025 (11) none (pays nil)               
 NEC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 26 dividends, last ex 09/2026   ok
 NUF.AX   yes industrial 09/2024 (11) 03/2025 (12) MISSING (financials show dividends)  FY stale (latest 09/2024); HY stale (latest 03/2025); dividend file missing
          ! FY 09/2020: Operating Revenue looks 1/11 of its neighbouring periods - units error?
-NWL.AX   yes industrial 06/2026 (10) 12/2025 (9)  MISSING (financials show dividends)  dividend file missing
+NWL.AX   yes industrial 06/2026 (10) 12/2025 (9)  yes, 18 dividends, last ex 09/2026   ok
 OML.AX   yes industrial 12/2025 (11) 06/2026 (12) yes, 19 dividends, last ex 08/2026   ok
 PNV.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 QBE.AX   yes insurer    12/2025 (10) 06/2026 (11) yes, 89 dividends, last ex 08/2026   ok
