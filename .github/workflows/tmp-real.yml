@@ -1,0 +1,35 @@
+name: tmp-real
+on:
+  push:
+    branches: [real-trades]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[sheets]"
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: prices-none
+          restore-keys: prices-
+      - env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          mkdir -p live
+          git fetch --depth 1 origin backtest-results
+          git show FETCH_HEAD:live/signal_log.csv > live/signal_log.csv
+          git show FETCH_HEAD:analysis/fundamental_scores.csv > live/fundamental_scores.csv
+          python -m asx_signals real-trades --log live/signal_log.csv --out out.txt > all.txt 2>&1 || true
+          cat all.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add /tmp/r FETCH_HEAD
+          mkdir -p /tmp/r/analysis && cp all.txt /tmp/r/analysis/tmp_real.txt
+          git -C /tmp/r add -A && git -C /tmp/r commit -qm "tmp real" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results
