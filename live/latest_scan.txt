@@ -1,20 +1,25 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 05 Oct 2026
-#1 BUY QBE.AX    23.570  score 0.74, 6m +6%  [no free slot]
+daily_fast_wk_state: 0 buy / 1 sell - daily bar Tue 06 Oct 2026
+SELL COL.AX    22.880  -2.1% since signal
 
-Crosses blocked by filters: APX.AX (blocked by weekly_trend)
+Crosses blocked by filters: SUL.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-Sells when the 20-day avg closes below the 50-day avg.
-246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
+246 tickers scanned, 24 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
 logged 2 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 05 Oct 2026
-No new signals on the daily bar ending Mon 05 Oct 2026.
+reversal_daily_selloff: 1 buy / 0 sell - daily bar Tue 06 Oct 2026
+#1 BUY SEK.AX    12.110  score 0.24, 6m -16%
+      ~825 shares ($9,991) | sells if next close < 10.293 (-15.0%, stop loss)
+      fund 33/100 (Q49 G27 S22 V33 F4/9)
+      yield 4.3% | next ex-div ~Mar 2027 (5 mo)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
+Sells when 15% stop loss, or 20% trailing stop from the highest close, or after 500 days.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+246 tickers scanned, 19 of 25 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+sent to: discord
+logged 1 new row(s) to live/signal_log.csv
 
