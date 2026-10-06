@@ -8,6 +8,7 @@
     sync-sheet --log live/signal_log.csv   (needs GOOGLE_SHEET_ID + GOOGLE_SERVICE_ACCOUNT_JSON)
     radar [--strategy reversal_daily_selloff] [--notify discord]   reversal setups not yet triggered
     fundamentals [--source drive|DIR] [--sheet]   import the broker exports, report coverage per stock
+    real-trades [--sheet] [--notify discord]      your REAL LIFE TRADES tab vs the strategy exits
 """
 from __future__ import annotations
 
@@ -608,6 +609,63 @@ def cmd_fundamentals(args, settings):
     print("Google Sheet updated: " + ", ".join(t.name for t in tabs))
 
 
+def cmd_real_trades(args, settings):
+    """Check your REAL LIFE TRADES tab against each strategy's exit rule; alert on SELLs."""
+    import csv
+    import os
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from .fundamentals.live import load as load_fund
+    from .live import real_trades as rt
+    from .live.notify import notify
+    from .live.tracker import load_log
+
+    creds = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+    sheet_id = args.sheet_id or os.environ.get("GOOGLE_SHEET_ID", "")
+    if args.from_csv:
+        with open(args.from_csv, newline="") as fh:
+            values = list(csv.reader(fh))
+    else:
+        if not sheet_id or not creds:
+            print("Google Sheet not configured - skipped.")
+            return
+        from .live.sheets import explain_error
+        try:
+            values = rt.read_tab(sheet_id, creds)
+        except Exception as exc:  # noqa: BLE001
+            sys.exit("Reading your trades failed: " + explain_error(exc, creds))
+        if values is None:
+            print(f"No '{rt.TAB}' tab in the sheet - nothing to check.")
+            return
+    store = DataStore(args.data_dir)
+    known = set(load_watchlist(args.watchlist)) | set(store.tickers())
+    trades = rt.parse_rows(values, known)
+    as_of = _as_of(args.as_of)
+    bench = store.load(settings.benchmark)
+    if bench is not None and not bench.empty:
+        as_of = min(as_of, bench.index.max())
+    log = load_log(args.log) if args.log else None
+    df = rt.evaluate(trades, store, settings, as_of, log, load_fund(args.fund_scores))
+    title, body = rt.format_message(df, as_of)
+    print(f"{title}\n{body}\n")
+    if args.out:
+        Path(args.out).write_text(f"{title}\n{body}\n")
+    n_sell = int((df["sell_today"] != "").sum()) if not df.empty else 0
+    if args.notify and (n_sell or args.notify_empty):
+        sent = notify(title, body, "real-trades", args.notify)
+        print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
+    if args.from_csv or not args.sheet:
+        return
+    from .live.sheets import write_tabs
+    updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
+    try:
+        write_tabs([rt.tracking_tab(df, updated)], sheet_id, creds)
+        print(f"Google Sheet updated: {rt.OUT_TAB}")
+    except Exception as exc:  # noqa: BLE001
+        sys.exit("Google Sheet update failed: " + str(exc))
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="asx_signals")
     p.add_argument("--data-dir", default=str(DATA_DIR))
@@ -676,6 +734,17 @@ def main(argv: list[str] | None = None) -> None:
     sd.add_argument("--log", default="live/signal_log.csv")
     sd.add_argument("--dry-run", action="store_true")
 
+    rtp = sub.add_parser("real-trades", help="check your REAL LIFE TRADES tab against the strategy exits")
+    rtp.add_argument("--log", default=None, help="signal log, to show the paper signal each trade followed")
+    rtp.add_argument("--as-of", default=None)
+    rtp.add_argument("--sheet-id", default=None)
+    rtp.add_argument("--sheet", action="store_true", help="also write the 'Real trades tracking' tab")
+    rtp.add_argument("--from-csv", default=None, help="read the trades from a CSV export instead of the sheet")
+    rtp.add_argument("--out", default=None, help="also write the message to this file")
+    rtp.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
+    rtp.add_argument("--notify-empty", action="store_true", help="send even when nothing needs selling")
+    rtp.add_argument("--fund-scores", default="live/fundamental_scores.csv")
+
     fu = sub.add_parser("fundamentals", help="import the broker exports and report coverage per stock")
     fu.add_argument("--source", default="drive", help="'drive' (GOOGLE_DRIVE_FOLDER_ID) or a local folder")
     fu.add_argument("--folder", default=None, help="Drive folder id or URL (default $GOOGLE_DRIVE_FOLDER_ID)")
@@ -693,6 +762,7 @@ def main(argv: list[str] | None = None) -> None:
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
      "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed, "fundamentals": cmd_fundamentals,
+     "real-trades": cmd_real_trades,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 
