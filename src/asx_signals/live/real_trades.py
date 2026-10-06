@@ -240,7 +240,8 @@ def format_message(df: pd.DataFrame, as_of: pd.Timestamp) -> tuple[str, str]:
         lines.append("")
     for r in open_[open_["sell_today"] == ""].itertuples():
         ret = f"{r.ret:+6.1%}" if pd.notna(r.ret) else f"{'':6}"
-        lvl = (f"sells < {r.sell_below:.3f} ({r.distance:+.1%})" if pd.notna(r.sell_below) and pd.notna(r.distance)
+        when = " for 5 days" if "days running" in str(r.rule) else (" on Friday" if r.strategy == "weekly" else "")
+        lvl = (f"sells < {r.sell_below:.3f}{when} ({r.distance:+.1%})" if pd.notna(r.sell_below) and pd.notna(r.distance)
                else ("own pick - no exit rule" if r.strategy == "own pick" else "no exit level"))
         last = f"{r.last:8.3f}" if pd.notna(r.last) else f"{'-':>8}"
         lines.append(f"{r.stock:<5} {r.strategy:<8} {last} {ret}  {lvl}")
