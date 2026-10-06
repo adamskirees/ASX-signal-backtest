@@ -63,6 +63,9 @@ def market_state(cfg: StrategyConfig, bench_daily: pd.DataFrame | None, as_of: p
     d = adjust(bench_daily)
     d = d[d.index <= as_of]
     w = to_weekly(d)
+    # same rule as the BUY filter: only completed weeks count (a week is labelled by its Friday, so
+    # midweek the market state is still last Friday's)
+    w = w[w.index <= as_of]
     ma = moving_average(w["Close"], n, "sma")
     if ma.dropna().empty:
         return Market(None, None, n, below)

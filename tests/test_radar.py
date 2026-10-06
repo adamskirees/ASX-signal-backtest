@@ -72,3 +72,24 @@ def test_trigger_price_ema_and_sma():
     c = pd.Series(np.linspace(10, 8, 60))
     assert abs(trigger_price(c, 20, "sma") - c.iloc[-19:].mean()) < 1e-12
     assert trigger_price(c, 20, "ema") is not None
+
+
+def test_market_state_uses_completed_weeks_like_the_buy_filter():
+    import numpy as np
+    import pandas as pd
+    from asx_signals.config import StrategyConfig
+    from asx_signals.data.bars import adjust
+    from asx_signals.live.radar import market_state
+    from asx_signals.signals.filters import market_trend
+    from conftest import make_daily
+    idx = pd.bdate_range("2024-01-01", "2026-10-06")
+    px = np.full(len(idx), 100.0)
+    px[-7:-2] = 90.0                       # last full week (to Fri 2 Oct) well below average ...
+    px[-2:] = 130.0                        # ... then Mon/Tue jump above it
+    bench = make_daily(px, start="2024-01-01")
+    cfg = StrategyConfig(name="r", timeframe="daily", fast=20, slow=200, kind="oversold_reversal",
+                         filters={"market_trend": {"ma_weeks": 40, "below": True}})
+    as_of = bench.index[-1]
+    m = market_state(cfg, bench, as_of)
+    f = market_trend(adjust(bench), bench.index, ma_weeks=40, below=True)
+    assert m.ok is True and bool(f.iloc[-1]) is True and m.pct < 0
