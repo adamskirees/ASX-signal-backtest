@@ -1,0 +1,51 @@
+== AEL.AX (industrial)
+annual                                       06/21     06/22     06/23     06/24     06/25     06/26
+Operating Revenue                           131.6m    203.8m    196.9m    219.0m    268.1m    285.8m
+EBITDA                                      -17.3m     -4.5m    -32.1m    -54.4m     60.3m     15.2m
+EBIT                                        -20.0m     -9.1m    -72.3m    -95.0m     11.4m    -18.7m
+Net Profit after Tax Before Abnormals       -30.0m    -10.6m    -62.5m   -116.7m    -41.3m    -27.2m
+Reported NPAT After Abnormals               -30.0m    -10.6m    -68.5m   -114.1m    -41.3m    -27.2m
+EPS Adjusted (cents/share)                   -1.84     -0.64     -2.39     -4.43     -1.56     -9.58
+Payout Ratio Ex. Special (%)                     -         -         -         -         -         -
+EBIT Margin (%)                             -15.16     -4.46    -36.70    -43.36      4.24     -6.56
+ROE (%)                                      -9.22     -2.12    -12.58    -27.95    -10.98     -5.43
+ROIC (%)                                     -4.37      0.04     -7.41    -14.19     -2.56     -0.42
+Net Gearing (%)                              42.57    -15.68     15.59     57.61     63.19      6.84
+Net Interest Cover                           -1.48     -0.67     -2.73     -2.90      0.32     -0.55
+Current Ratio                                 1.29      2.89      0.48      0.52      1.64      3.17
+Net Operating Cashflows                       8.1m     57.8m     62.8m    -99.8m     89.3m    180.3m
+Free Cash Flow                              -60.2m     -4.1m   -107.0m   -223.5m    -66.8m   -108.3m
+Capex                                       -34.6m    -20.9m   -275.6m    -66.5m    -75.3m   -117.0m
+Net Debt                                    138.7m    -78.1m     77.5m    240.6m    237.9m     34.3m
+BV per Share ($)                              0.20      0.31      0.19      0.16      0.14      1.67
+NTA per Share ($)                             0.20      0.30      0.19      0.16      0.14      1.67
+Shares Outstand. (EOP)                      1.63bn    1.63bn    2.63bn    2.64bn    2.65bn    299.9m
+PER                                         -14.13    -38.28     -6.28     -5.08    -13.46    -13.36
+EV/EBITDA                                        -         -         -         -     13.17     27.43
+Operating Rev. 3 Year (%)                    24.97     38.94     35.51     18.50      9.56     13.22
+EPS Adj 3 Year (%)                               -     -4.74    -23.31     36.87     34.53    -28.16
+EPS Adj 1 Year (%)                          -67.35    -62.85    271.80     85.64    -64.73    -43.38
+
+half-year                                    12/20     12/21     12/22     12/23     12/24     12/25
+Operating Revenue                            49.0m     96.2m    101.3m    105.9m    136.4m    143.0m
+EBITDA                                      -18.7m      2.1m     26.2m     27.1m     92.3m     64.8m
+EBIT                                        -20.1m      456k      7.0m      7.3m     34.8m     47.9m
+Net Profit after Tax Before Abnormals       -23.1m     -5.9m     -2.2m     -3.9m      8.1m     24.7m
+Reported NPAT After Abnormals               -23.1m     -5.9m     -6.3m    -90.8m      7.6m     26.2m
+EPS Adjusted (cents/share)                  -14.35     -4.06     -0.78     -1.58      3.47      8.96
+ROE (%)                                      -6.98     -1.85     -0.41     -0.88      1.90      4.51
+ROIC (%)                                     -1.20      0.31      1.28      0.91      3.66      4.78
+Net Gearing (%)                              38.32     38.34     11.95     25.61     56.55      6.87
+Net Interest Cover                           -2.88      0.07      0.50      0.47      1.87      3.30
+Current Ratio                                 1.18      1.08      0.52      0.53      1.87      3.32
+Net Operating Cashflows                       6.7m     28.0m     55.3m     21.1m     45.4m     76.0m
+Free Cash Flow                              -32.6m    -33.7m    -49.7m      617k   -173.6m     20.8m
+Capex                                       -17.4m    -11.2m   -255.8m    -47.7m    -41.7m     -8.0m
+Net Debt                                    126.7m    123.2m     66.2m    112.5m    241.2m     37.7m
+BV per Share ($)                              0.20      0.20      0.21      0.17      0.16      1.83
+NTA per Share ($)                             0.20      0.20      0.21      0.17      0.16      1.82
+Shares Outstand. (EOP)                      1.63bn    1.63bn    2.63bn    2.64bn    2.65bn    299.9m
+PER                                              -         -         -         -     34.17     15.37
+EV/EBITDA                                        -    139.98     10.54      8.42      4.25      7.05
+Operating Rev. 3 Year (%)                    16.20     36.84     38.34     29.25     12.35     12.17
+
