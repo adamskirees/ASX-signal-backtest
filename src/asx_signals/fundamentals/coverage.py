@@ -152,3 +152,63 @@ def coverage_tabs(cov: pd.DataFrame, files: list[dict], skipped: list[dict], upd
                   preamble=[["Files read from the Drive folder"], [f"Updated {updated}"]],
                   empty_note="no files found")
     return [stocks, ftab]
+
+
+DETAIL_ITEMS = {
+    "industrial": ["Operating Revenue", "EBITDA", "EBIT", "Net Profit after Tax Before Abnormals",
+                   "Reported NPAT After Abnormals", "EPS Adjusted (cents/share)", "Total Div - Ex. Special",
+                   "Total Franking - Ex. Spec", "Payout Ratio Ex. Special (%)", "EBIT Margin (%)", "ROE (%)",
+                   "ROIC (%)", "Net Gearing (%)", "Net Interest Cover", "Current Ratio", "Net Operating Cashflows",
+                   "Free Cash Flow", "Capex", "Net Debt", "BV per Share ($)", "NTA per Share ($)",
+                   "Shares Outstand. (EOP)", "PER", "EV/EBITDA", "Operating Rev. 3 Year (%)", "EPS Adj 3 Year (%)",
+                   "EPS Adj 1 Year (%)"],
+    "bank": ["Net Interest Income", "Non Interest Income", "Prov. For Doubtful Debts", "Non Interest Expense",
+             "Net Profit after Tax Before Abnormals", "EPS Adjusted (cents/share)", "Total Div - Ex. Special",
+             "Net Interest Margin (%)", "Cost-to-Income (%)", "ROE (%)", "Total Equity", "Total Assets",
+             "BV Per Share ($)", "PER", "Adjusted EPS 3 Year (%)"],
+    "insurer": ["Net Earned Premium", "Underwriting Profit", "Investment Income",
+                "Net Profit after Tax Before Abnormals", "EPS Adjusted (cents/share)", "Total Div - Ex. Special",
+                "ROE (%)", "Combined Ratio (%)", "Net Gearing (%)", "BV per Share ($)", "Net Operating Cashflows",
+                "Shares Outstand. (EOP)", "PER", "Adjusted EPS 3 Year (%)"],
+}
+
+
+def _fmt(v) -> str:
+    if v != v:
+        return "-"
+    a = abs(v)
+    if a >= 1e9:
+        return f"{v / 1e9:.2f}bn"
+    if a >= 1e6:
+        return f"{v / 1e6:.1f}m"
+    if a >= 1e4:
+        return f"{v / 1e3:.0f}k"
+    return f"{v:.2f}"
+
+
+def detail_text(fin: pd.DataFrame, tickers: list[str], n: int = 6) -> str:
+    """Key lines of the last n annual and half-year periods for each ticker (for a closer look)."""
+    out = []
+    for t in tickers:
+        t = t.strip().upper()
+        t = t if t.endswith(".AX") else t + ".AX"
+        f = fin[fin["ticker"] == t] if not fin.empty else fin
+        if f.empty:
+            out.append(f"== {t}: no financial file\n")
+            continue
+        layout = f["layout"].iloc[0]
+        items = DETAIL_ITEMS.get(layout, DETAIL_ITEMS["industrial"])
+        out.append(f"== {t} ({layout})")
+        for pt in ("FY", "HY"):
+            g = f[(f["period_type"] == pt) & f["item"].isin(items)]
+            if g.empty:
+                continue
+            w = g.pivot_table(index="item", columns="period_end", values="value", aggfunc="last")
+            cols = sorted(w.columns)[-n:]
+            w = w[cols].reindex([i for i in items if i in w.index])
+            head = f"{'annual' if pt == 'FY' else 'half-year':<40}" + "".join(f"{c:%m/%y}".rjust(10) for c in cols)
+            out.append(head)
+            for item, row in w.iterrows():
+                out.append(f"{item[:40]:<40}" + "".join(_fmt(v).rjust(10) for v in row))
+            out.append("")
+    return "\n".join(out)
