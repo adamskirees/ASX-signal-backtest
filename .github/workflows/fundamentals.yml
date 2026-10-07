@@ -12,6 +12,10 @@ on:
         description: "Write the Fundamentals tabs to the Google Sheet"
         type: boolean
         default: true
+      detail:
+        description: "Optional: stock codes for a detailed figures file (e.g. AEL,QBE)"
+        type: string
+        default: ""
   schedule:
     - cron: "13 21 * * 5"     # Saturday 7:13am Brisbane: refresh scores with Friday's closes
 
@@ -57,6 +61,7 @@ jobs:
           if ! python -m asx_signals fundamentals --source drive --out fundamentals_coverage.txt \
                  --log live/signal_log.csv --radar live/latest_radar.txt \
                  --scores-out fundamental_scores.csv --history-out fundamental_score_history.csv \
+                 ${{ inputs.detail && format('--detail {0}', inputs.detail) || '' }} \
                  ${{ (github.event_name == 'schedule' || inputs.sheet) && '--sheet' || '' }} 2> err.txt; then
             cat err.txt
             # show the reason as an annotation on the run page (last line = the explained error)
@@ -80,7 +85,7 @@ jobs:
             git worktree add /tmp/results FETCH_HEAD
             mkdir -p /tmp/results/analysis
             cp fundamentals_coverage.txt /tmp/results/analysis/fundamentals_coverage.txt
-            for f in fundamental_scores.csv fundamental_score_history.csv; do [ -f $f ] && cp $f /tmp/results/analysis/; done
+            for f in fundamental_scores.csv fundamental_score_history.csv fundamental_detail.txt; do [ -f $f ] && cp $f /tmp/results/analysis/; done
             git -C /tmp/results add -A
             git -C /tmp/results commit -qm "Fundamentals coverage $(date -u +%F)" || exit 0
             git -C /tmp/results push origin HEAD:refs/heads/backtest-results && exit 0

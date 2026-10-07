@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import logging
 import sys
 from pathlib import Path
@@ -555,6 +556,11 @@ def cmd_fundamentals(args, settings):
             modified = {str(p): datetime.fromtimestamp(p.stat().st_mtime).isoformat() for p in paths}
         parsed = parse_folder(paths, set(watch), modified)
     cov = coverage(parsed, watch)
+    if args.detail:
+        from .fundamentals.coverage import detail_text
+        dt = detail_text(parsed.financials, [x for x in re.split(r"[,\s]+", args.detail) if x])
+        Path(args.detail_out or "fundamental_detail.txt").write_text(dt + "\n")
+        print(f"detail for {args.detail} written to {args.detail_out or 'fundamental_detail.txt'}")
     text = report_text(cov, parsed.files, skipped)
     print(text)
     if args.out:
@@ -578,7 +584,6 @@ def cmd_fundamentals(args, settings):
         cur = fs.current_scores(w, prices, as_of)
         held = _held_labels(args.log) if args.log else {}
         if args.radar and Path(args.radar).exists():
-            import re
             for line in Path(args.radar).read_text().splitlines():
                 m = re.match(r"^([A-Z0-9]{2,5}\.AX)\s+\d", line)
                 if m:
@@ -753,6 +758,8 @@ def main(argv: list[str] | None = None) -> None:
     fu.add_argument("--out", default=None, help="also write the text report to this file")
     fu.add_argument("--dry-run", default=None, metavar="DIR", help="write the Sheet tabs as CSVs to DIR")
     fu.add_argument("--log", default=None, help="signal log, to mark held stocks on the scores tab")
+    fu.add_argument("--detail", default=None, help="comma list of codes: write their key figures by period")
+    fu.add_argument("--detail-out", default=None)
     fu.add_argument("--radar", default=None, help="latest radar text, to mark radar stocks on the scores tab")
     fu.add_argument("--scores-out", default=None, help="write today's scores (CSV)")
     fu.add_argument("--history-out", default=None, help="write month-end score history (CSV) for backtests")
