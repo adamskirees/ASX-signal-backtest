@@ -37,6 +37,7 @@ strategies:
 
   # ---------- LONG-TERM (weekly charts, hold for years) ----------
   weekly_long:
+    # Live until 9 Oct 2026; kept for comparison (now weekly_long_state)
     description: "Weekly 10/40 SMA golden cross (~ the classic 50/200-day cross on weekly bars)"
     timeframe: weekly
     fast: 10
@@ -48,6 +49,8 @@ strategies:
     horizons: [26, 52, 104, 156]   # forward returns measured in weeks (6m, 1y, 2y, 3y)
 
   weekly_long_state:
+    # LIVE from 9 Oct 2026 (replaced weekly_long): beat it in both periods (test CAGR 9.1% vs 5.2%,
+    # PF 1.8 vs 1.3) and catches crosses that happen before the 40-week avg turns up (CAR, GNC, EQT).
     description: "weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last"
     timeframe: weekly
     fast: 10

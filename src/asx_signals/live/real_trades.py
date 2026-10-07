@@ -25,9 +25,10 @@ import pandas as pd
 
 TAB = "REAL LIFE TRADES"
 OUT_TAB = "Real trades tracking"
-STRATEGY_WORDS = (("reversal", "reversal_daily_selloff"), ("weekly", "weekly_long"),
+STRATEGY_WORDS = (("reversal", "reversal_daily_selloff"), ("weekly", "weekly_long_state"),
                   ("trend", "daily_fast_wk_state"), ("daily", "daily_fast_wk_state"))
-LABEL = {"reversal_daily_selloff": "reversal", "weekly_long": "weekly", "daily_fast_wk_state": "trend"}
+LABEL = {"reversal_daily_selloff": "reversal", "weekly_long_state": "weekly", "weekly_long": "weekly",
+         "daily_fast_wk_state": "trend"}
 # company names people type -> ASX code (codes always work; this only catches common names)
 ALIASES = {"challenger": "CGF", "global lithium": "GL1", "newmont": "NEM", "origin": "ORG", "origin energy": "ORG",
            "wisetech": "WTC", "seek": "SEK", "austal": "ASB", "dominos": "DMP", "domino's": "DMP",

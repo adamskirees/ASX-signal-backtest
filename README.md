@@ -5,7 +5,7 @@ The first strategy family is the **golden cross** in two views:
 
 | View | Bars | Default | Holding | Config name |
 |---|---|---|---|---|
-| Long-term investing | Weekly (Fri close) | 10/40 SMA, slow MA rising, liquid stocks only | Years | `weekly_long` |
+| Long-term investing | Weekly (Fri close) | 10/40 SMA trend up and slow MA rising, whichever comes last; liquid stocks only | Years | `weekly_long_state` (live; `weekly_long` = buy only on the cross week) |
 | Short-term trading | Daily | 20/50 EMA, long only (shorts lost money in testing) | Days-weeks | `daily_fast` |
 
 Also configured as comparisons: `weekly_15_60`, `weekly_5_55` (the old Colab versions) and `daily_50_200` (the textbook cross).
@@ -41,7 +41,7 @@ filter** agree, whichever turns true last. For example, the weekly trend turns u
 [`.github/workflows/daily-scan.yml`](.github/workflows/daily-scan.yml) runs every weekday evening (6:47pm Brisbane via the exact-time trigger below):
 
 1. refreshes prices
-2. scans the live strategies (`daily_fast_wk_state`, `reversal_daily_selloff`, plus `weekly_long` on Fridays)
+2. scans the live strategies (`daily_fast_wk_state`, `reversal_daily_selloff`, plus `weekly_long_state` on Fridays)
 3. sends BUY/SELL alerts to Discord and IFTTT (on Fridays it always sends, as a heartbeat)
 4. appends every signal to `live/signal_log.csv` on the `backtest-results` branch
 5. rebuilds the **Google Sheet** from that log (see below)
@@ -106,7 +106,7 @@ The sheet's **Radar** tab is rebuilt every day with the full list. Run it any ti
 ### Seeding the paper portfolio from the backtest
 
 Live tracking began on 30 Sep 2026, so stocks bought before that (Domino's, GrainCorp, ...) were never logged.
-`python -m asx_signals seed --reports reports --strategy daily_fast_wk_state,reversal_daily_selloff,weekly_long`
+`python -m asx_signals seed --reports reports --strategy daily_fast_wk_state,reversal_daily_selloff,weekly_long_state`
 copies the backtest portfolio's still-open positions into the log as BUYs with reason `seeded from backtest`. The
 signal date is the original one, and the price is the backtest fill. Stocks already held live, and slots beyond 25,
 are left out. From then on they're managed like any other position: SELL alerts, stops, and the exit price in the

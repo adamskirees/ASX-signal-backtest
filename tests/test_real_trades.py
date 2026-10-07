@@ -32,7 +32,7 @@ def test_parse_rows():
               ["", "Mystery Co", "own", "", "", ""]]
     t = rt.parse_rows(values, {"QBE.AX", "CGF.AX", "CAR.AX", "ASB.AX"})
     assert [x.ticker for x in t] == ["QBE.AX", "CGF.AX", "CAR.AX", "ASB.AX", None]
-    assert [x.strategy for x in t][:4] == ["daily_fast_wk_state", "daily_fast_wk_state", "weekly_long",
+    assert [x.strategy for x in t][:4] == ["daily_fast_wk_state", "daily_fast_wk_state", "weekly_long_state",
                                            "reversal_daily_selloff"]
     assert t[0].buy == 23.61 and t[0].date == pd.Timestamp("2026-10-06") and t[0].comment == "solid"
     assert t[3].problems == ["closed but no sell price"]

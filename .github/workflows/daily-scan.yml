@@ -43,7 +43,7 @@ permissions:
 
 env:
   DAILY_STRATEGIES: daily_fast_wk_state,reversal_daily_selloff
-  FRIDAY_STRATEGIES: weekly_long          # weekly strategies only have a new bar on Fridays
+  FRIDAY_STRATEGIES: weekly_long_state    # weekly strategies only have a new bar on Fridays
   RADAR_STRATEGY: reversal_daily_selloff  # Friday radar: reversal setups not triggered yet
   LOG: live/signal_log.csv
 

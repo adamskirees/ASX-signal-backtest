@@ -515,7 +515,8 @@ def _held_labels(log_path) -> dict[str, str]:
     log = load_log(log_path)
     if log.empty:
         return {}
-    short = {"daily_fast_wk_state": "trend", "reversal_daily_selloff": "reversal", "weekly_long": "weekly"}
+    short = {"daily_fast_wk_state": "trend", "reversal_daily_selloff": "reversal", "weekly_long": "weekly",
+             "weekly_long_state": "weekly"}
     out: dict[str, list[str]] = {}
     for strat in log["strategy"].dropna().unique():
         for t in open_positions(log, strat):
