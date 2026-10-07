@@ -6,95 +6,18 @@ Fund scores exist for 64 stocks; first score 05/2015.
    train (<2018-01-01)  cagr +1.4%  maxDD -33%  sharpe 0.18  trades  181  win 30%  avg +3.1%  pf 1.30 | index cagr +6.0%
    test (>=2018-01-01)  cagr +7.1%  maxDD -25%  sharpe 0.61  trades  207  win 44%  avg +8.7%  pf 2.23 | index cagr +8.4%
 
-== skip fund < 50 (no score = keep)
-   all                  cagr +3.6%  maxDD -33%  sharpe 0.37  trades  366  win 37%  avg +5.8%  pf 1.68 | index cagr +7.1%
+== skip only NON-payers with fund < 50
+   all                  cagr +4.3%  maxDD -33%  sharpe 0.41  trades  369  win 38%  avg +6.5%  pf 1.78 | index cagr +7.1%
    train (<2018-01-01)  cagr +1.4%  maxDD -33%  sharpe 0.18  trades  181  win 30%  avg +3.1%  pf 1.30 | index cagr +6.0%
-   test (>=2018-01-01)  cagr +6.1%  maxDD -23%  sharpe 0.55  trades  185  win 44%  avg +8.5%  pf 2.24 | index cagr +8.4%
+   test (>=2018-01-01)  cagr +7.4%  maxDD -24%  sharpe 0.64  trades  188  win 46%  avg +9.9%  pf 2.48 | index cagr +8.4%
 
-== only fund >= 50 (no score = skip)
-   all                  cagr +3.3%  maxDD -12%  sharpe 0.56  trades   86  win 59%  avg +20.3%  pf 5.64 | index cagr +7.1%
-   train (<2018-01-01)  cagr +0.0%  maxDD -1%  sharpe 0.07  trades    1  win 100%  avg +7.3%  pf nan | index cagr +6.0%
-   test (>=2018-01-01)  cagr +6.9%  maxDD -12%  sharpe 0.80  trades   85  win 59%  avg +20.4%  pf 5.62 | index cagr +8.4%
+== payers only + close above 50-day
+   all                  cagr +6.3%  maxDD -18%  sharpe 0.67  trades  246  win 44%  avg +13.7%  pf 2.87 | index cagr +7.1%
+   train (<2018-01-01)  cagr +3.8%  maxDD -18%  sharpe 0.46  trades  115  win 38%  avg +8.7%  pf 1.97 | index cagr +6.0%
+   test (>=2018-01-01)  cagr +9.0%  maxDD -16%  sharpe 0.85  trades  131  win 49%  avg +18.0%  pf 4.10 | index cagr +8.4%
 
-== dividend payers only
-   all                  cagr +5.2%  maxDD -33%  sharpe 0.51  trades  306  win 40%  avg +9.2%  pf 2.16 | index cagr +7.1%
-   train (<2018-01-01)  cagr +2.3%  maxDD -33%  sharpe 0.26  trades  153  win 31%  avg +4.7%  pf 1.47 | index cagr +6.0%
-   test (>=2018-01-01)  cagr +8.4%  maxDD -20%  sharpe 0.75  trades  153  win 50%  avg +13.7%  pf 3.28 | index cagr +8.4%
-
-== payers only + skip fund < 50
-   all                  cagr +5.0%  maxDD -33%  sharpe 0.50  trades  303  win 40%  avg +9.0%  pf 2.12 | index cagr +7.1%
-   train (<2018-01-01)  cagr +2.3%  maxDD -33%  sharpe 0.26  trades  153  win 31%  avg +4.7%  pf 1.47 | index cagr +6.0%
-   test (>=2018-01-01)  cagr +7.9%  maxDD -19%  sharpe 0.72  trades  150  win 49%  avg +13.3%  pf 3.17 | index cagr +8.4%
-
-== confirm: 2nd close above 20-day avg
-   all                  cagr +4.7%  maxDD -27%  sharpe 0.47  trades  361  win 39%  avg +7.3%  pf 1.87 | index cagr +7.1%
-   train (<2018-01-01)  cagr +2.2%  maxDD -27%  sharpe 0.25  trades  168  win 30%  avg +4.5%  pf 1.44 | index cagr +6.0%
-   test (>=2018-01-01)  cagr +7.5%  maxDD -21%  sharpe 0.67  trades  193  win 48%  avg +9.6%  pf 2.46 | index cagr +8.4%
-
-== confirm: close above 50-day avg (<=20d after trigger)
-   all                  cagr +5.5%  maxDD -18%  sharpe 0.56  trades  306  win 40%  avg +9.7%  pf 2.18 | index cagr +7.1%
+== skip non-payers fund<50 + close above 50-day
+   all                  cagr +6.0%  maxDD -17%  sharpe 0.62  trades  289  win 41%  avg +11.1%  pf 2.40 | index cagr +7.1%
    train (<2018-01-01)  cagr +3.5%  maxDD -17%  sharpe 0.41  trades  134  win 34%  avg +7.0%  pf 1.72 | index cagr +6.0%
-   test (>=2018-01-01)  cagr +7.7%  maxDD -18%  sharpe 0.70  trades  172  win 45%  avg +11.8%  pf 2.67 | index cagr +8.4%
+   test (>=2018-01-01)  cagr +8.7%  maxDD -16%  sharpe 0.80  trades  155  win 47%  avg +14.7%  pf 3.27 | index cagr +8.4%
 
-== Current rule's trades split by fund score at the signal (2016+, when scores exist)
-   fund >= 50  n=  53  win 49%  avg +9.9%  median -2.9%  pf 2.66
-   fund < 50   n=  44  win 39%  avg +5.4%  median -9.3%  pf 1.64
-   no score    n= 120  win 47%  avg +11.1%  median -2.1%  pf 2.62
-   by score band:
-       0-29  n=   0  win nan%  avg +nan%  pf nan
-      30-39  n=  18  win 39%  avg +10.0%  pf 2.21
-      40-49  n=  26  win 38%  avg +2.2%  pf 1.26
-      50-59  n=  33  win 58%  avg +13.7%  pf 3.81
-      60-100 n=  20  win 35%  avg +3.6%  pf 1.47
-   scored trades, payers vs non-payers:
-     payer, fund>=50      n=  41  win 46%  avg +10.2%  pf 2.64
-     payer, fund<50       n=  13  win 62%  avg +18.8%  pf 4.36
-     non-payer, fund>=50  n=  12  win 58%  avg +9.0%  pf 2.76
-     non-payer, fund<50   n=  31  win 29%  avg -0.2%  pf 0.98
-
-low-score trades (fund < 50):
-ticker entry_date  exit_date    ret   fund  yield   exit_reason
-ORG.AX 2018-12-04 2020-02-28  0.056 43.700  0.000 trailing stop
-AMP.AX 2018-12-20 2019-03-29 -0.098 39.510  0.126 trailing stop
-RSG.AX 2020-03-26 2020-08-20  0.234 42.950  0.000 trailing stop
-AEL.AX 2020-03-31 2020-05-08 -0.096 36.460  0.000 trailing stop
-AD8.AX 2020-07-30 2021-03-09  0.308 37.900  0.000 trailing stop
-AEL.AX 2020-09-15 2021-02-10 -0.103 37.170  0.000 trailing stop
-XRO.AX 2022-02-11 2022-02-25 -0.132 48.390  0.000     stop loss
-MP1.AX 2022-02-28 2022-04-22 -0.288 31.680  0.000     stop loss
-PNV.AX 2022-03-03 2022-03-07 -0.144 31.200  0.000     stop loss
-DMP.AX 2022-03-17 2022-05-03 -0.167 46.810  0.023     stop loss
-XRO.AX 2022-03-18 2022-05-10 -0.178 47.740  0.000     stop loss
-PNV.AX 2022-03-18 2022-04-29 -0.166 31.200  0.000     stop loss
-PNV.AX 2022-05-11 2022-08-29  0.397 31.050  0.000 trailing stop
-LIC.AX 2022-05-18 2022-06-16 -0.177 38.620  0.007     stop loss
-AD8.AX 2022-05-19 2022-09-26  0.258 39.400  0.000 trailing stop
-CHN.AX 2022-05-23 2022-06-02 -0.157 43.670  0.000     stop loss
-XRO.AX 2022-05-24 2022-06-20 -0.163 47.740  0.000     stop loss
-VUL.AX 2022-05-30 2022-06-14 -0.251 47.240  0.000     stop loss
-DMP.AX 2022-05-31 2022-09-20 -0.158 47.160  0.028     stop loss
-XRO.AX 2022-06-27 2022-09-26 -0.089 36.030  0.000 trailing stop
-LIC.AX 2022-06-27 2023-03-14  0.158 38.420  0.007 trailing stop
-MP1.AX 2022-09-21 2022-10-20 -0.113 32.460  0.000 trailing stop
-SEK.AX 2022-10-05 2024-07-01  0.034 46.270  0.024 trailing stop
-TPW.AX 2022-10-05 2022-11-11 -0.115 45.240  0.000     stop loss
-AX1.AX 2022-10-05 2023-05-25  0.501 42.120  0.061 trailing stop
-DMP.AX 2023-07-11 2024-01-29 -0.126 43.780  0.033 trailing stop
-ARU.AX 2023-10-02 2023-10-16 -0.173 42.980  0.000     stop loss
-A4N.AX 2023-10-20 2024-02-02  0.105 41.250  0.000 trailing stop
-ARU.AX 2023-11-09 2023-12-15 -0.258 43.560  0.000     stop loss
-BOE.AX 2025-03-20 2025-04-03 -0.135 48.740  0.000 trailing stop
-BOE.AX 2025-04-11 2025-07-10  0.432 48.440  0.000 trailing stop
-RSG.AX 2025-04-14 2025-10-31  1.046 38.940  0.000 trailing stop
-A4N.AX 2025-04-24 2025-06-16 -0.040 42.010  0.000 trailing stop
-AD8.AX 2025-04-28 2025-07-23 -0.004 48.520  0.000 trailing stop
-ALD.AX 2025-04-28 2026-10-07  1.067 42.920  0.031    still open
-AMP.AX 2026-03-19 2026-10-07  1.105 31.720  0.032    still open
-ALL.AX 2026-03-24 2026-10-07  0.263 49.280  0.020    still open
-TPW.AX 2026-03-30 2026-04-24 -0.104 46.110  0.000 trailing stop
-VUL.AX 2026-03-31 2026-06-10  0.032 49.130  0.000 trailing stop
-AEL.AX 2026-05-18 2026-06-17 -0.146 36.410  0.000 trailing stop
-ADH.AX 2026-05-28 2026-10-07  0.020 49.380  0.076    still open
-TPW.AX 2026-10-01 2026-10-07 -0.018 43.580  0.000    still open
-ASB.AX 2026-10-01 2026-10-07 -0.070 36.080  0.000    still open
-SEK.AX 2026-10-07 2026-10-07  0.016 33.870  0.043    still open
