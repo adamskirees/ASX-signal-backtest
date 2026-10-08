@@ -19,12 +19,12 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
         run: |
           mkdir -p live
-          python -m asx_signals lic-nta --update --as-of 2026-10-08 --sheet --out lic_output.txt > all.txt 2>&1 || true
+          printf 'BTI
+CAM
+' > /tmp/codes.txt; python -m asx_signals lic-nta --codes /tmp/codes.txt --history /tmp/h.csv --discounts /tmp/d.csv --update --as-of 2026-10-08 > all.txt 2>&1 || true; python -c "import pandas as pd; print(pd.read_csv('/tmp/h.csv').to_string())" >> all.txt 2>&1 || true
           cat all.txt
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth 1 origin backtest-results && git worktree add /tmp/r FETCH_HEAD
           mkdir -p /tmp/r/analysis /tmp/r/live && cp all.txt /tmp/r/analysis/tmp_lic_run.txt
-          cp live/lic_nta.csv live/lic_discounts.csv /tmp/r/live/ 2>/dev/null || true
-          cp lic_output.txt /tmp/r/live/latest_lic.txt 2>/dev/null || true
-                              git -C /tmp/r add -A && git -C /tmp/r commit -qm "LIC NTA: first collection" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results
+                              git -C /tmp/r add -A && git -C /tmp/r commit -qm "tmp lic BTI CAM" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results
