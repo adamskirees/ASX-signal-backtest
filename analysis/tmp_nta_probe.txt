@@ -1,5 +1,142 @@
-count=20 -> 5
-wam: [('2026-09-16', 'Invite - October 2026 Shareholder Presentations')]
-NTA & Top 25 Investments as at 30 September 2026 2924-03146175-3A703674
-   ..         <input name="pdfURL" value="https://announcements.asx.com.au/asxpdf/20260930/pdf/074qtsczbb6gnw.pdf" type="hidden">
-cdn 200 application/pdf b'%PDF-1.6\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<</Author(\xf6w\\nbmI\xe6#m\x87\x1a\xac#\xca\xf1I\x82\xd1o\x93\\(\xb2\x881\xa9\x17\x93\x05\x10/\xe0h)/Comments(\xf6w'
+
+== AFI: NTA-like [('2026-10-08', 'NTA & Top 25 Investments as at 30 September 2026'), ('2026-10-04', 'Weekly Estimated NTA as at 2 October 2026')]
+   [NTA & Top 25 Investments as at 30 September 2026]
+      Monthly net tangible asset (NTA) backing per share
+      Before Tax* After Tax*
+      * The before and after tax numbers relate to the provision for deferred tax on the unrealised gains in the Company’s investment portfolio. The Company is a long
+      Investment style: Long-term, fundamental, bottom-up.
+      Net asset backing (NTA): Estimated NTA released weekly and
+      a monthly NTA with top 25 investments.
+      Consistent after tax paid investment returns achieved
+      Portfolio performance percentage per annum -periods
+      Net asset per share growth
+      * Assumes an investor can take full advantage of the franking credits. AFIC’s portfolio
+   [Weekly Estimated NTA as at 2 October 2026]
+      Estimated net tangible asset (NTA) backing per share
+      Pre-Tax NTA per share (estimated)  $7.74
+      The Pre-Tax NTA is unaudited and indicative only. It is based on investments at market value and is before the provision for deferred tax
+
+== ARG: NTA-like [('2026-10-08', 'Monthly NTA & Investment Update - 30 September 2026'), ('2026-10-06', 'Weekly NTA estimate - Fri 2.10.26'), ('2026-09-28', 'Weekly NTA estimate - Fri 25.9.26')]
+   [Monthly NTA & Investment Update - 30 September 2026]
+      Net tangible asset (NTA) backing per share 30 September 31 August
+      NTA per share1 $10.80 $10.96
+      NTA per share after unrealised tax provision2 $9.22 $9.29
+      Market commentary
+      Pleasingly, Argo continues to outperform the broader Australian share market, with our NTA (after costs and
+      NTA & Investment Update
+      Ʊ As required under the ASX Listing Rules, theoretical NTA per share
+      portfolio. That is, after tax that may arise if the entire portfolio was
+   [Weekly NTA estimate - Fri 2.10.26]
+      Pre-tax1 NTA per share $10.70 $10.65
+      In the table below, Argo Investments Limited (ASX code: ARG) provides its estimated pre-tax net
+      tangible asset (NTA) backing per share and the share price as of Friday’s market close. The NTA
+      Weekly NTA
+
+== BKI: NTA-like [('2026-10-07', 'BKI September 2026 NTA and Monthly Report'), ('2026-10-04', 'BKI Weekly NTA 2 October 2026'), ('2026-09-27', 'BKI Weekly NTA 25 September 2026'), ('2026-09-20', 'BKI Weekly NTA 18 September 2026'), ('2026-09-14', 'BKI Weekly NTA 11 September 2026')]
+   [BKI September 2026 NTA and Monthly Report]
+      and managed by Contact Asset Management, an investment in BKI
+      Monthly Portfolio Commentary
+      Insights from Contact Asset Management's recent US trip, which
+      power supply. Contact’s week in Texas reinforced the global scope
+      BKI maintains direct exposure to this global energy thematic
+      Net Tangible Assets (NTA)
+      Pre-Tax NTA        $2.03
+      Post Tax NTA         $1.84
+      Contact Asset Management
+      BKI NTA and Monthly Report  |  September 2026 2
+   [BKI Weekly NTA 2 October 2026]
+      Weekly NTA Update
+      BKI Investment Company confirms its weekly Pre-Tax Net Tangible Assets per share (“Pre-tax NTA”) as at Friday
+      Pre-Tax NTA    $2.01
+      The Pre-tax NTA is unaudited and indicative only.
+      portfolio managed by Contact Asset Management, an investment in BKI gives shareholders access to a diversified Australian
+      The material contained within the BKI Investment Company Limited Weekly N et Tangible Assets Update (The Report) has been prepared by Contact Asset
+      within The Report are not intended to represent recommendations to investors, they are the view of Contact Asset Management as of this date and are accordingly
+      Weekly NTA Update
+
+== MFF: NTA-like [('2026-10-05', 'Weekly NTA'), ('2026-10-01', 'Monthly NTA and Portfolio Update - September 2026'), ('2026-09-28', 'Weekly NTA'), ('2026-09-21', 'Weekly NTA')]
+   [Weekly NTA]
+      Weekly Net Tangible Assets (‘NTA’)
+      MFF advises its group weekly NTA per share as at Friday 2 October 2026 approximates $5.000
+      pre-tax (cum 11.0 cent per share fully franked final dividend¹) (30 June 2026 $4.999), and $4.261
+      post-tax².
+      Net cash shown as a percentage of investment assets (including net cash), was approximately
+   [Monthly NTA and Portfolio Update - September 2026]
+      Net tangible assets ("NTA") per share
+      NTA per share (pre-tax)3 $5.016 $4.999
+      NTA per share (post-tax)4 $4.272 $4.254
+      3. Pre-tax NTA figures are shown after tax paid (reflected in cash balances) and adjusted for any current tax instalment payable .
+      Taxes paid and adjusted impact  pre-tax NTA comparisons with trusts and indices. Tax paid in the financial year is set out in the
+      4. Post-tax NTA includes net tax liabilities consisting of current tax liabilities and deferred tax liabilities, less deferred tax assets.
+      Monthly NTA and Portfolio Update
+      with ongoing AI competition and spend, as well as impacts of interest rates/bond markets. MFF maintained
+      advantaged businesses.
+      prospects underpinned by sustainable advantages) which materially increase prospects for success over
+
+== DJW: NTA-like [('2026-10-05', 'NTA & Top 20 Investments as at 30 September 2026'), ('2026-10-04', 'Weekly Estimated NTA as at 2 October 2026')]
+   [NTA & Top 20 Investments as at 30 September 2026]
+      Monthly net tangible asset (NTA) backing per share
+      Before Tax* After Tax*
+      * The before and after tax numbers relate to the provision for deferred tax on the unrealised gains or losses in the Company’s investment portfolio. The Company
+      Investment style: Long-term, fundamental, bottom-up, uses
+      Net asset backing (NTA): Estimated NTA released weekly
+      and a monthly NTA with top 20 investments.
+      Consistent after tax paid investment returns achieved
+      Portfolio performance percentage per annum -periods
+      Net asset per share
+      * Assumes an investor can take full advantage of the franking credits.
+   [Weekly Estimated NTA as at 2 October 2026]
+      Estimated net tangible asset (NTA) backing per share
+      Pre-Tax NTA per share (estimated)   $3.23
+      The Pre-Tax NTA is unaudited and indicative only. It is based on investments at market value and is before the provision for deferred tax
+
+== MIR: NTA-like [('2026-10-06', 'NTA & Top 20 Investments as at 30 September 2026'), ('2026-10-05', 'Weekly Estimated NTA as at 2 October 2026')]
+   [NTA & Top 20 Investments as at 30 September 2026]
+      Monthly net tangible asset (NTA) backing per share
+      Before Tax* After Tax*
+      *The before and after tax numbers relate to the provision for deferred tax on the unrealised capital gains or losses in the Company’s investment portfolio. The 
+      Investment style: long-term, fundamental, bottom-up.
+      Net asset backing (NTA): Estimated NTA released weekly
+      and a monthly NTA with top 20 investments.
+      Consistent after tax paid investment returns achieved
+      Portfolio performance percentage per annum -
+      Net asset per share growth
+      * Assumes an investor can take full advantage of the franking credits.
+   [Weekly Estimated NTA as at 2 October 2026]
+      Estimated net tangible asset (NTA) backing per share
+      Pre-Tax NTA per share (estimated)   $2.62
+      The Pre-Tax NTA is unaudited and indicative only. It is based on investments at market value and is before the provision for deferred tax
+
+== AMH: NTA-like [('2026-10-04', 'Weekly Estimated NTA as at 2 October 2026')]
+   [Weekly Estimated NTA as at 2 October 2026]
+      Estimated net tangible asset (NTA) backing per share
+      Pre-Tax NTA per share (estimated)   $1.03
+      The Pre-Tax NTA is unaudited and indicative only. It is based on investments at market value and is before the provision for deferred tax
+
+== WLE: NTA-like []
+
+== WAX: NTA-like []
+
+== WMI: NTA-like []
+qve list failed 'data'
+
+== PIC: NTA-like [('2026-10-08', 'Daily Net Tangible Asset Statement'), ('2026-10-07', 'Daily Net Tangible Asset Statement'), ('2026-10-06', 'Daily Net Tangible Asset Statement'), ('2026-10-06', 'Daily Net Tangible Asset Statement')]
+   [Daily Net Tangible Asset Statement]
+      Perpetual Equity Investment Company Limited (ASX:PIC) advises its Net Tangible Asset (NTA) backing per share
+      NET TANGIBLE ASSET BACKING PER ORDINARY SHARE^
+      NTA before tax $1.127
+      NTA after tax $1.135
+      ^Source: Perpetual Investment Management Limited. All figures are unaudited and approximate. The before and after tax
+   [Daily Net Tangible Asset Statement]
+      Perpetual Equity Investment Company Limited (ASX:PIC) advises its Net Tangible Asset (NTA) backing per share as
+      NET TANGIBLE ASSET BACKING PER ORDINARY SHARE^
+      NTA before tax $1.124
+      NTA after tax $1.134
+      ^Source: Perpetual Investment Management Limited. All figures are unaudited and approximate. The before and after tax
+
+== CIN: NTA-like [('2026-10-06', 'Weekly NTA - 02-10-26'), ('2026-10-01', 'Net Tangible Asset Backing'), ('2026-09-28', 'Weekly NTA - 25-09-26')]
+   [Weekly NTA - 02-10-26]
+   [Net Tangible Asset Backing]
+
+== WHF: NTA-like []
+dui list failed 'data'
