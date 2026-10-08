@@ -89,7 +89,7 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
          held: dict[str, dict] | None = None,
          closes: dict[str, pd.Series] | None = None,
          trade_size: float | None = None,
-         fund: dict | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
+         fund: dict | None = None, lic: dict | None = None) -> tuple[list[Alert], pd.Timestamp | None]:
     """Return alerts on each ticker's latest completed bar, plus the bar date scanned.
     If `closes` is a dict, every ticker's close series is collected into it (for ranking).
     With `trade_size`, BUYs carry a share count; every BUY carries its exit price (levels.py), its
@@ -129,7 +129,7 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
                 if trade_size:
                     a.shares = int(trade_size // close) if close > 0 else None
                 a.div_info = divs.info(daily, d, franking.get(t)).short()
-                a.fund_info = fund_short(fund, t)
+                a.fund_info = (lic or {}).get(t) or fund_short(fund, t)   # LICs: discount to NTA instead
             return a
 
         if held is not None:

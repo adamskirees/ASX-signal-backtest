@@ -18,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-sheets = ["gspread>=6.0"]
+sheets = ["gspread>=6.0", "pypdf>=4.0"]
 fundamentals = ["openpyxl>=3.1", "xlrd>=2.0", "lxml>=4.9", "google-auth>=2.0"]
 
 [tool.setuptools.packages.find]
