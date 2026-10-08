@@ -1,0 +1,143 @@
+=== https://asx.api.markitdigital.com/asx-research/1.0/companies/afi/announcements
+{"data":{"displayName":"AUSTRALIAN FOUNDATION INVESTMENT COMPANY LIMITED","issueType":"CS","items":[{"announcementType":"PERIODIC REPORTS","date":"2026-10-08T06:30:05.000Z","documentKey":"2924-03146175-3A703674","fileSize":"285KB","headline":"NTA & Top 25 Investments as at 30 September 2026","isPriceSensitive":false,"url":""},{"announcementType":"ISSUED CAPITAL","date":"2026-10-07T22:05:19.000Z","documentKey":"2924-03145861-3A703609","fileSize":"11KB","headline":"Update - Notification of buy-back - AFI","isPriceSensitive":false,"url":""},{"announcementType":"ISSUED CAPITAL","date":"2026-10-06T22:11:04.000Z","documentKey":"2924-03145281-3A703498","fileSize":"11KB","headline":"Update - Notification of buy-back - AFI","isPriceSensitive":false,"url":""},{"announcementType":"ISSUED CAPITAL","date":"2026-10-05T21:49:44.000Z","documentKey":"2924-03144639-3A703366","fileSize":"11KB","headline":"Update - Notification of buy-back - AFI","isPriceSensitive":false,"url":""},{"announcementType":"PERIODIC REPORTS","date":"2026-10-04T22:27:49.000Z","documentKey":"2924-03144247-3A703302","fileSize":"166KB","headline":"Weekly Estimated NTA as at 2 October 2026","isPriceSensitive":false,"url":""}],"symbol":"AFI","xid":"40074"}}
+HTTP 200
+
+=== https://www.asx.com.au/asx/1/company/AFI/announcements?count=20&market_sensitive=false
+{"error_code":"uri-not-found","error_desc":"Unable to find API service call."}
+HTTP 404
+
+=== https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=AFI&timeframe=D&period=M6
+<html><head><link rel="stylesheet" href="/asx/v2/markets/css/normalize.css"><link rel="stylesheet" href="/asx/v2/markets/css/layout.css"><link rel="stylesheet" href="/asx/v2/markets/css/semantics.css"><link rel="stylesheet" href="/asx/v2/markets/css/flex.css"><link rel="stylesheet" href="/asx/v2/markets/fonts/fonts.css"><link rel="stylesheet" href="/asx/v2/markets/css/media-queries.css"><link type="text/css" rel="stylesheet" media="screen" href="/asx/v2/markets/css/riplatform.css"><style>
+        .primary.primary.primary.primary.primary a {
+            text-decoration: underline;
+        }
+    </style></head><body class="layout-two-column section-dynamic  page-3318 wide">
+<section class="wrapper">
+    <article>
+        <div class="page" id="content">
+            <div class="primary">
+
+
+                
+
+                <h2>Search results: Company announcements for <br>
+                    AUSTRALIAN FOUNDATION INVESTMENT COMPANY LIMITED (AFI)<br>
+                    <span class="searchperiod">
+		Released between 08/04/2026 and 08/10/2026
+	</span>
+                </h2>
+
+
+                
+                
+
+                
+                
+
+                
+                
+
+                <p class="searchagain">
+                    <strong>Didn't find the announcement you were after? </strong> &gt;<a href="announcements.do">Search
+                    again</a>.<br>
+                </p>
+
+                
+
+                
+                    
+
+                        <h2></h2>
+
+                        <announcement_data>
+
+                            <table summary="Most recent company announcements">
+                                <caption>Announcements released as AFI</caption>
+                                <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Price sens.</th>
+                                    <th>
+						<span>
+							Headline
+						</span>
+                                    </th>
+                                        
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                
+                                    <tr>
+                                        <td>
+                                            08/10/2026<br>
+                                            <span class="dates-time">5:30 pm</span>
+                                        </td>
+                                        <td class="pricesens" style="vertical-align: middle">
+                                            
+                                                
+                                                 
+                                            
+                                        </td>
+
+                                        <td>
+                                            
+                                                
+                                           curl: (23) Failure writing output to destination
+
+=== https://www.asx.com.au/markets/trade-our-cash-market/announcements.afi
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+  
+    <meta charset="UTF-8"/>
+    
+    
+    
+    
+    
+    
+    <meta property="og:site" content="www.asx.com.au"/>
+    <meta property="og:url" content="https://www.asx.com.au/markets/trade-our-cash-market/announcements.afi"/>
+
+    <title>Announcements</title>
+
+    <meta name="content-page-ref" content="GEs7gkDfk4ocndOujNfQMduZolZnAZhxNtH-jbZIfJOFsF69bgDxCcmBjwsSDHmXjgmZhVjkCIV-o6pNitFbjyjfTQLp8m0GmHJFuc8DdCV9RL0-ULBHyHlt90UJAbhQ"/>
+<script defer="defer" type="text/javascript" src="/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js"></script>
+<link rel="icon" href="/content/dam/asx/asx-logos/favicon-new.png" type="image/x-icon"/>
+    <link rel="apple-touch-icon" href="/content/dam/asx/asx-logos/apple-touch-icon.png" type="image/x-icon"/>
+    <link rel="apple-touch-icon-precomposed" href="/content/dam/asx/asx-logos/apple-touch-icon.png" type="image/x-icon"/>
+    <link rel="canonical" href="https://www.asx.com.au/markets/trade-our-cash-market/announcements.afi"/>
+
+    <meta name="keywords" content="Equities,Company announcements"/>
+    <meta name="description" content="Listed entities and other issuers of ASX quoted products release announcements to the market through the ASX Market Announcements Platform."/>
+    
+
+    <meta name="template" content="content-page-template"/>
+    <meta name="lastModified" content="2026-01-07T23:33:49Z"/>
+    <meta name="created" content="2025-08-22T04:00:21Z"/>
+
+    <!-- Google Fonts test-->
+    <!--<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />-->
+
+    <!--Google Search Console Site Verification Meta Tag-->
+    <meta name="google-site-verification" content="FgAXo46kJLz9YbiM-v4YbXcUR2P-ZrADHCYEvx0gDak"/>
+    <!--Google Search Console Site Verification Meta Tag - Howatsonco-->
+    <meta name="google-site-verification" content="_yqmoPc8OCIB4Z6hGrstXi0zjzxjQQ_TxhtPthc9I_Q"/>
+
+    <!-- Swiftype additional Meta tags -->
+    <meta class="swiftype" name="pageDescription" data-type="string" content="Listed entities and other issuers of ASX quoted products release announcements to the market through the ASX Market Announcements Platform."/>
+    <meta class="swiftype" name="lastModified" data-type="date" content="2026-01-07T23:33:49Z"/>
+    <meta class="swiftype" name="published_at" data-type="date" content="2025-08-22T04:00:21Z"/>
+    <meta class="swiftype" name="template" data-type="string"/>
+    
+    <meta class="swiftype" name="priority" data-type="integer" content="7"/>
+    <meta class="swiftype" name="tags" data-type="string" content="Equities,Company announcements"/>
+    <curl: (23) Failure writing output to destination
+
+WAM markit 200 {"data":{"displayName":"WAM CAPITAL LIMITED","issueType":"CS","items":[{"announcementType":"PERIODIC REPORTS","date":"2026-09-23T05:37:04.000Z","documentKey":"2924-03138779-2A1698680","fileSize":"780KB","headline":"FY2026 Full Year Results Q&A Webinar Recording","isPriceSensitive":false,"url":""},{"announcementType":"SECURITY HOLDER DETAILS","date":"2026-09-18T08:20:00.000Z","documentKey":"2924-03137269-6A1344526","fileSize":"874KB","headline":"Ceasing to be a substantial holder from WAM/WAA/WMI/WAX","isPriceSensitive":false,"url":""},{"announcementType":"SECURITY HOLDER DETAILS","date":"2026-09-17T07:42:00.000Z","documentKey":"2924-03136701-3A701990","fileSize":"321KB","headline":"Ceasing to be a substantial holder from WAM/WAX/WMI","isPriceSensitive":false,"url":""},{"announcementType":"COMPANY ADMINISTRATION","date":"2026-09-16T23:34:58.000Z","documentKey":"2924-03136441-2A1697631","fileSize":"310KB","headline":"Invite - October 2026 Shareholder Presentations","isPriceSensitive":false,"url":""},{"announcementType":"COMPANY ADMINISTRATION","date":"2026-09-15T23:03:29.000Z","documentKey":"2924-03135929-2A1697349","fileSize":"406KB","headline":"FY2026 Full Year Results Q&A Webinar","isPriceSensitive":false,"url":""}],"symbol":"WAM","xid":"283643"}}
