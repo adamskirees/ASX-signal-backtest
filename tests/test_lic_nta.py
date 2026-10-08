@@ -19,7 +19,7 @@ SAMPLES = {
                    "pre-tax (cum 11.0 cent per share fully franked final dividend) (30 June 2026 $4.999), and $4.261\n"
                    "post-tax.", (5.000, None)),
     "pic": ("NET TANGIBLE ASSET BACKING PER ORDINARY SHARE^\nNTA before tax $1.127\nNTA after tax $1.135", (1.127, 1.135)),
-    "bki_monthly": ("Market Capitalisation     $1,461m\nDebt                $0\nBKI Share Price      $1.81\n"
+    "bki_monthly": ("Market Capitalisation     $1,461m\nDebt                $0\nNet Tangible Assets (NTA)\nBKI Share Price      $1.81\n"
                     "Pre-Tax NTA        $2.03\nPost Tax NTA         $1.84", (2.03, 1.84)),
     "wam": ("Net tangible assets (NTA) before tax\nper share\nSeptember 2026 131.08c\nAugust 2026 134.62c\n"
             "dividend of 4.8 cents per", (1.3108, None)),
