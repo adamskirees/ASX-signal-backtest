@@ -76,11 +76,19 @@ def _money(m: re.Match) -> float:
     return float(m.group(1)) if m.group(1) else float(m.group(2)) / 100
 
 
+PRICE_WORD = re.compile(r"share price|price|market cap|dividend|yield|portfolio|cash|debt", re.I)
+MONTH_ROW = re.compile(r"^(January|February|March|April|May|June|July|August|September|October|November|December)"
+                       r"\s+\d{4}\s+(.*)$", re.I)
+
+
 def parse_nta(text: str) -> tuple[float | None, float | None]:
-    """(pre-tax NTA, post-tax NTA) per share in dollars from a report's text. Each dollar (or cents)
-    figure is labelled by the nearest pre-/post-tax wording on its line (or the line above); an
-    unlabelled 'NTA per share $x' counts as pre-tax. The first figure of each kind wins (tables put
-    the current month first)."""
+    """(pre-tax NTA, post-tax NTA) per share in dollars from a report's text.
+
+    Pass 1: figures explicitly labelled pre-/post-tax (the nearest label on the line, or a
+    'Before tax  After tax' table header on the line above). Pass 2, only for what is still missing:
+    an unlabelled 'NTA per share $x' counts as pre-tax, and a 'Month YYYY 131.08c' row in a report
+    that talks about NTA before tax (the WAM layout). The first figure of each kind wins (tables put
+    the current period first); share prices, dividends and portfolio totals are never used."""
     pre = post = None
     lines = [ln.strip() for ln in text.splitlines()]
     for i, line in enumerate(lines):
@@ -88,39 +96,52 @@ def parse_nta(text: str) -> tuple[float | None, float | None]:
         if not moneys:
             continue
         ctx_prev = lines[i - 1] if i else ""
-        # table layout: a 'Before tax  After tax' header line, then the two figures on the next line
         if PRE.search(ctx_prev) and POST.search(ctx_prev) and not MONEY.search(ctx_prev) and len(moneys) >= 2 \
                 and PRE.search(ctx_prev).start() < POST.search(ctx_prev).start():
             pre = pre if pre is not None else _money(moneys[0])
             post = post if post is not None else _money(moneys[1])
             continue
-        if not (NTAWORD.search(line) or NTAWORD.search(ctx_prev) or PRE.search(line) or POST.search(line)):
+        if not (NTAWORD.search(line) or NTAWORD.search(ctx_prev)):
             continue
+        nxt = lines[i + 1][:25] if i + 1 < len(lines) else ""
         for m in moneys:
             before, after = line[:m.start()], line[m.end():]
-            # nearest label: the closest pre/post word before the number on this line, else just after it
-            lab = None
+            if not after.strip():           # figure ends the line: its label may start the next line
+                after = " " + nxt[:12]
             cands = [(m.start() - x.end(), "pre") for x in PRE.finditer(before)] + \
                     [(m.start() - x.end(), "post") for x in POST.finditer(before)]
-            if cands:
-                lab = min(cands)[1]
-            else:
+            lab = min(cands)[1] if cands else None
+            if lab is None:
                 a = [(x.start(), "pre") for x in PRE.finditer(after)] + [(x.start(), "post") for x in POST.finditer(after)]
-                if a and min(a)[0] < 30:
-                    lab = min(a)[1]
-            if lab is None and (NTAWORD.search(before) or NTAWORD.search(ctx_prev)) and not POST.search(line):
-                lab = "pre"
+                lab = min(a)[1] if a and min(a)[0] < 30 else None
             v = _money(m)
-            if not (0.05 <= v <= 500):
+            if lab is None or not (0.05 <= v <= 500):
                 continue
             if lab == "pre" and pre is None:
                 pre = v
-                break                  # the rest of the line: prior periods / share price
+                break
             if lab == "post" and post is None:
                 post = v
                 break
         if pre is not None and post is not None:
-            break
+            return pre, post
+    if pre is None:
+        talks_pre = bool(PRE.search(text)) and bool(NTAWORD.search(text))
+        for i, line in enumerate(lines):
+            moneys = list(MONEY.finditer(line))
+            if not moneys or PRICE_WORD.search(line) or POST.search(line):
+                continue
+            ctx_prev = lines[i - 1] if i else ""
+            v = _money(moneys[0])
+            if not (0.05 <= v <= 500):
+                continue
+            if NTAWORD.search(line[:moneys[0].start()]) or (NTAWORD.search(ctx_prev) and not MONEY.search(ctx_prev)
+                                                             and not PRICE_WORD.search(ctx_prev)):
+                pre = v
+                break
+            if talks_pre and MONTH_ROW.match(line):
+                pre = v
+                break
     return pre, post
 
 
