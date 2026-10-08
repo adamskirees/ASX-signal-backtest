@@ -13,3 +13,5 @@ WAM   # WAM Capital
 WLE   # WAM Leaders
 WAX   # WAM Research
 WMI   # WAM Microcap
+BTI   # Bailador Technology Investments
+CAM   # Clime Capital
