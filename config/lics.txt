@@ -1,0 +1,15 @@
+# Listed investment companies tracked for their discount / premium to NTA (net tangible assets).
+# One ASX code per line; # comments allowed. Their prices are fetched even if they are not on the watchlist.
+AFI   # Australian Foundation Investment Co
+ARG   # Argo Investments
+BKI   # BKI Investment Co
+MFF   # MFF Capital Investments
+DJW   # Djerriwarrh Investments
+MIR   # Mirrabooka Investments
+AMH   # AMCIL
+PIC   # Perpetual Equity Investment Co
+CIN   # Carlton Investments
+WAM   # WAM Capital
+WLE   # WAM Leaders
+WAX   # WAM Research
+WMI   # WAM Microcap

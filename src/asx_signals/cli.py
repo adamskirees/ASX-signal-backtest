@@ -9,6 +9,7 @@
     radar [--strategy reversal_daily_selloff] [--notify discord]   reversal setups not yet triggered
     fundamentals [--source drive|DIR] [--sheet]   import the broker exports, report coverage per stock
     real-trades [--sheet] [--notify discord]      your REAL LIFE TRADES tab vs the strategy exits
+    lic-nta [--update] [--sheet] [--notify discord]   LIC discounts to NTA, alert when a gap gets wide
 """
 from __future__ import annotations
 
@@ -291,12 +292,14 @@ def cmd_scan(args, settings):
     log = load_log(args.log) if args.log else None
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     from .fundamentals.live import load as load_fund
+    from .lic.nta import alert_text, load_discounts
     fund = load_fund(args.fund_scores)
+    lic = alert_text(load_discounts(args.lic_discounts))
     for cfg in _strategy_list(settings, args.strategy):
         held = open_positions(log, cfg.name) if log is not None else None
         closes: dict = {}
         alerts, bar_date = scan(store, tickers, cfg, as_of, benchmark=settings.benchmark, held=held, closes=closes,
-                                trade_size=settings.trade_size, fund=fund)
+                                trade_size=settings.trade_size, fund=fund, lic=lic)
         scores = snapshot(closes, cfg.timeframe, settings.ranking, as_of)
         alerts = rank_and_allocate(alerts, scores, len(held) if held is not None else None, settings.max_positions)
         title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None,
@@ -672,6 +675,65 @@ def cmd_real_trades(args, settings):
         sys.exit("Google Sheet update failed: " + str(exc))
 
 
+def cmd_lic_nta(args, settings):
+    """LIC discounts to NTA: read new NTA reports from the ASX, alert when a gap gets wide."""
+    import os
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from .data.bars import make_bars
+    from .lic import nta
+    from .live.notify import notify
+
+    codes = nta.load_codes(args.codes)
+    store = DataStore(args.data_dir)
+    if args.update:
+        store.update([f"{c}.AX" for c in codes], full_start="2010-01-01")
+    hist = nta.load_history(args.history)
+    if not args.no_fetch:
+        new = nta.fetch_new(codes, hist)
+        if len(new):
+            hist = pd.concat([hist, new], ignore_index=True)
+            Path(args.history).parent.mkdir(parents=True, exist_ok=True)
+            hist.sort_values(["code", "as_at", "released"]).to_csv(args.history, index=False)
+        print(f"{len(new)} new NTA report(s); {len(hist)} in the history")
+    as_of = _as_of(args.as_of)
+    closes = {}
+    for c in codes:
+        d = store.load(f"{c}.AX")
+        if d is not None and not d.empty:
+            closes[c] = make_bars(d, "daily", as_of)["Close"]
+    bench = store.load(settings.benchmark)
+    index_close = make_bars(bench, "daily", as_of)["Close"] if bench is not None and not bench.empty else None
+    if index_close is not None and len(index_close):
+        as_of = min(as_of, index_close.index[-1])
+    st = nta.states(hist, closes, index_close, as_of)
+    today = nta.discount_rows(st, as_of)
+    prev = nta.load_discounts(args.discounts)
+    newly = nta.newly_wide(today, prev)
+    keep = prev[prev["date"] != pd.Timestamp(as_of).normalize()] if not prev.empty else prev
+    out = pd.concat([keep, today], ignore_index=True) if not keep.empty else today
+    Path(args.discounts).parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(args.discounts, index=False)
+    title, body = nta.format_message(st, newly, as_of)
+    print(f"{title}\n{body}\n")
+    if args.out:
+        Path(args.out).write_text(f"{title}\n{body}\n")
+    if args.notify and (newly or args.notify_empty):
+        sent = notify(title, body, "lic-nta", args.notify)
+        print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
+    if args.sheet:
+        sheet_id, creds = os.environ.get("GOOGLE_SHEET_ID", ""), os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+        if sheet_id and creds:
+            from .live.sheets import explain_error, write_tabs
+            updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
+            try:
+                write_tabs([nta.sheet_tab(st, updated)], sheet_id, creds)
+                print(f"Google Sheet updated: {nta.TAB}")
+            except Exception as exc:  # noqa: BLE001
+                sys.exit("Google Sheet update failed: " + explain_error(exc, creds))
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="asx_signals")
     p.add_argument("--data-dir", default=str(DATA_DIR))
@@ -713,6 +775,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--notify-empty", action="store_true", help="also send when there are no signals")
     s.add_argument("--log", default=None, help="signal log CSV: record signals and only SELL what was bought")
     s.add_argument("--fund-scores", default="live/fundamental_scores.csv", help="fundamentals scores CSV (shown if present)")
+    s.add_argument("--lic-discounts", default="live/lic_discounts.csv", help="LIC NTA discounts (shown for LICs)")
 
     t = sub.add_parser("track-record", help="how the logged live signals have performed")
     t.add_argument("--log", default="live/signal_log.csv")
@@ -739,6 +802,18 @@ def main(argv: list[str] | None = None) -> None:
     sd.add_argument("--strategy", required=True, help="comma list of strategies to seed")
     sd.add_argument("--log", default="live/signal_log.csv")
     sd.add_argument("--dry-run", action="store_true")
+
+    ln = sub.add_parser("lic-nta", help="LIC discounts to NTA from their ASX reports; alert when wide")
+    ln.add_argument("--codes", default="config/lics.txt")
+    ln.add_argument("--history", default="live/lic_nta.csv")
+    ln.add_argument("--discounts", default="live/lic_discounts.csv")
+    ln.add_argument("--as-of", default=None)
+    ln.add_argument("--update", action="store_true", help="refresh the LICs' prices first")
+    ln.add_argument("--no-fetch", action="store_true", help="don't read the ASX; use the saved history")
+    ln.add_argument("--out", default=None)
+    ln.add_argument("--sheet", action="store_true", help="also write the 'LIC discounts' tab")
+    ln.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
+    ln.add_argument("--notify-empty", action="store_true", help="send even when nothing newly widened")
 
     rtp = sub.add_parser("real-trades", help="check your REAL LIFE TRADES tab against the strategy exits")
     rtp.add_argument("--log", default=None, help="signal log, to show the paper signal each trade followed")
@@ -770,7 +845,7 @@ def main(argv: list[str] | None = None) -> None:
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
      "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed, "fundamentals": cmd_fundamentals,
-     "real-trades": cmd_real_trades,
+     "real-trades": cmd_real_trades, "lic-nta": cmd_lic_nta,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

@@ -105,6 +105,28 @@ jobs:
           git show FETCH_HEAD:analysis/fundamental_scores.csv > live/fundamental_scores.csv 2>/dev/null \
             && echo "fundamentals scores: $(($(wc -l < live/fundamental_scores.csv) - 1)) stocks" \
             || { rm -f live/fundamental_scores.csv; echo "no fundamentals scores yet"; }
+          # LIC NTA history and discount record
+          for f in lic_nta.csv lic_discounts.csv; do
+            git show FETCH_HEAD:live/$f > live/$f 2>/dev/null || rm -f live/$f
+          done
+
+      - name: LIC discounts to NTA
+        if: steps.plan.outputs.skip != 'true'
+        continue-on-error: true      # never let this stop the scan
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          # reads new NTA reports from the ASX; Discord when a gap newly turns wide (full table on Fridays / manual)
+          NOTIFY="--notify discord"
+          EXTRA=""
+          if [ "${{ steps.plan.outputs.friday }}" = "true" ] || [ "${{ steps.plan.outputs.mode }}" = "manual" ]; then
+            EXTRA="--notify-empty"
+          fi
+          if [ "${{ github.event.inputs.notify }}" = "false" ]; then NOTIFY=""; fi
+          python -m asx_signals lic-nta --update --as-of ${{ steps.plan.outputs.bar }} --sheet $NOTIFY $EXTRA \
+            --out lic_output.txt
 
       - name: Scan and alert
         if: steps.plan.outputs.skip != 'true'
@@ -169,6 +191,7 @@ jobs:
             echo "## Signals"; echo '```'; cat scan_output.txt 2>/dev/null; echo '```'
             echo "## Reversal radar"; echo '```'; cat radar_output.txt 2>/dev/null; echo '```'
             echo "## Your real trades"; echo '```'; cat real_trades_output.txt 2>/dev/null; echo '```'
+            echo "## LIC discounts"; echo '```'; cat lic_output.txt 2>/dev/null; echo '```'
             echo "## Live track record"; echo '```'; cat track_record_output.txt 2>/dev/null; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -192,6 +215,8 @@ jobs:
             cp scan_output.txt /tmp/results/live/latest_scan.txt
             cp radar_output.txt /tmp/results/live/latest_radar.txt 2>/dev/null || true
             cp real_trades_output.txt /tmp/results/live/latest_real_trades.txt 2>/dev/null || true
+            cp lic_output.txt /tmp/results/live/latest_lic.txt 2>/dev/null || true
+            cp live/lic_nta.csv live/lic_discounts.csv /tmp/results/live/ 2>/dev/null || true
             echo "${{ steps.plan.outputs.bar }} scanned $(date -u +%FT%TZ) by run ${{ github.run_id }} (${{ steps.plan.outputs.mode }})" > /tmp/results/live/last_scan.txt
             git -C /tmp/results add -A
             git -C /tmp/results commit -qm "Daily scan ${{ steps.plan.outputs.bar }}" || exit 0
