@@ -1,35 +1,43 @@
-===== wle September 2026 Investment Update  chars=6917
-    *Based on the 30 September 2026 share price and the FY2026 fully franked full year dividend of 9.6 cents per share. Grossed-up dividend yield includes the value of 
-    franking credits and is based on a tax rate of 30%.
-    $2.2bn
-    $1.305
-    7.4% 10.6% 26.0c
-    9.6c 67.55c 96.5c
-    September 2026 131.08c
-    dividend of 4.8 cents per 
-    August 2026 134.62c
-    2026 is 1.12 cents per share. 
-    The September 2026 NTA includes the issue of new WAM Leaders shares under the 
-    The Board declared a fully franked final dividend of 4.8 cents per share payable on 30 November 2026. The Company’s ability 
-===== cin Weekly NTA - 02-10-26  chars=21
-===== bki BKI September 2026 NTA and Monthly Report  chars=8203
-    US$400b in 2025 to US$1.6t by 2028, spurring significant demand 
-    *Grossed up yield includes franking credits, based on a tax rate of 30%. Includes FY26 
-    Market Capitalisation     $1,461m 
-    Investment Portfolio     $1,589m 
-    Cash & Cash Equivalents          $55m 
-    Debt                $0 
-    BKI Share Price      $1.81 
-    Pre-Tax NTA        $2.03 
-    Post Tax NTA         $1.84 
-    $1,643m 
-    BKI NTA and Monthly Report  |  September 2026 2 
-    $0.00
-    $2.00
-    $4.00
-    $6.00
-    $8.00
-    $10.00
-    the BKI Investment Company Limited NTA and Monthly Report (The Report) has been prepared by Contact Asset Management (AFSL 494045). Figures referred to in 
-    was $8.34 per share as at 30 September 2026. 
-    $8.34 
+AFI: NTA & Top 25 Investments as at 30 September 2026 -> pre-tax 7.82, post-tax 6.58
+AFI: Weekly Estimated NTA as at 2 October 2026 -> pre-tax 7.74, post-tax None
+ARG: Monthly NTA & Investment Update - 30 September 2026 -> pre-tax 10.8, post-tax 9.22
+ARG: Weekly NTA estimate - Fri 2.10.26 -> pre-tax 10.7, post-tax None
+ARG: Weekly NTA estimate - Fri 25.9.26 -> pre-tax 10.65, post-tax None
+BKI: BKI September 2026 NTA and Monthly Report -> pre-tax 1.81, post-tax 1.84
+BKI: BKI Weekly NTA 2 October 2026 -> pre-tax 2.01, post-tax None
+BKI: BKI Weekly NTA 25 September 2026 -> pre-tax 2.0, post-tax None
+BKI: BKI Weekly NTA 18 September 2026 -> pre-tax 2.02, post-tax None
+BKI: BKI Weekly NTA 11 September 2026 -> pre-tax 2.04, post-tax None
+MFF: Weekly NTA -> pre-tax 5.0, post-tax None
+MFF: Monthly NTA and Portfolio Update - September 2026 -> pre-tax 5.016, post-tax 4.272
+MFF: Weekly NTA -> pre-tax 5.074, post-tax None
+MFF: Weekly NTA -> pre-tax 4.996, post-tax None
+DJW: NTA & Top 20 Investments as at 30 September 2026 -> pre-tax 3.28, post-tax 3.23
+DJW: Weekly Estimated NTA as at 2 October 2026 -> pre-tax 3.23, post-tax None
+MIR: NTA & Top 20 Investments as at 30 September 2026 -> pre-tax 2.64, post-tax 2.48
+MIR: Weekly Estimated NTA as at 2 October 2026 -> pre-tax 2.62, post-tax None
+AMH: Weekly Estimated NTA as at 2 October 2026 -> pre-tax 1.03, post-tax None
+PIC: Daily Net Tangible Asset Statement -> pre-tax 1.127, post-tax 1.135
+PIC: Daily Net Tangible Asset Statement -> pre-tax 1.124, post-tax 1.134
+PIC: Daily Net Tangible Asset Statement -> pre-tax 1.116, post-tax 1.126
+PIC: Daily Net Tangible Asset Statement -> pre-tax 1.117, post-tax 1.128
+CIN: no NTA figure found in 'Weekly NTA - 02-10-26'
+CIN: no NTA figure found in 'Net Tangible Asset Backing'
+CIN: no NTA figure found in 'Weekly NTA - 25-09-26'
+WLE: September 2026 Investment Update -> pre-tax 1.3108000000000002, post-tax None
+24 new NTA report(s); 24 in the history
+LIC discounts: 0 wide - Thu 08 Oct 2026
+Code    Price  NTA est  vs NTA  usual  as at
+ARG     9.100   10.678  -14.8%      -  02 Oct
+AMH     0.885    1.028  -13.9%      -  02 Oct
+BKI     1.760    2.006  -12.3%      -  02 Oct
+MIR     2.300    2.615  -12.0%      -  02 Oct
+AFI     6.820    7.724  -11.7%      -  02 Oct
+DJW     2.890    3.223  -10.3%      -  02 Oct
+WLE     1.275    1.293   -1.4%      -  30 Sep
+PIC     1.125    1.127   -0.2%      -  08 Oct
+MFF     5.250    4.986   +5.3%      -  05 Oct
+
+Wide = 15%+ below pre-tax NTA, or 5+ points wider than its usual gap ('usual' appears after 8 reports). NTA est = last report moved with the ASX 200.
+
+Google Sheet updated: LIC discounts
