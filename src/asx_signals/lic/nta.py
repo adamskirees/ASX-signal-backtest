@@ -101,7 +101,8 @@ def parse_nta(text: str) -> tuple[float | None, float | None]:
             pre = pre if pre is not None else _money(moneys[0])
             post = post if post is not None else _money(moneys[1])
             continue
-        if not (NTAWORD.search(line) or NTAWORD.search(ctx_prev)):
+        if not (NTAWORD.search(line) or NTAWORD.search(ctx_prev)) or \
+                (PRICE_WORD.search(line) and not (PRE.search(line) or POST.search(line))):
             continue
         nxt = lines[i + 1][:25] if i + 1 < len(lines) else ""
         for m in moneys:
