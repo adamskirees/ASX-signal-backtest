@@ -1,23 +1,21 @@
-daily_fast_wk_state: 0 buy / 1 sell - daily bar Wed 07 Oct 2026
-SELL CMM.AX    14.760  -3.1% since signal
+daily_fast_wk_state: 1 buy / 0 sell - daily bar Thu 08 Oct 2026
+#1 BUY AFI.AX     6.820  score 0.68, 6m +4%
+      ~1,466 shares ($9,998) | sells if next close < 6.673 (-2.1%, 20/50 EMA cross)
+      fund: no file yet
+      yield 4.6% | next ex-div ~Feb 2027 (4 mo)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-246 tickers scanned, 23 of 25 slots in use after these signals. Act at the next open.
+Sells when the 20-day avg closes below the 50-day avg.
+246 tickers scanned, 24 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
 logged 1 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 1 buy / 0 sell - daily bar Wed 07 Oct 2026
-#1 BUY AEL.AX     1.790  score 0.55, 6m -1%
-      ~5,586 shares ($9,999) | sells if next close < 1.521 (-15.0%, stop loss)
-      fund 39/100 (Q21 G45 S48 V40 F7/9)
-      no dividend in the last 12 months
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 08 Oct 2026
+No new signals on the daily bar ending Thu 08 Oct 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-Sells when 15% stop loss, or 20% trailing stop from the highest close, or after 500 days.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 246 tickers scanned, 20 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 1 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 

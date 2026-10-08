@@ -1,12 +1,15 @@
-Your trades: 0 SELL, 9 open - Wed 07 Oct 2026
-QBE   trend      24.040  +1.8%  sells < 21.809 (-9.3%)
-ASB   reversal    4.100  -5.3%  sells < 3.680 (-10.2%)
-ORG   weekly     11.010  -1.3%  sells < 11.085 on Friday (+0.7%)
-SEK   reversal   12.260  +0.7%  sells < 10.345 (-15.6%)
-WTC   reversal   32.090  -2.8%  sells < 28.076 (-12.5%)
-CAR   own pick   22.180  -1.4%  own pick - no exit rule
-CGF   trend       9.780  -1.0%  sells < 9.681 for 5 days (-1.0%)
-GL1   trend       1.010  -0.0%  sells < 0.396 for 5 days (-60.8%)
-NEM   trend     164.920  +0.4%  sells < 156.920 for 5 days (-4.9%)
+Your trades: 0 SELL, 10 open - Thu 08 Oct 2026
+QBE   trend      24.370  +3.2%  sells < 22.803 for 5 days (-6.4%)
+ASB   reversal    3.900  -9.9%  sells < 3.680 (-5.6%)
+ORG   weekly     11.200  +0.4%  sells < 11.085 on Friday (-1.0%)
+SEK   reversal   12.220  +0.4%  sells < 10.345 (-15.3%)
+WTC   reversal   32.260  -2.3%  sells < 28.076 (-13.0%)
+CAR   own pick   22.410  -0.4%  own pick - no exit rule
+CGF   trend       9.800  -0.8%  sells < 9.722 for 5 days (-0.8%)
+GL1   trend       1.010  -0.0%  sells < 0.401 for 5 days (-60.2%)
+NEM   trend     163.290  -0.6%  sells < 158.096 for 5 days (-3.2%)
+AEL   reversal    1.765         no exit level
+
+Row 11 (AEL): buy price missing
 
 Returns are from your buy price; exits are each strategy's rule from your buy date.

@@ -1,20 +1,20 @@
-Reversal radar: 12 stock(s) set up - Wed 07 Oct 2026
+Reversal radar: 12 stock(s) set up - Thu 08 Oct 2026
 Market: ASX 200 is 0.0% below its 40-week avg -> reversal BUYs LIVE - a trigger is a BUY
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-NAN.AX      2.900    2.913  +0.5%    -15%    -39%   31d    46   0.0%
-AFG.AX      1.295    1.332  +2.8%    -24%    -48%   59d    66   7.3%
-ARU.AX      0.170    0.178  +4.6%    -32%    -65%   60d    42   0.0%
-LYC.AX     13.100   13.750  +5.0%    -23%    -41%   58d    50   0.0%
-NEC.AX      0.685    0.721  +5.2%    -26%    -39%   60d    49  10.9%
-NWL.AX     16.940   17.966  +6.1%    -24%    -48%   56d    55   2.5%
-CHN.AX      1.105    1.181  +6.9%    -29%    -58%   60d    35   0.0%
-KCN.AX      4.740    5.088  +7.4%    -13%    -34%   11d    79   2.1%
-XRO.AX     56.100   60.345  +7.6%    -29%    -64%   60d    55   0.0%
-RSG.AX      1.115    1.222  +9.6%    -11%    -32%   11d    65   0.0%
-VUL.AX      1.625    2.007 +23.5%    -51%    -78%   60d    53   0.0%
-APX.AX      1.175    1.124  -4.3%     -6%    -38%    7d    45   0.0%  *
+XRO.AX     57.790   59.857  +3.6%    -27%    -63%   60d    55   0.0%
+NAN.AX      2.800    2.915  +4.1%    -18%    -41%   30d    45   0.0%
+NWL.AX     17.060   17.862  +4.7%    -23%    -47%   55d    55   2.5%
+AFG.AX      1.260    1.323  +5.0%    -26%    -49%   60d    65   7.5%
+ARU.AX      0.165    0.177  +7.2%    -34%    -66%   60d    42   0.0%
+KCN.AX      4.710    5.057  +7.4%    -14%    -35%   10d    79   2.1%
+RSG.AX      1.115    1.209  +8.4%    -11%    -32%   10d    65   0.0%
+NEC.AX      0.655    0.715  +9.1%    -29%    -42%   60d    47  11.5%
+LYC.AX     12.400   13.646 +10.1%    -27%    -44%   60d    49   0.0%
+CHN.AX      1.060    1.173 +10.7%    -32%    -60%   60d    35   0.0%
+VUL.AX      1.525    1.963 +28.7%    -54%    -80%   60d    53   0.0%
+APX.AX      1.155    1.134  -1.8%     -8%    -39%    6d    44   0.0%  *
 * already above its 20-day avg: it needs to dip back below, then reclaim it, to trigger
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: payers have done far better on reversal trades.

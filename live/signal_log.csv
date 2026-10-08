@@ -86,3 +86,4 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-07 11:40,2026-08-28,weekly_long_state,SUN.AX,BUY,18.5385,seeded from backtest (filled 2026-09-04)
 2026-10-07 11:40,2026-09-25,weekly_long_state,ORG.AX,BUY,10.8308,seeded from backtest (filled 2026-10-02)
 2026-10-07 11:50,2026-10-07,weekly_long,ORG.AX,SELL,11.01,strategy switched to weekly_long_state (position carried over there)
+2026-10-08 08:48,2026-10-08,daily_fast_wk_state,AFI.AX,BUY,6.82,"rank 1, score 0.68"
