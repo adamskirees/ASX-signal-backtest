@@ -3,7 +3,7 @@ AFI: Weekly Estimated NTA as at 2 October 2026 -> pre-tax 7.74, post-tax None
 ARG: Monthly NTA & Investment Update - 30 September 2026 -> pre-tax 10.8, post-tax 9.22
 ARG: Weekly NTA estimate - Fri 2.10.26 -> pre-tax 10.7, post-tax None
 ARG: Weekly NTA estimate - Fri 25.9.26 -> pre-tax 10.65, post-tax None
-BKI: BKI September 2026 NTA and Monthly Report -> pre-tax 1.81, post-tax 1.84
+BKI: BKI September 2026 NTA and Monthly Report -> pre-tax 2.03, post-tax 1.84
 BKI: BKI Weekly NTA 2 October 2026 -> pre-tax 2.01, post-tax None
 BKI: BKI Weekly NTA 25 September 2026 -> pre-tax 2.0, post-tax None
 BKI: BKI Weekly NTA 18 September 2026 -> pre-tax 2.02, post-tax None
