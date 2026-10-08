@@ -1,18 +1,5 @@
-== afi: 5 items, NTA-like: [('2026-10-08', 'NTA & Top 25 Investments as at 30 September 2026'), ('2026-10-04', 'Weekly Estimated NTA as at 2 October 2026')]
-   display page 200 text/html;charset=utf-8 pdf link: /asxpdf/20260930/pdf/074qtsczbb6gnw.pdf
-    doubt as to how to vote, they should seek advice from their accountant, solicitor or other 
-    Should you wish to discuss any matter, please do not hesitate to contact the 
-== arg: 5 items, NTA-like: [('2026-10-08', 'Monthly NTA & Investment Update - 30 September 2026'), ('2026-10-06', 'Weekly NTA estimate - Fri 2.10.26'), ('2026-09-28', 'Weekly NTA estimate - Fri 25.9.26')]
-   display page 200 text/html;charset=utf-8 pdf link: /asxpdf/20260930/pdf/074qk9vynwg3m3.pdf
-    For further information, please contact: 
-    Investors and media, for further information, please contact:  
-    contact info is housed on the    Shareholder Services page of the Company’s 
-== wam: 5 items, NTA-like: []
-   headlines: ['FY2026 Full Year Results Q&A Webinar Recording', 'Ceasing to be a substantial holder from WAM/WAA/WMI/WAX', 'Ceasing to be a substantial holder from WAM/WAX/WMI', 'Invite - October 2026 Shareholder Presentations', 'FY2026 Full Year Results Q&A Webinar']
-== bki: 5 items, NTA-like: [('2026-10-07', 'BKI September 2026 NTA and Monthly Report'), ('2026-10-04', 'BKI Weekly NTA 2 October 2026'), ('2026-09-27', 'BKI Weekly NTA 25 September 2026')]
-   display page 200 text/html;charset=utf-8 pdf link: /asxpdf/20260929/pdf/074p649t9cyxcd.pdf
-    
-== mff: 5 items, NTA-like: [('2026-10-05', 'Weekly NTA'), ('2026-10-01', 'Monthly NTA and Portfolio Update - September 2026'), ('2026-09-28', 'Weekly NTA')]
-   display page 200 text/html;charset=utf-8 pdf link: /asxpdf/20260928/pdf/074m5khwkvkyd0.pdf
-    Investor relations contact 
-dji list failed 'data'
+count=20 -> 5
+wam: [('2026-09-16', 'Invite - October 2026 Shareholder Presentations')]
+NTA & Top 25 Investments as at 30 September 2026 2924-03146175-3A703674
+   ..         <input name="pdfURL" value="https://announcements.asx.com.au/asxpdf/20260930/pdf/074qtsczbb6gnw.pdf" type="hidden">
+cdn 200 application/pdf b'%PDF-1.6\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<</Author(\xf6w\\nbmI\xe6#m\x87\x1a\xac#\xca\xf1I\x82\xd1o\x93\\(\xb2\x881\xa9\x17\x93\x05\x10/\xe0h)/Comments(\xf6w'
