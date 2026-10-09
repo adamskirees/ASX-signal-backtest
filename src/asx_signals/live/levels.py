@@ -22,7 +22,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from ..config import StrategyConfig
-from ..signals.indicators import moving_average
+from ..signals.indicators import atr, moving_average
 
 
 @dataclass
@@ -138,3 +138,36 @@ def exit_plan(cfg: StrategyConfig, bars: pd.DataFrame, entry_price: float,
         return ExitPlan(None, note, summary(cfg), gap=gap)
     price, rule, days = max(levels, key=lambda x: x[0])
     return ExitPlan(price, rule, summary(cfg), days=days, gap=gap)
+
+
+ATR_BARS = 14
+ATR_MULT = 2.0
+
+
+@dataclass
+class RiskLevels:
+    """Two ways to read downside on a slow (weekly) trend trade, where no single price is the exit.
+
+    slow_avg: the slow moving average. The fast average can't cross below it until price has
+              come back to roughly here, so the gap is the dip you'd sit through before the exit.
+    atr_stop: close - ATR_MULT x ATR(ATR_BARS): a move bigger than the stock's normal swings.
+              Scales with volatility, so a jumpy miner and a steady blue chip read alike.
+    """
+    slow_avg: float | None
+    atr_stop: float | None
+    slow_label: str = ""
+    atr_label: str = ""
+
+
+def risk_levels(cfg: StrategyConfig, bars: pd.DataFrame) -> RiskLevels:
+    unit = "w" if cfg.timeframe == "weekly" else "d"
+    slow = moving_average(bars["Close"], cfg.slow, cfg.ma_type).iloc[-1] if len(bars) else float("nan")
+    a = atr(bars, ATR_BARS).iloc[-1] if {"High", "Low"} <= set(bars.columns) and len(bars) else float("nan")
+    close = float(bars["Close"].iloc[-1]) if len(bars) else float("nan")
+    stop = close - ATR_MULT * a if pd.notna(a) else None
+    return RiskLevels(
+        slow_avg=float(slow) if pd.notna(slow) else None,
+        atr_stop=float(stop) if stop is not None and stop > 0 else None,
+        slow_label=f"{cfg.slow}{unit} avg",
+        atr_label=f"{ATR_MULT:g}xATR",
+    )
