@@ -87,3 +87,16 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-07 11:40,2026-09-25,weekly_long_state,ORG.AX,BUY,10.8308,seeded from backtest (filled 2026-10-02)
 2026-10-07 11:50,2026-10-07,weekly_long,ORG.AX,SELL,11.01,strategy switched to weekly_long_state (position carried over there)
 2026-10-08 08:48,2026-10-08,daily_fast_wk_state,AFI.AX,BUY,6.82,"rank 1, score 0.68"
+2026-10-09 08:48,2026-10-09,daily_fast_wk_state,SUL.AX,BUY,13.61,"rank 1, score 0.81"
+2026-10-09 08:48,2026-10-09,daily_fast_wk_state,BXB.AX,BUY_FILTERED,19.35,weekly_trend
+2026-10-09 08:48,2026-10-09,daily_fast_wk_state,IEL.AX,BUY_FILTERED,2.2,weekly_trend
+2026-10-09 08:48,2026-10-09,daily_fast_wk_state,MCY.AX,BUY_FILTERED,5.6,"50-day avg not rising, turnover < $500k/day"
+2026-10-09 08:48,2026-10-09,daily_fast_wk_state,MTO.AX,BUY_FILTERED,2.7,turnover < $500k/day
+2026-10-09 08:48,2026-10-09,daily_fast_wk_state,ORG.AX,BUY_FILTERED,11.37,50-day avg not rising
+2026-10-09 08:48,2026-10-09,weekly_long_state,TWE.AX,BUY,5.62,"rank 1, score 0.94"
+2026-10-09 08:48,2026-10-09,weekly_long_state,CSL.AX,BUY,183.84,"rank 2, score 0.91"
+2026-10-09 08:48,2026-10-09,weekly_long_state,RSG.AX,BUY,1.12,"rank 3, score 0.12"
+2026-10-09 08:48,2026-10-09,weekly_long_state,KGN.AX,SELL,3.31,signal
+2026-10-09 08:48,2026-10-09,weekly_long_state,BOE.AX,BUY_FILTERED,1.36,40-week avg not rising
+2026-10-09 08:48,2026-10-09,weekly_long_state,IDX.AX,BUY_FILTERED,2.15,40-week avg not rising
+2026-10-09 08:48,2026-10-09,weekly_long_state,SUL.AX,BUY_FILTERED,13.61,40-week avg not rising
