@@ -1,49 +1,38 @@
-daily_fast_wk_state: 1 buy / 0 sell - daily bar Fri 09 Oct 2026
-#1 BUY SUL.AX    13.610  score 0.81, 6m +12%
-      ~734 shares ($9,990) | sells if 5 closes < 12.399 (-8.9%, 20/50 EMA cross)
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 12 Oct 2026
+#1 BUY SUN.AX    19.170  score 0.86, 6m +19%  [no free slot]
       fund: no file yet
-      yield 4.8% | next ex-div ~Mar 2027 (5 mo)
+      yield 4.1% | next ex-div ~Feb 2027 (4 mo)
+#2 BUY IAG.AX     8.240  score 0.80, 6m +13%  [no free slot]
+      fund: no file yet
+      yield 3.9% | next ex-div ~Feb 2027 (4 mo)
+#3 BUY WOW.AX    39.070  score 0.74, 6m +8%  [no free slot]
+      fund: no file yet
+      yield 2.5% | next ex-div ~Mar 2027 (5 mo)
+#4 BUY HLI.AX     5.270  score 0.71, 6m +6%  [no free slot]
+      fund: no file yet
+      yield 23.9% | next ex-div ~Mar 2027 (5 mo)
+#5 BUY ORG.AX    11.240  score 0.45, 6m -7%  [no free slot]
+      fund 42/100 (Q57 G20 S40 V51 F4/9)
+      yield 5.3% | next ex-div ~Mar 2027 (5 mo)
 
-Crosses blocked by filters: BXB.AX (blocked by weekly_trend), IEL.AX (blocked by weekly_trend), MCY.AX (blocked by 50-day avg not rising, turnover < $500k/day), MTO.AX (blocked by turnover < $500k/day), ORG.AX (blocked by 50-day avg not rising)
+Crosses blocked by filters: COL.AX (blocked by 50-day avg not rising)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
 logged 6 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 09 Oct 2026
-No new signals on the daily bar ending Fri 09 Oct 2026.
+reversal_daily_selloff: 0 buy / 1 sell - daily bar Mon 12 Oct 2026
+SELL ASB.AX     3.810  -15.1% since signal  [stop loss]
+
+Crosses blocked by filters: XRO.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-246 tickers scanned, 20 of 25 slots in use after these signals. Act at the next open.
+246 tickers scanned, 19 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 0 new row(s) to live/signal_log.csv
-
-weekly_long_state: 3 buy / 1 sell - weekly bar Fri 09 Oct 2026
-#1 BUY TWE.AX     5.620  score 0.94, 6m +41%
-      ~1,779 shares ($9,998) | sells if 5 closes < 3.846 (-31.6%, 10/40 SMA cross)
-      fund: no file yet
-      no dividend in the last 12 months
-#2 BUY CSL.AX   183.840  score 0.91, 6m +34%
-      ~54 shares ($9,927) | sells if 5 closes < 82.309 (-55.2%, 10/40 SMA cross)
-      fund 58/100 (Q66 G67 S52 V48 F6/9)
-      yield 2.2% | next ex-div ~Mar 2027 (5 mo)
-#3 BUY RSG.AX     1.120  score 0.12, 6m -25%
-      ~8,928 shares ($9,999) | sells if 5 closes < 1.242 (+10.9%, 10/40 SMA cross)
-      fund 65/100 (Q69 G71 S50 V71 F7/9)
-      no dividend in the last 12 months
-SELL KGN.AX     3.310  -0.3% since signal
-
-Crosses blocked by filters: BOE.AX (blocked by 40-week avg not rising), IDX.AX (blocked by 40-week avg not rising), SUL.AX (blocked by 40-week avg not rising)
-
-weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
-Sells when the 10-week avg closes below the 40-week avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
-246 tickers scanned, 24 of 25 slots in use after these signals. Act at the next open.
-
-sent to: discord
-logged 7 new row(s) to live/signal_log.csv
+logged 2 new row(s) to live/signal_log.csv
 
