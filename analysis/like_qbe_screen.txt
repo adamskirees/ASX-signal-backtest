@@ -1,0 +1,26 @@
+== A. Fresh daily trend (crossed up in the last 15 days), weekly up + 40w rising
+  t  close  gap20_50  gap_5d_ago  days_up  wk_up  w40_rising     m1     m6  off_hi  yield   fund      Q  turn_m
+QBE 25.620     0.018       0.002    6.000   True        True  0.117  0.142   0.000  0.043 71.660 81.680  72.309
+SOL 45.800     0.010       0.009   13.000   True        True  0.059  0.085  -0.039  0.024 56.050 47.200  30.604
+ORG 11.550     0.003      -0.000    2.000   True        True -0.009 -0.049  -0.073  0.052 41.940 57.160  35.945
+MP1 17.730     0.031       0.045   14.000   True        True  0.084  1.088  -0.206  0.000 41.330 21.780  31.588
+COL 23.700     0.001      -0.001    1.000   True        True  0.011  0.068  -0.014  0.033    NaN    NaN  44.892
+IAG  8.420     0.004      -0.004    1.000   True        True  0.031  0.157  -0.009  0.038    NaN    NaN  33.086
+VNT  5.960     0.016       0.016   15.000   True        True  0.038  0.175  -0.100  0.041    NaN    NaN   9.628
+WOW 39.670     0.001      -0.002    1.000   True        True  0.024  0.092  -0.016  0.024    NaN    NaN  66.082
+
+== B. About to cross: 20 EMA below 50 but within 2% and closing the gap, weekly up + 40w rising (QBE on 6 Oct)
+  t   close  gap20_50  gap_5d_ago  days_up  wk_up  w40_rising     m1     m6  off_hi  yield   fund      Q  turn_m
+ALL  62.170    -0.001      -0.006      NaN   True        True  0.029  0.279  -0.062  0.016 53.690 75.820  62.725
+XYZ 109.500    -0.009      -0.013      NaN   True        True -0.002  0.133  -0.107  0.000 45.620 51.990   8.672
+BEN  10.600    -0.003      -0.006      NaN   True        True  0.031 -0.016  -0.131  0.059    NaN    NaN  10.151
+BRG  31.250    -0.012      -0.019      NaN   True        True  0.029  0.092  -0.094  0.012    NaN    NaN  10.360
+BSL  30.800    -0.001      -0.003      NaN   True        True  0.027  0.124  -0.088  0.097    NaN    NaN  30.401
+GCI   2.010    -0.005      -0.007      NaN   True        True  0.007  0.035  -0.023  0.077    NaN    NaN   1.823
+MQG 251.900    -0.002      -0.007      NaN   True        True  0.028  0.069  -0.057  0.028    NaN    NaN 137.859
+TNE  30.630    -0.004      -0.013      NaN   True        True  0.083 -0.004  -0.214  0.012    NaN    NaN  19.697
+
+== QBE now
+  t  close  gap20_50  gap_5d_ago  days_up  wk_up  w40_rising    m1    m6  off_hi  yield   fund      Q  turn_m
+QBE 25.620     0.018       0.002    6.000   True        True 0.117 0.142   0.000  0.043 71.660 81.680  72.309
+QBE on 6 Oct: gap20_50 0.0016 5d before -0.0043
