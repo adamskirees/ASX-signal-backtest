@@ -78,7 +78,7 @@ def trades_for(t, d, base):
         if x is None:
             x = min(n - 1, p + 1 + MAXH)
         x_px = o.iloc[x] if x > p + 1 else c.iloc[x]
-        ret = e_px / x_px - 1 - COST                 # short return
+        ret = 1 - x_px / e_px - COST                 # short return: (entry - exit) / entry
         i0, i1 = ic.iloc[p + 1], ic.iloc[x]
         out.append({"ticker": t, "date": idx[p], "ret": ret, "idx_ret": i1 / i0 - 1 if i0 else np.nan,
                     "days": x - p, **{k: feat[k].iloc[p] for k in feat.columns if k != "liquid"}})
