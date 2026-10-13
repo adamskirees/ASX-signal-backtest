@@ -149,6 +149,22 @@ build your own charts on a separate tab. Setup:
 
 If the secrets aren't set, the step is skipped. `sync-sheet --dry-run DIR` writes the tabs as CSVs instead.
 
+### Holdings watch (shock drops on what you own)
+
+Each scan also checks every stock you own: the stocks in a **MY HOLDINGS** tab you create (only a **STOCK** column
+is needed; ACCOUNT, SHARES, BUY PRICE and NOTES are optional) plus every open row of REAL LIFE TRADES. Both tabs
+are only read. Stocks that aren't on the watchlist are downloaded too. Discord alerts:
+
+| Alert | When | Why |
+|---|---|---|
+| **SHOCK** | the close fell 8%+ on 3x+ its normal (20-day median) volume | check the news; watch the next day |
+| **DAY 2** | the day after a shock, it closed lower again | since 2018, uptrend stocks doing this lagged the index by ~14% over the next year (no dividend: ~27%) |
+| **TREND** | the 20-day EMA crossed below the 50-day | the trend strategy's sell rule; MY HOLDINGS and "own pick" trades only (strategy trades get their own SELL) |
+
+The numbers come from `analysis/shock_drop_study.txt` (research log finding 16): PEXA on 1–2 April 2026 is the
+example. Quiet days send nothing; Fridays and manual runs send the full list. The **Holdings watch** tab is rebuilt
+every scan. Locally: `python -m asx_signals holdings --from-csv holdings.csv --trades-csv trades.csv`.
+
 ## Ranking (and your fundamentals score)
 
 When more stocks signal BUY than there are free slots, the best score wins, in both the backtest and the live

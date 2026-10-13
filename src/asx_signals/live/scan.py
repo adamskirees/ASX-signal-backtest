@@ -15,7 +15,7 @@ from ..backtest.exits import risk_exit
 from ..config import StrategyConfig
 from ..data.store import DataStore
 from ..signals.strategy import build_signals
-from .levels import exit_plan, summary
+from .levels import exit_plan, risk_levels, summary
 from .. import dividends as divs
 from ..fundamentals.live import LEGEND, short as fund_short
 
@@ -44,6 +44,10 @@ class Alert:
     sell_days: int = 1              # 1 = next close; 5 = closes at/below it for a week (strong trends)
     div_info: str = ""              # BUYs: yield, franking, next ex-dividend (estimate)
     fund_info: str = ""             # BUYs: fundamentals score (fundamentals/live.py)
+    risk_info: str = ""             # weekly BUYs: distance to the slow avg and a 2xATR level
+
+    def risk(self) -> str:
+        return ("      risk: " + self.risk_info) if self.risk_info else ""
 
     def plan(self) -> str:
         """Second line of a BUY: what to buy and where it would be sold."""
@@ -72,6 +76,8 @@ class Alert:
                 head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
             plan = "" if self.skipped else self.plan()
             out = head + ("\n" + plan if plan else "")
+            if not self.skipped and self.risk_info:
+                out += "\n" + self.risk()
             for info in (self.fund_info, self.div_info):    # shown for skipped BUYs too: still worth knowing
                 if info:
                     out += "\n      " + info
@@ -126,6 +132,8 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
             if not a.filtered_out:
                 p = exit_plan(cfg, bars, close, d)
                 a.sell_below, a.sell_rule, a.sell_days = p.price, p.rule, p.days
+                if cfg.timeframe == "weekly":
+                    a.risk_info = _risk_text(risk_levels(cfg, bars), close)
                 if trade_size:
                     a.shares = int(trade_size // close) if close > 0 else None
                 a.div_info = divs.info(daily, d, franking.get(t)).short()
@@ -160,6 +168,14 @@ def scan(store: DataStore, tickers: list[str], cfg: StrategyConfig, as_of: pd.Ti
     order = {"BUY": 0, "SHORT": 1, "SELL": 2, "COVER": 3}
     alerts.sort(key=lambda a: (a.filtered_out, order[a.action], a.ticker))
     return alerts, latest
+
+
+def _risk_text(r, close: float) -> str:
+    parts = []
+    for price, label in ((r.slow_avg, r.slow_label), (r.atr_stop, r.atr_label)):
+        if price is not None and close > 0:
+            parts.append(f"{label} {price:.3f} ({price / close - 1:+.1%})")
+    return " | ".join(parts)
 
 
 def rank_and_allocate(alerts: list[Alert], scores: pd.DataFrame, open_positions: int | None,

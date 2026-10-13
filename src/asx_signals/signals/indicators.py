@@ -25,3 +25,11 @@ def rsi(close: pd.Series, n: int = 14) -> pd.Series:
     rs = gain / loss
     out = 100 - 100 / (1 + rs)
     return out.where(loss > 0, 100.0).where(gain.notna())
+
+
+def atr(bars: pd.DataFrame, n: int = 14) -> pd.Series:
+    """Wilder's average true range: the typical bar-to-bar price swing, in price units."""
+    prev = bars["Close"].shift(1)
+    tr = pd.concat([bars["High"] - bars["Low"], (bars["High"] - prev).abs(), (bars["Low"] - prev).abs()],
+                   axis=1).max(axis=1, skipna=True)
+    return tr.ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
