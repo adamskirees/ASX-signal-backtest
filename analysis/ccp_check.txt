@@ -1,0 +1,138 @@
+/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/ccp.py:58: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print(tr[(tr.ticker == T) & (tr.exit_date >= "2024-01-01")].round(3).to_string())
+/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/ccp.py:58: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print(tr[(tr.ticker == T) & (tr.exit_date >= "2024-01-01")].round(3).to_string())
+/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/ccp.py:58: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print(tr[(tr.ticker == T) & (tr.exit_date >= "2024-01-01")].round(3).to_string())
+month-end closes: Jun25 12.43, Jul25 14.19, Aug25 15.16, Sep25 14.36, Oct25 13.49, Nov25 13.06, Dec25 13.21, Jan26 13.30, Feb26 11.44, Mar26 10.33, Apr26 10.36, May26 10.92, Jun26 12.49, Jul26 13.34, Aug26 13.56, Sep26 14.27, Oct26 14.47
+low since Jan 2026: 9.320343017578125 2026-03-23  last 14.470000267028809 2026-10-13  52w high 14.5600004196167 2026-10-09
+             close     e20     e50    s200  disc200
+Date                                               
+2026-02-02  13.412  13.292  13.282  13.494   -0.006
+2026-02-09  11.064  12.349  12.851  13.483   -0.179
+2026-02-16  11.449  12.010  12.604  13.464   -0.150
+2026-02-23  11.430  11.891  12.442  13.446   -0.150
+2026-03-02  11.261  11.655  12.232  13.408   -0.160
+2026-03-09  10.613  11.374  12.000  13.371   -0.206
+2026-03-16  10.162  10.944  11.691  13.317   -0.237
+2026-03-23   9.320  10.490  11.352  13.251   -0.297
+2026-03-30   9.824  10.154  11.038  13.185   -0.255
+2026-04-08  10.346  10.173  10.887  13.140   -0.213
+2026-04-15  10.414  10.214  10.775  13.085   -0.204
+2026-04-22  10.327  10.280  10.704  13.018   -0.207
+2026-04-29  10.375  10.294  10.634  12.937   -0.198
+2026-05-06  10.588  10.341  10.592  12.851   -0.176
+2026-05-13  11.043  10.725  10.726  12.785   -0.136
+2026-05-20  10.830  10.831  10.775  12.696   -0.147
+2026-05-27  10.956  10.849  10.794  12.566   -0.128
+2026-06-03  11.314  10.921  10.834  12.461   -0.092
+2026-06-11  11.517  11.096  10.928  12.374   -0.069
+2026-06-18  12.534  11.532  11.155  12.302    0.019
+2026-06-25  12.311  11.868  11.380  12.237    0.006
+2026-07-02  12.166  12.041  11.549  12.162    0.000
+2026-07-09  12.514  12.170  11.695  12.084    0.036
+2026-07-16  12.969  12.329  11.853  12.034    0.078
+2026-07-23  12.988  12.530  12.030  11.997    0.083
+2026-07-30  13.259  12.832  12.260  11.979    0.107
+2026-08-06  12.930  12.881  12.389  11.957    0.081
+2026-08-13  12.747  12.879  12.478  11.927    0.069
+2026-08-20  12.921  12.848  12.535  11.907    0.085
+2026-08-27  13.511  13.153  12.732  11.924    0.133
+2026-09-03  13.656  13.349  12.898  11.954    0.142
+2026-09-10  13.627  13.491  13.047  11.991    0.136
+2026-09-17  13.600  13.554  13.157  12.009    0.132
+2026-09-24  14.250  13.743  13.314  12.028    0.185
+2026-10-01  13.850  13.874  13.453  12.052    0.149
+2026-10-08  14.440  14.041  13.605  12.080    0.195
+                 w     w10     w40  w40_rising
+Date                                          
+2026-01-02  13.309  12.979  13.341        True
+2026-01-09  13.403  12.971  13.395        True
+2026-01-16  13.177  13.006  13.441        True
+2026-01-23  13.412  13.115  13.491        True
+2026-01-30  13.299  13.240  13.538        True
+2026-02-06  10.566  12.991  13.493        True
+2026-02-13  11.346  12.810  13.461        True
+2026-02-20  11.909  12.695  13.439       False
+2026-02-27  11.440  12.509  13.416       False
+2026-03-06  11.111  12.297  13.379       False
+2026-03-13  10.125  11.979  13.323       False
+2026-03-20   9.611  11.600  13.266       False
+2026-03-27   9.746  11.257  13.206       False
+2026-04-03   9.959  10.911  13.140       False
+2026-04-10  10.269  10.608  13.068       False
+2026-04-17  10.317  10.583  12.988       False
+2026-04-24  10.269  10.476  12.898       False
+2026-05-01  10.375  10.322  12.810       False
+2026-05-08  11.430  10.321  12.737       False
+2026-05-15  11.159  10.326  12.618       False
+2026-05-22  10.733  10.387  12.507       False
+2026-05-29  10.917  10.518  12.414       False
+2026-06-05  11.275  10.670  12.317       False
+2026-06-12  11.692  10.844  12.232       False
+2026-06-19  12.650  11.082  12.168       False
+2026-06-26  12.427  11.293  12.081       False
+2026-07-03  12.098  11.476  12.018       False
+2026-07-10  12.553  11.693  11.973       False
+2026-07-17  12.747  11.825  11.939       False
+2026-07-24  13.327  12.042  11.931       False
+2026-07-31  13.337  12.302  11.912       False
+2026-08-07  12.921  12.503  11.898       False
+2026-08-14  12.737  12.649  11.896       False
+2026-08-21  13.540  12.834  11.926       False
+2026-08-28  13.569  12.926  11.964        True
+2026-09-04  13.840  13.067  11.984        True
+2026-09-11  13.695  13.227  11.997        True
+2026-09-18  13.810  13.352  12.016        True
+2026-09-25  14.190  13.497  12.038        True
+2026-10-02  14.190  13.583  12.062        True
+2026-10-09  14.560  13.705  12.093        True
+2026-10-16  14.470  13.860  12.120        True
+dividends since 2025: {Timestamp('2025-03-18 00:00:00'): 0.32, Timestamp('2025-09-15 00:00:00'): 0.36, Timestamp('2026-03-17 00:00:00'): 0.32, Timestamp('2026-09-14 00:00:00'): 0.455}
+
+== daily_fast_wk_state: entries/exits since Jun 2025
+            fast_ma  slow_ma  state  liquid  long_entry  long_exit  f_weekly_trend  f_momentum_cap
+Date                                                                                              
+2025-07-04   12.493   12.471      1    True       False      False           False            True
+2025-08-22   14.896   14.179      1    True        True      False            True            True
+2025-10-09   14.609   14.632     -1    True       False       True            True            True
+2026-01-29   13.277   13.276      1    True       False      False           False            True
+2026-02-03   13.090   13.199     -1    True       False       True           False            True
+2026-05-14   10.754   10.738      1    True       False      False           False            True
+2026-07-24   12.606   12.081      1    True        True      False            True            True
+   crosses blocked by filters: ['2025-07-04', '2026-01-29', '2026-05-14']
+
+== reversal_daily_selloff: entries/exits since Jun 2025
+Empty DataFrame
+Columns: [fast_ma, slow_ma, discount, state, liquid, long_entry, long_exit, f_market_trend]
+Index: []
+
+== weekly_long_state: entries/exits since Jun 2025
+            fast_ma  slow_ma  state  liquid  long_entry  long_exit
+Date                                                              
+2025-09-26   14.992   13.621      1    True        True      False
+2025-12-05   13.313   13.327     -1    True       False       True
+2026-08-28   12.926   11.964      1    True        True      False
+
+== portfolio daily_fast_wk_state: CCP trades since 2024
+      ticker sleeve entry_date  entry_price  exit_date  exit_price  bars_held        pnl    ret exit_reason   open
+1238  CCP.AX   main 2024-11-04       15.782 2024-12-19       14.01         33 -13089.419 -0.114      signal  False
+   skipped:       ticker sleeve signal_date           reason
+4687  CCP.AX   main  2025-08-22  not enough cash
+4960  CCP.AX   main  2026-07-24  not enough cash
+
+== portfolio reversal_daily_selloff: CCP trades since 2024
+Empty DataFrame
+Columns: [ticker, sleeve, entry_date, entry_price, exit_date, exit_price, bars_held, pnl, ret, exit_reason, open]
+Index: []
+   skipped: Empty DataFrame
+Columns: [ticker, sleeve, signal_date, reason]
+Index: []
+
+== portfolio weekly_long_state: CCP trades since 2024
+Empty DataFrame
+Columns: [ticker, sleeve, entry_date, entry_price, exit_date, exit_price, bars_held, pnl, ret, exit_reason, open]
+Index: []
+   skipped:       ticker sleeve signal_date           reason
+1994  CCP.AX   main  2025-09-26  not enough cash
+2080  CCP.AX   main  2026-08-28  not enough cash
