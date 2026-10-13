@@ -120,11 +120,11 @@ def block(lab, m):
                       f"win {(rr > 0).mean():.0%} avg {rr.mean():+.1%} med {rr.median():+.1%} pf {pf(rr):.2f} hold {z[f'days{lag}_{stop}'].median():.0f}d")
 all_ = D.index == D.index
 for lab, m in (("all shock drops", all_),
-               ("drop >= 12%", D.drop <= -0.12),
-               ("drop >= 12%, vol >= 5x", (D.drop <= -0.12) & (D.volx >= 5)),
+               ("drop >= 12%", D["drop"] <= -0.12),
+               ("drop >= 12%, vol >= 5x", (D["drop"] <= -0.12) & (D.volx >= 5)),
                ("was in an uptrend (like PXA)", D.up_before),
                ("uptrend + near 1y high", D.up_before & D.near_hi),
-               ("uptrend + near high + drop >= 12%", D.up_before & D.near_hi & (D.drop <= -0.12)),
+               ("uptrend + near high + drop >= 12%", D.up_before & D.near_hi & (D["drop"] <= -0.12)),
                ("uptrend + day 2 also down", D.up_before & (D.day2 < 0)),
                ("no dividend", ~D.payer), ("pays dividend", D.payer),
                ("market healthy", D.idx_ok), ("market weak", ~D.idx_ok),
@@ -143,4 +143,4 @@ for lab, m in (("all", W.index == W.index), ("in an uptrend", W.up_before)):
     for per, pm in (("train", W.date < SPLIT), ("test ", W.date >= SPLIT)):
         z = W[m & pm]
         print(f"   {lab:<15} {per} n={len(z):4d} | " + " | ".join(
-            f"{hh}d med {z[f'r{hh}'].median():+5.1%} vs idx {z[f'x{hh}'].median():+5.1%} fell 15%+ {z[f'crash{hh}'].mean():.0%}" for hh in (5, 20, 60, 120)))
+            f"{hh}d med {z[f'r{hh}'].median():+5.1%} vs idx {z[f'x{hh}'].median():+5.1%} fell 15%+ {z[f'crash{hh}'].astype(float).mean():.0%}" for hh in (5, 20, 60, 120)))
