@@ -675,6 +675,77 @@ def cmd_real_trades(args, settings):
         sys.exit("Google Sheet update failed: " + str(exc))
 
 
+def cmd_holdings(args, settings):
+    """Holdings watch: check every stock you own (MY HOLDINGS + open REAL LIFE TRADES) for shock drops."""
+    import csv
+    import os
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    from .live import holdings as hw
+    from .live import real_trades as rt
+    from .live.notify import notify
+
+    def read_csv(path):
+        with open(path, newline="") as fh:
+            return list(csv.reader(fh))
+
+    creds = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+    sheet_id = args.sheet_id or os.environ.get("GOOGLE_SHEET_ID", "")
+    if args.from_csv or args.trades_csv:
+        hold_vals = read_csv(args.from_csv) if args.from_csv else None
+        trade_vals = read_csv(args.trades_csv) if args.trades_csv else None
+    else:
+        if not sheet_id or not creds:
+            print("Google Sheet not configured - skipped.")
+            return
+        import json as _json
+
+        import gspread
+
+        from .live.sheets import explain_error
+        try:
+            client = gspread.service_account_from_dict(_json.loads(creds))
+            hold_vals = rt.read_tab(sheet_id, creds, client=client, name=hw.TAB)
+            trade_vals = rt.read_tab(sheet_id, creds, client=client, name=rt.TAB)
+        except Exception as exc:  # noqa: BLE001
+            sys.exit("Reading your holdings failed: " + explain_error(exc, creds))
+        if hold_vals is None:
+            print(f"No '{hw.TAB}' tab yet - watching open REAL LIFE TRADES rows only.")
+    store = DataStore(args.data_dir)
+    holdings = hw.parse_holdings(hold_vals)
+    trades = rt.parse_rows(trade_vals or [], set())
+    watch = hw.combine(holdings, trades)
+    if not args.no_fetch:   # stocks that aren't on the watchlist (e.g. PXA) are downloaded here
+        wl = set(load_watchlist(args.watchlist))
+        extra = sorted(h.ticker for h in watch if not h.problems and h.ticker not in wl)
+        if extra:
+            st = store.update(extra)
+            print("fetched: " + ", ".join(f"{t} {s}" for t, s in st.items()))
+    as_of = _as_of(args.as_of)
+    bench = store.load(settings.benchmark)
+    if bench is not None and not bench.empty:
+        as_of = min(as_of, bench.index.max())
+    df = hw.evaluate(watch, store, as_of)
+    title, body = hw.format_message(df, as_of)
+    print(f"{title}\n{body}\n")
+    if args.out:
+        Path(args.out).write_text(f"{title}\n{body}\n")
+    n_alert = int((df["alert"] != "").sum()) if not df.empty else 0
+    if args.notify and (n_alert or args.notify_empty):
+        sent = notify(title, body, "holdings", args.notify)
+        print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
+    if args.from_csv or args.trades_csv or not args.sheet:
+        return
+    from .live.sheets import write_tabs
+    updated = datetime.now(ZoneInfo("Australia/Brisbane")).strftime("%a %d %b %Y %I:%M %p (Brisbane)")
+    try:
+        write_tabs([hw.watch_tab(df, updated)], sheet_id, creds)
+        print(f"Google Sheet updated: {hw.OUT_TAB}")
+    except Exception as exc:  # noqa: BLE001
+        sys.exit("Google Sheet update failed: " + str(exc))
+
+
 def cmd_lic_nta(args, settings):
     """LIC discounts to NTA: read new NTA reports from the ASX, alert when a gap gets wide."""
     import os
@@ -826,6 +897,17 @@ def main(argv: list[str] | None = None) -> None:
     rtp.add_argument("--notify-empty", action="store_true", help="send even when nothing needs selling")
     rtp.add_argument("--fund-scores", default="live/fundamental_scores.csv")
 
+    hw = sub.add_parser("holdings", help="watch every stock you own for shock drops (MY HOLDINGS + open trades)")
+    hw.add_argument("--as-of", default=None)
+    hw.add_argument("--sheet-id", default=None)
+    hw.add_argument("--sheet", action="store_true", help="also write the 'Holdings watch' tab")
+    hw.add_argument("--from-csv", default=None, help="read MY HOLDINGS from a CSV export instead of the sheet")
+    hw.add_argument("--trades-csv", default=None, help="read REAL LIFE TRADES from a CSV export")
+    hw.add_argument("--no-fetch", action="store_true", help="don't download stocks that aren't on the watchlist")
+    hw.add_argument("--out", default=None, help="also write the message to this file")
+    hw.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
+    hw.add_argument("--notify-empty", action="store_true", help="send even when there are no alerts")
+
     fu = sub.add_parser("fundamentals", help="import the broker exports and report coverage per stock")
     fu.add_argument("--source", default="drive", help="'drive' (GOOGLE_DRIVE_FOLDER_ID) or a local folder")
     fu.add_argument("--folder", default=None, help="Drive folder id or URL (default $GOOGLE_DRIVE_FOLDER_ID)")
@@ -845,7 +927,7 @@ def main(argv: list[str] | None = None) -> None:
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
      "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed, "fundamentals": cmd_fundamentals,
-     "real-trades": cmd_real_trades, "lic-nta": cmd_lic_nta,
+     "real-trades": cmd_real_trades, "lic-nta": cmd_lic_nta, "holdings": cmd_holdings,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 
