@@ -1,0 +1,79 @@
+PXA.AX: 6 alerts since Oct 2025
+  2025-10-27 TREND 15.260 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -3.1% over the last month
+  2026-04-01 SHOCK 12.970 fell 14.7% on 7.7x normal volume (was in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-04-02 DAY 2 12.090 fell again on day 2 (-6.8%; -14.7% on 7.7x volume yesterday, was in an uptrend, no dividend). Since 2018, uptrend stocks with no dividend that fell again on day 2 were a median -20% a year later (-27% vs the index; 65 cases). Consider selling at the open.
+  2026-04-07 TREND 12.230 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -21.4% over the last month
+  2026-07-03 SHOCK 8.540 fell 21.3% on 16.3x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-08-28 SHOCK 6.680 fell 17.4% on 10.5x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+CCP.AX: 3 alerts since Oct 2025
+  2025-10-09 TREND 14.145 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -7.2% over the last month
+  2026-02-03 SHOCK 11.167 fell 16.7% on 16.1x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-02-04 DAY 2 10.857 fell again on day 2 (-2.8%; -16.7% on 16.1x volume yesterday, was not in an uptrend, pays a dividend). Since 2018, shock drops lagged the index by a median 9% over the next year (791 cases). Consider selling at the open.
+QBE.AX: 2 alerts since Oct 2025
+  2026-02-12 TREND 18.584 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -1.5% over the last month
+  2026-08-17 TREND 22.336 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -9.3% over the last month
+WTC.AX: 7 alerts since Oct 2025
+  2025-10-28 SHOCK 71.117 fell 15.9% on 3.9x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-02-04 SHOCK 50.961 fell 10.7% on 3.0x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-02-05 DAY 2 49.638 fell again on day 2 (-2.6%; -10.7% on 3.0x volume yesterday, was not in an uptrend, pays a dividend). Since 2018, shock drops lagged the index by a median 9% over the next year (791 cases). Consider selling at the open.
+  2026-02-13 SHOCK 42.380 fell 10.4% on 3.4x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-06-22 SHOCK 29.971 fell 18.4% on 4.6x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-06-23 DAY 2 28.656 fell again on day 2 (-4.4%; -18.4% on 4.6x volume yesterday, was not in an uptrend, pays a dividend). Since 2018, shock drops lagged the index by a median 9% over the next year (791 cases). Consider selling at the open.
+  2026-09-10 TREND 33.847 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -16.0% over the last month
+SEK.AX: 4 alerts since Oct 2025
+  2025-11-10 TREND 24.987 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -7.5% over the last month
+  2026-02-04 SHOCK 18.581 fell 8.2% on 4.2x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-08-12 SHOCK 13.530 fell 14.3% on 6.5x normal volume (was not in an uptrend, pays a dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-09-09 TREND 12.800 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -18.9% over the last month
+ASB.AX: 6 alerts since Oct 2025
+  2025-10-23 TREND 6.900 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -7.3% over the last month
+  2026-02-06 TREND 5.730 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -22.5% over the last month
+  2026-02-13 SHOCK 4.870 fell 22.8% on 9.0x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-02-23 SHOCK 5.610 fell 11.0% on 5.7x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-02-24 DAY 2 4.910 fell again on day 2 (-12.5%; -11.0% on 5.7x volume yesterday, was not in an uptrend, no dividend). Since 2018, shock drops lagged the index by a median 9% over the next year (791 cases). Consider selling at the open.
+  2026-10-12 TREND 3.810 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -12.6% over the last month
+AEL.AX: 6 alerts since Oct 2025
+  2025-10-07 TREND 2.585 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -8.2% over the last month
+  2026-02-10 SHOCK 2.500 fell 22.1% on 9.4x normal volume (was in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-02-11 DAY 2 2.370 fell again on day 2 (-5.2%; -22.1% on 9.4x volume yesterday, was in an uptrend, no dividend). Since 2018, uptrend stocks with no dividend that fell again on day 2 were a median -20% a year later (-27% vs the index; 65 cases). Consider selling at the open.
+  2026-02-13 TREND 2.360 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -19.2% over the last month
+  2026-03-25 SHOCK 1.690 fell 36.7% on 5.9x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-03-26 DAY 2 1.615 fell again on day 2 (-4.4%; -36.7% on 5.9x volume yesterday, was not in an uptrend, no dividend). Since 2018, shock drops lagged the index by a median 9% over the next year (791 cases). Consider selling at the open.
+EGL.AX: 6 alerts since Oct 2025
+  2025-10-01 TREND 0.245 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); +4.3% over the last month
+  2026-02-24 TREND 0.230 the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -9.8% over the last month
+  2026-05-22 SHOCK 0.140 fell 30.0% on 34.9x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-05-25 SHOCK 0.120 fell 14.3% on 19.2x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-05-26 SHOCK 0.110 fell 8.3% on 21.9x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+  2026-05-27 SHOCK 0.098 fell 10.9% on 21.3x normal volume (was not in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+Holdings watch: 0 alerts, 3 stocks - Tue 31 Mar 2026
+CCP     10.327 day  +5.1%  1m  -8.3%  trend down
+PXA     15.210 day  -1.0%  1m  -2.4%  trend up
+WTC     37.882 day  +4.1%  1m -15.9%  trend down
+
+SHOCK = fell 8%+ on 3x+ normal volume. DAY 2 = fell again the next day. TREND = 20-day avg crossed below the 50-day (own holdings only).
+-----
+Holdings watch: 1 alert, 3 stocks - Wed 01 Apr 2026
+SHOCK: PXA (Super) 12.970 - fell 14.7% on 7.7x normal volume (was in an uptrend, no dividend). Check the news; if it closes lower again tomorrow, history says get out.
+
+CCP     10.327 day  +0.0%  1m  -7.5%  trend down
+WTC     39.437 day  +4.1%  1m -10.4%  trend down
+
+SHOCK = fell 8%+ on 3x+ normal volume. DAY 2 = fell again the next day. TREND = 20-day avg crossed below the 50-day (own holdings only).
+-----
+Holdings watch: 1 alert, 3 stocks - Thu 02 Apr 2026
+DAY 2: PXA (Super) 12.090 - fell again on day 2 (-6.8%; -14.7% on 7.7x volume yesterday, was in an uptrend, no dividend). Since 2018, uptrend stocks with no dividend that fell again on day 2 were a median -20% a year later (-27% vs the index; 65 cases). Consider selling at the open.
+
+CCP      9.959 day  -3.6%  1m  -8.4%  trend down
+WTC     37.743 day  -4.3%  1m -14.5%  trend down
+
+SHOCK = fell 8%+ on 3x+ normal volume. DAY 2 = fell again the next day. TREND = 20-day avg crossed below the 50-day (own holdings only).
+-----
+Holdings watch: 1 alert, 3 stocks - Tue 07 Apr 2026
+TREND: PXA (Super) 12.230 - the 20-day average crossed below the 50-day today (the trend strategy's sell rule); -21.4% over the last month
+
+CCP     10.075 day  +1.2%  1m  -8.7%  trend down
+WTC     39.018 day  +3.4%  1m -17.5%  trend down
+
+SHOCK = fell 8%+ on 3x+ normal volume. DAY 2 = fell again the next day. TREND = 20-day avg crossed below the 50-day (own holdings only).
+-----
