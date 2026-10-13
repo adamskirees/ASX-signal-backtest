@@ -50,215 +50,314 @@ PXA reversal_daily_selloff entries/exits since Jun 2025: []
 ######## SHOCK DROPS: fall >= 8% on >= 3x volume, liquid stocks, 2005+ (n=1131)
 == all shock drops
    all shock drops                            train n= 340 | 20d med -0.2% vs idx -0.5% down 51% | 60d med +0.0% vs idx -1.1% down 49% | 120d med +1.3% vs idx -0.6% down 47% | 250d med +0.6% vs idx -3.2% down 49%
-                                                     short next open, cover trend-up or 15% stop: win 34% avg -2.9% med -4.1% pf 0.60 hold 30d
-                                                     short next open, cover trend-up or 25% stop: win 36% avg -3.2% med -3.6% pf 0.61 hold 42d
-                                                     short day 3 open, cover trend-up or 15% stop: win 31% avg -2.9% med -4.4% pf 0.62 hold 39d
-                                                     short day 3 open, cover trend-up or 25% stop: win 33% avg -3.4% med -4.1% pf 0.61 hold 46d
+                                                     short next open       15% trailing       : win 35% avg -3.7% med -5.6% pf 0.55 hold 32d
+                                                     short next open       25% trailing       : win 36% avg -4.4% med -9.5% pf 0.63 hold 69d
+                                                     short next open       hold 60d, 25% stop : win 46% avg -2.5% med -1.9% pf 0.74 hold 60d
+                                                     short after day 2     15% trailing       : win 33% avg -4.0% med -5.7% pf 0.51 hold 33d
+                                                     short after day 2     25% trailing       : win 36% avg -4.4% med -9.4% pf 0.62 hold 68d
+                                                     short after day 2     hold 60d, 25% stop : win 45% avg -2.5% med -2.3% pf 0.73 hold 60d
    all shock drops                            test  n= 791 | 20d med -0.8% vs idx -1.4% down 54% | 60d med +0.1% vs idx -2.3% down 48% | 120d med +1.0% vs idx -3.9% down 45% | 250d med +2.1% vs idx -8.9% down 41%
-                                                     short next open, cover trend-up or 15% stop: win 39% avg -1.1% med -2.8% pf 0.82 hold 24d
-                                                     short next open, cover trend-up or 25% stop: win 40% avg -1.4% med -2.6% pf 0.80 hold 35d
-                                                     short day 3 open, cover trend-up or 15% stop: win 34% avg -2.0% med -3.7% pf 0.72 hold 33d
-                                                     short day 3 open, cover trend-up or 25% stop: win 36% avg -2.0% med -2.9% pf 0.73 hold 42d
+                                                     short next open       15% trailing       : win 37% avg -0.6% med -4.5% pf 0.91 hold 33d
+                                                     short next open       25% trailing       : win 39% avg -1.8% med -6.8% pf 0.82 hold 64d
+                                                     short next open       hold 60d, 25% stop : win 47% avg -2.3% med -1.6% pf 0.76 hold 60d
+                                                     short after day 2     15% trailing       : win 36% avg -0.9% med -5.2% pf 0.87 hold 35d
+                                                     short after day 2     25% trailing       : win 38% avg -2.2% med -8.3% pf 0.79 hold 64d
+                                                     short after day 2     hold 60d, 25% stop : win 46% avg -2.8% med -2.2% pf 0.70 hold 60d
 == drop >= 12%
    drop >= 12%                                train n= 155 | 20d med -0.3% vs idx -0.2% down 50% | 60d med -1.5% vs idx -1.2% down 52% | 120d med +0.1% vs idx -1.4% down 49% | 250d med -2.0% vs idx -3.6% down 53%
-                                                     short next open, cover trend-up or 15% stop: win 39% avg -1.6% med -6.0% pf 0.80 hold 50d
-                                                     short next open, cover trend-up or 25% stop: win 41% avg -2.1% med -5.2% pf 0.77 hold 61d
-                                                     short day 3 open, cover trend-up or 15% stop: win 33% avg -1.6% med -4.4% pf 0.81 hold 57d
-                                                     short day 3 open, cover trend-up or 25% stop: win 36% avg -2.3% med -3.6% pf 0.76 hold 64d
+                                                     short next open       15% trailing       : win 38% avg -3.6% med -3.6% pf 0.60 hold 28d
+                                                     short next open       25% trailing       : win 38% avg -3.5% med -6.6% pf 0.71 hold 59d
+                                                     short next open       hold 60d, 25% stop : win 50% avg -1.4% med +0.1% pf 0.85 hold 60d
+                                                     short after day 2     15% trailing       : win 37% avg -3.5% med -4.1% pf 0.59 hold 29d
+                                                     short after day 2     25% trailing       : win 41% avg -3.1% med -6.2% pf 0.73 hold 60d
+                                                     short after day 2     hold 60d, 25% stop : win 47% avg -1.0% med -1.7% pf 0.89 hold 60d
    drop >= 12%                                test  n= 390 | 20d med -1.5% vs idx -1.9% down 55% | 60d med -1.4% vs idx -3.6% down 51% | 120d med +0.7% vs idx -6.5% down 46% | 250d med +0.2% vs idx -9.6% down 42%
-                                                     short next open, cover trend-up or 15% stop: win 38% avg -0.5% med -3.3% pf 0.94 hold 38d
-                                                     short next open, cover trend-up or 25% stop: win 39% avg -0.7% med -2.8% pf 0.91 hold 49d
-                                                     short day 3 open, cover trend-up or 15% stop: win 35% avg -1.4% med -5.6% pf 0.83 hold 42d
-                                                     short day 3 open, cover trend-up or 25% stop: win 37% avg -1.3% med -4.5% pf 0.85 hold 53d
+                                                     short next open       15% trailing       : win 39% avg +0.1% med -4.1% pf 1.01 hold 28d
+                                                     short next open       25% trailing       : win 39% avg -1.5% med -7.3% pf 0.85 hold 56d
+                                                     short next open       hold 60d, 25% stop : win 49% avg -1.4% med -0.4% pf 0.85 hold 60d
+                                                     short after day 2     15% trailing       : win 39% avg -0.0% med -4.3% pf 0.99 hold 30d
+                                                     short after day 2     25% trailing       : win 39% avg -1.3% med -8.2% pf 0.87 hold 59d
+                                                     short after day 2     hold 60d, 25% stop : win 49% avg -1.8% med -0.5% pf 0.81 hold 60d
 == drop >= 12%, vol >= 5x
    drop >= 12%, vol >= 5x                     train n= 100 | 20d med -0.4% vs idx +0.0% down 50% | 60d med -1.5% vs idx -1.3% down 53% | 120d med -1.0% vs idx -1.8% down 53% | 250d med -4.4% vs idx -8.1% down 57%
-                                                     short next open, cover trend-up or 15% stop: win 38% avg -2.2% med -5.2% pf 0.72 hold 51d
-                                                     short next open, cover trend-up or 25% stop: win 40% avg -2.5% med -4.2% pf 0.73 hold 61d
-                                                     short day 3 open, cover trend-up or 15% stop: win 36% avg -0.3% med -2.9% pf 0.96 hold 61d
-                                                     short day 3 open, cover trend-up or 25% stop: win 38% avg -0.5% med -2.7% pf 0.94 hold 65d
+                                                     short next open       15% trailing       : win 38% avg -4.1% med -2.7% pf 0.56 hold 34d
+                                                     short next open       25% trailing       : win 38% avg -3.5% med -6.6% pf 0.73 hold 64d
+                                                     short next open       hold 60d, 25% stop : win 49% avg -1.8% med -0.4% pf 0.81 hold 60d
+                                                     short after day 2     15% trailing       : win 40% avg -3.5% med -2.6% pf 0.62 hold 34d
+                                                     short after day 2     25% trailing       : win 43% avg -2.4% med -5.1% pf 0.80 hold 64d
+                                                     short after day 2     hold 60d, 25% stop : win 51% avg +0.1% med +0.3% pf 1.02 hold 60d
    drop >= 12%, vol >= 5x                     test  n= 278 | 20d med -1.7% vs idx -2.2% down 58% | 60d med -3.0% vs idx -4.8% down 54% | 120d med -2.9% vs idx -7.9% down 50% | 250d med -3.2% vs idx -12.8% down 46%
-                                                     short next open, cover trend-up or 15% stop: win 39% avg +0.8% med -2.9% pf 1.12 hold 51d
-                                                     short next open, cover trend-up or 25% stop: win 41% avg +0.9% med -2.3% pf 1.12 hold 55d
-                                                     short day 3 open, cover trend-up or 15% stop: win 35% avg -0.5% med -5.5% pf 0.93 hold 52d
-                                                     short day 3 open, cover trend-up or 25% stop: win 38% avg +0.1% med -4.3% pf 1.01 hold 60d
+                                                     short next open       15% trailing       : win 41% avg +0.9% med -2.9% pf 1.14 hold 33d
+                                                     short next open       25% trailing       : win 42% avg -0.1% med -6.1% pf 0.99 hold 64d
+                                                     short next open       hold 60d, 25% stop : win 54% avg +1.3% med +1.3% pf 1.16 hold 60d
+                                                     short after day 2     15% trailing       : win 41% avg +0.7% med -3.4% pf 1.11 hold 35d
+                                                     short after day 2     25% trailing       : win 41% avg -0.1% med -7.1% pf 0.99 hold 64d
+                                                     short after day 2     hold 60d, 25% stop : win 51% avg +0.7% med +0.7% pf 1.09 hold 60d
 == was in an uptrend (like PXA)
    was in an uptrend (like PXA)               train n= 134 | 20d med -0.3% vs idx -1.0% down 53% | 60d med -1.4% vs idx -1.6% down 53% | 120d med +3.1% vs idx -1.6% down 44% | 250d med +6.2% vs idx -1.2% down 43%
-                                                     short next open, cover trend-up or 15% stop: win 43% avg -0.6% med -0.7% pf 0.83 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 44% avg -0.7% med -0.7% pf 0.82 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 41% avg -0.4% med -1.4% pf 0.90 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 41% avg -0.6% med -1.4% pf 0.85 hold 2d
+                                                     short next open       15% trailing       : win 38% avg -3.9% med -4.5% pf 0.56 hold 41d
+                                                     short next open       25% trailing       : win 38% avg -4.9% med -9.6% pf 0.61 hold 79d
+                                                     short next open       hold 60d, 25% stop : win 52% avg -1.4% med +0.2% pf 0.82 hold 60d
+                                                     short after day 2     15% trailing       : win 33% avg -4.3% med -5.1% pf 0.49 hold 42d
+                                                     short after day 2     25% trailing       : win 39% avg -4.3% med -8.4% pf 0.63 hold 79d
+                                                     short after day 2     hold 60d, 25% stop : win 53% avg -1.5% med +1.2% pf 0.81 hold 60d
    was in an uptrend (like PXA)               test  n= 375 | 20d med -1.7% vs idx -2.2% down 55% | 60d med -1.7% vs idx -3.0% down 51% | 120d med -0.6% vs idx -4.5% down 47% | 250d med +2.3% vs idx -5.7% down 41%
-                                                     short next open, cover trend-up or 15% stop: win 46% avg +0.4% med -0.5% pf 1.10 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 46% avg +0.4% med -0.4% pf 1.11 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 39% avg -0.3% med -1.0% pf 0.93 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 40% avg -0.3% med -0.9% pf 0.93 hold 2d
+                                                     short next open       15% trailing       : win 37% avg +0.1% med -4.1% pf 1.02 hold 38d
+                                                     short next open       25% trailing       : win 41% avg -0.8% med -4.4% pf 0.92 hold 74d
+                                                     short next open       hold 60d, 25% stop : win 50% avg -0.6% med +0.3% pf 0.92 hold 60d
+                                                     short after day 2     15% trailing       : win 35% avg -0.3% med -4.6% pf 0.95 hold 39d
+                                                     short after day 2     25% trailing       : win 40% avg -1.5% med -6.6% pf 0.85 hold 74d
+                                                     short after day 2     hold 60d, 25% stop : win 49% avg -1.4% med -0.5% pf 0.83 hold 60d
 == uptrend + near 1y high
    uptrend + near 1y high                     train n=  80 | 20d med +0.0% vs idx -0.4% down 49% | 60d med -1.2% vs idx -1.2% down 52% | 120d med +4.9% vs idx -0.2% down 41% | 250d med +6.7% vs idx +1.9% down 42%
-                                                     short next open, cover trend-up or 15% stop: win 42% avg -0.3% med -0.6% pf 0.89 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 44% avg -0.1% med -0.4% pf 0.95 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 45% avg +0.0% med -1.0% pf 1.01 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 45% avg -0.0% med -1.0% pf 0.99 hold 2d
+                                                     short next open       15% trailing       : win 41% avg -4.8% med -4.6% pf 0.51 hold 52d
+                                                     short next open       25% trailing       : win 42% avg -4.5% med -9.2% pf 0.66 hold 112d
+                                                     short next open       hold 60d, 25% stop : win 51% avg -0.7% med +0.1% pf 0.90 hold 60d
+                                                     short after day 2     15% trailing       : win 36% avg -6.0% med -5.5% pf 0.42 hold 52d
+                                                     short after day 2     25% trailing       : win 41% avg -5.1% med -9.4% pf 0.61 hold 110d
+                                                     short after day 2     hold 60d, 25% stop : win 52% avg -1.5% med +0.7% pf 0.81 hold 60d
    uptrend + near 1y high                     test  n= 212 | 20d med -1.8% vs idx -1.5% down 57% | 60d med -2.6% vs idx -4.0% down 53% | 120d med -2.7% vs idx -6.9% down 53% | 250d med +0.2% vs idx -7.2% down 44%
-                                                     short next open, cover trend-up or 15% stop: win 49% avg +0.6% med -0.3% pf 1.19 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 49% avg +0.6% med -0.3% pf 1.19 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 43% avg +0.2% med -0.5% pf 1.06 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 44% avg +0.5% med -0.4% pf 1.16 hold 2d
+                                                     short next open       15% trailing       : win 39% avg +0.9% med -3.2% pf 1.16 hold 50d
+                                                     short next open       25% trailing       : win 47% avg +1.1% med -1.2% pf 1.13 hold 108d
+                                                     short next open       hold 60d, 25% stop : win 52% avg +1.2% med +0.7% pf 1.20 hold 60d
+                                                     short after day 2     15% trailing       : win 37% avg +0.5% med -3.9% pf 1.08 hold 52d
+                                                     short after day 2     25% trailing       : win 46% avg +0.4% med -2.2% pf 1.05 hold 109d
+                                                     short after day 2     hold 60d, 25% stop : win 52% avg +0.3% med +0.6% pf 1.05 hold 60d
 == uptrend + near high + drop >= 12%
    uptrend + near high + drop >= 12%          train n=  24 | 20d med +2.1% vs idx +0.5% down 42% | 60d med +4.8% vs idx +3.3% down 46% | 120d med +14.9% vs idx +7.5% down 38% | 250d med +5.3% vs idx +4.1% down 42%
-                                                     short next open, cover trend-up or 15% stop: win 38% avg -1.3% med -2.2% pf 0.59 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 42% avg -0.8% med -1.3% pf 0.72 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 50% avg +1.5% med +0.7% pf 1.41 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 50% avg +1.3% med +0.7% pf 1.34 hold 2d
+                                                     short next open       15% trailing       : win 42% avg -12.3% med -6.4% pf 0.31 hold 38d
+                                                     short next open       25% trailing       : win 46% avg -8.2% med -11.5% pf 0.61 hold 72d
+                                                     short next open       hold 60d, 25% stop : win 42% avg -2.5% med -6.7% pf 0.74 hold 60d
+                                                     short after day 2     15% trailing       : win 33% avg -12.9% med -6.4% pf 0.29 hold 40d
+                                                     short after day 2     25% trailing       : win 46% avg -7.3% med -10.1% pf 0.63 hold 71d
+                                                     short after day 2     hold 60d, 25% stop : win 46% avg -0.8% med -3.6% pf 0.91 hold 60d
    uptrend + near high + drop >= 12%          test  n=  88 | 20d med -3.4% vs idx -2.7% down 60% | 60d med -1.7% vs idx -3.7% down 53% | 120d med -6.3% vs idx -11.7% down 58% | 250d med -3.6% vs idx -9.9% down 49%
-                                                     short next open, cover trend-up or 15% stop: win 52% avg +2.2% med +0.9% pf 1.61 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 52% avg +2.2% med +0.9% pf 1.61 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 48% avg +1.9% med -0.3% pf 1.44 hold 20d
-                                                     short day 3 open, cover trend-up or 25% stop: win 50% avg +2.6% med -0.0% pf 1.64 hold 26d
+                                                     short next open       15% trailing       : win 47% avg +2.7% med -2.1% pf 1.46 hold 38d
+                                                     short next open       25% trailing       : win 49% avg +0.3% med -0.7% pf 1.03 hold 74d
+                                                     short next open       hold 60d, 25% stop : win 51% avg +0.9% med +0.3% pf 1.12 hold 60d
+                                                     short after day 2     15% trailing       : win 45% avg +2.2% med -3.0% pf 1.37 hold 40d
+                                                     short after day 2     25% trailing       : win 44% avg -0.2% med -1.5% pf 0.97 hold 73d
+                                                     short after day 2     hold 60d, 25% stop : win 53% avg +0.5% med +0.9% pf 1.06 hold 60d
 == uptrend + day 2 also down
    uptrend + day 2 also down                  train n=  66 | 20d med -1.6% vs idx -3.5% down 67% | 60d med -1.9% vs idx -3.0% down 55% | 120d med -0.0% vs idx -5.3% down 50% | 250d med +7.5% vs idx +1.7% down 38%
-                                                     short next open, cover trend-up or 15% stop: win 57% avg +1.6% med +0.3% pf 1.52 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 58% avg +1.7% med +0.3% pf 1.56 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 38% avg -0.6% med -2.6% pf 0.89 hold 29d
-                                                     short day 3 open, cover trend-up or 25% stop: win 38% avg -0.7% med -2.6% pf 0.87 hold 31d
+                                                     short next open       15% trailing       : win 40% avg -2.6% med -2.4% pf 0.72 hold 50d
+                                                     short next open       25% trailing       : win 45% avg -4.2% med -7.2% pf 0.68 hold 78d
+                                                     short next open       hold 60d, 25% stop : win 55% avg +3.4% med +1.3% pf 1.57 hold 60d
+                                                     short after day 2     15% trailing       : win 34% avg -6.1% med -4.6% pf 0.46 hold 49d
+                                                     short after day 2     25% trailing       : win 40% avg -7.0% med -9.2% pf 0.50 hold 77d
+                                                     short after day 2     hold 60d, 25% stop : win 52% avg +0.3% med +1.3% pf 1.04 hold 60d
    uptrend + day 2 also down                  test  n= 177 | 20d med -5.1% vs idx -3.8% down 65% | 60d med -3.5% vs idx -5.1% down 55% | 120d med -1.8% vs idx -7.1% down 49% | 250d med -3.9% vs idx -13.8% down 48%
-                                                     short next open, cover trend-up or 15% stop: win 64% avg +3.4% med +2.0% pf 2.32 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 64% avg +3.4% med +2.0% pf 2.29 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 42% avg -0.6% med -1.1% pf 0.88 hold 20d
-                                                     short day 3 open, cover trend-up or 25% stop: win 44% avg -0.5% med -1.0% pf 0.90 hold 31d
+                                                     short next open       15% trailing       : win 42% avg +3.1% med -1.8% pf 1.69 hold 42d
+                                                     short next open       25% trailing       : win 46% avg +2.5% med -1.5% pf 1.36 hold 77d
+                                                     short next open       hold 60d, 25% stop : win 59% avg +2.1% med +3.3% pf 1.34 hold 60d
+                                                     short after day 2     15% trailing       : win 33% avg -0.2% med -4.6% pf 0.98 hold 42d
+                                                     short after day 2     25% trailing       : win 38% avg -1.1% med -5.2% pf 0.88 hold 76d
+                                                     short after day 2     hold 60d, 25% stop : win 50% avg -1.2% med -0.0% pf 0.84 hold 60d
+== uptrend + drop >= 12% + day 2 down
+   uptrend + drop >= 12% + day 2 down         train n=  19 | 20d med -3.8% vs idx -4.6% down 63% | 60d med -4.4% vs idx -4.7% down 58% | 120d med +2.1% vs idx -7.8% down 47% | 250d med +4.9% vs idx -0.9% down 42%
+                                                     short next open       15% trailing       : win 44% avg -11.0% med -2.2% pf 0.42 hold 30d
+                                                     short next open       25% trailing       : win 44% avg -10.7% med -6.3% pf 0.52 hold 58d
+                                                     short next open       hold 60d, 25% stop : win 56% avg +4.9% med +1.3% pf 1.72 hold 60d
+                                                     short after day 2     15% trailing       : win 39% avg -17.0% med -7.3% pf 0.24 hold 28d
+                                                     short after day 2     25% trailing       : win 44% avg -14.5% med -9.6% pf 0.38 hold 57d
+                                                     short after day 2     hold 60d, 25% stop : win 50% avg +3.0% med +1.6% pf 1.44 hold 60d
+   uptrend + drop >= 12% + day 2 down         test  n=  82 | 20d med -6.4% vs idx -4.8% down 66% | 60d med -3.5% vs idx -5.6% down 56% | 120d med -5.6% vs idx -11.9% down 52% | 250d med -11.9% vs idx -16.5% down 52%
+                                                     short next open       15% trailing       : win 43% avg +3.0% med -1.7% pf 1.64 hold 28d
+                                                     short next open       25% trailing       : win 43% avg +1.6% med -1.9% pf 1.21 hold 50d
+                                                     short next open       hold 60d, 25% stop : win 60% avg +2.0% med +3.6% pf 1.27 hold 60d
+                                                     short after day 2     15% trailing       : win 35% avg -0.6% med -4.6% pf 0.92 hold 28d
+                                                     short after day 2     25% trailing       : win 35% avg -2.7% med -7.4% pf 0.75 hold 50d
+                                                     short after day 2     hold 60d, 25% stop : win 49% avg -2.3% med -0.4% pf 0.75 hold 60d
+== uptrend + day 2 down + market healthy
+   uptrend + day 2 down + market healthy      train n=  47 | 20d med -2.4% vs idx -4.1% down 70% | 60d med -1.7% vs idx -3.0% down 55% | 120d med -2.1% vs idx -5.8% down 53% | 250d med +6.9% vs idx +2.0% down 38%
+                                                     short next open       15% trailing       : win 40% avg +0.2% med -2.4% pf 1.04 hold 52d
+                                                     short next open       25% trailing       : win 47% avg +1.0% med -3.5% pf 1.12 hold 79d
+                                                     short next open       hold 60d, 25% stop : win 57% avg +2.8% med +1.3% pf 1.47 hold 60d
+                                                     short after day 2     15% trailing       : win 34% avg -3.1% med -5.9% pf 0.59 hold 51d
+                                                     short after day 2     25% trailing       : win 45% avg -1.7% med -7.6% pf 0.81 hold 78d
+                                                     short after day 2     hold 60d, 25% stop : win 47% avg -0.3% med -0.5% pf 0.96 hold 60d
+   uptrend + day 2 down + market healthy      test  n= 147 | 20d med -5.9% vs idx -4.8% down 67% | 60d med -3.2% vs idx -4.6% down 55% | 120d med -2.6% vs idx -7.4% down 52% | 250d med -6.6% vs idx -15.1% down 51%
+                                                     short next open       15% trailing       : win 44% avg +3.6% med -1.9% pf 1.83 hold 40d
+                                                     short next open       25% trailing       : win 47% avg +3.8% med -1.3% pf 1.60 hold 75d
+                                                     short next open       hold 60d, 25% stop : win 60% avg +2.6% med +3.3% pf 1.46 hold 60d
+                                                     short after day 2     15% trailing       : win 33% avg +0.4% med -4.6% pf 1.06 hold 41d
+                                                     short after day 2     25% trailing       : win 41% avg +0.2% med -4.6% pf 1.02 hold 74d
+                                                     short after day 2     hold 60d, 25% stop : win 50% avg -0.8% med +0.0% pf 0.89 hold 60d
+== uptrend + day 2 down + no dividend
+   uptrend + day 2 down + no dividend         train n=  16 | 20d med -8.8% vs idx -10.3% down 88% | 60d med -11.2% vs idx -15.3% down 69% | 120d med -13.0% vs idx -16.4% down 56% | 250d med +4.1% vs idx -1.2% down 38%
+                                                     short next open       15% trailing       : win 53% avg +8.4% med +8.2% pf 4.07 hold 34d
+                                                     short next open       25% trailing       : win 60% avg +9.8% med +6.5% pf 2.69 hold 61d
+                                                     short next open       hold 60d, 25% stop : win 80% avg +15.4% med +12.1% pf 6.94 hold 60d
+                                                     short after day 2     15% trailing       : win 47% avg +1.7% med -2.4% pf 1.31 hold 33d
+                                                     short after day 2     25% trailing       : win 53% avg +5.1% med +2.8% pf 1.80 hold 60d
+                                                     short after day 2     hold 60d, 25% stop : win 73% avg +9.4% med +11.2% pf 3.22 hold 60d
+   uptrend + day 2 down + no dividend         test  n=  65 | 20d med -3.9% vs idx -3.5% down 58% | 60d med -5.0% vs idx -6.2% down 63% | 120d med -8.0% vs idx -13.7% down 57% | 250d med -20.2% vs idx -27.5% down 55%
+                                                     short next open       15% trailing       : win 42% avg +4.1% med -1.4% pf 1.79 hold 24d
+                                                     short next open       25% trailing       : win 52% avg +5.8% med +1.4% pf 1.84 hold 51d
+                                                     short next open       hold 60d, 25% stop : win 65% avg +4.0% med +6.4% pf 1.56 hold 60d
+                                                     short after day 2     15% trailing       : win 32% avg +0.3% med -4.6% pf 1.04 hold 25d
+                                                     short after day 2     25% trailing       : win 45% avg +1.1% med -1.5% pf 1.11 hold 58d
+                                                     short after day 2     hold 60d, 25% stop : win 51% avg -0.5% med +0.3% pf 0.94 hold 60d
 == no dividend
    no dividend                                train n=  61 | 20d med -0.8% vs idx -2.8% down 52% | 60d med -5.0% vs idx -6.1% down 56% | 120d med +2.1% vs idx -2.5% down 48% | 250d med -7.4% vs idx -9.3% down 49%
-                                                     short next open, cover trend-up or 15% stop: win 41% avg +0.7% med -4.5% pf 1.09 hold 9d
-                                                     short next open, cover trend-up or 25% stop: win 44% avg +0.6% med -2.4% pf 1.07 hold 19d
-                                                     short day 3 open, cover trend-up or 15% stop: win 36% avg -0.1% med -2.6% pf 0.99 hold 18d
-                                                     short day 3 open, cover trend-up or 25% stop: win 39% avg -0.8% med -1.9% pf 0.92 hold 30d
+                                                     short next open       15% trailing       : win 34% avg -4.4% med -6.3% pf 0.48 hold 19d
+                                                     short next open       25% trailing       : win 34% avg -4.0% med -10.1% pf 0.67 hold 47d
+                                                     short next open       hold 60d, 25% stop : win 49% avg -1.3% med -0.4% pf 0.90 hold 60d
+                                                     short after day 2     15% trailing       : win 31% avg -6.4% med -5.9% pf 0.31 hold 19d
+                                                     short after day 2     25% trailing       : win 31% avg -5.8% med -11.2% pf 0.55 hold 46d
+                                                     short after day 2     hold 60d, 25% stop : win 46% avg -3.3% med -1.8% pf 0.76 hold 60d
    no dividend                                test  n= 295 | 20d med -2.6% vs idx -3.2% down 56% | 60d med -3.4% vs idx -5.1% down 54% | 120d med -4.1% vs idx -8.3% down 51% | 250d med -4.1% vs idx -15.8% down 46%
-                                                     short next open, cover trend-up or 15% stop: win 43% avg +0.1% med -2.5% pf 1.01 hold 8d
-                                                     short next open, cover trend-up or 25% stop: win 44% avg +0.3% med -1.7% pf 1.04 hold 19d
-                                                     short day 3 open, cover trend-up or 15% stop: win 39% avg -0.8% med -3.5% pf 0.90 hold 14d
-                                                     short day 3 open, cover trend-up or 25% stop: win 42% avg -0.3% med -1.9% pf 0.96 hold 32d
+                                                     short next open       15% trailing       : win 38% avg -0.0% med -4.1% pf 0.99 hold 22d
+                                                     short next open       25% trailing       : win 43% avg -0.1% med -4.7% pf 0.99 hold 45d
+                                                     short next open       hold 60d, 25% stop : win 51% avg -1.3% med +0.5% pf 0.88 hold 60d
+                                                     short after day 2     15% trailing       : win 37% avg -0.4% med -4.9% pf 0.95 hold 23d
+                                                     short after day 2     25% trailing       : win 42% avg -0.5% med -7.3% pf 0.95 hold 47d
+                                                     short after day 2     hold 60d, 25% stop : win 49% avg -2.5% med -0.4% pf 0.78 hold 60d
 == pays dividend
    pays dividend                              train n= 279 | 20d med -0.0% vs idx -0.4% down 51% | 60d med +0.4% vs idx -0.8% down 48% | 120d med +1.1% vs idx -0.4% down 47% | 250d med +2.0% vs idx -2.5% down 49%
-                                                     short next open, cover trend-up or 15% stop: win 33% avg -3.7% med -4.1% pf 0.50 hold 33d
-                                                     short next open, cover trend-up or 25% stop: win 34% avg -4.0% med -3.8% pf 0.51 hold 45d
-                                                     short day 3 open, cover trend-up or 15% stop: win 30% avg -3.5% med -4.7% pf 0.54 hold 42d
-                                                     short day 3 open, cover trend-up or 25% stop: win 32% avg -3.9% med -4.5% pf 0.54 hold 48d
+                                                     short next open       15% trailing       : win 35% avg -3.6% med -5.5% pf 0.56 hold 36d
+                                                     short next open       25% trailing       : win 36% avg -4.5% med -9.5% pf 0.62 hold 76d
+                                                     short next open       hold 60d, 25% stop : win 46% avg -2.8% med -2.0% pf 0.69 hold 60d
+                                                     short after day 2     15% trailing       : win 34% avg -3.4% med -5.7% pf 0.56 hold 36d
+                                                     short after day 2     25% trailing       : win 37% avg -4.1% med -8.4% pf 0.63 hold 75d
+                                                     short after day 2     hold 60d, 25% stop : win 44% avg -2.4% med -2.3% pf 0.72 hold 60d
    pays dividend                              test  n= 496 | 20d med -0.5% vs idx -0.4% down 52% | 60d med +2.1% vs idx -1.1% down 44% | 120d med +3.6% vs idx -1.8% down 42% | 250d med +5.0% vs idx -5.7% down 38%
-                                                     short next open, cover trend-up or 15% stop: win 37% avg -1.9% med -3.1% pf 0.70 hold 35d
-                                                     short next open, cover trend-up or 25% stop: win 38% avg -2.3% med -2.9% pf 0.65 hold 40d
-                                                     short day 3 open, cover trend-up or 15% stop: win 32% avg -2.7% med -3.8% pf 0.60 hold 41d
-                                                     short day 3 open, cover trend-up or 25% stop: win 32% avg -3.0% med -3.4% pf 0.59 hold 46d
+                                                     short next open       15% trailing       : win 37% avg -0.9% med -4.6% pf 0.86 hold 40d
+                                                     short next open       25% trailing       : win 36% avg -2.9% med -7.1% pf 0.72 hold 80d
+                                                     short next open       hold 60d, 25% stop : win 45% avg -2.8% med -2.3% pf 0.67 hold 60d
+                                                     short after day 2     15% trailing       : win 36% avg -1.2% med -5.2% pf 0.82 hold 42d
+                                                     short after day 2     25% trailing       : win 35% avg -3.2% med -8.5% pf 0.69 hold 80d
+                                                     short after day 2     hold 60d, 25% stop : win 44% avg -3.0% med -2.5% pf 0.65 hold 60d
 == market healthy
    market healthy                             train n= 170 | 20d med -0.0% vs idx -0.5% down 50% | 60d med +0.2% vs idx -1.2% down 49% | 120d med +1.4% vs idx -1.1% down 48% | 250d med +1.1% vs idx -6.5% down 49%
-                                                     short next open, cover trend-up or 15% stop: win 38% avg -3.2% med -2.8% pf 0.48 hold 23d
-                                                     short next open, cover trend-up or 25% stop: win 38% avg -3.8% med -2.4% pf 0.45 hold 26d
-                                                     short day 3 open, cover trend-up or 15% stop: win 31% avg -3.3% med -3.7% pf 0.52 hold 30d
-                                                     short day 3 open, cover trend-up or 25% stop: win 33% avg -3.3% med -3.5% pf 0.54 hold 39d
+                                                     short next open       15% trailing       : win 31% avg -3.3% med -7.0% pf 0.56 hold 40d
+                                                     short next open       25% trailing       : win 37% avg -3.5% med -10.1% pf 0.69 hold 85d
+                                                     short next open       hold 60d, 25% stop : win 47% avg -2.3% med -1.5% pf 0.74 hold 60d
+                                                     short after day 2     15% trailing       : win 32% avg -3.3% med -6.1% pf 0.55 hold 40d
+                                                     short after day 2     25% trailing       : win 38% avg -2.6% med -10.0% pf 0.75 hold 89d
+                                                     short after day 2     hold 60d, 25% stop : win 46% avg -1.8% med -1.7% pf 0.79 hold 60d
    market healthy                             test  n= 590 | 20d med -1.5% vs idx -1.5% down 55% | 60d med -2.0% vs idx -3.2% down 52% | 120d med -2.6% vs idx -6.7% down 50% | 250d med -3.4% vs idx -11.9% down 44%
-                                                     short next open, cover trend-up or 15% stop: win 42% avg +0.6% med -1.8% pf 1.11 hold 20d
-                                                     short next open, cover trend-up or 25% stop: win 43% avg +0.5% med -1.6% pf 1.09 hold 29d
-                                                     short day 3 open, cover trend-up or 15% stop: win 39% avg -0.2% med -2.1% pf 0.97 hold 34d
-                                                     short day 3 open, cover trend-up or 25% stop: win 41% avg +0.1% med -1.6% pf 1.02 hold 40d
+                                                     short next open       15% trailing       : win 39% avg +0.2% med -3.8% pf 1.03 hold 37d
+                                                     short next open       25% trailing       : win 42% avg -0.1% med -4.8% pf 0.99 hold 67d
+                                                     short next open       hold 60d, 25% stop : win 51% avg -0.6% med +0.5% pf 0.93 hold 60d
+                                                     short after day 2     15% trailing       : win 38% avg -0.1% med -4.1% pf 0.99 hold 37d
+                                                     short after day 2     25% trailing       : win 40% avg -0.5% med -6.6% pf 0.94 hold 67d
+                                                     short after day 2     hold 60d, 25% stop : win 51% avg -1.2% med +0.2% pf 0.86 hold 60d
 == market weak
    market weak                                train n= 170 | 20d med -1.0% vs idx -1.0% down 52% | 60d med +0.0% vs idx -0.8% down 49% | 120d med +1.1% vs idx -0.5% down 46% | 250d med +0.1% vs idx -2.4% down 49%
-                                                     short next open, cover trend-up or 15% stop: win 31% avg -2.7% med -6.5% pf 0.69 hold 38d
-                                                     short next open, cover trend-up or 25% stop: win 34% avg -2.7% med -5.5% pf 0.72 hold 49d
-                                                     short day 3 open, cover trend-up or 15% stop: win 31% avg -2.6% med -5.7% pf 0.70 hold 46d
-                                                     short day 3 open, cover trend-up or 25% stop: win 33% avg -3.4% med -5.3% pf 0.66 hold 49d
+                                                     short next open       15% trailing       : win 38% avg -4.2% med -4.5% pf 0.54 hold 24d
+                                                     short next open       25% trailing       : win 34% avg -5.4% med -8.4% pf 0.57 hold 49d
+                                                     short next open       hold 60d, 25% stop : win 46% avg -2.7% med -2.0% pf 0.73 hold 60d
+                                                     short after day 2     15% trailing       : win 34% avg -4.6% med -4.9% pf 0.48 hold 26d
+                                                     short after day 2     25% trailing       : win 34% avg -6.2% med -9.2% pf 0.51 hold 48d
+                                                     short after day 2     hold 60d, 25% stop : win 44% avg -3.3% med -4.0% pf 0.68 hold 60d
    market weak                                test  n= 201 | 20d med +0.0% vs idx -0.9% down 49% | 60d med +7.1% vs idx +0.8% down 36% | 120d med +12.8% vs idx +2.9% down 30% | 250d med +18.0% vs idx +0.6% down 32%
-                                                     short next open, cover trend-up or 15% stop: win 30% avg -6.2% med -8.2% pf 0.36 hold 33d
-                                                     short next open, cover trend-up or 25% stop: win 30% avg -6.8% med -7.5% pf 0.36 hold 44d
-                                                     short day 3 open, cover trend-up or 15% stop: win 20% avg -7.3% med -9.0% pf 0.28 hold 31d
-                                                     short day 3 open, cover trend-up or 25% stop: win 22% avg -8.3% med -7.3% pf 0.30 hold 45d
+                                                     short next open       15% trailing       : win 32% avg -2.9% med -5.4% pf 0.61 hold 22d
+                                                     short next open       25% trailing       : win 30% avg -6.9% med -9.6% pf 0.41 hold 51d
+                                                     short next open       hold 60d, 25% stop : win 34% avg -7.1% med -8.0% pf 0.42 hold 60d
+                                                     short after day 2     15% trailing       : win 31% avg -3.2% med -5.7% pf 0.58 hold 23d
+                                                     short after day 2     25% trailing       : win 30% avg -7.0% med -10.0% pf 0.40 hold 51d
+                                                     short after day 2     hold 60d, 25% stop : win 31% avg -7.6% med -7.5% pf 0.37 hold 60d
 == uptrend + market healthy + no dividend
    uptrend + market healthy + no dividend     train n=  17 | 20d med -5.4% vs idx -4.8% down 71% | 60d med +1.3% vs idx -4.2% down 47% | 120d med +4.5% vs idx +7.5% down 41% | 250d med +17.2% vs idx +5.1% down 29%
-                                                     short next open, cover trend-up or 15% stop: win 53% avg +0.0% med +0.0% pf 1.01 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 53% avg +0.0% med +0.0% pf 1.01 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 29% avg +0.4% med -3.2% pf 1.08 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 29% avg +0.7% med -3.2% pf 1.14 hold 2d
+                                                     short next open       15% trailing       : win 29% avg -2.6% med -2.4% pf 0.67 hold 41d
+                                                     short next open       25% trailing       : win 41% avg +1.2% med -3.5% pf 1.12 hold 70d
+                                                     short next open       hold 60d, 25% stop : win 53% avg -0.3% med +0.0% pf 0.97 hold 60d
+                                                     short after day 2     15% trailing       : win 29% avg -2.8% med -5.9% pf 0.60 hold 40d
+                                                     short after day 2     25% trailing       : win 41% avg +2.0% med -10.8% pf 1.23 hold 69d
+                                                     short after day 2     hold 60d, 25% stop : win 47% avg -1.6% med -3.5% pf 0.83 hold 60d
    uptrend + market healthy + no dividend     test  n= 125 | 20d med -3.4% vs idx -4.6% down 58% | 60d med -4.1% vs idx -5.4% down 58% | 120d med -7.1% vs idx -10.9% down 58% | 250d med +0.4% vs idx -11.1% down 42%
-                                                     short next open, cover trend-up or 15% stop: win 50% avg +1.0% med -0.0% pf 1.27 hold 2d
-                                                     short next open, cover trend-up or 25% stop: win 50% avg +0.9% med -0.0% pf 1.23 hold 2d
-                                                     short day 3 open, cover trend-up or 15% stop: win 46% avg +0.2% med -0.4% pf 1.04 hold 2d
-                                                     short day 3 open, cover trend-up or 25% stop: win 48% avg +0.9% med -0.4% pf 1.21 hold 2d
+                                                     short next open       15% trailing       : win 37% avg +1.4% med -4.1% pf 1.22 hold 24d
+                                                     short next open       25% trailing       : win 44% avg +1.1% med -1.7% pf 1.12 hold 51d
+                                                     short next open       hold 60d, 25% stop : win 54% avg +0.1% med +2.4% pf 1.01 hold 60d
+                                                     short after day 2     15% trailing       : win 36% avg +0.9% med -3.8% pf 1.13 hold 24d
+                                                     short after day 2     25% trailing       : win 45% avg +0.4% med -3.4% pf 1.04 hold 51d
+                                                     short after day 2     hold 60d, 25% stop : win 53% avg -1.1% med +0.9% pf 0.89 hold 60d
 
-   uptrend shock drops, short next open + 25% stop, by year: 2005: -0% (n=6), 2006: -4% (n=4), 2007: +10% (n=8), 2008: -6% (n=8), 2009: -2% (n=5), 2010: -1% (n=8), 2011: +0% (n=7), 2012: -0% (n=11), 2013: -4% (n=16), 2014: +5% (n=8), 2015: +2% (n=20), 2016: -2% (n=19), 2017: -3% (n=14), 2018: +1% (n=26), 2019: -0% (n=38), 2020: -1% (n=30), 2021: +2% (n=50), 2022: -1% (n=36), 2023: -1% (n=44), 2024: -3% (n=47), 2025: +6% (n=59), 2026: -0% (n=45)
+   uptrend shock drops, short after day 2 + 25% trailing, by year: 2005: -17% (n=6), 2006: -13% (n=4), 2007: +13% (n=8), 2008: -27% (n=8), 2009: +3% (n=5), 2010: -7% (n=8), 2011: -5% (n=7), 2012: -2% (n=11), 2013: -8% (n=16), 2014: +12% (n=8), 2015: +4% (n=20), 2016: -6% (n=19), 2017: -10% (n=14), 2018: +1% (n=26), 2019: -5% (n=38), 2020: +10% (n=30), 2021: -1% (n=50), 2022: -10% (n=36), 2023: -4% (n=44), 2024: -6% (n=47), 2025: +4% (n=59), 2026: -1% (n=45)
 
    biggest uptrend shock drops since 2018:
-     t       date  drop   volx  day2  payer  idx_ok  r1_60  r1_250  short1_25  days1_25
-MSB.AX 2023-08-04 -0.57 +24.66 -0.13  False    True  -0.22   +1.23      +0.22   +151.00
-IVZ.AX 2023-01-03 -0.50  +7.49 +0.00  False    True  +0.03   -0.21      -0.07   +134.00
-BOT.AX 2019-10-23 -0.48 +29.98 -0.16  False    True  -0.26   -0.20      +0.60   +187.00
-EML.AX 2021-05-19 -0.46 +29.20 +0.04  False    True  +0.25   -0.51      -0.28    +15.00
-MSB.AX 2020-12-18 -0.36 +11.01 -0.05  False    True  -0.02   -0.46      +0.07   +125.00
-DGL.AX 2022-08-31 -0.36 +40.35 -0.16  False    True  -0.12   -0.53      +0.04   +109.00
-BRN.AX 2024-02-27 -0.35  +3.28 +0.19  False    True  -0.14   -0.08      -0.21     +2.00
-APX.AX 2025-02-26 -0.33  +8.27 -0.14  False    True  -0.36   -0.32      +0.39   +101.00
-RSG.AX 2024-11-11 -0.33  +3.79 -0.01  False    True  -0.16   +0.97      -0.03    +88.00
-TPG.AX 2025-11-14 -0.32  +4.18 +0.00   True    True  +0.00     NaN      -0.08    +83.00
-LTR.AX 2023-10-20 -0.32  +4.11 -0.05  False   False  -0.36   -0.56      +0.26   +137.00
-DMP.AX 2024-01-25 -0.31 +27.02 +0.01   True    True  -0.02   -0.23      +0.08   +172.00
-MSB.AX 2020-08-11 -0.31  +8.11 -0.09  False   False  -0.01   -0.38      -0.56     +2.00
-NUF.AX 2025-05-21 -0.30 +11.53 -0.06   True    True  -0.03   -0.11      +0.06   +133.00
-EML.AX 2023-11-29 -0.30 +18.38 +0.11  False   False  +0.13   +0.11      -0.22    +53.00
-CRN.AX 2025-11-11 -0.28  +6.61 -0.02   True    True  +0.43     NaN      +0.01     +2.00
-BAP.AX 2025-07-24 -0.28 +48.27 +0.02   True    True  -0.12   -0.89      +0.88   +250.00
-OML.AX 2019-08-16 -0.27 +21.63 -0.08   True    True  +0.00   -0.65      -0.29    +78.00
-KGN.AX 2024-04-24 -0.27 +16.17 -0.01   True    True  -0.14   -0.13      +0.08    +91.00
-APX.AX 2026-04-30 -0.27  +7.13 +0.06  False    True  -0.25     NaN      -0.19    +69.00
-WTC.AX 2020-02-19 -0.27  +5.28 -0.12  False    True  -0.04   +0.60      +0.03    +55.00
-TPW.AX 2023-02-14 -0.27 +19.36 -0.03  False    True  +0.02   +1.69      -0.29    +64.00
-RWC.AX 2020-02-24 -0.26 +13.16 +0.02   True    True  -0.18   +0.48      +0.09    +67.00
-INR.AX 2026-01-30 -0.26  +8.40 +0.00  False    True  -0.10     NaN      -0.10     +2.00
-HLI.AX 2025-03-24 -0.26  +4.14 +0.01   True   False  +0.49   +0.69      -0.07     +2.00
-KCN.AX 2023-03-28 -0.25 +20.53 +0.00  False    True  -0.02   -0.22      +0.01     +2.00
-MP1.AX 2023-01-31 -0.25 +12.24 -0.03  False    True  -0.06   +0.65      -0.06     +2.00
-ELD.AX 2024-04-08 -0.24  +8.86 +0.08   True    True  +0.09   -0.10      -0.03     +2.00
-OML.AX 2023-05-03 -0.24 +14.64 -0.04   True    True  +0.17   +0.46      -0.17    +60.00
-DMP.AX 2023-02-22 -0.24  +7.83 +0.02   True    True  -0.09   -0.26      +0.08   +104.00
+     t       date  drop   volx  day2  payer  idx_ok  r1_60  r1_250  short2_t25  days2_t25
+MSB.AX 2023-08-04 -0.57 +24.66 -0.13  False    True  -0.22   +1.23       -0.22     +13.00
+IVZ.AX 2023-01-03 -0.50  +7.49 +0.00  False    True  +0.03   -0.21       -0.00     +60.00
+BOT.AX 2019-10-23 -0.48 +29.98 -0.16  False    True  -0.26   -0.20       +0.13     +50.00
+EML.AX 2021-05-19 -0.46 +29.20 +0.04  False    True  +0.25   -0.51       -0.27     +14.00
+MSB.AX 2020-12-18 -0.36 +11.01 -0.05  False    True  -0.02   -0.46       +0.03    +118.00
+DGL.AX 2022-08-31 -0.36 +40.35 -0.16  False    True  -0.12   -0.53       -0.16      +6.00
+BRN.AX 2024-02-27 -0.35  +3.28 +0.19  False    True  -0.14   -0.08       +0.43    +122.00
+APX.AX 2025-02-26 -0.33  +8.27 -0.14  False    True  -0.36   -0.32       +0.27     +50.00
+RSG.AX 2024-11-11 -0.33  +3.79 -0.01  False    True  -0.16   +0.97       -0.02     +85.00
+TPG.AX 2025-11-14 -0.32  +4.18 +0.00   True    True  +0.00     NaN       -0.02    +228.00
+LTR.AX 2023-10-20 -0.32  +4.11 -0.05  False   False  -0.36   -0.56       +0.08     +41.00
+DMP.AX 2024-01-25 -0.31 +27.02 +0.01   True    True  -0.02   -0.23       +0.08    +179.00
+MSB.AX 2020-08-11 -0.31  +8.11 -0.09  False   False  -0.01   -0.38       -0.46      +2.00
+NUF.AX 2025-05-21 -0.30 +11.53 -0.06   True    True  -0.03   -0.11       -0.07     +44.00
+EML.AX 2023-11-29 -0.30 +18.38 +0.11  False   False  +0.13   +0.11       -0.19     +33.00
+CRN.AX 2025-11-11 -0.28  +6.61 -0.02   True    True  +0.43     NaN       -0.18     +14.00
+BAP.AX 2025-07-24 -0.28 +48.27 +0.02   True    True  -0.12   -0.89       +0.41    +112.00
+OML.AX 2019-08-16 -0.27 +21.63 -0.08   True    True  +0.00   -0.65       -0.20     +74.00
+KGN.AX 2024-04-24 -0.27 +16.17 -0.01   True    True  -0.14   -0.13       -0.00    +104.00
+APX.AX 2026-04-30 -0.27  +7.13 +0.06  False    True  -0.25     NaN       +0.04     +63.00
+WTC.AX 2020-02-19 -0.27  +5.28 -0.12  False    True  -0.04   +0.60       +0.20     +23.00
+TPW.AX 2023-02-14 -0.27 +19.36 -0.03  False    True  +0.02   +1.69       -0.14     +36.00
+RWC.AX 2020-02-24 -0.26 +13.16 +0.02   True    True  -0.18   +0.48       +0.31     +22.00
+INR.AX 2026-01-30 -0.26  +8.40 +0.00  False    True  -0.10     NaN       +0.13     +41.00
+HLI.AX 2025-03-24 -0.26  +4.14 +0.01   True   False  +0.49   +0.69       -0.25     +20.00
+KCN.AX 2023-03-28 -0.25 +20.53 +0.00  False    True  -0.02   -0.22       +0.01     +66.00
+MP1.AX 2023-01-31 -0.25 +12.24 -0.03  False    True  -0.06   +0.65       -0.00     +59.00
+ELD.AX 2024-04-08 -0.24  +8.86 +0.08   True    True  +0.09   -0.10       +0.12    +250.00
+OML.AX 2023-05-03 -0.24 +14.64 -0.04   True    True  +0.17   +0.46       -0.21     +66.00
+DMP.AX 2023-02-22 -0.24  +7.83 +0.02   True    True  -0.09   -0.26       +0.01    +125.00
 
    PXA rows:
-                           904                  905                  906                  907
-t                       PXA.AX               PXA.AX               PXA.AX               PXA.AX
-date       2023-12-20 00:00:00  2025-08-29 00:00:00  2026-04-01 00:00:00  2026-07-03 00:00:00
-drop                 -0.117932            -0.093381            -0.147272            -0.212903
-volx                 10.941054             6.825069             7.740768            16.330122
-up_before                False                 True                 True                False
-near_hi                  False                 True                False                False
-payer                    False                False                False                False
-idx_ok                    True                 True                False                 True
-day2                 -0.020147            -0.012386            -0.067849             0.022248
-r1_5                  0.032771             0.035599            -0.083465             -0.02442
-x1_5                  0.015483             0.039819            -0.122919            -0.022263
-r1_20                 0.050562             0.014239                  0.0            -0.094017
-x1_20                 0.047683             0.015842            -0.013627            -0.116093
-r1_60                  0.18633            -0.078964            -0.188976            -0.201465
-x1_60                 0.147055            -0.042112            -0.216852            -0.196898
-short1_15            -0.033963             0.008945             0.482614             0.199907
-days1_15                   2.0                  2.0                135.0                 71.0
-short1_25            -0.033963             0.008945             0.482614             0.199907
-days1_25                   2.0                  2.0                135.0                 71.0
-r3_5                 -0.022727              0.07541            -0.012935            -0.091885
-x3_5                 -0.015034             0.061992            -0.016293            -0.098008
-r3_20                 0.030909             0.032787             0.069523            -0.081146
-x3_20                 0.030348             0.017105              0.08706            -0.131911
-r3_60                 0.181818            -0.046557            -0.122878            -0.200477
-x3_60                 0.141017             -0.03947            -0.101894            -0.213063
-short3_15            -0.075818             -0.03482             0.468918             0.217957
-days3_15                  31.0                  2.0                133.0                 69.0
-short3_25            -0.075818             -0.03482             0.468918             0.217957
-days3_25                  31.0                  2.0                133.0                 69.0
-r1_120                0.331461             -0.05178             -0.45748                  NaN
-x1_120                0.275824            -0.082562            -0.494926                  NaN
-r1_250                0.248127            -0.480906                  NaN                  NaN
-x1_250                0.088204            -0.534838                  NaN                  NaN
-r3_120                0.273636             -0.06623            -0.451091                  NaN
-x3_120                0.227074            -0.111687            -0.438903                  NaN
-r3_250                0.183636            -0.561967                  NaN                  NaN
-x3_250                0.051805             -0.63369                  NaN                  NaN
+                            904                  905                  906                  907
+t                        PXA.AX               PXA.AX               PXA.AX               PXA.AX
+date        2023-12-20 00:00:00  2025-08-29 00:00:00  2026-04-01 00:00:00  2026-07-03 00:00:00
+drop                  -0.117932            -0.093381            -0.147272            -0.212903
+volx                  10.941054             6.825069             7.740768            16.330122
+up_before                 False                 True                 True                False
+near_hi                   False                 True                False                False
+payer                     False                False                False                False
+idx_ok                     True                 True                False                 True
+day2                  -0.020147            -0.012386            -0.067849             0.022248
+r1_5                   0.032771             0.035599            -0.083465             -0.02442
+x1_5                   0.015483             0.039819            -0.122919            -0.022263
+r1_20                  0.050562             0.014239                  0.0            -0.094017
+x1_20                  0.047683             0.015842            -0.013627            -0.116093
+r1_60                   0.18633            -0.078964            -0.188976            -0.201465
+x1_60                  0.147055            -0.042112            -0.216852            -0.196898
+short1_t15            -0.148195            -0.009825             0.482614             0.199907
+days1_t15                  37.0                127.0                135.0                 71.0
+short1_t25            -0.211865             0.474964             0.482614             0.199907
+days1_t25                  62.0                250.0                135.0                 71.0
+short1_h60             -0.16973             0.070434             0.158992             0.188918
+days1_h60                  60.0                 60.0                 60.0                 60.0
+r2_5                   0.004651             0.071144             -0.03871            -0.089224
+x2_5                   0.000734              0.07836            -0.068208            -0.089478
+r2_20                  0.052093             0.041888             0.031452            -0.115875
+x2_20                  0.047879             0.043771             0.036304            -0.155315
+r2_60                  0.212093            -0.045213            -0.141129            -0.237543
+x2_60                  0.160321             -0.01353            -0.146145            -0.239826
+short2_t15            -0.140744            -0.037245             0.470194             0.240496
+days2_t15                  36.0                126.0                134.0                 70.0
+short2_t25               -0.204              0.46475             0.470194             0.240496
+days2_t25                  61.0                250.0                134.0                 70.0
+short2_h60               -0.204             0.051186              0.15729             0.243972
+days2_h60                  60.0                 60.0                 60.0                 60.0
+r1_120                 0.331461             -0.05178             -0.45748                  NaN
+x1_120                 0.275824            -0.082562            -0.494926                  NaN
+r1_250                 0.248127            -0.480906                  NaN                  NaN
+x1_250                 0.088204            -0.534838                  NaN                  NaN
+r2_120                 0.327442            -0.044548            -0.452419                  NaN
+x2_120                  0.27314            -0.071297            -0.474334                  NaN
+r2_250                 0.241861            -0.462101                  NaN                  NaN
+x2_250                 0.081732             -0.50742                  NaN                  NaN
+
+   uptrend + day 2 down, short after day 2 + 25% trailing, by year: 2005: -20% (n=2), 2006: -17% (n=2), 2007: +1% (n=3), 2008: -55% (n=4), 2009: +3% (n=4), 2010: -10% (n=4), 2011: +1% (n=5), 2012: -6% (n=8), 2013: -10% (n=8), 2014: +31% (n=2), 2015: +10% (n=12), 2016: -14% (n=7), 2017: -21% (n=5), 2018: -0% (n=11), 2019: -5% (n=19), 2020: +6% (n=11), 2021: +1% (n=27), 2022: -6% (n=17), 2023: -8% (n=26), 2024: -4% (n=13), 2025: +7% (n=31), 2026: -2% (n=22)
 
 
 ######## WARNING CANDLE before a drop: red, long upper wick, closes near the low, at a 60-day high, 1.5x+ volume (n=2452)
-   all             train n=1164 | 5d med +0.3% vs idx +0.1% fell 15%+ 0% | 20d med +1.3% vs idx +0.3% fell 15%+ 4% | 60d med +2.9% vs idx +0.9% fell 15%+ 13% | 120d med +6.3% vs idx +2.5% fell 15%+ 23%
-   all             test  n=1288 | 5d med -0.0% vs idx -0.3% fell 15%+ 1% | 20d med +0.4% vs idx +0.0% fell 15%+ 7% | 60d med +1.4% vs idx -0.7% fell 15%+ 22% | 120d med +2.0% vs idx -1.6% fell 15%+ 35%
-   in an uptrend   train n=1016 | 5d med +0.3% vs idx +0.2% fell 15%+ 0% | 20d med +1.3% vs idx +0.4% fell 15%+ 4% | 60d med +3.1% vs idx +1.1% fell 15%+ 13% | 120d med +6.7% vs idx +2.5% fell 15%+ 21%
-   in an uptrend   test  n=1103 | 5d med -0.1% vs idx -0.3% fell 15%+ 1% | 20d med +0.4% vs idx -0.0% fell 15%+ 7% | 60d med +1.5% vs idx -0.4% fell 15%+ 22% | 120d med +1.9% vs idx -1.1% fell 15%+ 35%
+   warning candle       train n=1016 | 5d med +0.3% vs idx +0.2% fell 15%+ 0% | 20d med +1.3% vs idx +0.4% fell 15%+ 4% | 60d med +3.1% vs idx +1.1% fell 15%+ 13% | 120d med +6.7% vs idx +2.5% fell 15%+ 21%
+   warning candle       test  n=1103 | 5d med -0.1% vs idx -0.3% fell 15%+ 1% | 20d med +0.4% vs idx -0.0% fell 15%+ 7% | 60d med +1.5% vs idx -0.4% fell 15%+ 22% | 120d med +1.9% vs idx -1.1% fell 15%+ 35%
+   any day (baseline)   train n=8643 | 5d med +0.3% vs idx +0.1% fell 15%+ 1% | 20d med +1.0% vs idx +0.6% fell 15%+ 4% | 60d med +3.2% vs idx +1.7% fell 15%+ 14% | 120d med +6.7% vs idx +3.4% fell 15%+ 23%
+   any day (baseline)   test  n=9512 | 5d med +0.1% vs idx -0.1% fell 15%+ 1% | 20d med +0.5% vs idx -0.2% fell 15%+ 8% | 60d med +1.4% vs idx -0.4% fell 15%+ 22% | 120d med +2.7% vs idx -0.8% fell 15%+ 35%
