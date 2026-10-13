@@ -1,0 +1,221 @@
+Mirror-of-trend shorts. Train <2018 | test 2018+. Costs 0.4%, borrow ignored.
+
+== state | cover daily
+   all        train n=1594 win 25% avg -1.7% med -4.3% pf 0.70 hold 35d
+              test  n=2169 win 26% avg -3.4% med -4.5% pf 0.52 hold 36d
+   no dividend        train n= 177 win 32% avg -0.1% med -5.3% pf 0.98 hold 41d
+                      test  n= 399 win 33% avg -2.2% med -5.5% pf 0.76 hold 41d
+   index weak (<40w)  train n= 530 win 23% avg -3.5% med -4.8% pf 0.42 hold 34d
+                      test  n= 772 win 18% avg -8.0% med -6.5% pf 0.20 hold 35d
+   index strong       train n=1064 win 26% avg -0.8% med -4.0% pf 0.86 hold 36d
+                      test  n=1397 win 31% avg -0.9% med -3.5% pf 0.84 hold 37d
+   no div + fund<40   train n=   3 win 0% avg -20.7% med -5.5% pf nan hold 21d
+                      test  n=  84 win 40% avg +0.0% med -3.9% pf 1.00 hold 52d
+
+== state | cover daily + 15% stop
+   all        train n=1594 win 24% avg -1.8% med -4.3% pf 0.68 hold 34d
+              test  n=2172 win 26% avg -2.7% med -4.5% pf 0.57 hold 32d
+   no dividend        train n= 177 win 30% avg -0.2% med -5.5% pf 0.97 hold 38d
+                      test  n= 400 win 33% avg -1.3% med -5.9% pf 0.84 hold 35d
+   index weak (<40w)  train n= 530 win 22% avg -3.9% med -5.1% pf 0.35 hold 32d
+                      test  n= 773 win 18% avg -6.3% med -6.6% pf 0.23 hold 28d
+   index strong       train n=1064 win 25% avg -0.8% med -4.1% pf 0.86 hold 35d
+                      test  n=1399 win 30% avg -0.8% med -3.6% pf 0.86 hold 36d
+   no div + fund<40   train n=   3 win 0% avg -8.3% med -5.5% pf nan hold 14d
+                      test  n=  84 win 40% avg +0.3% med -4.3% pf 1.04 hold 44d
+
+== state | cover weekly
+   all        train n= 886 win 26% avg -3.8% med -6.9% pf 0.62 hold 106d
+              test  n=1255 win 28% avg -7.5% med -8.1% pf 0.44 hold 100d
+   no dividend        train n=  97 win 32% avg -3.5% med -10.6% pf 0.75 hold 125d
+                      test  n= 205 win 39% avg -4.4% med -9.0% pf 0.75 hold 119d
+   index weak (<40w)  train n= 283 win 20% avg -7.6% med -8.7% pf 0.33 hold 107d
+                      test  n= 497 win 19% avg -16.1% med -12.8% pf 0.16 hold 97d
+   index strong       train n= 603 win 28% avg -2.1% med -6.0% pf 0.78 hold 106d
+                      test  n= 758 win 35% avg -1.8% med -5.0% pf 0.81 hold 106d
+   no div + fund<40   train n=   3 win 0% avg -21.2% med -20.5% pf nan hold 73d
+                      test  n=  42 win 48% avg -1.5% med -7.8% pf 0.91 hold 138d
+
+== state | cover weekly + 20% stop
+   all        train n= 915 win 25% avg -3.7% med -7.5% pf 0.61 hold 92d
+              test  n=1339 win 27% avg -5.3% med -9.1% pf 0.50 hold 77d
+   no dividend        train n= 102 win 28% avg -2.6% med -12.8% pf 0.78 hold 106d
+                      test  n= 232 win 34% avg -1.7% med -14.6% pf 0.88 hold 72d
+   index weak (<40w)  train n= 292 win 19% avg -7.8% med -9.1% pf 0.26 hold 84d
+                      test  n= 545 win 17% avg -10.4% med -13.7% pf 0.22 hold 60d
+   index strong       train n= 623 win 27% avg -1.8% med -6.7% pf 0.80 hold 95d
+                      test  n= 794 win 33% avg -1.8% med -6.1% pf 0.80 hold 88d
+   no div + fund<40   train n=   3 win 0% avg -18.5% med -18.4% pf nan hold 38d
+                      test  n=  47 win 43% avg +0.6% med -11.3% pf 1.05 hold 92d
+
+== state+40fall | cover daily
+   all        train n=1252 win 26% avg -1.4% med -4.7% pf 0.76 hold 37d
+              test  n=1769 win 27% avg -3.5% med -4.5% pf 0.52 hold 39d
+   no dividend        train n= 142 win 34% avg -0.9% med -6.2% pf 0.89 hold 39d
+                      test  n= 321 win 37% avg -0.7% med -5.5% pf 0.92 hold 44d
+   index weak (<40w)  train n= 456 win 25% avg -3.6% med -5.3% pf 0.45 hold 38d
+                      test  n= 648 win 21% avg -8.4% med -6.8% pf 0.21 hold 40d
+   index strong       train n= 796 win 27% avg -0.2% med -4.4% pf 0.97 hold 36d
+                      test  n=1121 win 30% avg -0.7% med -3.6% pf 0.86 hold 38d
+   no div + fund<40   train n=   4 win 0% avg -20.4% med -12.6% pf nan hold 24d
+                      test  n=  71 win 46% avg +0.3% med -3.2% pf 1.04 hold 52d
+
+== state+40fall | cover daily + 15% stop
+   all        train n=1254 win 26% avg -1.5% med -4.8% pf 0.73 hold 35d
+              test  n=1773 win 26% avg -2.7% med -4.6% pf 0.58 hold 34d
+   no dividend        train n= 143 win 33% avg -0.5% med -6.5% pf 0.93 hold 37d
+                      test  n= 323 win 36% avg -0.2% med -5.7% pf 0.98 hold 39d
+   index weak (<40w)  train n= 456 win 23% avg -4.0% med -5.5% pf 0.38 hold 35d
+                      test  n= 649 win 21% avg -6.2% med -7.0% pf 0.26 hold 32d
+   index strong       train n= 798 win 27% avg -0.2% med -4.5% pf 0.97 hold 35d
+                      test  n=1124 win 30% avg -0.7% med -3.6% pf 0.87 hold 37d
+   no div + fund<40   train n=   4 win 0% avg -10.7% med -11.0% pf nan hold 20d
+                      test  n=  72 win 46% avg +0.3% med -3.3% pf 1.05 hold 51d
+
+== state+40fall | cover weekly
+   all        train n= 692 win 28% avg -3.6% med -7.7% pf 0.65 hold 112d
+              test  n=1021 win 28% avg -7.9% med -8.0% pf 0.43 hold 107d
+   no dividend        train n=  81 win 31% avg -4.9% med -12.6% pf 0.65 hold 127d
+                      test  n= 168 win 42% avg -3.3% med -6.3% pf 0.82 hold 126d
+   index weak (<40w)  train n= 253 win 23% avg -7.7% med -8.5% pf 0.35 hold 113d
+                      test  n= 420 win 20% avg -16.8% med -13.8% pf 0.17 hold 109d
+   index strong       train n= 439 win 31% avg -1.3% med -6.9% pf 0.87 hold 110d
+                      test  n= 601 win 34% avg -1.6% med -5.3% pf 0.83 hold 105d
+   no div + fund<40   train n=   3 win 0% avg -22.5% med -20.5% pf nan hold 95d
+                      test  n=  32 win 50% avg -1.1% med -0.5% pf 0.93 hold 147d
+
+== state+40fall | cover weekly + 20% stop
+   all        train n= 723 win 27% avg -3.3% med -8.1% pf 0.66 hold 95d
+              test  n=1087 win 27% avg -5.0% med -8.7% pf 0.54 hold 84d
+   no dividend        train n=  85 win 29% avg -3.3% med -13.1% pf 0.73 hold 98d
+                      test  n= 186 win 39% avg +1.1% med -11.8% pf 1.09 hold 70d
+   index weak (<40w)  train n= 265 win 21% avg -7.8% med -9.6% pf 0.29 hold 90d
+                      test  n= 466 win 19% avg -10.4% med -14.6% pf 0.23 hold 70d
+   index strong       train n= 458 win 30% avg -0.7% med -7.3% pf 0.92 hold 98d
+                      test  n= 621 win 33% avg -0.9% med -5.7% pf 0.90 hold 95d
+   no div + fund<40   train n=   3 win 0% avg -19.9% med -18.4% pf nan hold 56d
+                      test  n=  37 win 43% avg +1.2% med -6.1% pf 1.10 hold 120d
+
+== state+3red | cover daily
+   all        train n= 344 win 34% avg -0.8% med -6.0% pf 0.90 hold 52d
+              test  n= 505 win 29% avg -4.6% med -6.2% pf 0.52 hold 43d
+   no dividend        train n=  55 win 38% avg -1.7% med -7.6% pf 0.81 hold 55d
+                      test  n= 154 win 32% avg -2.1% med -7.5% pf 0.79 hold 44d
+   index weak (<40w)  train n= 136 win 28% avg -4.2% med -6.5% pf 0.45 hold 44d
+                      test  n= 218 win 22% avg -11.2% med -8.6% pf 0.17 hold 43d
+   index strong       train n= 208 win 38% avg +1.5% med -5.5% pf 1.19 hold 56d
+                      test  n= 287 win 35% avg +0.3% med -4.4% pf 1.05 hold 42d
+   no div + fund<40   train n=   1 win 0% avg -53.6% med -53.6% pf nan hold 21d
+                      test  n=  38 win 32% avg -5.5% med -7.3% pf 0.44 hold 44d
+
+== state+3red | cover daily + 15% stop
+   all        train n= 344 win 33% avg -1.1% med -6.3% pf 0.85 hold 50d
+              test  n= 505 win 29% avg -3.3% med -6.7% pf 0.60 hold 35d
+   no dividend        train n=  55 win 35% avg -1.1% med -8.1% pf 0.85 hold 52d
+                      test  n= 154 win 31% avg -1.7% med -8.8% pf 0.82 hold 38d
+   index weak (<40w)  train n= 136 win 26% avg -4.9% med -7.3% pf 0.33 hold 41d
+                      test  n= 218 win 22% avg -7.9% med -8.8% pf 0.23 hold 31d
+   index strong       train n= 208 win 38% avg +1.4% med -5.9% pf 1.19 hold 54d
+                      test  n= 287 win 34% avg +0.2% med -4.9% pf 1.03 hold 40d
+   no div + fund<40   train n=   1 win 0% avg -16.5% med -16.5% pf nan hold 9d
+                      test  n=  38 win 32% avg -5.7% med -9.2% pf 0.43 hold 34d
+
+== state+3red | cover weekly
+   all        train n= 254 win 35% avg -3.0% med -6.7% pf 0.77 hold 129d
+              test  n= 398 win 31% avg -9.3% med -10.4% pf 0.43 hold 104d
+   no dividend        train n=  41 win 34% avg -3.5% med -9.5% pf 0.79 hold 129d
+                      test  n= 109 win 39% avg -4.8% med -11.3% pf 0.75 hold 104d
+   index weak (<40w)  train n=  97 win 23% avg -10.6% med -8.5% pf 0.21 hold 123d
+                      test  n= 179 win 20% avg -19.6% med -15.4% pf 0.15 hold 102d
+   index strong       train n= 157 win 43% avg +1.7% med -4.0% pf 1.14 hold 138d
+                      test  n= 219 win 40% avg -0.9% med -5.0% pf 0.92 hold 105d
+   no div + fund<40   train n=   1 win 0% avg -32.7% med -32.7% pf nan hold 95d
+                      test  n=  26 win 35% avg -11.1% med -11.3% pf 0.45 hold 100d
+
+== state+3red | cover weekly + 20% stop
+   all        train n= 261 win 34% avg -1.8% med -7.0% pf 0.84 hold 113d
+              test  n= 419 win 28% avg -6.0% med -12.2% pf 0.52 hold 71d
+   no dividend        train n=  43 win 30% avg -1.9% med -17.6% pf 0.86 hold 105d
+                      test  n= 117 win 32% avg -2.7% med -20.2% pf 0.82 hold 60d
+   index weak (<40w)  train n= 101 win 23% avg -8.4% med -8.6% pf 0.24 hold 96d
+                      test  n= 189 win 18% avg -11.5% med -17.4% pf 0.22 hold 55d
+   index strong       train n= 160 win 41% avg +2.4% med -4.7% pf 1.21 hold 132d
+                      test  n= 230 win 37% avg -1.4% med -7.1% pf 0.86 hold 83d
+   no div + fund<40   train n=   1 win 0% avg -18.1% med -18.1% pf nan hold 13d
+                      test  n=  30 win 27% avg -7.9% med -21.2% pf 0.49 hold 51d
+
+== 3red in downtrend | cover daily
+   all        train n= 581 win 33% avg -1.0% med -6.7% pf 0.88 hold 54d
+              test  n= 868 win 26% avg -5.0% med -7.8% pf 0.50 hold 46d
+   no dividend        train n=  84 win 38% avg +2.3% med -6.5% pf 1.29 hold 66d
+                      test  n= 216 win 33% avg -2.1% med -7.0% pf 0.81 hold 49d
+   index weak (<40w)  train n= 237 win 25% avg -5.3% med -8.3% pf 0.42 hold 52d
+                      test  n= 399 win 18% avg -9.6% med -10.9% pf 0.21 hold 42d
+   index strong       train n= 344 win 38% avg +2.0% med -5.5% pf 1.29 hold 56d
+                      test  n= 469 win 33% avg -1.1% med -6.0% pf 0.87 hold 51d
+   no div + fund<40   train n=0
+                      test  n=  48 win 42% avg -1.1% med -4.3% pf 0.87 hold 59d
+
+== 3red in downtrend | cover daily + 15% stop
+   all        train n= 619 win 31% avg -1.3% med -7.3% pf 0.83 hold 49d
+              test  n= 941 win 25% avg -4.5% med -8.3% pf 0.51 hold 38d
+   no dividend        train n=  98 win 31% avg +0.5% med -7.4% pf 1.05 hold 48d
+                      test  n= 246 win 31% avg -1.8% med -9.2% pf 0.81 hold 37d
+   index weak (<40w)  train n= 259 win 23% avg -5.4% med -9.0% pf 0.39 hold 45d
+                      test  n= 441 win 17% avg -8.2% med -11.4% pf 0.23 hold 32d
+   index strong       train n= 360 win 36% avg +1.7% med -5.9% pf 1.25 hold 52d
+                      test  n= 500 win 32% avg -1.2% med -6.3% pf 0.85 hold 46d
+   no div + fund<40   train n=0
+                      test  n=  56 win 39% avg -2.0% med -4.5% pf 0.76 hold 48d
+
+== 3red in downtrend | cover weekly
+   all        train n= 377 win 36% avg -2.4% med -9.4% pf 0.81 hold 150d
+              test  n= 580 win 31% avg -8.6% med -12.2% pf 0.47 hold 126d
+   no dividend        train n=  56 win 45% avg -1.7% med -9.0% pf 0.88 hold 154d
+                      test  n= 128 win 45% avg -2.8% med -5.6% pf 0.85 hold 138d
+   index weak (<40w)  train n= 161 win 21% avg -11.2% med -14.7% pf 0.32 hold 132d
+                      test  n= 284 win 20% avg -16.9% med -17.7% pf 0.18 hold 116d
+   index strong       train n= 216 win 47% avg +4.1% med -1.7% pf 1.41 hold 177d
+                      test  n= 296 win 41% avg -0.7% med -5.6% pf 0.94 hold 134d
+   no div + fund<40   train n=0
+                      test  n=  25 win 52% avg -5.0% med +0.5% pf 0.76 hold 145d
+
+== 3red in downtrend | cover weekly + 20% stop
+   all        train n= 415 win 32% avg -2.5% med -12.5% pf 0.78 hold 122d
+              test  n= 658 win 27% avg -6.9% med -16.3% pf 0.49 hold 86d
+   no dividend        train n=  64 win 34% avg -2.5% med -16.2% pf 0.81 hold 100d
+                      test  n= 155 win 35% avg -1.0% med -18.8% pf 0.93 hold 79d
+   index weak (<40w)  train n= 176 win 16% avg -11.3% med -17.9% pf 0.22 hold 95d
+                      test  n= 329 win 16% avg -13.5% med -20.3% pf 0.18 hold 63d
+   index strong       train n= 239 win 43% avg +4.0% med -7.3% pf 1.41 hold 152d
+                      test  n= 329 win 38% avg -0.2% med -7.6% pf 0.98 hold 121d
+   no div + fund<40   train n=0
+                      test  n=  29 win 41% avg +0.3% med -15.2% pf 1.02 hold 115d
+
+
+== Examples (state+40fall | cover weekly + 20% stop)
+   WTC  short 2020-08-17 -> covered 2020-08-20: -37.1% (index +0.1%), 3 days
+   WTC  short 2022-06-10 -> covered 2022-07-18: -24.0% (index -0.0%), 25 days
+   WTC  short 2025-03-14 -> covered 2025-05-16: -21.8% (index +6.7%), 42 days
+   WTC  short 2025-10-03 -> still open: +62.6% (index +1.3%), 260 days
+   SEK  short 2024-05-31 -> covered 2024-10-21: -11.1% (index +10.1%), 100 days
+   SEK  short 2025-02-07 -> covered 2025-03-24: -2.7% (index -5.3%), 31 days
+   SEK  short 2025-04-04 -> covered 2025-05-22: -23.5% (index +14.0%), 31 days
+   SEK  short 2026-02-13 -> still open: +15.4% (index +1.0%), 169 days
+   XRO  short 2015-08-21 -> covered 2015-11-05: -25.6% (index +4.9%), 54 days
+   XRO  short 2016-02-19 -> covered 2016-06-02: -23.5% (index +7.1%), 71 days
+   XRO  short 2022-01-21 -> covered 2023-03-27: +24.2% (index +3.4%), 296 days
+   XRO  short 2025-09-12 -> still open: +62.8% (index +2.7%), 275 days
+   REA  short 2018-11-02 -> covered 2019-05-06: -9.3% (index +9.9%), 124 days
+   REA  short 2020-03-27 -> covered 2020-04-15: -21.4% (index +5.6%), 11 days
+   REA  short 2022-01-28 -> covered 2023-01-23: +12.1% (index +11.8%), 248 days
+   REA  short 2025-10-17 -> covered 2026-09-21: +26.5% (index -0.1%), 234 days
+   NXT  short 2022-09-16 -> covered 2023-03-20: -6.9% (index +4.7%), 126 days
+   NXT  short 2024-12-13 -> covered 2025-08-18: +5.6% (index +10.7%), 168 days
+   NXT  short 2025-12-29 -> covered 2026-06-02: -23.1% (index +1.6%), 107 days
+   NXT  short 2026-09-11 -> still open: +21.4% (index +0.6%), 22 days
+   PLS  short 2018-08-24 -> covered 2020-07-20: +62.0% (index +2.6%), 481 days
+   PLS  short 2023-11-03 -> covered 2024-05-20: -8.8% (index +15.0%), 134 days
+   PLS  short 2024-06-21 -> covered 2025-09-01: +21.6% (index +21.3%), 303 days
+   PLS  short 2026-10-09 -> still open: +12.8% (index +0.0%), 2 days
+   by year: 2003: -7.6% (n=31.0), 2004: -5.8% (n=12.0), 2005: -8.8% (n=20.0), 2006: -10.3% (n=29.0), 2007: +13.6% (n=41.0), 2008: +7.7% (n=86.0), 2009: -12.8% (n=19.0), 2010: -6.8% (n=68.0), 2011: -0.5% (n=78.0), 2012: -5.1% (n=43.0), 2013: -3.2% (n=47.0), 2014: +0.5% (n=57.0), 2015: -6.0% (n=65.0), 2016: -10.4% (n=69.0), 2017: -10.9% (n=58.0), 2018: -9.2% (n=117.0), 2019: -5.6% (n=53.0), 2020: -14.6% (n=179.0), 2021: -0.5% (n=91.0), 2022: -2.8% (n=166.0), 2023: -5.8% (n=135.0), 2024: -0.2% (n=90.0), 2025: -1.3% (n=127.0), 2026: +0.7% (n=129.0)
