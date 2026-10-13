@@ -1,0 +1,80 @@
+
+################ BASE: daily death cross shorts  (n=6734; cover when the trend turns back up, 15% stop)
+  baseline           train n=3054 win 21% avg +1.2% pf 1.25 | test n=3680 win 26% avg +1.1% pf 1.21
+  top stacks (ranked by the weaker period's profit factor; n>=40 in each period):
+   wk_down + wk40_falling + non_payer                      train n=  71 win 35% avg +17.7% pf 3.97 | test n= 150 win 35% avg +13.8% pf 3.18
+   wk40_falling + rs_weak_26w + non_payer                  train n=  60 win 32% avg +16.8% pf 3.70 | test n= 181 win 33% avg +11.8% pf 2.75
+   wk40_falling + below_40w + non_payer                    train n=  84 win 31% avg +14.0% pf 3.31 | test n= 184 win 32% avg +11.5% pf 2.71
+   wk_down + rs_weak_26w + non_payer                       train n=  68 win 34% avg +15.1% pf 3.53 | test n= 199 win 33% avg +11.0% pf 2.68
+   wk40_falling + below_200d + non_payer                   train n=  94 win 31% avg +12.5% pf 3.11 | test n= 200 win 31% avg +11.1% pf 2.65
+   wk_down + non_payer                                     train n=  94 win 33% avg +15.7% pf 3.63 | test n= 209 win 33% avg +10.3% pf 2.58
+   wk_down + below_200d + non_payer                        train n=  94 win 33% avg +15.7% pf 3.63 | test n= 209 win 33% avg +10.3% pf 2.58
+   wk40_falling + mom_neg_6m + non_payer                   train n=  55 win 36% avg +21.0% pf 4.48 | test n= 127 win 36% avg +11.2% pf 2.57
+   below_200d + rs_weak_26w + non_payer                    train n=  94 win 29% avg +10.0% pf 2.67 | test n= 293 win 33% avg +10.3% pf 2.56
+   rs_weak_26w + non_payer                                 train n= 107 win 30% avg +12.3% pf 3.12 | test n= 346 win 32% avg +9.8% pf 2.52
+   wk_down + below_40w + non_payer                         train n=  88 win 34% avg +16.7% pf 3.78 | test n= 203 win 32% avg +9.7% pf 2.46
+   below_40w + rs_weak_26w + non_payer                     train n=  78 win 31% avg +16.1% pf 3.60 | test n= 253 win 33% avg +9.6% pf 2.40
+   rs_weak_26w + was_uptrend + non_payer                   train n=  43 win 30% avg +7.5% pf 2.39 | test n= 165 win 33% avg +10.6% pf 2.66
+   wk40_falling + non_payer                                train n= 108 win 32% avg +11.6% pf 3.03 | test n= 215 win 30% avg +9.6% pf 2.36
+   wk_down + mom_neg_6m + non_payer                        train n=  70 win 33% avg +19.6% pf 4.16 | test n= 154 win 34% avg +9.3% pf 2.36
+  single filters:
+   non_payer            train n= 334 win 27% avg +9.1% pf 2.49 | test n= 656 win 28% avg +6.6% pf 1.92
+   mom_neg_6m           train n= 480 win 29% avg +9.3% pf 2.79 | test n= 703 win 26% avg +3.4% pf 1.55
+   wk40_falling         train n= 838 win 25% avg +4.7% pf 1.96 | test n=1119 win 26% avg +2.9% pf 1.55
+   below_200d           train n=1301 win 24% avg +4.1% pf 1.85 | test n=1831 win 28% avg +2.4% pf 1.46
+   rs_weak_26w          train n= 974 win 22% avg +1.7% pf 1.39 | test n=2090 win 28% avg +2.0% pf 1.43
+   wk_down              train n= 786 win 25% avg +4.4% pf 1.95 | test n= 974 win 25% avg +1.9% pf 1.36
+   below_40w            train n=1085 win 25% avg +4.5% pf 1.96 | test n=1465 win 27% avg +1.6% pf 1.32
+   was_uptrend          train n=2143 win 19% avg +0.6% pf 1.13 | test n=2427 win 26% avg +0.4% pf 1.08
+   idx_below200d        train n= 739 win 17% avg -2.8% pf 0.49 | test n= 941 win 21% avg -2.5% pf 0.59
+   idx_below40          train n= 716 win 18% avg -2.8% pf 0.49 | test n= 904 win 21% avg -2.0% pf 0.67
+   idx_40_falling       train n= 569 win 15% avg -2.3% pf 0.60 | test n= 506 win 16% avg -3.5% pf 0.46
+   idx_wk_down          train n= 616 win 17% avg -3.0% pf 0.45 | test n= 526 win 17% avg -2.2% pf 0.64
+  fundamentals (scored stocks only, 2016+, n=1482):
+   all scored   n=1482 win 28% avg +1.5% pf 1.28
+   fund < 40    n= 232 win 31% avg +4.7% pf 1.77
+   fund 40-60   n= 995 win 27% avg +1.0% pf 1.20
+   fund > 60    n= 255 win 27% avg +0.3% pf 1.06
+   best stack, fund < 40    n=  40 win 40% avg +2.0% pf 1.31
+   best stack, fund >= 40   n=  42 win 24% avg +16.6% pf 3.46
+  best stack by year: 2003: -4.8% (n=2), 2004: +21.2% (n=7), 2007: -3.8% (n=1), 2008: +18.1% (n=5), 2009: -10.1% (n=7), 2010: -2.9% (n=4), 2011: +5.3% (n=10), 2012: +98.0% (n=5), 2013: +81.5% (n=4), 2014: +19.4% (n=12), 2015: +3.4% (n=7), 2016: +3.1% (n=4), 2017: -8.0% (n=3), 2018: -8.7% (n=2), 2019: -0.6% (n=12), 2020: -4.7% (n=7), 2021: +11.9% (n=11), 2022: +14.7% (n=33), 2023: +38.9% (n=20), 2024: -0.9% (n=21), 2025: -3.1% (n=21), 2026: +35.5% (n=23)
+
+################ BASE: weekly death cross shorts  (n=2173; cover when the trend turns back up, 15% stop)
+  baseline           train n= 890 win 25% avg +5.6% pf 1.76 | test n=1283 win 27% avg +3.2% pf 1.40
+  top stacks (ranked by the weaker period's profit factor; n>=40 in each period):
+   was_uptrend + non_payer                                 train n=  56 win 30% avg +21.2% pf 3.26 | test n= 137 win 36% avg +25.8% pf 3.76
+   wk_down + was_uptrend + non_payer                       train n=  56 win 30% avg +21.2% pf 3.26 | test n= 137 win 36% avg +25.8% pf 3.76
+   below_200d + was_uptrend + non_payer                    train n=  49 win 27% avg +18.5% pf 2.83 | test n= 117 win 37% avg +25.7% pf 3.70
+   below_40w + was_uptrend + non_payer                     train n=  50 win 26% avg +17.8% pf 2.76 | test n= 122 win 37% avg +25.6% pf 3.71
+   non_payer                                               train n=  88 win 27% avg +13.2% pf 2.46 | test n= 205 win 32% avg +21.8% pf 3.23
+   wk_down + non_payer                                     train n=  88 win 27% avg +13.2% pf 2.46 | test n= 205 win 32% avg +21.8% pf 3.23
+   below_200d + non_payer                                  train n=  75 win 27% avg +12.8% pf 2.39 | test n= 182 win 32% avg +21.8% pf 3.19
+   wk_down + below_200d + non_payer                        train n=  75 win 27% avg +12.8% pf 2.39 | test n= 182 win 32% avg +21.8% pf 3.19
+   below_40w + below_200d + non_payer                      train n=  75 win 27% avg +12.8% pf 2.39 | test n= 181 win 33% avg +22.0% pf 3.22
+   below_200d + rs_weak_26w + non_payer                    train n=  41 win 29% avg +11.8% pf 2.37 | test n= 154 win 35% avg +25.6% pf 3.65
+   below_40w + non_payer                                   train n=  78 win 26% avg +11.7% pf 2.23 | test n= 188 win 32% avg +21.7% pf 3.20
+   wk_down + below_40w + non_payer                         train n=  78 win 26% avg +11.7% pf 2.23 | test n= 188 win 32% avg +21.7% pf 3.20
+   below_40w + rs_weak_26w + non_payer                     train n=  43 win 28% avg +10.4% pf 2.15 | test n= 159 win 35% avg +25.7% pf 3.70
+   rs_weak_26w + non_payer                                 train n=  47 win 28% avg +10.4% pf 2.14 | test n= 169 win 34% avg +24.8% pf 3.59
+   wk_down + rs_weak_26w + non_payer                       train n=  47 win 28% avg +10.4% pf 2.14 | test n= 169 win 34% avg +24.8% pf 3.59
+  single filters:
+   non_payer            train n=  88 win 27% avg +13.2% pf 2.46 | test n= 205 win 32% avg +21.8% pf 3.23
+   wk40_falling         train n= 281 win 30% avg +11.2% pf 2.46 | test n= 527 win 26% avg +5.6% pf 1.65
+   below_40w            train n= 766 win 25% avg +6.5% pf 1.81 | test n=1155 win 27% avg +3.4% pf 1.40
+   wk_down              train n= 890 win 25% avg +5.6% pf 1.76 | test n=1283 win 27% avg +3.2% pf 1.40
+   below_200d           train n= 752 win 25% avg +6.5% pf 1.81 | test n=1130 win 27% avg +3.3% pf 1.39
+   was_uptrend          train n= 687 win 24% avg +6.1% pf 1.82 | test n= 935 win 28% avg +2.6% pf 1.32
+   mom_neg_6m           train n= 229 win 24% avg +11.1% pf 2.14 | test n= 448 win 25% avg +2.9% pf 1.27
+   rs_weak_26w          train n= 461 win 24% avg +1.7% pf 1.22 | test n=1045 win 29% avg +4.7% pf 1.59
+   idx_below200d        train n= 277 win 19% avg -3.7% pf 0.56 | test n= 492 win 18% avg -4.8% pf 0.53
+   idx_below40          train n= 281 win 19% avg -3.7% pf 0.57 | test n= 499 win 18% avg -4.9% pf 0.52
+   idx_40_falling       train n= 190 win 16% avg -4.9% pf 0.41 | test n= 271 win 14% avg -7.0% pf 0.39
+   idx_wk_down          train n= 227 win 18% avg -5.3% pf 0.36 | test n= 318 win 15% avg -6.3% pf 0.44
+  fundamentals (scored stocks only, 2016+, n=517):
+   all scored   n= 517 win 30% avg +3.0% pf 1.35
+   fund < 40    n=  75 win 36% avg +13.0% pf 2.43
+   fund 40-60   n= 346 win 28% avg +1.4% pf 1.17
+   fund > 60    n=  96 win 29% avg +0.8% pf 1.09
+   best stack, fund < 40    n=  30 win 33% avg +3.8% pf 1.40
+   best stack, fund >= 40   n=  55 win 35% avg +12.6% pf 2.34
+  best stack by year: 2003: -10.7% (n=2), 2004: +142.1% (n=3), 2005: -13.4% (n=2), 2006: -14.8% (n=2), 2007: -6.2% (n=8), 2008: +48.4% (n=4), 2009: -4.8% (n=1), 2010: -5.6% (n=7), 2011: +89.6% (n=7), 2012: -12.7% (n=4), 2013: +38.3% (n=4), 2014: +61.8% (n=2), 2015: -18.1% (n=1), 2016: -13.4% (n=5), 2017: -8.0% (n=4), 2018: -5.7% (n=10), 2019: -10.8% (n=6), 2020: +12.5% (n=12), 2021: +32.1% (n=18), 2022: +14.1% (n=29), 2023: +7.7% (n=18), 2024: +8.0% (n=16), 2025: +165.6% (n=13), 2026: +6.5% (n=15)
