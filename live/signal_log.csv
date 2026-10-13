@@ -108,3 +108,6 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-12 08:48,2026-10-12,daily_fast_wk_state,COL.AX,BUY_FILTERED,23.37,50-day avg not rising
 2026-10-12 08:48,2026-10-12,reversal_daily_selloff,ASB.AX,SELL,3.81,stop loss
 2026-10-12 08:48,2026-10-12,reversal_daily_selloff,XRO.AX,BUY_FILTERED,61.49,market_trend
+2026-10-13 08:48,2026-10-13,daily_fast_wk_state,COL.AX,BUY_SKIPPED,23.7,"no free slot (rank 1, score 0.69)"
+2026-10-13 08:48,2026-10-13,daily_fast_wk_state,CKF.AX,BUY_FILTERED,8.5,weekly_trend
+2026-10-13 08:48,2026-10-13,daily_fast_wk_state,MTS.AX,BUY_FILTERED,3.08,weekly_trend
