@@ -39,7 +39,7 @@ for name in ("daily_fast_wk_state", "weekly_long_state", "reversal_daily_selloff
 
 # ---- event study
 tick = sorted(set(load_watchlist()) | {"PXA.AX"})
-rows, warn = [], []
+rows, warn, base = [], [], []
 H = (5, 20, 60, 120, 250)
 for t in tick:
     d0 = st.load(t)
@@ -66,7 +66,7 @@ for t in tick:
         row = {"t": t, "date": c.index[p], "drop": r1.iloc[p], "volx": vx.iloc[p], "up_before": bool(up_before.iloc[p]),
                "near_hi": bool(near_hi.iloc[p]), "payer": bool(pay.iloc[p]), "idx_ok": bool(iok.iloc[p]),
                "day2": C[p + 1] / C[p] - 1}
-        for lag in (1, 3):            # short at the open 1 day after, or 3 days after (after watching 2 more days)
+        for lag in (1, 2):            # short at the next open, or the open after day 2 (after seeing day 2)
             e = O[p + lag]
             if not np.isfinite(e) or e <= 0:
                 continue
@@ -75,16 +75,33 @@ for t in tick:
                 if q < n:
                     row[f"r{lag}_{hh}"] = C[q] / e - 1
                     row[f"x{lag}_{hh}"] = C[q] / e - 1 - (IB[q] / IB[p + lag] - 1)
-            # trade: cover when 20 EMA closes back above 50 EMA, or 20% stop, max 250 days
-            for stop in (0.15, 0.25):
-                xq = None
+            # trades: (a) trailing - cover when the close is 15% / 25% above the lowest close since entry;
+            #         (b) hold 60 days, 25% stop. Max 250 days.
+            for k, trail in (("t15", 0.15), ("t25", 0.25)):
+                xq, lo = None, e
                 for q in range(p + lag, min(n, p + lag + 250)):
-                    if C[q] >= e * (1 + stop) or (q > p + lag and E20[q] > E50[q]):
+                    lo = min(lo, C[q])
+                    if C[q] >= lo * (1 + trail):
                         xq = min(q + 1, n - 1); break
                 xq = xq if xq is not None else min(n - 1, p + lag + 250)
-                row[f"short{lag}_{int(stop*100)}"] = 1 - O[xq] / e - COST
-                row[f"days{lag}_{int(stop*100)}"] = xq - p - lag
+                row[f"short{lag}_{k}"] = 1 - O[xq] / e - COST; row[f"days{lag}_{k}"] = xq - p - lag
+            xq = None
+            for q in range(p + lag, min(n, p + lag + 60)):
+                if C[q] >= e * 1.25:
+                    xq = min(q + 1, n - 1); break
+            xq = xq if xq is not None else min(n - 1, p + lag + 60)
+            row[f"short{lag}_h60"] = 1 - O[xq] / e - COST; row[f"days{lag}_h60"] = xq - p - lag
         rows.append(row)
+    for p in range(250, n - 2, 20):   # baseline: any day, sampled every 20 days
+        if not liq.iloc[p] or c.index[p] < pd.Timestamp("2005-01-01"):
+            continue
+        e = O[p + 1]; w = {"t": t, "date": c.index[p], "up_before": bool(up_before.iloc[p])}
+        for hh in (5, 20, 60, 120):
+            q = p + 1 + hh
+            if q < n:
+                w[f"r{hh}"] = C[q] / e - 1; w[f"x{hh}"] = w[f"r{hh}"] - (IB[q] / IB[p + 1] - 1)
+                w[f"crash{hh}"] = (C[p + 1:q + 1].min() / e - 1) <= -0.15
+        base.append(w)
     # warning candle: red day, upper wick >= half the range, closes in bottom third, within 3% of a 60-day high, vol >= 1.5x
     rng = (h - l).replace(0, np.nan)
     wick = (h - pd.concat([o, c], axis=1).max(axis=1)) / rng
@@ -102,7 +119,7 @@ for t in tick:
                 w[f"crash{hh}"] = (C[p + 1:q + 1].min() / e - 1) <= -0.15
         warn.append(w)
 
-D = pd.DataFrame(rows); W = pd.DataFrame(warn)
+D = pd.DataFrame(rows); W = pd.DataFrame(warn); B = pd.DataFrame(base)
 print(f"\n\n######## SHOCK DROPS: fall >= 8% on >= 3x volume, liquid stocks, 2005+ (n={len(D)})")
 def block(lab, m):
     for per, pm in (("train", D.date < SPLIT), ("test ", D.date >= SPLIT)):
@@ -112,12 +129,11 @@ def block(lab, m):
         s = " | ".join(f"{hh}d med {z[f'r1_{hh}'].median():+5.1%} vs idx {z[f'x1_{hh}'].median():+5.1%} down {(z[f'r1_{hh}'] < 0).mean():.0%}"
                        for hh in (20, 60, 120, 250) if f"r1_{hh}" in z)
         print(f"   {lab:<42} {per} n={len(z):4d} | {s}")
-        for lag in (1, 3):
-            for stop in (15, 25):
-                k = f"short{lag}_{stop}"
-                rr = z[k].dropna()
-                print(f"   {'':<42}        short {'next open' if lag == 1 else 'day 3 open'}, cover trend-up or {stop}% stop: "
-                      f"win {(rr > 0).mean():.0%} avg {rr.mean():+.1%} med {rr.median():+.1%} pf {pf(rr):.2f} hold {z[f'days{lag}_{stop}'].median():.0f}d")
+        for lag in (1, 2):
+            for k, lab2 in (("t15", "15% trailing"), ("t25", "25% trailing"), ("h60", "hold 60d, 25% stop")):
+                rr = z[f"short{lag}_{k}"].dropna()
+                print(f"   {'':<42}        short {'next open      ' if lag == 1 else 'after day 2    '} {lab2:<19}: "
+                      f"win {(rr > 0).mean():.0%} avg {rr.mean():+.1%} med {rr.median():+.1%} pf {pf(rr):.2f} hold {z[f'days{lag}_{k}'].median():.0f}d")
 all_ = D.index == D.index
 for lab, m in (("all shock drops", all_),
                ("drop >= 12%", D["drop"] <= -0.12),
@@ -126,21 +142,26 @@ for lab, m in (("all shock drops", all_),
                ("uptrend + near 1y high", D.up_before & D.near_hi),
                ("uptrend + near high + drop >= 12%", D.up_before & D.near_hi & (D["drop"] <= -0.12)),
                ("uptrend + day 2 also down", D.up_before & (D.day2 < 0)),
+               ("uptrend + drop >= 12% + day 2 down", D.up_before & (D["drop"] <= -0.12) & (D.day2 < 0)),
+               ("uptrend + day 2 down + market healthy", D.up_before & (D.day2 < 0) & D.idx_ok),
+               ("uptrend + day 2 down + no dividend", D.up_before & (D.day2 < 0) & ~D.payer),
                ("no dividend", ~D.payer), ("pays dividend", D.payer),
                ("market healthy", D.idx_ok), ("market weak", ~D.idx_ok),
                ("uptrend + market healthy + no dividend", D.up_before & D.idx_ok & ~D.payer)):
     print(f"== {lab}"); block(lab, m)
 z = D[D.up_before]
-print("\n   uptrend shock drops, short next open + 25% stop, by year:",
-      ", ".join(f"{y}: {g['short1_25'].mean():+.0%} (n={len(g)})" for y, g in z.groupby(z.date.dt.year)))
+print("\n   uptrend shock drops, short after day 2 + 25% trailing, by year:",
+      ", ".join(f"{y}: {g['short2_t25'].mean():+.0%} (n={len(g)})" for y, g in z.groupby(z.date.dt.year)))
 print("\n   biggest uptrend shock drops since 2018:")
-print(z[z.date >= SPLIT].sort_values("drop").head(30)[["t", "date", "drop", "volx", "day2", "payer", "idx_ok", "r1_60", "r1_250", "short1_25", "days1_25"]]
+print(z[z.date >= SPLIT].sort_values("drop").head(30)[["t", "date", "drop", "volx", "day2", "payer", "idx_ok", "r1_60", "r1_250", "short2_t25", "days2_t25"]]
       .to_string(index=False, float_format=lambda v: f"{v:+.2f}"))
 print("\n   PXA rows:"); print(D[D.t == "PXA.AX"].T.to_string())
 
+z2 = D[D.up_before & (D.day2 < 0)]
+print("\n   uptrend + day 2 down, short after day 2 + 25% trailing, by year:", ", ".join(f"{y}: {g['short2_t25'].mean():+.0%} (n={len(g)})" for y, g in z2.groupby(z2.date.dt.year)))
 print(f"\n\n######## WARNING CANDLE before a drop: red, long upper wick, closes near the low, at a 60-day high, 1.5x+ volume (n={len(W)})")
-for lab, m in (("all", W.index == W.index), ("in an uptrend", W.up_before)):
-    for per, pm in (("train", W.date < SPLIT), ("test ", W.date >= SPLIT)):
-        z = W[m & pm]
-        print(f"   {lab:<15} {per} n={len(z):4d} | " + " | ".join(
+for lab, Z, m in (("warning candle", W, W.up_before), ("any day (baseline)", B, B.up_before)):
+    for per, pm in (("train", Z.date < SPLIT), ("test ", Z.date >= SPLIT)):
+        z = Z[m & pm]
+        print(f"   {lab:<20} {per} n={len(z):4d} | " + " | ".join(
             f"{hh}d med {z[f'r{hh}'].median():+5.1%} vs idx {z[f'x{hh}'].median():+5.1%} fell 15%+ {z[f'crash{hh}'].astype(float).mean():.0%}" for hh in (5, 20, 60, 120)))
