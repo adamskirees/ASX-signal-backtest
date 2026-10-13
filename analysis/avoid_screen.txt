@@ -1,0 +1,82 @@
+FULL STACK (weekly 10<40, 40-week falling, no dividend 12m): 49 stocks
+  t  close     m6  vs200  off_hi  daily_down  fund    q     roe  held    turn_k
+CHM  0.003 -0.980 -0.974  -0.993        True   NaN  NaN     NaN False     0.689
+CTD  2.410 -0.850 -0.829  -0.850        True   NaN  NaN     NaN False  2331.789
+LTR  0.715 -0.675 -0.573  -0.729        True   NaN  NaN     NaN False 37188.411
+VUL  1.200 -0.659 -0.630  -0.825        True  53.0  8.0   -8.12 False  7144.799
+GEM  0.093 -0.635 -0.633  -0.891        True   NaN  NaN     NaN False   319.735
+HAR  0.054 -0.628 -0.521  -0.743        True   NaN  NaN     NaN False    29.915
+BOT  0.014 -0.622 -0.683  -0.910        True   NaN  NaN     NaN False    67.072
+FRE  0.029 -0.574 -0.350  -0.586        True   NaN  NaN     NaN False     0.666
+ARU  0.150 -0.531 -0.399  -0.687        True  43.0 16.0   -4.86 False  4480.839
+FGH  0.009 -0.526 -0.491  -0.786        True   NaN  NaN     NaN False     1.029
+EML  0.200 -0.494 -0.563  -0.797        True   NaN  NaN     NaN False   153.984
+CRN  0.165 -0.450 -0.376  -0.663        True   NaN  NaN     NaN False   476.471
+ARL  0.365 -0.447 -0.331  -0.513        True   NaN  NaN     NaN False    30.022
+EGR  0.215 -0.442 -0.339  -0.684        True   NaN  NaN     NaN False    15.268
+CHN  0.970 -0.414 -0.366  -0.631        True  36.0  7.0  -24.08 False  1672.526
+TPW  4.220 -0.366 -0.372  -0.834        True  43.0 57.0    7.20  True  2250.321
+MAP  0.050 -0.333 -0.230  -0.500        True   NaN  NaN     NaN False     4.344
+AXL  0.057 -0.329 -0.220  -0.544        True   NaN  NaN     NaN False     6.940
+DGL  0.255 -0.329 -0.361  -0.523        True   NaN  NaN     NaN False     8.748
+CAV  0.074 -0.327 -0.269  -0.552        True   NaN  NaN     NaN False    21.369
+NXT  9.380 -0.325 -0.300  -0.431        True   NaN  NaN     NaN False 36418.533
+COB  0.058 -0.301 -0.240  -0.758        True   NaN  NaN     NaN False    25.525
+HLS  0.385 -0.287 -0.272  -0.630        True  27.0 22.0   -6.09 False  1940.034
+A4N  0.480 -0.284 -0.252  -0.484        True  40.0  6.0  -14.87 False  5582.906
+IVZ  0.059 -0.280 -0.121  -0.653        True   NaN  NaN     NaN False   104.462
+NIC  0.715 -0.278 -0.221  -0.350        True   NaN  NaN     NaN False  4636.554
+XRO 59.710 -0.272 -0.236  -0.614        True  55.0 70.0    4.06 False 54300.370
+DVL  0.022 -0.267 -0.287  -0.600        True   NaN  NaN     NaN False    12.748
+AD8  2.050 -0.260 -0.234  -0.658        True  40.0 17.0   -9.59 False   413.505
+ZIM 14.000 -0.252 -0.185  -0.429        True  76.0 56.0   13.14 False    96.129
+STP  0.150 -0.250 -0.248  -0.712        True   NaN  NaN     NaN False     4.391
+AVA  0.043 -0.246 -0.166  -0.527        True  50.0 29.0   -3.76 False     2.085
+BRN  0.120 -0.226 -0.186  -0.400        True   NaN  NaN     NaN False   195.804
+INR  0.105 -0.222 -0.243  -0.543        True   NaN  NaN     NaN False   334.789
+NAN  2.810 -0.206 -0.171  -0.406        True  45.0 49.0    8.20 False  2586.240
+CGR  0.059 -0.203 -0.156  -0.438        True   NaN  NaN     NaN False     0.464
+LIC  3.850 -0.198 -0.241  -0.359        True  34.0 18.0   -1.65 False   526.669
+ASB  3.750 -0.190 -0.217  -0.572        True  36.0 18.0   -4.45 False  5278.135
+AFL  0.130 -0.188 -0.131  -0.278        True   NaN  NaN     NaN False     1.237
+PBH  0.815 -0.185 -0.121  -0.238        True   NaN  NaN     NaN False     5.057
+TYR  0.685 -0.165 -0.166  -0.417        True   NaN  NaN     NaN False   781.421
+PNV  0.905 -0.104 -0.095  -0.354        True  55.0 48.0   15.87 False   726.090
+MSB  2.030 -0.098 -0.091  -0.339        True   NaN  NaN     NaN False  4352.138
+SKC  0.545 -0.009 -0.048  -0.359       False  49.0 42.0    2.20 False    69.000
+AEL  1.775  0.017 -0.088  -0.447       False  39.0 19.0   -5.43  True  1036.567
+CBL  0.065  0.032  0.021  -0.301        True  21.0  4.0 -115.10 False    12.319
+SCP  4.720  0.049  0.072  -0.371       False   NaN  NaN     NaN False    17.286
+KMD  1.570  0.142 -0.221  -0.631       False  56.0 46.0   12.82 False    52.733
+BAP  0.765  0.186 -0.087  -0.708       False   NaN  NaN     NaN False  2740.599
+
+NEAR MISS - payers with weekly down + 40w falling (only the dividend saves them):
+  t   close     m6  vs200  off_hi  daily_down  fund    q   roe  held     turn_k
+PLS   3.080 -0.485 -0.377  -0.539        True   NaN  NaN   NaN False 102432.398
+IGO   5.510 -0.401 -0.303  -0.447        True   NaN  NaN   NaN False  16096.121
+IEL   2.200 -0.395 -0.296  -0.639       False   NaN  NaN   NaN False   5683.207
+AAI  59.060 -0.386 -0.280  -0.494        True  64.0 64.0 36.27 False  10688.626
+LGI   2.300 -0.366 -0.252  -0.485        True   NaN  NaN   NaN False    113.198
+NWL  16.920 -0.327 -0.236  -0.477        True  55.0 71.0 36.57 False  11029.348
+NEC   0.655 -0.314 -0.282  -0.417        True  48.0 50.0 10.20 False   4347.401
+AFG   1.250 -0.312 -0.257  -0.495        True  66.0 78.0 15.79 False   1240.877
+HUB  65.540 -0.312 -0.205  -0.442        True   NaN  NaN   NaN False  23076.144
+ILU   5.320 -0.305 -0.207  -0.375        True   NaN  NaN   NaN False   9856.581
+WTC  33.110 -0.280 -0.211  -0.611        True  51.0 75.0 13.64  True  44515.493
+MIN  45.810 -0.269 -0.229  -0.375        True  66.0 76.0 24.95 False  56359.859
+BPT   0.860 -0.266 -0.153  -0.333        True   NaN  NaN   NaN False   7491.486
+FMG  15.320 -0.259 -0.197  -0.316        True   NaN  NaN   NaN False 104168.253
+APE  18.140 -0.224 -0.187  -0.454        True   NaN  NaN   NaN False   9480.324
+COH 129.500 -0.224 -0.151  -0.553       False   NaN  NaN   NaN False  47265.237
+IRE   5.480 -0.209 -0.162  -0.410        True   NaN  NaN   NaN False   4011.752
+ANG   0.155 -0.205 -0.162  -0.466        True   NaN  NaN   NaN False     31.310
+IMD   3.240 -0.190 -0.147  -0.265        True   NaN  NaN   NaN False   4498.132
+PNI  13.880 -0.173 -0.115  -0.298        True   NaN  NaN   NaN False  13605.770
+ABG   0.795 -0.170 -0.174  -0.315        True  45.0 22.0 -2.92 False    782.137
+KGN   3.270 -0.168 -0.124  -0.293        True  53.0 76.0 32.43 False    365.573
+KCN   4.690 -0.161 -0.141  -0.350        True  79.0 76.0 49.35 False   4409.651
+CNU   6.540 -0.154 -0.131  -0.198        True   NaN  NaN   NaN False   2956.178
+SEK  12.920 -0.150 -0.125  -0.524        True  33.0 48.0 -0.60  True  18352.036
+
+HELD (paper) in full stack: ['TPW', 'AEL']
+Held, weekly down + 40w falling (any dividend): ['ADH', 'ALX', 'ARB', 'HVN', 'SEK', 'TPW', 'WTC', 'AEL']
