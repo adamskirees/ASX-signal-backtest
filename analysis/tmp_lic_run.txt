@@ -1,12 +1,16 @@
-0 new NTA report(s); 0 in the history
-LIC discounts: 0 wide - Thu 08 Oct 2026
-Code    Price  NTA est  vs NTA  usual  as at
-
-Wide = 15%+ below pre-tax NTA, or 5+ points wider than its usual gap ('usual' appears after 8 reports). NTA est = last report moved with the ASX 200.
-
-bti [('2026-09-08', "Change of Director's Interest Notice - David Kirk"), ('2026-09-08', "Change of Director's Interest Notice - Paul Wilson"), ('2026-09-08', "Change of Director's Interest Notice - Andrew Bullock"), ('2026-09-08', "Change of Director's Interest Notice - Jolanta Masojada"), ('2026-09-08', "Change of Director's Interest Notice - Brodie Arnhold")]
-     No. of securities held prior to change Holder: Jolanta Masojada 189,168 ordinary shares 
-     Number acquired Holder: Jolanta Masojada 6,713 ordinary shares 
-     Holder: Jolanta Masojada $6,621 
-     No. of securities held after change Holder: Jolanta Masojada 195,881 ordinary shares 
-cam [('2026-10-07', 'Update - Notification of buy-back - CAM'), ('2026-10-06', 'Notification of cessation of securities - CAM'), ('2026-10-06', 'Update - Notification of buy-back - CAM'), ('2026-10-05', 'Reinstatement to Quotation'), ('2026-10-05', 'Dividend/Distribution - CAM')]
+== REA.AX: close 156.90 on 2026-10-13
+   20d EMA 155.45  50d EMA 158.16  200d SMA 161.89  vs 200d -3.1%
+   weekly 10 163.36  40 161.10  (up); 40w slope 4w -1.7%
+   1y high 222.12 on 2025-10-21 (-29.4%);  returns 1m -0.7%  3m -0.2%  6m -9.3%  1y -27.6%
+   month-ends: Mar 154.9, Apr 168.2, May 147.5, Jun 137.8, Jul 159.1, Aug 177.2, Sep 157.5, Oct 156.9
+DHG.AX none
+== ^AXJO: close 8789.30 on 2026-09-30
+   20d EMA 8794.26  50d EMA 8871.58  200d SMA 8825.64  vs 200d -0.4%
+   weekly 10 8943.94  40 8821.15  (up); 40w slope 4w +0.1%
+   1y high 9271.60 on 2026-08-06 (-5.2%);  returns 1m -3.1%  3m -0.6%  6m +2.4%  1y -1.8%
+   month-ends: Feb 9198.6, Mar 8481.8, Apr 8665.8, May 8731.7, Jun 8778.7, Jul 8976.8, Aug 9076.0, Sep 8789.3
+== STW.AX: close 78.49 on 2026-10-13
+   20d EMA 78.10  50d EMA 78.51  200d SMA 77.67  vs 200d +1.1%
+   weekly 10 79.18  40 77.61  (up); 40w slope 4w +0.3%
+   1y high 81.75 on 2026-08-06 (-4.0%);  returns 1m +0.6%  3m +0.7%  6m -0.1%  1y +2.1%
+   month-ends: Mar 74.5, Apr 76.1, May 76.8, Jun 77.5, Jul 79.3, Aug 80.4, Sep 78.4, Oct 78.5
