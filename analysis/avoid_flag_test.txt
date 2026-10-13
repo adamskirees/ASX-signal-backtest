@@ -1,0 +1,180 @@
+Does the avoid / sell-early flag help?
+Flag (daily, point-in-time): daily 20 EMA < 50 EMA, weekly 10 < 40 SMA, 40-week falling (vs 4 weeks ago),
+no dividend in the last 12 months. 'healthy' version also needs the ASX 200 at/above its 40-week avg.
+Part A: the three live strategies' portfolios with the flag as an extra exit and/or an entry skip.
+Part B: long-term holder view - when the flag trips, what does the stock do next vs the index?
+Split 2018-01-01. Watchlist stocks only (today's listed stocks, so collapses that delisted are missing: this understates how badly flagged stocks can end).
+
+################ daily_fast_wk_state (daily), 25 slots
+== current rules
+   all                  cagr +14.7%  maxDD -33%  trades 1437  win 36%  avg +5.5%  pf 2.15
+   train (<2018-01-01)  cagr +17.1%  maxDD -26%  trades  669  win 40%  avg +7.0%  pf 2.71
+   test (>=2018-01-01)  cagr +12.2%  maxDD -33%  trades  768  win 33%  avg +4.2%  pf 1.78
+== sell early when flagged (healthy market only)
+   all                  cagr +14.7%  maxDD -33%  trades 1437  win 36%  avg +5.5%  pf 2.15
+   train (<2018-01-01)  cagr +17.1%  maxDD -26%  trades  669  win 40%  avg +7.0%  pf 2.71
+   test (>=2018-01-01)  cagr +12.2%  maxDD -33%  trades  768  win 33%  avg +4.2%  pf 1.78
+== sell early when flagged (any market)
+   all                  cagr +14.7%  maxDD -33%  trades 1437  win 36%  avg +5.5%  pf 2.15
+   train (<2018-01-01)  cagr +17.1%  maxDD -26%  trades  669  win 40%  avg +7.0%  pf 2.71
+   test (>=2018-01-01)  cagr +12.2%  maxDD -33%  trades  768  win 33%  avg +4.2%  pf 1.78
+== don't buy flagged
+   all                  cagr +14.7%  maxDD -33%  trades 1437  win 36%  avg +5.5%  pf 2.15
+   train (<2018-01-01)  cagr +17.1%  maxDD -26%  trades  669  win 40%  avg +7.0%  pf 2.71
+   test (>=2018-01-01)  cagr +12.2%  maxDD -33%  trades  768  win 33%  avg +4.2%  pf 1.78
+== don't buy + sell early (any market)
+   all                  cagr +14.7%  maxDD -33%  trades 1437  win 36%  avg +5.5%  pf 2.15
+   train (<2018-01-01)  cagr +17.1%  maxDD -26%  trades  669  win 40%  avg +7.0%  pf 2.71
+   test (>=2018-01-01)  cagr +12.2%  maxDD -33%  trades  768  win 33%  avg +4.2%  pf 1.78
+-- current-rule trades flagged while held: 0 of 1437
+
+################ reversal_daily_selloff (daily), 25 slots
+== current rules
+   all                  cagr +4.2%  maxDD -33%  trades  389  win 38%  avg +6.1%  pf 1.71
+   train (<2018-01-01)  cagr +1.4%  maxDD -33%  trades  181  win 30%  avg +3.1%  pf 1.30
+   test (>=2018-01-01)  cagr +7.2%  maxDD -25%  trades  208  win 44%  avg +8.7%  pf 2.23
+== sell early when flagged (healthy market only)
+   all                  cagr +4.9%  maxDD -33%  trades  400  win 40%  avg +6.7%  pf 1.88
+   train (<2018-01-01)  cagr +1.6%  maxDD -33%  trades  181  win 30%  avg +3.3%  pf 1.33
+   test (>=2018-01-01)  cagr +8.5%  maxDD -19%  trades  219  win 47%  avg +9.4%  pf 2.69
+== sell early when flagged (any market)
+   all                  cagr +4.9%  maxDD -30%  trades  488  win 38%  avg +5.4%  pf 1.93
+   train (<2018-01-01)  cagr +2.3%  maxDD -30%  trades  218  win 31%  avg +3.3%  pf 1.44
+   test (>=2018-01-01)  cagr +7.6%  maxDD -21%  trades  270  win 44%  avg +7.1%  pf 2.61
+== don't buy flagged
+   all                  cagr +5.1%  maxDD -33%  trades  321  win 40%  avg +8.5%  pf 2.08
+   train (<2018-01-01)  cagr +2.1%  maxDD -33%  trades  155  win 30%  avg +4.4%  pf 1.44
+   test (>=2018-01-01)  cagr +8.3%  maxDD -19%  trades  166  win 49%  avg +12.4%  pf 3.08
+== don't buy + sell early (any market)
+   all                  cagr +5.1%  maxDD -33%  trades  323  win 40%  avg +8.5%  pf 2.09
+   train (<2018-01-01)  cagr +2.1%  maxDD -33%  trades  155  win 30%  avg +4.4%  pf 1.44
+   test (>=2018-01-01)  cagr +8.3%  maxDD -19%  trades  168  win 49%  avg +12.3%  pf 3.10
+-- current-rule trades flagged while held: 96 of 389
+   all                     n= 96  after the flag, holding to the normal exit: avg -4.2% median -8.7%  rose 24% | fell 20%+ 9% | rose 20%+ 11%
+   market healthy at flag  n=  7  after the flag, holding to the normal exit: avg -13.6% median -14.4%  rose 0% | fell 20%+ 0% | rose 20%+ 0%
+   market weak at flag     n= 89  after the flag, holding to the normal exit: avg -3.4% median -8.5%  rose 26% | fell 20%+ 10% | rose 20%+ 12%
+ticker      entry       flag       exit  at_flag  after_flag  final  healthy           why
+BRN.AX 2023-11-07 2023-11-07 2023-11-14    +0.03       +0.08  +0.11    False trailing stop
+ARU.AX 2023-11-09 2023-11-09 2023-12-15    -0.05       -0.22  -0.26    False     stop loss
+INR.AX 2023-11-17 2023-11-17 2023-12-06    -0.00       -0.13  -0.13     True trailing stop
+BRN.AX 2023-11-27 2023-11-27 2023-12-06    -0.03       -0.05  -0.08    False trailing stop
+LTR.AX 2025-03-17 2025-03-17 2025-04-02    +0.07       -0.16  -0.10    False trailing stop
+PLS.AX 2025-03-18 2025-03-18 2025-04-01    -0.01       -0.14  -0.15    False     stop loss
+BOE.AX 2025-03-20 2025-03-20 2025-04-03    +0.07       -0.19  -0.14    False trailing stop
+WEB.AX 2025-03-26 2025-03-26 2025-04-08    -0.02       -0.13  -0.15    False     stop loss
+BOE.AX 2025-04-11 2025-04-11 2025-07-10    +0.07       +0.35  +0.43    False trailing stop
+LTR.AX 2025-04-24 2025-04-24 2025-05-23    -0.04       +0.16  +0.12    False trailing stop
+A4N.AX 2025-04-24 2025-04-24 2025-06-16    -0.00       -0.04  -0.04    False trailing stop
+NXT.AX 2025-04-28 2025-04-28 2025-11-17    +0.01       +0.20  +0.22    False trailing stop
+JHX.AX 2025-04-28 2025-04-28 2025-08-21    -0.04       -0.19  -0.23    False     stop loss
+AD8.AX 2025-04-28 2025-04-28 2025-07-23    -0.02       +0.01  -0.00    False trailing stop
+WEB.AX 2025-04-30 2025-04-30 2025-09-04    -0.01       -0.02  -0.03    False trailing stop
+PLS.AX 2025-04-30 2025-04-30 2025-06-02    -0.04       -0.18  -0.21    False     stop loss
+XRO.AX 2026-03-16 2026-03-16 2026-06-23    +0.00       -0.15  -0.15    False trailing stop
+XYZ.AX 2026-03-26 2026-03-26 2026-10-13    +0.00       +0.27  +0.27    False    still open
+TPW.AX 2026-03-30 2026-03-30 2026-04-24    -0.02       -0.09  -0.10    False trailing stop
+VUL.AX 2026-03-31 2026-03-31 2026-06-10    +0.03       -0.00  +0.03    False trailing stop
+PNV.AX 2026-04-01 2026-04-01 2026-06-12    +0.05       +0.03  +0.09    False trailing stop
+AEL.AX 2026-05-18 2026-05-18 2026-06-17    -0.01       -0.14  -0.15    False trailing stop
+ASB.AX 2026-06-10 2026-06-10 2026-07-14    -0.04       -0.09  -0.12    False trailing stop
+TPW.AX 2026-10-01 2026-10-01 2026-10-13    -0.01       -0.03  -0.04    False    still open
+ASB.AX 2026-10-01 2026-10-12 2026-10-13    -0.13       -0.02  -0.15     True    still open
+
+################ weekly_long_state (weekly), 25 slots
+== current rules
+   all                  cagr +15.5%  maxDD -40%  trades  462  win 45%  avg +19.7%  pf 3.52
+   train (<2018-01-01)  cagr +21.8%  maxDD -16%  trades  203  win 55%  avg +30.0%  pf 6.69
+   test (>=2018-01-01)  cagr +9.2%  maxDD -40%  trades  259  win 36%  avg +11.7%  pf 2.19
+== sell early when flagged (healthy market only)
+   all                  cagr +15.5%  maxDD -40%  trades  462  win 45%  avg +19.7%  pf 3.52
+   train (<2018-01-01)  cagr +21.8%  maxDD -16%  trades  203  win 55%  avg +30.0%  pf 6.69
+   test (>=2018-01-01)  cagr +9.2%  maxDD -40%  trades  259  win 36%  avg +11.7%  pf 2.19
+== sell early when flagged (any market)
+   all                  cagr +15.5%  maxDD -40%  trades  462  win 45%  avg +19.7%  pf 3.52
+   train (<2018-01-01)  cagr +21.8%  maxDD -16%  trades  203  win 55%  avg +30.0%  pf 6.69
+   test (>=2018-01-01)  cagr +9.2%  maxDD -40%  trades  259  win 36%  avg +11.7%  pf 2.19
+== don't buy flagged
+   all                  cagr +15.5%  maxDD -40%  trades  462  win 45%  avg +19.7%  pf 3.52
+   train (<2018-01-01)  cagr +21.8%  maxDD -16%  trades  203  win 55%  avg +30.0%  pf 6.69
+   test (>=2018-01-01)  cagr +9.2%  maxDD -40%  trades  259  win 36%  avg +11.7%  pf 2.19
+== don't buy + sell early (any market)
+   all                  cagr +15.5%  maxDD -40%  trades  462  win 45%  avg +19.7%  pf 3.52
+   train (<2018-01-01)  cagr +21.8%  maxDD -16%  trades  203  win 55%  avg +30.0%  pf 6.69
+   test (>=2018-01-01)  cagr +9.2%  maxDD -40%  trades  259  win 36%  avg +11.7%  pf 2.19
+-- current-rule trades flagged while held: 25 of 462
+   all                     n= 25  after the flag, holding to the normal exit: avg -0.1% median -0.1%  rose 0% | fell 20%+ 0% | rose 20%+ 0%
+   market healthy at flag  n= 15  after the flag, holding to the normal exit: avg -0.1% median -0.1%  rose 0% | fell 20%+ 0% | rose 20%+ 0%
+   market weak at flag     n= 10  after the flag, holding to the normal exit: avg -0.1% median -0.1%  rose 0% | fell 20%+ 0% | rose 20%+ 0%
+ticker      entry       flag       exit  at_flag  after_flag  final  healthy    why
+SGH.AX 2010-01-29 2010-06-25 2010-07-02    -0.13       -0.00  -0.13    False signal
+A4N.AX 2011-08-05 2011-11-11 2011-11-18    -0.53       -0.00  -0.53    False signal
+ORG.AX 2016-08-19 2018-09-07 2018-09-14    +0.37       -0.00  +0.36     True signal
+MAH.AX 2018-09-21 2019-01-11 2019-01-18    -0.19       -0.00  -0.19    False signal
+AD8.AX 2019-03-08 2020-03-13 2020-03-20    +0.10       -0.00  +0.10    False signal
+EHL.AX 2020-01-10 2020-03-13 2020-03-20    -0.58       -0.00  -0.58    False signal
+NAN.AX 2020-06-12 2020-08-07 2020-08-14    -0.09       -0.00  -0.10    False signal
+RSG.AX 2020-08-14 2020-10-16 2020-10-23    -0.29       -0.00  -0.29     True signal
+PNV.AX 2020-12-11 2021-03-12 2021-03-19    -0.29       -0.00  -0.29     True signal
+SGR.AX 2021-10-01 2021-12-03 2021-12-10    -0.19       -0.00  -0.20     True signal
+NAN.AX 2021-12-31 2022-01-28 2022-02-04    -0.20       -0.00  -0.20    False signal
+CHN.AX 2020-04-10 2022-04-01 2022-04-08   +12.18       -0.00 +12.14     True signal
+A4N.AX 2022-04-08 2022-06-24 2022-07-01    -0.36       -0.00  -0.36    False signal
+INR.AX 2022-09-23 2022-12-02 2022-12-09    -0.08       -0.00  -0.09     True signal
+IVZ.AX 2022-12-09 2023-02-10 2023-02-17    -0.58       -0.00  -0.58     True signal
+LTR.AX 2022-10-28 2023-02-10 2023-02-17    -0.25       -0.00  -0.25     True signal
+XYZ.AX 2023-08-11 2023-09-08 2023-09-15    -0.14       -0.00  -0.14     True signal
+IVZ.AX 2023-11-10 2024-01-19 2024-01-26    -0.53       -0.00  -0.53     True signal
+BOE.AX 2023-06-02 2024-07-12 2024-07-19    +0.47       -0.00  +0.46     True signal
+A1M.AX 2024-08-02 2024-08-30 2024-09-06    -0.15       -0.00  -0.16     True signal
+INR.AX 2024-10-18 2025-01-10 2025-01-17    -0.35       -0.00  -0.36     True signal
+VUL.AX 2024-05-31 2025-03-07 2025-03-14    -0.26       -0.00  -0.26    False signal
+XYZ.AX 2024-11-29 2025-04-04 2025-04-11    -0.45       -0.00  -0.45    False signal
+BOT.AX 2023-08-25 2025-06-06 2025-06-13    +0.89       -0.00  +0.88     True signal
+FBU.AX 2025-03-21 2025-08-08 2025-08-15    -0.06       -0.00  -0.07     True signal
+
+################ Long-term holder: the day the flag first trips (liquid stocks, 2005+). Return from next open, vs the ASX 200 over the same days
+   flagged (no dividend)              train n= 123 |  3m: avg  +0.3% med  +0.8% vs index  -1.1% lagged 53% fell20+ 17% |  6m: avg  +1.0% med  +0.6% vs index  -1.4% lagged 53% fell20+ 25% | 12m: avg  +3.7% med  -1.5% vs index  -1.2% lagged 52% fell20+ 36%
+   flagged (no dividend)              test  n= 281 |  3m: avg  +3.5% med  -0.7% vs index  -4.9% lagged 58% fell20+ 19% |  6m: avg  +3.7% med  -2.2% vs index  -7.8% lagged 58% fell20+ 28% | 12m: avg +17.8% med  +0.0% vs index -10.3% lagged 59% fell20+ 34%
+     ...market healthy                train n=  62 |  3m: avg  -2.6% med  -1.3% vs index  -3.0% lagged 58% fell20+ 16% |  6m: avg  -1.8% med  -2.1% vs index  -6.7% lagged 60% fell20+ 31% | 12m: avg  +7.0% med  +8.7% vs index  +0.7% lagged 50% fell20+ 35%
+     ...market healthy                test  n= 200 |  3m: avg  +2.5% med  -3.9% vs index  -5.6% lagged 57% fell20+ 22% |  6m: avg  +1.6% med  -4.0% vs index  -9.1% lagged 60% fell20+ 32% | 12m: avg +12.6% med  -3.7% vs index -11.6% lagged 61% fell20+ 37%
+     ...market weak                   train n=  61 |  3m: avg  +3.2% med  +3.6% vs index  +1.9% lagged 47% fell20+ 18% |  6m: avg  +3.8% med  +4.3% vs index  +1.8% lagged 45% fell20+ 20% | 12m: avg  +0.4% med  -3.7% vs index  -6.0% lagged 55% fell20+ 36%
+     ...market weak                   test  n=  81 |  3m: avg  +6.0% med  +3.2% vs index  -3.4% lagged 59% fell20+ 11% |  6m: avg  +8.6% med  +3.1% vs index  -3.7% lagged 55% fell20+ 19% | 12m: avg +28.6% med  +9.4% vs index  -8.2% lagged 56% fell20+ 28%
+   same breakdown but pays a dividend train n= 858 |  3m: avg  +1.1% med  +2.8% vs index  +1.4% lagged 45% fell20+ 11% |  6m: avg  +2.6% med  +2.8% vs index  +0.7% lagged 48% fell20+ 15% | 12m: avg  +8.4% med  +8.0% vs index  +2.6% lagged 46% fell20+ 20%
+   same breakdown but pays a dividend test  n=1218 |  3m: avg  +4.8% med  +3.2% vs index  -0.1% lagged 50% fell20+ 6% |  6m: avg  +7.6% med  +5.5% vs index  -1.2% lagged 53% fell20+ 10% | 12m: avg +14.7% med +10.4% vs index  -3.6% lagged 56% fell20+ 14%
+   any daily death cross (reference)  train n=2116 |  3m: avg  +3.7% med  +3.3% vs index  +1.4% lagged 45% fell20+ 7% |  6m: avg  +6.5% med  +5.8% vs index  +2.1% lagged 45% fell20+ 12% | 12m: avg +15.2% med +10.7% vs index  +4.1% lagged 43% fell20+ 16%
+   any daily death cross (reference)  test  n=2712 |  3m: avg  +2.7% med  +1.9% vs index  -0.3% lagged 51% fell20+ 8% |  6m: avg  +5.4% med  +3.8% vs index  -1.7% lagged 54% fell20+ 14% | 12m: avg +10.3% med  +6.3% vs index  -3.6% lagged 56% fell20+ 19%
+
+   flagged, 6m median vs index by year: 2008: -1% (n=11), 2009: -1% (n=11), 2010: -2% (n=11), 2011: +9% (n=19), 2012: +2% (n=15), 2013: -9% (n=9), 2014: -29% (n=15), 2015: +2% (n=7), 2016: +13% (n=8), 2017: +5% (n=9), 2018: -8% (n=10), 2019: -6% (n=10), 2020: +1% (n=24), 2021: -11% (n=29), 2022: -10% (n=56), 2023: -16% (n=34), 2024: -4% (n=36), 2025: -12% (n=44), 2026: -8% (n=38)
+
+   most recent flags (6m result where known):
+     t       date  healthy   r63  r126  x126
+ASB.AX 2026-03-20    False -0.04 +0.02 -0.03
+CHN.AX 2026-04-07    False -0.21 -0.29 -0.28
+FBU.AX 2026-04-07    False +0.09 +0.13 +0.15
+AEL.AX 2026-04-10     True -0.23 +0.02 +0.02
+MSB.AX 2026-05-08     True +0.12   NaN   NaN
+HLS.AX 2026-05-11     True -0.18   NaN   NaN
+VUL.AX 2026-05-20    False -0.22   NaN   NaN
+CRN.AX 2026-05-29     True -0.30   NaN   NaN
+EHL.AX 2026-06-19     True +0.17   NaN   NaN
+PNV.AX 2026-06-19     True -0.06   NaN   NaN
+A4N.AX 2026-07-07     True +0.05   NaN   NaN
+BRN.AX 2026-07-07     True -0.13   NaN   NaN
+WEB.AX 2026-07-14     True +0.32   NaN   NaN
+RSG.AX 2026-07-17     True   NaN   NaN   NaN
+INR.AX 2026-07-17     True   NaN   NaN   NaN
+ARU.AX 2026-07-24     True   NaN   NaN   NaN
+LYC.AX 2026-08-14     True   NaN   NaN   NaN
+LTR.AX 2026-08-21     True   NaN   NaN   NaN
+NAN.AX 2026-08-27     True   NaN   NaN   NaN
+TYR.AX 2026-08-31     True   NaN   NaN   NaN
+NXT.AX 2026-09-11     True   NaN   NaN   NaN
+CHN.AX 2026-09-14     True   NaN   NaN   NaN
+XRO.AX 2026-09-14     True   NaN   NaN   NaN
+MSB.AX 2026-09-16     True   NaN   NaN   NaN
+PNV.AX 2026-09-22     True   NaN   NaN   NaN
+HLS.AX 2026-09-23     True   NaN   NaN   NaN
+LIC.AX 2026-09-25    False   NaN   NaN   NaN
+CRN.AX 2026-10-01    False   NaN   NaN   NaN
+NIC.AX 2026-10-09     True   NaN   NaN   NaN
+ASB.AX 2026-10-12     True   NaN   NaN   NaN
