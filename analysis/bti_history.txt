@@ -1,0 +1,173 @@
+Ignoring wrong pointing object 6 0 (offset 0)
+Ignoring wrong pointing object 8 0 (offset 0)
+Ignoring wrong pointing object 10 0 (offset 0)
+Ignoring wrong pointing object 12 0 (offset 0)
+Ignoring wrong pointing object 14 0 (offset 0)
+Ignoring wrong pointing object 16 0 (offset 0)
+Ignoring wrong pointing object 18 0 (offset 0)
+Ignoring wrong pointing object 20 0 (offset 0)
+Ignoring wrong pointing object 22 0 (offset 0)
+Ignoring wrong pointing object 24 0 (offset 0)
+Ignoring wrong pointing object 26 0 (offset 0)
+Ignoring wrong pointing object 28 0 (offset 0)
+Ignoring wrong pointing object 30 0 (offset 0)
+Ignoring wrong pointing object 32 0 (offset 0)
+Ignoring wrong pointing object 43 0 (offset 0)
+Ignoring wrong pointing object 69 0 (offset 0)
+Ignoring wrong pointing object 79 0 (offset 0)
+Ignoring wrong pointing object 81 0 (offset 0)
+Ignoring wrong pointing object 107 0 (offset 0)
+Ignoring wrong pointing object 130 0 (offset 0)
+Ignoring wrong pointing object 132 0 (offset 0)
+Ignoring wrong pointing object 139 0 (offset 0)
+Ignoring wrong pointing object 141 0 (offset 0)
+Ignoring wrong pointing object 143 0 (offset 0)
+Ignoring wrong pointing object 147 0 (offset 0)
+Ignoring wrong pointing object 149 0 (offset 0)
+Ignoring wrong pointing object 151 0 (offset 0)
+Ignoring wrong pointing object 153 0 (offset 0)
+BTI price month-ends: Jan15 0.895, Feb15 0.920, Mar15 0.870, Apr15 0.840, May15 0.855, Jun15 0.910, Jul15 0.855, Aug15 0.770, Sep15 0.890, Oct15 1.000, Nov15 0.975, Dec15 0.995, Jan16 0.960, Feb16 0.990, Mar16 1.005, Apr16 1.060, May16 1.270, Jun16 1.135, Jul16 1.130, Aug16 1.095, Sep16 1.055, Oct16 1.110, Nov16 1.070, Dec16 1.065, Jan17 1.025, Feb17 0.955, Mar17 0.985, Apr17 0.935, May17 0.840, Jun17 0.900, Jul17 0.860, Aug17 0.850, Sep17 0.830, Oct17 0.850, Nov17 0.900, Dec17 0.900, Jan18 0.875, Feb18 0.815, Mar18 0.845, Apr18 0.800, May18 0.785, Jun18 0.740, Jul18 0.840, Aug18 0.830, Sep18 0.900, Oct18 0.790, Nov18 0.740, Dec18 0.760, Jan19 0.780, Feb19 0.780, Mar19 0.800, Apr19 0.880, May19 0.980, Jun19 1.050, Jul19 1.055, Aug19 0.990, Sep19 0.950, Oct19 0.990, Nov19 1.010, Dec19 1.120, Jan20 1.080, Feb20 0.950, Mar20 0.650, Apr20 0.810, May20 0.800, Jun20 0.705, Jul20 0.855, Aug20 1.015, Sep20 0.980, Oct20 0.990, Nov20 1.100, Dec20 1.150, Jan21 1.280, Feb21 1.450, Mar21 1.400, Apr21 1.385, May21 1.355, Jun21 1.330, Jul21 1.220, Aug21 1.470, Sep21 1.560, Oct21 1.830, Nov21 1.455, Dec21 1.450, Jan22 1.235, Feb22 1.190, Mar22 1.250, Apr22 1.330, May22 1.380, Jun22 1.445, Jul22 1.430, Aug22 1.600, Sep22 1.295, Oct22 1.260, Nov22 1.270, Dec22 1.210, Jan23 1.210, Feb23 1.230, Mar23 1.195, Apr23 1.165, May23 1.090, Jun23 1.165, Jul23 1.285, Aug23 1.255, Sep23 1.260, Oct23 1.145, Nov23 1.200, Dec23 1.280, Jan24 1.285, Feb24 1.305, Mar24 1.295, Apr24 1.250, May24 1.195, Jun24 1.180, Jul24 1.180, Aug24 1.180, Sep24 1.270, Oct24 1.250, Nov24 1.260, Dec24 1.200, Jan25 1.237, Feb25 1.185, Mar25 1.120, Apr25 1.045, May25 1.025, Jun25 1.180, Jul25 1.155, Aug25 1.215, Sep25 1.210, Oct25 1.220, Nov25 1.210, Dec25 1.205, Jan26 1.210, Feb26 1.115, Mar26 0.965, Apr26 0.960, May26 0.940, Jun26 0.930, Jul26 1.040, Aug26 0.980, Sep26 0.860, Oct26 0.840
+BTI low/high since 2015: 0.5400000214576721 2020-03-24 1.8300000429153442 2021-10-29
+BTI last 10: {Timestamp('2026-10-01 00:00:00'): 0.865, Timestamp('2026-10-02 00:00:00'): 0.85, Timestamp('2026-10-05 00:00:00'): 0.845, Timestamp('2026-10-06 00:00:00'): 0.835, Timestamp('2026-10-07 00:00:00'): 0.845, Timestamp('2026-10-08 00:00:00'): 0.83, Timestamp('2026-10-09 00:00:00'): 0.84, Timestamp('2026-10-12 00:00:00'): 0.85, Timestamp('2026-10-13 00:00:00'): 0.86, Timestamp('2026-10-14 00:00:00'): 0.84}
+SDR last: {Timestamp('2026-10-08 00:00:00'): 2.65, Timestamp('2026-10-09 00:00:00'): 2.69, Timestamp('2026-10-12 00:00:00'): 2.73, Timestamp('2026-10-13 00:00:00'): 2.63, Timestamp('2026-10-14 00:00:00'): 2.63}  30 Sep: 2.7300000190734863
+
+reports found: 127 of 141
+  month  nta_pre  price      disc disc_txt
+2015-08    1.088 0.7700 -0.292279      NaN
+2015-09    1.091 0.8900 -0.184235      NaN
+2015-10    1.094 1.0000 -0.085923      NaN
+2015-11    1.098 0.9750 -0.112022      NaN
+2015-12    1.250 0.9950 -0.204000      NaN
+2016-01    1.255 0.9600 -0.235060      NaN
+2016-02    1.259 0.9900 -0.213662      NaN
+2016-03    1.160 1.0050 -0.133621      NaN
+2016-04    1.160 1.0600 -0.086207      NaN
+2016-05    1.160 1.2700  0.094828      NaN
+2016-06    1.170 1.1350 -0.029915      NaN
+2016-07    1.170 1.1300 -0.034188      NaN
+2016-08    1.170 1.0950 -0.064103      NaN
+2016-09    1.170 1.0550 -0.098291      NaN
+2016-10    1.130 1.1100 -0.017699      NaN
+2016-11    1.130 1.0700 -0.053097      NaN
+2016-12    1.180 1.0650 -0.097458      NaN
+2017-01    1.180 1.0250 -0.131356      NaN
+2017-02    1.180 0.9550 -0.190678      NaN
+2017-03    1.160 0.9850 -0.150862      NaN
+2017-04    1.110 0.9350 -0.157658      NaN
+2017-05    1.120 0.8400 -0.250000      NaN
+2017-06    1.070 0.9000 -0.158879      NaN
+2017-07    1.070 0.8600 -0.196262      NaN
+2017-08    1.060 0.8500 -0.198113      NaN
+2017-09    1.060 0.8300 -0.216981      NaN
+2017-10    1.080 0.8500 -0.212963      NaN
+2017-11    1.120 0.9000 -0.196429      NaN
+2017-12    1.080 0.9000 -0.166667      NaN
+2018-01    1.080 0.8750 -0.189815      NaN
+2018-02    1.070 0.8150 -0.238318      NaN
+2018-03    1.070 0.8450 -0.210280      NaN
+2018-04    1.070 0.8000 -0.252336      NaN
+2018-05    1.070 0.7850 -0.266355      NaN
+2018-06    1.110 0.7400 -0.333333      NaN
+2018-07    1.110 0.8400 -0.243243      NaN
+2018-08    1.150 0.8300 -0.278261      NaN
+2018-09    1.160 0.9000 -0.224138      NaN
+2018-10    1.160 0.7900 -0.318965      NaN
+2018-11    1.160 0.7400 -0.362069      NaN
+2018-12    1.160 0.7600 -0.344828       35
+2019-01    1.160 0.7800 -0.327586      NaN
+2019-02    1.160 0.7800 -0.327586      NaN
+2019-03    1.170 0.8000 -0.316239      NaN
+2019-10    1.180 0.9900 -0.161017      NaN
+2019-12    1.310 1.1200 -0.145038      NaN
+2020-01    1.300 1.0800 -0.169231      NaN
+2020-02    1.280 0.9500 -0.257813      NaN
+2020-03    1.230 0.6500 -0.471545      NaN
+2020-04    1.240 0.8100 -0.346774      NaN
+2020-05    1.240 0.8000 -0.354839      NaN
+2020-06    1.240 0.7050 -0.431452      NaN
+2020-07    1.240 0.8550 -0.310484      NaN
+2020-08    1.300 1.0150 -0.219231      NaN
+2020-09    1.370 0.9800 -0.284672      NaN
+2020-10    1.370 0.9900 -0.277372      NaN
+2020-11    1.390 1.1000 -0.208633      NaN
+2020-12    1.390 1.1500 -0.172662      NaN
+2021-01    1.400 1.2800 -0.085714      NaN
+2021-02    1.440 1.4500  0.006944      NaN
+2021-03    1.510 1.4000 -0.072848      NaN
+2021-04    1.530 1.3850 -0.094771      4.5
+2021-05    1.530 1.3550 -0.114379      NaN
+2021-06    1.530 1.3300 -0.130719      NaN
+2021-07    1.510 1.2200 -0.192053      NaN
+2021-08    1.510 1.4700 -0.026490      NaN
+2021-09    1.500 1.5600  0.040000      NaN
+2021-10    1.610 1.8300  0.136646      NaN
+2021-11    1.730 1.4550 -0.158960      NaN
+2021-12    1.870 1.4500 -0.224599      NaN
+2022-01    1.790 1.2350 -0.310056      NaN
+2022-02    1.760 1.1900 -0.323864      NaN
+2022-03    1.980 1.2500 -0.368687      NaN
+2022-04    1.990 1.3300 -0.331658      NaN
+2022-05    2.010 1.3800 -0.313433      NaN
+2022-06    1.860 1.4450 -0.223118      NaN
+2022-07    1.940 1.4300 -0.262887      NaN
+2022-08    1.880 1.6000 -0.148936      NaN
+2022-09    1.750 1.2950 -0.260000      NaN
+2022-10    1.720 1.2600 -0.267442      NaN
+2022-11    1.740 1.2700 -0.270115      NaN
+2022-12    1.730 1.2100 -0.300578      NaN
+2023-01    1.790 1.2100 -0.324022      NaN
+2023-02    1.610 1.2300 -0.236025      NaN
+2023-03    1.550 1.1950 -0.229032      NaN
+2023-04    1.560 1.1650 -0.253205      NaN
+2023-05    1.550 1.0900 -0.296774      NaN
+2023-06    1.590 1.1650 -0.267296      NaN
+2023-07    1.700 1.2850 -0.244118      NaN
+2023-08    1.770 1.2550 -0.290960      NaN
+2023-09    1.700 1.2600 -0.258824      NaN
+2023-10    1.650 1.1450 -0.306061      NaN
+2023-11    1.720 1.2000 -0.302326      NaN
+2023-12    1.770 1.2800 -0.276836      NaN
+2024-01    1.800 1.2850 -0.286111      NaN
+2024-02    1.770 1.3050 -0.262712      NaN
+2024-03    1.790 1.2950 -0.276536      NaN
+2024-04    1.810 1.2500 -0.309392      NaN
+2024-05    1.760 1.1950 -0.321023      NaN
+2024-06    1.720 1.1800 -0.313954      NaN
+2024-07    1.770 1.1800 -0.333333      NaN
+2024-08    1.700 1.1800 -0.305882      NaN
+2024-09    1.790 1.2700 -0.290503      NaN
+2024-10    1.830 1.2500 -0.316940      NaN
+2024-11    1.830 1.2600 -0.311475      NaN
+2024-12    1.850 1.2000 -0.351351      NaN
+2025-01    1.850 1.2375 -0.331081      NaN
+2025-02    1.730 1.1850 -0.315029      NaN
+2025-03    1.640 1.1200 -0.317073      NaN
+2025-04    1.620 1.0450 -0.354938      NaN
+2025-05    1.650 1.0250 -0.378788      NaN
+2025-06    1.790 1.1800 -0.340782      NaN
+2025-07    1.850 1.1550 -0.375676      NaN
+2025-08    1.970 1.2150 -0.383249      NaN
+2025-09    1.950 1.2100 -0.379487       30
+2025-10    1.940 1.2200 -0.371134      NaN
+2025-11    1.910 1.2100 -0.366492      NaN
+2025-12    1.950 1.2050 -0.382051      NaN
+2026-01    1.900 1.2100 -0.363158      NaN
+2026-02    1.810 1.1150 -0.383978      NaN
+2026-03    1.660 0.9650 -0.418675      NaN
+2026-04    1.670 0.9600 -0.425150      NaN
+2026-05    1.700 0.9400 -0.447059      NaN
+2026-06    1.760 0.9300 -0.471591      NaN
+2026-07    1.720 1.0400 -0.395349      NaN
+2026-08    1.690 0.9800 -0.420118      NaN
+2026-09    1.630 0.8600 -0.472393      NaN
+
+snippets (first 6 and last 3):
+2015-08 | NET TANGIBLE ASSETS – AS AT 31 AUGUST 2015 Net Tangible Assets (NTA) per share (pre tax) $1.088 Net Tangible Assets (NTA) per share (post tax) $1.015 Notes: NTA || for future exercises of the BTIO options (exercise price $1.00 per option). The pre-tax NTA woul
+2015-09 |  TANGIBLE ASSETS – AS AT 30 September 2015 Net Tangible Assets (NTA) per share (pre tax) $1.091 Net Tangible Assets (NTA) per share (post tax) $1.017 Notes: NTA || for future exercises of the BTIO options (exercise price $1.00 per option). The pre-tax NTA woul
+2015-10 | ET TANGIBLE ASSETS – AS AT 31 October 2015 Net Tangible Assets (NTA) per share (pre tax) $1.094 Net Tangible Assets (NTA) per share (post tax) $1.020 Notes: NTA || for future exercises of the BTIO options (exercise price $1.00 per option). The pre-tax NTA woul
+2015-11 | T TANGIBLE ASSETS – AS AT 30 November 2015 Net Tangible Assets (NTA) per share (pre tax) $1.098 Net Tangible Assets (NTA) per share (post tax) $1.022 Notes: NTA || for future exercises of the BTIO options (exercise price $1.00 per option). The pre-tax NTA woul
+2015-12 | T TANGIBLE ASSETS – AS AT 31 December 2015 Net Tangible Assets (NTA) per share (pre tax) $1.250 Net Tangible Assets (NTA) per share (post tax) $1.128 Notes: NTA || for future exercises of the BTIO options (exercise price $1.00 per option). The pre-tax NTA woul
+2016-01 | Jan-15 Mar-15 May-15 Jul-15 Sep-15 Nov-15 Jan-16 Net Tangible Assets per share (pre tax) - Since Inception NET TANGIBLE ASSETS – AS AT 31 January 2016 Net Tangi || ET TANGIBLE ASSETS – AS AT 31 January 2016 Net Tangible Assets (NTA) per share (pre tax) $1.255 
+2026-07 | e expansion stage. Net Tangible Asset Snapshot NTA/Share at 31 July 2026: $1.72 pre-tax $1.58 post-tax Fund Performance Bailador NTA per share (post-tax) plus d
+2026-08 | expansion stage. Net Tangible Asset Snapshot NTA/Share at 31 August 2026: $1.69 pre-tax $1.56 post-tax Fund Performance Bailador NTA per share (post-tax) plus d
+2026-09 | ansion stage. Net Tangible Asset Snapshot NTA/Share at 30 September 2026: $1.63 pre-tax $1.50 post-tax Fund Performance Bailador NTA per share (post-tax) plus d
