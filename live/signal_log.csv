@@ -111,3 +111,6 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-13 08:48,2026-10-13,daily_fast_wk_state,COL.AX,BUY_SKIPPED,23.7,"no free slot (rank 1, score 0.69)"
 2026-10-13 08:48,2026-10-13,daily_fast_wk_state,CKF.AX,BUY_FILTERED,8.5,weekly_trend
 2026-10-13 08:48,2026-10-13,daily_fast_wk_state,MTS.AX,BUY_FILTERED,3.08,weekly_trend
+2026-10-14 08:48,2026-10-14,daily_fast_wk_state,BOQ.AX,BUY,6.49,"rank 1, score 0.48"
+2026-10-14 08:48,2026-10-14,daily_fast_wk_state,RRL.AX,SELL,7.07,signal
+2026-10-14 08:48,2026-10-14,reversal_daily_selloff,CTD.AX,BUY_FILTERED,2.62,market_trend
