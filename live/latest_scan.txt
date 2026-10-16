@@ -1,16 +1,13 @@
-daily_fast_wk_state: 2 buy / 2 sell - daily bar Thu 15 Oct 2026
-#1 BUY ALL.AX    62.600  score 0.92, 6m +32%
-      ~159 shares ($9,953) | sells if next close < 59.014 (-5.7%, 20/50 EMA cross)
-      fund 54/100 (Q76 G49 S58 V32 F6/9)
-      yield 1.6% | next ex-div ~Nov 2026 (1 mo) *window*
-#2 BUY BSL.AX    30.840  score 0.79, 6m +10%
-      ~324 shares ($9,992) | sells if next close < 30.581 (-0.8%, 20/50 EMA cross)
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 16 Oct 2026
+#1 BUY RMD.AX    34.350  score 0.80, 6m +12%  [no free slot]
       fund: no file yet
-      yield 9.7% | next ex-div ~Jan 2027 (3 mo)
-SELL BHP.AX    58.000  +17.2% since signal
-SELL L1G.AX     1.105  -8.5% since signal
-
-Crosses blocked by filters: PMV.AX (blocked by weekly_trend)
+      yield 0.7% | next ex-div ~Nov 2026 (1 mo) *window*
+#2 BUY TNE.AX    31.910  score 0.69, 6m +6%  [no free slot]
+      fund: no file yet
+      yield 1.2% | next ex-div ~Nov 2026 (1 mo) *window*
+#3 BUY EHL.AX     1.300  score 0.63, 6m +4%  [no free slot]
+      fund 63/100 (Q63 G50 S50 V88 F8/9) - results overdue, update the download
+      no dividend in the last 12 months
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -18,15 +15,26 @@ fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth,
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 5 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 1 sell - daily bar Thu 15 Oct 2026
-SELL ARB.AX    16.560  -10.0% since signal  [trailing stop]
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 16 Oct 2026
+No new signals on the daily bar ending Fri 16 Oct 2026.
 
-Crosses blocked by filters: AFG.AX (blocked by market_trend)
+Crosses blocked by filters: XRO.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 1 new row(s) to live/signal_log.csv
+
+weekly_long_state: 0 buy / 0 sell - weekly bar Fri 16 Oct 2026
+No new signals on the weekly bar ending Fri 16 Oct 2026.
+
+Crosses blocked by filters: EHL.AX (blocked by 40-week avg not rising), RMD.AX (blocked by 40-week avg not rising)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+246 tickers scanned, 24 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
 logged 2 new row(s) to live/signal_log.csv

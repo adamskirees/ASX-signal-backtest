@@ -121,3 +121,9 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-15 08:48,2026-10-15,daily_fast_wk_state,PMV.AX,BUY_FILTERED,12.69,weekly_trend
 2026-10-15 08:48,2026-10-15,reversal_daily_selloff,ARB.AX,SELL,16.56,trailing stop
 2026-10-15 08:48,2026-10-15,reversal_daily_selloff,AFG.AX,BUY_FILTERED,1.295,market_trend
+2026-10-16 08:48,2026-10-16,daily_fast_wk_state,RMD.AX,BUY_SKIPPED,34.35,"no free slot (rank 1, score 0.80)"
+2026-10-16 08:48,2026-10-16,daily_fast_wk_state,TNE.AX,BUY_SKIPPED,31.91,"no free slot (rank 2, score 0.69)"
+2026-10-16 08:48,2026-10-16,daily_fast_wk_state,EHL.AX,BUY_SKIPPED,1.3,"no free slot (rank 3, score 0.63)"
+2026-10-16 08:48,2026-10-16,reversal_daily_selloff,XRO.AX,BUY_FILTERED,61.79,market_trend
+2026-10-16 08:48,2026-10-16,weekly_long_state,EHL.AX,BUY_FILTERED,1.3,40-week avg not rising
+2026-10-16 08:48,2026-10-16,weekly_long_state,RMD.AX,BUY_FILTERED,34.35,40-week avg not rising
