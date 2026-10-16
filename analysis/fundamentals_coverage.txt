@@ -1,5 +1,5 @@
-Fundamentals import: 406 file(s) read - 69 announcements, 59 dividends, 278 financials
-Stocks with financials: 133  |  watchlist stocks with no file yet: 159
+Fundamentals import: 447 file(s) read - 80 announcements, 67 dividends, 300 financials
+Stocks with financials: 143  |  watchlist stocks with no file yet: 149
 
 Ticker   WL  Layout     Annual       Half-year    Dividends                            Status
 A1M.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 2 dividends, last ex 02/2019    ok
@@ -11,13 +11,22 @@ ADH.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 20 dividends, last ex 09/
 AEF.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 AFG.AX   yes bank       06/2025 (11) 12/2024 (10) yes, 23 dividends, last ex 08/2026   FY stale (latest 06/2025); HY stale (latest 12/2024)
 AFI.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 99 dividends, last ex 10/2026   ok
+AFL.AX   yes industrial 06/2026 (11) 12/2025 (10) none (pays nil)                      ok
+AIA.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 49 dividends, last ex 09/2026   ok
 ALD.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 66 dividends, last ex 09/2026   ok
 ALL.AX   yes industrial 09/2025 (10) 03/2026 (11) yes, 64 dividends, last ex 05/2026   ok
+ALQ.AX   yes industrial 03/2026 (11) 09/2025 (10) yes, 85 dividends, last ex 06/2026   ok
+ALX.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 31 dividends, last ex 09/2026   ok
+AMC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 101 dividends, last ex 09/2026  ok
 AMP.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 51 dividends, last ex 08/2026   ok
+ANG.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 28 dividends, last ex 03/2026   ok
+ANZ.AX   yes bank       09/2025 (10) 03/2026 (11) yes, 90 dividends, last ex 05/2026   ok
 APA.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 70 dividends, last ex 06/2026   ok
+APE.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 79 dividends, last ex 09/2026   ok
 APX.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 14 dividends, last ex 03/2022   ok
 ARB.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 80 dividends, last ex 10/2026   ok
 ARG.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 102 dividends, last ex 08/2026  ok
+ARL.AX   yes industrial 06/2026 (11) 12/2025 (9)  none (pays nil)                      ok
 ARU.AX   yes industrial 06/2026 (12) 12/2025 (11) none (pays nil)                      ok
 ASB.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 28 dividends, last ex 09/2023   ok
 ASX.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 60 dividends, last ex 08/2026   ok
@@ -85,6 +94,7 @@ WTC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 18 dividends, last ex 09/
 XRO.AX   yes industrial 03/2026 (11) 09/2025 (10) none (pays nil)                      ok
 YAL.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 15 dividends, last ex 09/2026   ok
 ZIM.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 11 dividends, last ex 09/2023   ok
+AOV.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 84 dividends, last ex 08/2026   ok
 XYZ.AX   yes industrial 12/2025 (4)  06/2026 (5)  none (pays nil)                      ok
 AAI.AX   yes industrial 12/2025 (5)  06/2026 (4)  yes, 9 dividends, last ex 08/2026    ok
 AEL.AX   yes industrial 06/2026 (12) 12/2025 (11) none (pays nil)                      ok
@@ -140,6 +150,8 @@ WHF.AX   NO  industrial 03/2025 (11) 09/2024 (10) MISSING (financials show divid
 WIA.AX   NO  industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 
 Files needing attention:
+  ALU FINAL.xls: no data rows
+  ALU INT.xls: no data rows
   MAAS DIVIDEND.xls: dividends file, but no known stock code in the name - rename e.g. WTC_dividends.xls
   MAAS Announcements.xlsx: announcements file, but no known stock code in the name - rename e.g. WTC_announcements.xlsx
 
