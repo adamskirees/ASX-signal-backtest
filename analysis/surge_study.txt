@@ -1,0 +1,97 @@
+WiseTech-type week: a beaten-down stock (weekly 10 < 40, 15%+ below its 200-day) rises two days in a row,
++10% or more over the two days, each day on 2x+ normal volume (20-day median).
+Entry = close of day 2. Outcome over the next 120 trading days (~6 months), on closes:
+  race: did it reach +20% before -10%, or -10% first, or neither?
+== WiseTech-type surge (2 up days, +10%+ total, both 2x+ volume, weekly down, 15%+ below 200-day)
+   all                                          n= 233 | +20% first  27% | -10% first  67% | neither   6% || ever +20%  47% | ever -10%  76% | 6m median  -2.7%
+     before 2018                                n=  99 | +20% first  32% | -10% first  63% | neither   5% || ever +20%  52% | ever -10%  74% | 6m median  -7.1%
+     2018+                                      n= 134 | +20% first  24% | -10% first  70% | neither   6% || ever +20%  43% | ever -10%  77% | 6m median  -1.3%
+     market healthy                             n= 128 | +20% first  30% | -10% first  65% | neither   5% || ever +20%  48% | ever -10%  76% | 6m median  -2.8%
+     market weak                                n= 105 | +20% first  25% | -10% first  70% | neither   6% || ever +20%  45% | ever -10%  75% | 6m median  +0.7%
+     pays dividend                              n= 138 | +20% first  29% | -10% first  64% | neither   7% || ever +20%  47% | ever -10%  72% | 6m median  -1.0%
+     no dividend                                n=  95 | +20% first  25% | -10% first  72% | neither   3% || ever +20%  46% | ever -10%  81% | 6m median  -7.1%
+     two-day gain 10-15%                        n= 112 | +20% first  34% | -10% first  62% | neither   4% || ever +20%  49% | ever -10%  71% | 6m median  -1.2%
+     two-day gain 15%+                          n= 121 | +20% first  21% | -10% first  71% | neither   7% || ever +20%  45% | ever -10%  79% | 6m median  -4.0%
+     20%+ below 200-day before                  n= 194 | +20% first  27% | -10% first  69% | neither   5% || ever +20%  46% | ever -10%  76% | 6m median  -2.8%
+
+== Same beaten-down stocks on an ordinary day (baseline)
+   baseline (weekly down, 15%+ below 200-day)   n=3987 | +20% first  37% | -10% first  56% | neither   6% || ever +20%  52% | ever -10%  65% | 6m median  +2.6%
+
+== Looser / tighter versions
+   +8%, 1.5x volume                             n= 506 | +20% first  33% | -10% first  61% | neither   5% || ever +20%  48% | ever -10%  71% | 6m median  -1.3%
+   +12%, 2.5x volume                            n= 107 | +20% first  30% | -10% first  64% | neither   6% || ever +20%  51% | ever -10%  72% | 6m median  +1.4%
+   only 10%+ below 200-day                      n= 296 | +20% first  31% | -10% first  62% | neither   6% || ever +20%  47% | ever -10%  71% | 6m median  -1.8%
+   any trend, 15%+ below 200-day                n= 252 | +20% first  26% | -10% first  68% | neither   6% || ever +20%  46% | ever -10%  76% | 6m median  -3.1%
+
+== Events since 2023 (6m outcome where known)
+  t       date   two    vx1    vx2  below200         race  ret_end  full
+CDA 2023-01-25 +0.19  +5.45  +3.42     -0.26   up20 first    +0.55  True
+APX 2023-02-09 +0.12  +6.02  +6.91     -0.37 down10 first    -0.23  True
+MFG 2023-02-16 +0.14  +2.44  +3.52     -0.23 down10 first    -0.01  True
+HLS 2023-02-16 +0.10  +3.57  +2.65     -0.22 down10 first    -0.01  True
+TPW 2023-04-06 +0.12  +2.44  +2.62     -0.22   up20 first    +0.51  True
+PBH 2023-04-27 +0.17  +2.80  +3.01     -0.29 down10 first    +0.16  True
+APX 2023-05-18 +0.10  +3.22  +2.47     -0.23   up20 first    -0.58  True
+BRN 2023-05-22 +0.19  +2.49  +2.11     -0.38 down10 first    -0.65  True
+IEL 2023-06-05 +0.10  +5.42  +4.13     -0.27      neither    +0.05  True
+DGL 2023-06-29 +0.24  +4.12  +2.69     -0.55   up20 first    -0.02  True
+SGR 2023-08-11 +0.21  +2.01  +7.99     -0.41 down10 first    -0.49  True
+TYR 2023-08-30 +0.24 +11.56  +7.58     -0.20 down10 first    -0.16  True
+BRN 2023-08-31 +0.16  +2.46  +2.88     -0.45 down10 first    +0.06  True
+LYC 2023-10-25 +0.17  +2.51  +3.59     -0.16 down10 first    -0.08  True
+HLS 2023-11-29 +0.13  +2.43  +2.82     -0.47 down10 first    -0.12  True
+IRE 2023-12-01 +0.20  +6.29  +3.03     -0.28   up20 first    +0.05  True
+CCP 2023-12-15 +0.11  +2.73  +3.80     -0.18   up20 first    -0.09  True
+TAH 2023-12-18 +0.28  +2.26  +9.25     -0.29 down10 first    -0.33  True
+ILU 2024-01-24 +0.11  +4.18  +4.09     -0.28 down10 first    -0.07  True
+APX 2024-01-24 +0.22  +4.79  +3.38     -0.82 down10 first    +0.49  True
+LTR 2024-01-30 +0.11  +2.36  +2.13     -0.61 down10 first    -0.06  True
+NIC 2024-01-31 +0.33  +4.11  +3.29     -0.24 down10 first    +0.02  True
+VUL 2024-02-26 +0.13  +7.04  +4.00     -0.34   up20 first    +0.64  True
+MSB 2024-03-12 +0.25  +8.85  +8.99     -0.39 down10 first    +1.68  True
+CUV 2024-03-15 +0.14  +3.31  +3.68     -0.21 down10 first    -0.01  True
+CHN 2024-05-16 +0.19  +2.55  +2.68     -0.28 down10 first    +0.05  True
+BAP 2024-06-12 +0.15  +3.83  +2.01     -0.23 down10 first    -0.09  True
+TAH 2024-06-17 +0.11  +3.03  +3.04     -0.24 down10 first    -0.16  True
+ORA 2024-08-14 +0.25  +4.68  +5.82     -0.19      neither    -0.02  True
+PLS 2024-09-12 +0.22  +2.72  +2.14     -0.33 down10 first    -0.34  True
+TAH 2024-09-12 +0.16  +2.28  +2.37     -0.44   up20 first    +0.54  True
+EML 2024-11-27 +0.41 +15.20 +17.16     -0.21 down10 first    +0.01  True
+WEB 2024-11-28 +0.16  +5.14  +2.00     -0.44 down10 first    -0.03  True
+SGR 2025-01-14 +0.27  +7.69  +4.16     -0.72 down10 first    -0.07  True
+BOE 2025-01-30 +0.11  +3.73  +2.22     -0.20 down10 first    +0.19  True
+AD8 2025-02-18 +0.37  +6.56  +2.79     -0.31 down10 first    -0.38  True
+LTR 2025-05-12 +0.32  +2.65  +2.63     -0.22 down10 first    +0.48  True
+APX 2025-05-16 +0.24  +2.38  +3.46     -0.35 down10 first    -0.49  True
+CRN 2025-06-05 +0.57  +3.75  +2.37     -0.85 down10 first    +0.52  True
+SGR 2025-06-11 +0.13  +8.49 +10.59     -0.42 down10 first    -0.19  True
+LIC 2025-07-16 +0.15  +4.27  +3.46     -0.49   up20 first    +0.11  True
+PLS 2025-07-18 +0.11  +2.36  +2.14     -0.24   up20 first    +1.82  True
+HLS 2025-08-07 +0.12  +2.90  +3.58     -0.24 down10 first    +0.09  True
+PNV 2025-08-26 +0.15  +3.90  +3.33     -0.29   up20 first    -0.27  True
+INR 2025-09-05 +0.26  +2.07  +3.38     -0.19 down10 first    +0.07  True
+BOT 2025-09-29 +0.13  +2.10  +2.05     -0.55 down10 first    -0.75  True
+DMP 2025-10-29 +0.11  +4.66  +2.81     -0.29   up20 first    +0.06  True
+NUF 2025-11-20 +0.20  +5.11  +6.02     -0.26 down10 first    -0.07  True
+BAP 2025-12-19 +0.18  +3.52  +8.65     -0.55 down10 first    -0.78  True
+APX 2025-12-22 +0.13  +2.80  +3.30     -0.25   up20 first    +0.37  True
+BOE 2026-01-29 +0.14  +2.65  +2.59     -0.27 down10 first    -0.38  True
+CAR 2026-02-10 +0.11  +2.97  +2.37     -0.30 down10 first    -0.03  True
+JBH 2026-02-17 +0.16  +2.93  +2.91     -0.26 down10 first    -0.03  True
+WTC 2026-02-26 +0.14  +3.29  +2.57     -0.51 down10 first    -0.11  True
+MP1 2026-02-26 +0.24  +4.26  +2.94     -0.47 down10 first    +1.29  True
+IRE 2026-02-26 +0.12  +6.27  +2.03     -0.20 down10 first    -0.14  True
+AX1 2026-02-26 +0.40  +3.49  +4.33     -0.35 down10 first    -0.38  True
+OML 2026-04-30 +0.38 +13.25  +7.04     -0.33   up20 first    +0.44  True
+VUL 2026-06-01 +0.13  +3.36  +2.02     -0.18 down10 first    -0.72 False
+NST 2026-06-03 +0.17  +2.59  +2.67     -0.22 down10 first    +0.17 False
+TWE 2026-06-04 +0.13  +2.19  +3.59     -0.24   up20 first    +0.30 False
+IEL 2026-06-10 +0.12  +2.46  +2.23     -0.58 down10 first    +0.05 False
+AD8 2026-06-22 +0.34  +5.76  +2.25     -0.53 down10 first    -0.12 False
+A2M 2026-06-22 +0.11  +3.40  +2.66     -0.27      neither    +0.06 False
+WEB 2026-07-29 +0.18  +4.96  +2.56     -0.19      neither    +0.05 False
+APX 2026-07-30 +0.30  +7.08  +7.29     -0.23   up20 first    -0.11 False
+SEK 2026-08-14 +0.10  +2.76  +2.52     -0.21 down10 first    -0.12 False
+BAP 2026-08-28 +0.55  +8.60  +6.19     -0.57   up20 first    +0.12 False
+CRN 2026-08-31 +0.25  +3.43  +3.56     -0.35 down10 first    -0.27 False
+A4N 2026-09-01 +0.19 +11.39  +3.81     -0.18 down10 first    -0.31 False
