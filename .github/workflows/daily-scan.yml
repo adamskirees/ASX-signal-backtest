@@ -40,6 +40,7 @@ concurrency:              # never two scans at once (e.g. timer + late GitHub sc
 
 permissions:
   contents: write
+  actions: write          # lets the Friday scan start the fundamentals refresh
 
 env:
   DAILY_STRATEGIES: daily_fast_wk_state,reversal_daily_selloff
@@ -238,3 +239,15 @@ jobs:
           cat sheet_output.txt
           { echo "## Google Sheet"; echo '```'; cat sheet_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $rc
+
+      - name: Start the weekly fundamentals refresh (Fridays)
+        if: always() && steps.plan.outputs.skip != 'true' && steps.plan.outputs.friday == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub's own schedule can run hours late, so the (on-time) Friday scan kicks it off instead;
+          # the Saturday 7:13am schedule in fundamentals.yml stays as a fallback
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/fundamentals.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"sheet":"true"}}' -w "fundamentals refresh requested: HTTP %{http_code}\n"
