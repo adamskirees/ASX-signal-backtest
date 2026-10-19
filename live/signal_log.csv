@@ -127,3 +127,8 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-16 08:48,2026-10-16,reversal_daily_selloff,XRO.AX,BUY_FILTERED,61.79,market_trend
 2026-10-16 08:48,2026-10-16,weekly_long_state,EHL.AX,BUY_FILTERED,1.3,40-week avg not rising
 2026-10-16 08:48,2026-10-16,weekly_long_state,RMD.AX,BUY_FILTERED,34.35,40-week avg not rising
+2026-10-19 08:48,2026-10-19,daily_fast_wk_state,AUB.AX,BUY,28.55,"rank 1, score 0.81"
+2026-10-19 08:48,2026-10-19,daily_fast_wk_state,MP1.AX,SELL,15.93,signal
+2026-10-19 08:48,2026-10-19,daily_fast_wk_state,LGI.AX,BUY_FILTERED,2.52,"weekly_trend, turnover < $500k/day"
+2026-10-19 08:48,2026-10-19,daily_fast_wk_state,YAL.AX,BUY_FILTERED,6.29,weekly_trend
+2026-10-19 08:48,2026-10-19,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.97,market_trend
