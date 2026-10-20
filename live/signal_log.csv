@@ -132,3 +132,9 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-19 08:48,2026-10-19,daily_fast_wk_state,LGI.AX,BUY_FILTERED,2.52,"weekly_trend, turnover < $500k/day"
 2026-10-19 08:48,2026-10-19,daily_fast_wk_state,YAL.AX,BUY_FILTERED,6.29,weekly_trend
 2026-10-19 08:48,2026-10-19,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.97,market_trend
+2026-10-20 08:48,2026-10-20,daily_fast_wk_state,ARG.AX,SELL,9.1,signal
+2026-10-20 08:48,2026-10-20,daily_fast_wk_state,S32.AX,SELL,4.4,signal
+2026-10-20 08:48,2026-10-20,daily_fast_wk_state,A2M.AX,BUY_FILTERED,6.87,weekly_trend
+2026-10-20 08:48,2026-10-20,daily_fast_wk_state,JBH.AX,BUY_FILTERED,73.2,weekly_trend
+2026-10-20 08:48,2026-10-20,reversal_daily_selloff,ASB.AX,BUY_FILTERED,4.18,market_trend
+2026-10-20 08:48,2026-10-20,reversal_daily_selloff,HUB.AX,BUY_FILTERED,67.08,market_trend
