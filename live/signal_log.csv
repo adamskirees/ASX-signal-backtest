@@ -138,3 +138,8 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-20 08:48,2026-10-20,daily_fast_wk_state,JBH.AX,BUY_FILTERED,73.2,weekly_trend
 2026-10-20 08:48,2026-10-20,reversal_daily_selloff,ASB.AX,BUY_FILTERED,4.18,market_trend
 2026-10-20 08:48,2026-10-20,reversal_daily_selloff,HUB.AX,BUY_FILTERED,67.08,market_trend
+2026-10-21 08:48,2026-10-21,daily_fast_wk_state,AFL.AX,BUY_FILTERED,0.14,"weekly_trend, turnover < $500k/day"
+2026-10-21 08:48,2026-10-21,daily_fast_wk_state,ARG.AX,BUY_FILTERED,9.18,50-day avg not rising
+2026-10-21 08:48,2026-10-21,daily_fast_wk_state,BPT.AX,BUY_FILTERED,0.96,weekly_trend
+2026-10-21 08:48,2026-10-21,reversal_daily_selloff,NEC.AX,BUY_FILTERED,0.67,market_trend
+2026-10-21 08:48,2026-10-21,reversal_daily_selloff,RSG.AX,BUY_FILTERED,1.14,market_trend

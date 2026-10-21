@@ -1,19 +1,17 @@
-daily_fast_wk_state: 0 buy / 2 sell - daily bar Tue 20 Oct 2026
-SELL ARG.AX     9.100  -1.1% since signal
-SELL S32.AX     4.400  -1.5% since signal
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 21 Oct 2026
+No new signals on the daily bar ending Wed 21 Oct 2026.
 
-Crosses blocked by filters: A2M.AX (blocked by weekly_trend), JBH.AX (blocked by weekly_trend)
+Crosses blocked by filters: AFL.AX (blocked by weekly_trend, turnover < $500k/day), ARG.AX (blocked by 50-day avg not rising), BPT.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 246 tickers scanned, 23 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 4 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 20 Oct 2026
-No new signals on the daily bar ending Tue 20 Oct 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 21 Oct 2026
+No new signals on the daily bar ending Wed 21 Oct 2026.
 
-Crosses blocked by filters: ASB.AX (blocked by market_trend), HUB.AX (blocked by market_trend)
+Crosses blocked by filters: NEC.AX (blocked by market_trend), RSG.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
