@@ -1,18 +1,18 @@
-LIC discounts: 1 newly wide - Wed 21 Oct 2026
+LIC discounts: 5 wide - Thu 22 Oct 2026
 Code    Price  NTA est  vs NTA  usual  as at
-BTI     0.845    1.636  -48.4%      -  13 Oct  wide
-CAM     0.610    0.811  -24.8%      -  16 Oct  wide
-AMH     0.870    1.052  -17.3%      -  16 Oct  wide
-WAM     1.020    1.220  -16.4%      -  30 Sep  wide
-ARG     9.180   10.907  -15.8%      -  16 Oct  wide
-AFI     6.600    7.832  -15.7%      -  16 Oct  <- NEW
-MIR     2.280    2.644  -13.8%      -  16 Oct
-BKI     1.770    2.043  -13.4%      -  16 Oct
-DJW     3.000    3.315   -9.5%      -  16 Oct
-WLE     1.260    1.317   -4.3%      -  30 Sep
-PIC     1.120    1.144   -2.1%    -1%  21 Oct
-WMI     1.180    1.185   -0.4%      -  30 Sep
-WAX     0.800    0.775   +3.2%      -  30 Sep
-MFF     5.150    4.972   +3.6%      -  19 Oct
+BTI     0.835    1.632  -48.8%      -  13 Oct  wide
+CAM     0.610    0.809  -24.6%      -  16 Oct  wide
+WAM     1.000    1.217  -17.8%      -  30 Sep  wide
+AMH     0.870    1.049  -17.0%      -  16 Oct  wide
+ARG     9.220   10.878  -15.2%      -  16 Oct  wide
+AFI     6.670    7.811  -14.6%      -  16 Oct
+MIR     2.280    2.637  -13.5%      -  16 Oct
+BKI     1.770    2.038  -13.1%      -  16 Oct
+DJW     3.000    3.306   -9.3%      -  16 Oct
+PIC     1.105    1.144   -3.4%    -1%  22 Oct
+WLE     1.270    1.313   -3.3%      -  30 Sep
+WMI     1.180    1.182   -0.1%      -  30 Sep
+WAX     0.795    0.773   +2.8%      -  30 Sep
+MFF     5.200    4.958   +4.9%      -  19 Oct
 
 Wide = 15%+ below pre-tax NTA, or 5+ points wider than its usual gap ('usual' appears after 8 reports). NTA est = last report moved with the ASX 200.
