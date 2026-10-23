@@ -150,3 +150,17 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-22 08:48,2026-10-22,daily_fast_wk_state,NAB.AX,BUY_FILTERED,40.01,weekly_trend
 2026-10-22 08:48,2026-10-22,daily_fast_wk_state,WTC.AX,BUY_FILTERED,41.0,weekly_trend
 2026-10-22 08:48,2026-10-22,reversal_daily_selloff,NWL.AX,BUY_FILTERED,17.01,market_trend
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,BAP.AX,BUY,0.82,"rank 1, score 0.96"
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,VNT.AX,BUY_SKIPPED,5.92,"no free slot (rank 2, score 0.80)"
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,XYZ.AX,BUY_SKIPPED,111.89,"no free slot (rank 3, score 0.78)"
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,MPL.AX,BUY_SKIPPED,4.99,"no free slot (rank 4, score 0.73)"
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,ARG.AX,BUY_SKIPPED,9.19,"no free slot (rank 5, score 0.68)"
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,TPG.AX,BUY_SKIPPED,3.86,"no free slot (rank 6, score 0.38)"
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,A1M.AX,SELL,0.69,signal
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,MCY.AX,BUY_FILTERED,5.57,turnover < $500k/day
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,ORA.AX,BUY_FILTERED,1.525,weekly_trend
+2026-10-23 08:48,2026-10-23,daily_fast_wk_state,WBC.AX,BUY_FILTERED,36.79,weekly_trend
+2026-10-23 08:48,2026-10-23,weekly_long_state,TPG.AX,BUY,3.86,"rank 1, score 0.38"
+2026-10-23 08:48,2026-10-23,weekly_long_state,BAP.AX,BUY_FILTERED,0.82,40-week avg not rising
+2026-10-23 08:48,2026-10-23,weekly_long_state,BBL.AX,BUY_FILTERED,1.45,"40-week avg not rising, turnover < $500k/day"
+2026-10-23 08:48,2026-10-23,weekly_long_state,IVZ.AX,BUY_FILTERED,0.061,"40-week avg not rising, turnover < $500k/day"
