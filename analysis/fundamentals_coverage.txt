@@ -1,4 +1,4 @@
-Fundamentals import: 504 file(s) read - 93 announcements, 81 dividends, 330 financials
+Fundamentals import: 505 file(s) read - 93 announcements, 81 dividends, 331 financials
 Stocks with financials: 157  |  watchlist stocks with no file yet: 136
 
 Ticker   WL  Layout     Annual       Half-year    Dividends                            Status
@@ -36,7 +36,7 @@ AX1.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show divid
 BHP.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 93 dividends, last ex 09/2026   ok
 BOE.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 BOQ.AX   yes bank       08/2026 (11) 02/2026 (11) yes, 92 dividends, last ex 10/2026   ok
-BSL.AX   yes industrial 06/2026 (12) -            MISSING (financials show dividends)  no half-year file; dividend file missing
+BSL.AX   yes industrial 06/2026 (12) 12/2025 (10) MISSING (financials show dividends)  dividend file missing
 CAR.AX   yes industrial 06/2026 (11) -            yes, 36 dividends, last ex 09/2026   no half-year file
 CBA.AX   yes bank       06/2026 (11) 12/2025 (10) yes, 70 dividends, last ex 08/2026   ok
 CBL.AX   yes industrial 06/2026 (7)  12/2025 (6)  none (pays nil)                      ok
