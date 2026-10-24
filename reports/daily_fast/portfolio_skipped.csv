@@ -1,10 +1,9 @@
 ticker,sleeve,signal_date,reason
-GMG.AX,main,2008-05-01,not enough cash
 WBC.AX,main,2008-05-01,not enough cash
 EHL.AX,main,2008-05-02,not enough cash
 NAB.AX,main,2008-05-09,not enough cash
 SUN.AX,main,2008-05-09,not enough cash
-MTS.AX,main,2008-05-19,not enough cash
+BPT.AX,main,2008-05-20,not enough cash
 MAH.AX,main,2008-08-26,not enough cash
 PRN.AX,main,2008-08-28,not enough cash
 SEK.AX,main,2008-08-28,not enough cash
@@ -3715,3 +3714,12 @@ WOW.AX,main,2026-10-12,not enough cash
 CKF.AX,main,2026-10-13,not enough cash
 BSL.AX,main,2026-10-15,not enough cash
 PMV.AX,main,2026-10-15,not enough cash
+TNE.AX,main,2026-10-16,not enough cash
+YAL.AX,main,2026-10-19,not enough cash
+JBH.AX,main,2026-10-20,not enough cash
+A2M.AX,main,2026-10-20,not enough cash
+BPT.AX,main,2026-10-21,not enough cash
+PME.AX,main,2026-10-22,not enough cash
+AMC.AX,main,2026-10-22,not enough cash
+NAB.AX,main,2026-10-22,not enough cash
+WTC.AX,main,2026-10-22,not enough cash

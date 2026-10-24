@@ -1,34 +1,34 @@
 
 ##### walk-forward family 'daily': 29 candidates
-  simulated daily_fast                                                       5s
-  simulated daily_fast_wk                                                   14s
-  simulated daily_fast_wk_mkt                                               21s
-  simulated daily_fast_full                                                 22s
-  simulated daily_50_200                                                     4s
-  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]    13s
-  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]    13s
-  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]    13s
-  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]    13s
-  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]    13s
-  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]    14s
-  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]    14s
-  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]    13s
+  simulated daily_fast                                                       4s
+  simulated daily_fast_wk                                                   12s
+  simulated daily_fast_wk_mkt                                               19s
+  simulated daily_fast_full                                                 19s
+  simulated daily_50_200                                                     3s
+  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]    12s
+  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]    12s
+  simulated daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]    12s
 
 Year-by-year picks (chosen using only data before each year; score=sharpe, lookback=5y):
  year                                                                          chosen  in_sample_score  oos_return  index_return  median_candidate                                                                  best_candidate  best_return  chosen_rank  n_candidates  switched
@@ -41,56 +41,56 @@ Year-by-year picks (chosen using only data before each year; score=sharpe, lookb
  2019 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]            1.635       0.364         0.248             0.415  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]        0.544           22            30      True
  2020  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]            1.967       0.315         0.007             0.360  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]        0.574           20            30      True
  2021  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]            1.880       0.246         0.161             0.374 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]        0.733           25            30      True
- 2022 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            1.926      -0.237        -0.013            -0.229                                                                      HOLD_INDEX       -0.013           18            30      True
- 2023 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.169      -0.085         0.122            -0.045                                                                      HOLD_INDEX        0.122           25            30      True
- 2024 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.064       0.239         0.138             0.297 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]        0.446           25            30     False
- 2025 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            0.927       0.099         0.095             0.096                                                                    daily_50_200        0.277           13            30      True
- 2026                                                                      HOLD_INDEX            0.870       0.031         0.035            -0.128                                                                      HOLD_INDEX        0.035            1            30      True
+ 2022 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            1.926      -0.231        -0.013            -0.229                                                                      HOLD_INDEX       -0.013           15            30      True
+ 2023 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.171      -0.085         0.122            -0.036                                                                      HOLD_INDEX        0.122           23            30      True
+ 2024 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.066       0.239         0.138             0.293 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]        0.456           23            30     False
+ 2025 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            0.943       0.096         0.095             0.098                                                                    daily_50_200        0.277           15            30      True
+ 2026                                                                      HOLD_INDEX            0.870       0.030         0.034            -0.131                                                                      HOLD_INDEX        0.034            1            30      True
 
 Out-of-sample 2013-2026: walk-forward vs every fixed choice over the same period (ranked by Sharpe):
  rank_by_sharpe                                                                          series  cagr  max_drawdown  volatility  sharpe  total_return
-              1  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=60] 0.180        -0.283       0.159   1.129         8.888
-              2  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=40] 0.179        -0.286       0.161   1.112         8.794
-              3 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40] 0.187        -0.315       0.171   1.091         9.693
-              4 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60] 0.181        -0.296       0.169   1.072         9.047
-              5 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60] 0.177        -0.334       0.168   1.057         8.593
-              6  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60] 0.173        -0.272       0.164   1.054         8.125
-              7  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=40] 0.171        -0.311       0.163   1.051         7.942
-              8 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=60] 0.184        -0.365       0.175   1.050         9.313
-              9  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=40] 0.165        -0.304       0.158   1.043         7.297
-             10 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40] 0.172        -0.387       0.166   1.035         7.970
-             11 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40] 0.174        -0.349       0.172   1.009         8.185
-             12  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60] 0.155        -0.333       0.157   0.989         6.355
-             13 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=60] 0.160        -0.368       0.164   0.981         6.839
-             14 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=60] 0.165        -0.366       0.168   0.980         7.256
-             15  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40] 0.149        -0.383       0.153   0.971         5.824
-             16  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=40] 0.157        -0.328       0.162   0.970         6.522
-             17 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=40] 0.161        -0.409       0.169   0.950         6.866
-             18  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=60] 0.145        -0.323       0.156   0.930         5.490
-             19  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60] 0.138        -0.361       0.149   0.926         4.958
-             20                                                                    WALK-FORWARD 0.147        -0.385       0.160   0.920         5.690
-             21 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=60] 0.159        -0.354       0.177   0.898         6.715
-             22 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=40] 0.160        -0.382       0.178   0.895         6.778
-             23                                                                   daily_fast_wk 0.111        -0.258       0.124   0.895         3.303
-             24 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=40] 0.159        -0.449       0.179   0.891         6.726
-             25  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=60] 0.130        -0.321       0.149   0.875         4.464
-             26  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=40] 0.128        -0.336       0.151   0.851         4.312
-             27                                                               daily_fast_wk_mkt 0.131        -0.384       0.156   0.839         4.513
-             28                                                                    daily_50_200 0.121        -0.388       0.151   0.800         3.846
-             29                                                                 daily_fast_full 0.127        -0.398       0.161   0.788         4.231
-             30                                                                      HOLD_INDEX 0.089        -0.311       0.133   0.667         2.237
-             31                                                                      daily_fast 0.088        -0.320       0.135   0.651         2.223
+              1  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=60] 0.179        -0.283       0.159   1.121         8.779
+              2  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=40] 0.179        -0.286       0.161   1.114         8.844
+              3 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40] 0.186        -0.312       0.171   1.086         9.665
+              4 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=60] 0.185        -0.357       0.174   1.064         9.564
+              5 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60] 0.179        -0.295       0.169   1.056         8.776
+              6  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=40] 0.172        -0.309       0.163   1.052         7.983
+              7 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60] 0.176        -0.332       0.168   1.052         8.515
+              8  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60] 0.172        -0.272       0.164   1.050         8.071
+              9  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=40] 0.164        -0.304       0.158   1.039         7.250
+             10 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40] 0.172        -0.387       0.166   1.038         8.041
+             11 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40] 0.171        -0.348       0.172   0.999         7.974
+             12  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60] 0.157        -0.335       0.159   0.989         6.574
+             13 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=60] 0.166        -0.365       0.168   0.987         7.395
+             14 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=60] 0.161        -0.382       0.164   0.980         6.932
+             15  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=40] 0.156        -0.327       0.162   0.963         6.443
+             16  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40] 0.147        -0.383       0.153   0.962         5.725
+             17 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=40] 0.159        -0.409       0.169   0.942         6.765
+             18  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=60] 0.144        -0.322       0.155   0.927         5.470
+             19                                                                    WALK-FORWARD 0.147        -0.381       0.160   0.923         5.714
+             20  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60] 0.134        -0.377       0.149   0.900         4.710
+             21 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=60] 0.158        -0.352       0.177   0.895         6.672
+             22                                                                   daily_fast_wk 0.111        -0.258       0.124   0.893         3.292
+             23 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=40] 0.158        -0.449       0.179   0.887         6.672
+             24 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=40] 0.157        -0.379       0.177   0.886         6.557
+             25  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=60] 0.130        -0.319       0.149   0.870         4.429
+             26  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=40] 0.129        -0.333       0.151   0.851         4.353
+             27                                                               daily_fast_wk_mkt 0.130        -0.384       0.156   0.829         4.415
+             28                                                                    daily_50_200 0.119        -0.388       0.151   0.789         3.759
+             29                                                                 daily_fast_full 0.126        -0.398       0.161   0.783         4.186
+             30                                                                      HOLD_INDEX 0.088        -0.311       0.133   0.666         2.234
+             31                                                                      daily_fast 0.089        -0.320       0.135   0.655         2.251
 
 ##### walk-forward family 'weekly': 11 candidates
-  simulated weekly_long_mkt                                                 25s
-  simulated weekly_long_full                                                25s
-  simulated weekly_long[fast=5,slow=40]                                      9s
-  simulated weekly_long[fast=5,slow=55]                                      9s
-  simulated weekly_long[fast=5,slow=60]                                      9s
-  simulated weekly_long[fast=10,slow=40]                                     9s
-  simulated weekly_long[fast=10,slow=55]                                     9s
+  simulated weekly_long_mkt                                                 23s
+  simulated weekly_long_full                                                23s
+  simulated weekly_long[fast=5,slow=40]                                      8s
+  simulated weekly_long[fast=5,slow=55]                                      8s
+  simulated weekly_long[fast=5,slow=60]                                      8s
+  simulated weekly_long[fast=10,slow=40]                                     8s
+  simulated weekly_long[fast=10,slow=55]                                     8s
   simulated weekly_long[fast=10,slow=60]                                     9s
-  simulated weekly_long[fast=15,slow=40]                                     9s
+  simulated weekly_long[fast=15,slow=40]                                     8s
   simulated weekly_long[fast=15,slow=55]                                     9s
   simulated weekly_long[fast=15,slow=60]                                     9s
 
@@ -109,41 +109,41 @@ Year-by-year picks (chosen using only data before each year; score=sharpe, lookb
  2023 weekly_long[fast=10,slow=55]            0.827      -0.082         0.122            -0.009                   HOLD_INDEX        0.122           11            12     False
  2024 weekly_long[fast=10,slow=55]            0.666       0.190         0.138             0.185             weekly_long_full        0.388            6            12     False
  2025 weekly_long[fast=10,slow=55]            0.543       0.341         0.095             0.196 weekly_long[fast=15,slow=60]        0.380            2            12     False
- 2026                   HOLD_INDEX            0.870       0.031         0.035            -0.057 weekly_long[fast=15,slow=60]        0.071            2            12      True
+ 2026                   HOLD_INDEX            0.870       0.030         0.034            -0.075                   HOLD_INDEX        0.034            1            12      True
 
 Out-of-sample 2013-2026: walk-forward vs every fixed choice over the same period (ranked by Sharpe):
  rank_by_sharpe                       series  cagr  max_drawdown  volatility  sharpe  total_return
-              1 weekly_long[fast=15,slow=60] 0.146        -0.255       0.151   0.967         5.579
-              2                 WALK-FORWARD 0.158        -0.385       0.171   0.925         6.616
-              3  weekly_long[fast=5,slow=55] 0.136        -0.311       0.158   0.862         4.873
-              4 weekly_long[fast=10,slow=55] 0.133        -0.322       0.159   0.839         4.647
-              5             weekly_long_full 0.145        -0.420       0.181   0.804         5.552
-              6  weekly_long[fast=5,slow=60] 0.111        -0.303       0.138   0.802         3.292
-              7 weekly_long[fast=10,slow=60] 0.119        -0.299       0.151   0.785         3.740
-              8 weekly_long[fast=15,slow=55] 0.115        -0.285       0.152   0.757         3.529
-              9              weekly_long_mkt 0.124        -0.385       0.175   0.707         4.031
-             10 weekly_long[fast=15,slow=40] 0.100        -0.340       0.143   0.698         2.720
-             11 weekly_long[fast=10,slow=40] 0.096        -0.331       0.141   0.683         2.578
-             12                   HOLD_INDEX 0.089        -0.311       0.133   0.667         2.237
-             13  weekly_long[fast=5,slow=40] 0.089        -0.372       0.135   0.660         2.273
+              1 weekly_long[fast=15,slow=60] 0.141        -0.255       0.151   0.934         5.256
+              2                 WALK-FORWARD 0.158        -0.385       0.171   0.923         6.609
+              3  weekly_long[fast=5,slow=55] 0.136        -0.311       0.158   0.862         4.881
+              4 weekly_long[fast=10,slow=55] 0.133        -0.322       0.159   0.839         4.657
+              5  weekly_long[fast=5,slow=60] 0.111        -0.303       0.138   0.801         3.295
+              6             weekly_long_full 0.143        -0.420       0.181   0.790         5.370
+              7 weekly_long[fast=10,slow=60] 0.118        -0.299       0.151   0.781         3.706
+              8 weekly_long[fast=15,slow=55] 0.115        -0.285       0.152   0.753         3.497
+              9 weekly_long[fast=15,slow=40] 0.101        -0.340       0.142   0.709         2.798
+             10              weekly_long_mkt 0.123        -0.385       0.175   0.700         3.967
+             11                   HOLD_INDEX 0.088        -0.311       0.133   0.666         2.234
+             12 weekly_long[fast=10,slow=40] 0.094        -0.331       0.141   0.662         2.458
+             13  weekly_long[fast=5,slow=40] 0.087        -0.372       0.136   0.645         2.195
 
 ##### walk-forward family 'reversal': 16 candidates
-  simulated reversal_daily_ride                                              4s
-  simulated reversal_daily_mkt                                              13s
-  simulated reversal_daily_selloff                                          13s
-  simulated reversal_selloff_target                                         13s
-  simulated reversal_daily_candle                                           11s
-  simulated reversal_weekly                                                 10s
-  simulated reversal_daily_rsi                                               4s
-  simulated combo_trend_reversal                                            18s
-  simulated combo_reversal_first                                            18s
-  simulated combo_weekly_reversal                                           21s
-  simulated reversal_daily[reversal.min_discount=0.2,reversal.trigger=reclaim]     4s
-  simulated reversal_daily[reversal.min_discount=0.2,reversal.trigger=rsi]     4s
-  simulated reversal_daily[reversal.min_discount=0.3,reversal.trigger=reclaim]     4s
-  simulated reversal_daily[reversal.min_discount=0.3,reversal.trigger=rsi]     4s
-  simulated reversal_daily[reversal.min_discount=0.4,reversal.trigger=reclaim]     4s
-  simulated reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]     4s
+  simulated reversal_daily_ride                                              3s
+  simulated reversal_daily_mkt                                              11s
+  simulated reversal_daily_selloff                                          11s
+  simulated reversal_selloff_target                                         11s
+  simulated reversal_daily_candle                                            9s
+  simulated reversal_weekly                                                  9s
+  simulated reversal_daily_rsi                                               3s
+  simulated combo_trend_reversal                                            16s
+  simulated combo_reversal_first                                            15s
+  simulated combo_weekly_reversal                                           18s
+  simulated reversal_daily[reversal.min_discount=0.2,reversal.trigger=reclaim]     3s
+  simulated reversal_daily[reversal.min_discount=0.2,reversal.trigger=rsi]     3s
+  simulated reversal_daily[reversal.min_discount=0.3,reversal.trigger=reclaim]     3s
+  simulated reversal_daily[reversal.min_discount=0.3,reversal.trigger=rsi]     3s
+  simulated reversal_daily[reversal.min_discount=0.4,reversal.trigger=reclaim]     3s
+  simulated reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]     3s
 
 Year-by-year picks (chosen using only data before each year; score=sharpe, lookback=5y):
  year                                                         chosen  in_sample_score  oos_return  index_return  median_candidate                                                 best_candidate  best_return  chosen_rank  n_candidates  switched
@@ -156,32 +156,32 @@ Year-by-year picks (chosen using only data before each year; score=sharpe, lookb
  2019                                           combo_trend_reversal            1.311       0.428         0.248             0.054                                           combo_trend_reversal        0.428            1            17     False
  2020                                           combo_trend_reversal            1.600       0.182         0.007             0.354                                            reversal_daily_ride        0.571           12            17     False
  2021                                           combo_trend_reversal            1.609       0.197         0.161            -0.024                                           combo_reversal_first        0.261            2            17     False
- 2022                                           combo_trend_reversal            1.459      -0.278        -0.013            -0.146 reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]        0.089           17            17     False
+ 2022                                           combo_trend_reversal            1.459      -0.270        -0.013            -0.146 reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]        0.089           17            17     False
  2023 reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]            0.721      -0.006         0.122             0.024                                          combo_weekly_reversal        0.130           14            17      True
- 2024 reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]            0.705       0.023         0.138            -0.016                                           combo_trend_reversal        0.262            7            17     False
+ 2024 reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]            0.705       0.023         0.138            -0.016                                           combo_trend_reversal        0.213            7            17     False
  2025 reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]            0.703       0.038         0.095             0.038                                          combo_weekly_reversal        0.166           10            17     False
- 2026                                                     HOLD_INDEX            0.870       0.031         0.035            -0.055                                         reversal_daily_selloff        0.086            3            17      True
+ 2026                                                     HOLD_INDEX            0.870       0.030         0.034            -0.024                                        reversal_selloff_target        0.111            3            17      True
 
 Out-of-sample 2013-2026: walk-forward vs every fixed choice over the same period (ranked by Sharpe):
  rank_by_sharpe                                                             series   cagr  max_drawdown  volatility  sharpe  total_return
-              1                                               combo_reversal_first  0.133        -0.258       0.166   0.803         4.644
-              2                                               combo_trend_reversal  0.126        -0.310       0.158   0.800         4.189
-              3                                                       WALK-FORWARD  0.102        -0.303       0.143   0.714         2.836
-              4                                                         HOLD_INDEX  0.089        -0.311       0.133   0.667         2.237
-              5                                              combo_weekly_reversal  0.097        -0.326       0.153   0.634         2.605
-              6                                             reversal_daily_selloff  0.051        -0.235       0.105   0.489         0.996
-              7                                            reversal_selloff_target  0.034        -0.211       0.083   0.403         0.579
-              8     reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]  0.026        -0.136       0.084   0.308         0.427
-              9                                              reversal_daily_candle  0.019        -0.185       0.072   0.258         0.291
-             10                                                reversal_daily_ride  0.016        -0.233       0.106   0.150         0.244
-             11 reversal_daily[reversal.min_discount=0.2,reversal.trigger=reclaim]  0.008        -0.345       0.111   0.069         0.111
-             12 reversal_daily[reversal.min_discount=0.4,reversal.trigger=reclaim]  0.004        -0.181       0.087   0.045         0.055
-             13                                                 reversal_daily_rsi  0.005        -0.331       0.112   0.043         0.069
-             14     reversal_daily[reversal.min_discount=0.2,reversal.trigger=rsi]  0.005        -0.328       0.117   0.043         0.071
-             15     reversal_daily[reversal.min_discount=0.3,reversal.trigger=rsi] -0.003        -0.283       0.100  -0.031        -0.042
-             16                                                    reversal_weekly -0.004        -0.289       0.099  -0.039        -0.053
-             17 reversal_daily[reversal.min_discount=0.3,reversal.trigger=reclaim] -0.018        -0.406       0.100  -0.176        -0.217
-             18                                                 reversal_daily_mkt -0.037        -0.473       0.075  -0.498        -0.410
+              1                                               combo_trend_reversal  0.133        -0.303       0.157   0.848         4.682
+              2                                               combo_reversal_first  0.136        -0.258       0.166   0.817         4.825
+              3                                                       WALK-FORWARD  0.103        -0.303       0.143   0.719         2.876
+              4                                                         HOLD_INDEX  0.088        -0.311       0.133   0.666         2.234
+              5                                              combo_weekly_reversal  0.096        -0.326       0.153   0.630         2.582
+              6                                             reversal_daily_selloff  0.052        -0.235       0.105   0.499         1.025
+              7                                            reversal_selloff_target  0.035        -0.211       0.083   0.422         0.617
+              8     reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]  0.028        -0.136       0.084   0.328         0.461
+              9                                              reversal_daily_candle  0.020        -0.185       0.072   0.278         0.317
+             10                                                reversal_daily_ride  0.018        -0.233       0.106   0.170         0.282
+             11 reversal_daily[reversal.min_discount=0.2,reversal.trigger=reclaim]  0.010        -0.345       0.112   0.090         0.149
+             12 reversal_daily[reversal.min_discount=0.4,reversal.trigger=reclaim]  0.006        -0.181       0.087   0.069         0.087
+             13                                                 reversal_daily_rsi  0.007        -0.331       0.112   0.064         0.104
+             14     reversal_daily[reversal.min_discount=0.2,reversal.trigger=rsi]  0.007        -0.328       0.118   0.062         0.106
+             15                                                    reversal_weekly -0.001        -0.289       0.100  -0.009        -0.013
+             16     reversal_daily[reversal.min_discount=0.3,reversal.trigger=rsi] -0.001        -0.283       0.100  -0.010        -0.014
+             17 reversal_daily[reversal.min_discount=0.3,reversal.trigger=reclaim] -0.015        -0.406       0.100  -0.153        -0.192
+             18                                                 reversal_daily_mkt -0.035        -0.473       0.075  -0.467        -0.392
 
 ##### walk-forward family 'all': 56 candidates
 
@@ -196,69 +196,69 @@ Year-by-year picks (chosen using only data before each year; score=sharpe, lookb
  2019                                                                 weekly_long_mkt            1.701       0.417         0.248             0.355  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]        0.544           17            57      True
  2020  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]            1.967       0.315         0.007             0.337  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]        0.574           31            57      True
  2021  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]            1.880       0.246         0.161             0.261 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]        0.733           30            57      True
- 2022 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            1.926      -0.237        -0.013            -0.200                  reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]        0.089           41            57      True
- 2023 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.169      -0.085         0.122            -0.008                                                           combo_weekly_reversal        0.130           50            57      True
- 2024 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.064       0.239         0.138             0.243 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]        0.446           30            57     False
- 2025 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            0.927       0.099         0.095             0.074                                                    weekly_long[fast=15,slow=60]        0.380           21            57      True
- 2026                                                                      HOLD_INDEX            0.870       0.031         0.035            -0.091                                                          reversal_daily_selloff        0.086            4            57      True
+ 2022 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            1.926      -0.231        -0.013            -0.205                  reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]        0.089           37            57      True
+ 2023 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.171      -0.085         0.122            -0.007                                                           combo_weekly_reversal        0.130           48            57      True
+ 2024 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]            1.066       0.239         0.138             0.216 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]        0.456           27            57     False
+ 2025 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]            0.943       0.096         0.095             0.076                                                    weekly_long[fast=15,slow=60]        0.380           24            57      True
+ 2026                                                                      HOLD_INDEX            0.870       0.030         0.034            -0.088                                                         reversal_selloff_target        0.111            3            57      True
 
 Out-of-sample 2013-2026: walk-forward vs every fixed choice over the same period (ranked by Sharpe):
  rank_by_sharpe                                                                          series   cagr  max_drawdown  volatility  sharpe  total_return
-              1  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]  0.180        -0.283       0.159   1.129         8.888
-              2  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]  0.179        -0.286       0.161   1.112         8.794
-              3 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]  0.187        -0.315       0.171   1.091         9.693
-              4 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]  0.181        -0.296       0.169   1.072         9.047
-              5 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]  0.177        -0.334       0.168   1.057         8.593
-              6  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]  0.173        -0.272       0.164   1.054         8.125
-              7  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]  0.171        -0.311       0.163   1.051         7.942
-              8 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]  0.184        -0.365       0.175   1.050         9.313
-              9  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]  0.165        -0.304       0.158   1.043         7.297
-             10 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]  0.172        -0.387       0.166   1.035         7.970
-             11 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]  0.174        -0.349       0.172   1.009         8.185
-             12  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]  0.155        -0.333       0.157   0.989         6.355
-             13 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]  0.160        -0.368       0.164   0.981         6.839
-             14 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]  0.165        -0.366       0.168   0.980         7.256
-             15  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]  0.149        -0.383       0.153   0.971         5.824
-             16  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]  0.157        -0.328       0.162   0.970         6.522
-             17                                                    weekly_long[fast=15,slow=60]  0.146        -0.255       0.151   0.967         5.579
-             18                                                                    WALK-FORWARD  0.155        -0.385       0.162   0.956         6.354
-             19 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]  0.161        -0.409       0.169   0.950         6.866
-             20  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]  0.145        -0.323       0.156   0.930         5.490
-             21  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]  0.138        -0.361       0.149   0.926         4.958
-             22 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]  0.159        -0.354       0.177   0.898         6.715
-             23 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]  0.160        -0.382       0.178   0.895         6.778
-             24                                                                   daily_fast_wk  0.111        -0.258       0.124   0.895         3.303
-             25 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]  0.159        -0.449       0.179   0.891         6.726
-             26  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]  0.130        -0.321       0.149   0.875         4.464
-             27                                                     weekly_long[fast=5,slow=55]  0.136        -0.311       0.158   0.862         4.873
-             28  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]  0.128        -0.336       0.151   0.851         4.312
-             29                                                               daily_fast_wk_mkt  0.131        -0.384       0.156   0.839         4.513
-             30                                                    weekly_long[fast=10,slow=55]  0.133        -0.322       0.159   0.839         4.647
-             31                                                                weekly_long_full  0.145        -0.420       0.181   0.804         5.552
-             32                                                            combo_reversal_first  0.133        -0.258       0.166   0.803         4.644
-             33                                                     weekly_long[fast=5,slow=60]  0.111        -0.303       0.138   0.802         3.292
-             34                                                            combo_trend_reversal  0.126        -0.310       0.158   0.800         4.189
-             35                                                                    daily_50_200  0.121        -0.388       0.151   0.800         3.846
-             36                                                                 daily_fast_full  0.127        -0.398       0.161   0.788         4.231
-             37                                                    weekly_long[fast=10,slow=60]  0.119        -0.299       0.151   0.785         3.740
-             38                                                    weekly_long[fast=15,slow=55]  0.115        -0.285       0.152   0.757         3.529
-             39                                                                 weekly_long_mkt  0.124        -0.385       0.175   0.707         4.031
-             40                                                    weekly_long[fast=15,slow=40]  0.100        -0.340       0.143   0.698         2.720
-             41                                                    weekly_long[fast=10,slow=40]  0.096        -0.331       0.141   0.683         2.578
-             42                                                                      HOLD_INDEX  0.089        -0.311       0.133   0.667         2.237
-             43                                                     weekly_long[fast=5,slow=40]  0.089        -0.372       0.135   0.660         2.273
-             44                                                                      daily_fast  0.088        -0.320       0.135   0.651         2.223
-             45                                                           combo_weekly_reversal  0.097        -0.326       0.153   0.634         2.605
-             46                                                          reversal_daily_selloff  0.051        -0.235       0.105   0.489         0.996
-             47                                                         reversal_selloff_target  0.034        -0.211       0.083   0.403         0.579
-             48                  reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]  0.026        -0.136       0.084   0.308         0.427
-             49                                                           reversal_daily_candle  0.019        -0.185       0.072   0.258         0.291
-             50                                                             reversal_daily_ride  0.016        -0.233       0.106   0.150         0.244
-             51              reversal_daily[reversal.min_discount=0.2,reversal.trigger=reclaim]  0.008        -0.345       0.111   0.069         0.111
-             52              reversal_daily[reversal.min_discount=0.4,reversal.trigger=reclaim]  0.004        -0.181       0.087   0.045         0.055
-             53                                                              reversal_daily_rsi  0.005        -0.331       0.112   0.043         0.069
-             54                  reversal_daily[reversal.min_discount=0.2,reversal.trigger=rsi]  0.005        -0.328       0.117   0.043         0.071
-             55                  reversal_daily[reversal.min_discount=0.3,reversal.trigger=rsi] -0.003        -0.283       0.100  -0.031        -0.042
-             56                                                                 reversal_weekly -0.004        -0.289       0.099  -0.039        -0.053
-             57              reversal_daily[reversal.min_discount=0.3,reversal.trigger=reclaim] -0.018        -0.406       0.100  -0.176        -0.217
-             58                                                              reversal_daily_mkt -0.037        -0.473       0.075  -0.498        -0.410
+              1  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]  0.179        -0.283       0.159   1.121         8.779
+              2  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]  0.179        -0.286       0.161   1.114         8.844
+              3 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]  0.186        -0.312       0.171   1.086         9.665
+              4 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]  0.185        -0.357       0.174   1.064         9.564
+              5 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]  0.179        -0.295       0.169   1.056         8.776
+              6  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]  0.172        -0.309       0.163   1.052         7.983
+              7 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]  0.176        -0.332       0.168   1.052         8.515
+              8  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]  0.172        -0.272       0.164   1.050         8.071
+              9  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]  0.164        -0.304       0.158   1.039         7.250
+             10 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]  0.172        -0.387       0.166   1.038         8.041
+             11 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]  0.171        -0.348       0.172   0.999         7.974
+             12  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]  0.157        -0.335       0.159   0.989         6.574
+             13 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]  0.166        -0.365       0.168   0.987         7.395
+             14 daily_fast_wk_state[fast=20,slow=100,weekly_trend.fast=15,weekly_trend.slow=60]  0.161        -0.382       0.164   0.980         6.932
+             15  daily_fast_wk_state[fast=30,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]  0.156        -0.327       0.162   0.963         6.443
+             16  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=40]  0.147        -0.383       0.153   0.962         5.725
+             17                                                                    WALK-FORWARD  0.155        -0.381       0.162   0.958         6.381
+             18 daily_fast_wk_state[fast=10,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]  0.159        -0.409       0.169   0.942         6.765
+             19                                                    weekly_long[fast=15,slow=60]  0.141        -0.255       0.151   0.934         5.256
+             20  daily_fast_wk_state[fast=20,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]  0.144        -0.322       0.155   0.927         5.470
+             21  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=15,weekly_trend.slow=60]  0.134        -0.377       0.149   0.900         4.710
+             22 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=60]  0.158        -0.352       0.177   0.895         6.672
+             23                                                                   daily_fast_wk  0.111        -0.258       0.124   0.893         3.292
+             24 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=15,weekly_trend.slow=40]  0.158        -0.449       0.179   0.887         6.672
+             25 daily_fast_wk_state[fast=30,slow=100,weekly_trend.fast=10,weekly_trend.slow=40]  0.157        -0.379       0.177   0.886         6.557
+             26  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=60]  0.130        -0.319       0.149   0.870         4.429
+             27                                                     weekly_long[fast=5,slow=55]  0.136        -0.311       0.158   0.862         4.881
+             28  daily_fast_wk_state[fast=10,slow=50,weekly_trend.fast=10,weekly_trend.slow=40]  0.129        -0.333       0.151   0.851         4.353
+             29                                                            combo_trend_reversal  0.133        -0.303       0.157   0.848         4.682
+             30                                                    weekly_long[fast=10,slow=55]  0.133        -0.322       0.159   0.839         4.657
+             31                                                               daily_fast_wk_mkt  0.130        -0.384       0.156   0.829         4.415
+             32                                                            combo_reversal_first  0.136        -0.258       0.166   0.817         4.825
+             33                                                     weekly_long[fast=5,slow=60]  0.111        -0.303       0.138   0.801         3.295
+             34                                                                weekly_long_full  0.143        -0.420       0.181   0.790         5.370
+             35                                                                    daily_50_200  0.119        -0.388       0.151   0.789         3.759
+             36                                                                 daily_fast_full  0.126        -0.398       0.161   0.783         4.186
+             37                                                    weekly_long[fast=10,slow=60]  0.118        -0.299       0.151   0.781         3.706
+             38                                                    weekly_long[fast=15,slow=55]  0.115        -0.285       0.152   0.753         3.497
+             39                                                    weekly_long[fast=15,slow=40]  0.101        -0.340       0.142   0.709         2.798
+             40                                                                 weekly_long_mkt  0.123        -0.385       0.175   0.700         3.967
+             41                                                                      HOLD_INDEX  0.088        -0.311       0.133   0.666         2.234
+             42                                                    weekly_long[fast=10,slow=40]  0.094        -0.331       0.141   0.662         2.458
+             43                                                                      daily_fast  0.089        -0.320       0.135   0.655         2.251
+             44                                                     weekly_long[fast=5,slow=40]  0.087        -0.372       0.136   0.645         2.195
+             45                                                           combo_weekly_reversal  0.096        -0.326       0.153   0.630         2.582
+             46                                                          reversal_daily_selloff  0.052        -0.235       0.105   0.499         1.025
+             47                                                         reversal_selloff_target  0.035        -0.211       0.083   0.422         0.617
+             48                  reversal_daily[reversal.min_discount=0.4,reversal.trigger=rsi]  0.028        -0.136       0.084   0.328         0.461
+             49                                                           reversal_daily_candle  0.020        -0.185       0.072   0.278         0.317
+             50                                                             reversal_daily_ride  0.018        -0.233       0.106   0.170         0.282
+             51              reversal_daily[reversal.min_discount=0.2,reversal.trigger=reclaim]  0.010        -0.345       0.112   0.090         0.149
+             52              reversal_daily[reversal.min_discount=0.4,reversal.trigger=reclaim]  0.006        -0.181       0.087   0.069         0.087
+             53                                                              reversal_daily_rsi  0.007        -0.331       0.112   0.064         0.104
+             54                  reversal_daily[reversal.min_discount=0.2,reversal.trigger=rsi]  0.007        -0.328       0.118   0.062         0.106
+             55                                                                 reversal_weekly -0.001        -0.289       0.100  -0.009        -0.013
+             56                  reversal_daily[reversal.min_discount=0.3,reversal.trigger=rsi] -0.001        -0.283       0.100  -0.010        -0.014
+             57              reversal_daily[reversal.min_discount=0.3,reversal.trigger=reclaim] -0.015        -0.406       0.100  -0.153        -0.192
+             58                                                              reversal_daily_mkt -0.035        -0.473       0.075  -0.467        -0.392
