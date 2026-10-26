@@ -164,3 +164,8 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-23 08:48,2026-10-23,weekly_long_state,BAP.AX,BUY_FILTERED,0.82,40-week avg not rising
 2026-10-23 08:48,2026-10-23,weekly_long_state,BBL.AX,BUY_FILTERED,1.45,"40-week avg not rising, turnover < $500k/day"
 2026-10-23 08:48,2026-10-23,weekly_long_state,IVZ.AX,BUY_FILTERED,0.061,"40-week avg not rising, turnover < $500k/day"
+2026-10-26 08:48,2026-10-26,daily_fast_wk_state,REA.AX,BUY,165.91,"rank 1, score 0.48"
+2026-10-26 08:48,2026-10-26,daily_fast_wk_state,NEM.AX,SELL,156.65,signal
+2026-10-26 08:48,2026-10-26,daily_fast_wk_state,COF.AX,BUY_FILTERED,0.87,"weekly_trend, turnover < $500k/day"
+2026-10-26 08:48,2026-10-26,daily_fast_wk_state,TLS.AX,BUY_FILTERED,4.93,weekly_trend
+2026-10-26 08:48,2026-10-26,reversal_daily_selloff,APX.AX,BUY_FILTERED,1.135,market_trend
