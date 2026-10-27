@@ -169,3 +169,6 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-26 08:48,2026-10-26,daily_fast_wk_state,COF.AX,BUY_FILTERED,0.87,"weekly_trend, turnover < $500k/day"
 2026-10-26 08:48,2026-10-26,daily_fast_wk_state,TLS.AX,BUY_FILTERED,4.93,weekly_trend
 2026-10-26 08:48,2026-10-26,reversal_daily_selloff,APX.AX,BUY_FILTERED,1.135,market_trend
+2026-10-27 08:48,2026-10-27,daily_fast_wk_state,GDI.AX,BUY_FILTERED,0.645,turnover < $500k/day
+2026-10-27 08:48,2026-10-27,daily_fast_wk_state,HLS.AX,BUY_FILTERED,0.455,weekly_trend
+2026-10-27 08:48,2026-10-27,daily_fast_wk_state,LCL.AX,BUY_FILTERED,0.008,"weekly_trend, turnover < $500k/day"

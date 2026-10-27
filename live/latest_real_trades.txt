@@ -1,19 +1,19 @@
-Your trades: 2 SELL, 15 open - Mon 26 Oct 2026
-SELL NEM    156.650  -4.7% on your 164.300 (Strawman) - strategy exit signal
-SELL BHP     55.620  -10.6% on your 62.240 (Axel Pearler) - trend already over (fast avg below slow)
+Your trades: 2 SELL, 15 open - Tue 27 Oct 2026
+SELL NEM    158.270  -3.7% on your 164.300 (Strawman) - trend already over (fast avg below slow)
+SELL BHP     57.990  -6.8% on your 62.240 (Axel Pearler) - trend already over (fast avg below slow)
 
-QBE   trend      26.180 +10.9%  sells < 21.541 for 5 days (-17.7%)
-ASB   reversal    4.180  -3.5%  sells < 3.680 (-11.9%)
-ORG   weekly     12.090  +8.4%  sells < 10.955 on Friday (-9.4%)
-SEK   reversal   13.510 +11.0%  sells < 10.952 (-18.9%)
-WTC   reversal   40.700 +23.2%  sells < 32.800 (-19.4%)
-CAR   own pick   24.650  +9.6%  own pick - no exit rule
-CGF   trend      11.850 +19.9%  sells < 9.031 for 5 days (-23.8%)
-GL1   trend       0.875 -13.4%  sells < 0.582 for 5 days (-33.5%)
-AEL   reversal    1.900  +8.0%  sells < 1.536 (-19.2%)
-GNC   trend       6.520  +0.5%  sells < 5.909 for 5 days (-9.4%)
-DMP   reversal   21.520  +3.1%  sells < 17.760 (-17.5%)
-SUL   trend      13.680  +1.4%  sells < 12.223 for 5 days (-10.7%)
-TNE   trend      32.950  +4.0%  sells < 29.494 for 5 days (-10.5%)
+QBE   trend      26.030 +10.2%  sells < 21.578 for 5 days (-17.1%)
+ASB   reversal    4.320  -0.2%  sells < 3.680 (-14.8%)
+ORG   weekly     12.060  +8.2%  sells < 10.955 on Friday (-9.2%)
+SEK   reversal   13.230  +8.7%  sells < 10.952 (-17.2%)
+WTC   reversal   40.460 +22.5%  sells < 32.800 (-18.9%)
+CAR   own pick   24.230  +7.7%  own pick - no exit rule
+CGF   trend      11.860 +20.0%  sells < 8.963 for 5 days (-24.4%)
+GL1   trend       0.885 -12.4%  sells < 0.601 for 5 days (-32.1%)
+AEL   reversal    1.915  +8.8%  sells < 1.536 (-19.8%)
+GNC   trend       6.500  +0.2%  sells < 5.939 for 5 days (-8.6%)
+DMP   reversal   21.210  +1.6%  sells < 17.760 (-16.3%)
+SUL   trend      13.430  -0.4%  sells < 12.250 for 5 days (-8.8%)
+TNE   trend      32.120  +1.4%  sells < 29.444 for 5 days (-8.3%)
 
 Returns are from your buy price; exits are each strategy's rule from your buy date.
