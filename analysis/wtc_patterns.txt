@@ -1,0 +1,253 @@
+== WTC swing highs / lows (10 days each side), last 2 years
+            swing_hi  swing_lo
+Date                          
+2024-10-01    137.89       NaN
+2024-10-24       NaN     97.11
+2024-11-21    140.46       NaN
+2024-11-22       NaN    111.21
+2024-12-19       NaN    113.67
+2025-01-06    126.39       NaN
+2025-01-15       NaN    114.07
+2025-02-07    129.44       NaN
+2025-03-26     87.69       NaN
+2025-04-07       NaN     67.33
+2025-06-16       NaN    102.39
+2025-06-18    110.23       NaN
+2025-07-24    120.48       NaN
+2025-09-05       NaN     91.22
+2025-09-19     98.97       NaN
+2025-10-27     86.43       NaN
+2025-11-18       NaN     61.14
+2025-12-04     75.86       NaN
+2026-02-13       NaN     40.36
+2026-03-10     53.13       NaN
+2026-03-30       NaN     35.41
+2026-04-21     47.02       NaN
+2026-05-27       NaN     35.69
+2026-06-02     42.31       NaN
+2026-06-23       NaN     28.66
+2026-07-07     39.25       NaN
+2026-07-24       NaN     29.76
+2026-08-25     45.43       NaN
+2026-09-28       NaN     31.02
+
+-- WTC breakout: 8
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2024-10-25 111.093 100.851     NaN   True      True  0.140  0.076  0.070
+2025-02-07 128.848 126.388     NaN   True      True -0.234 -0.309 -0.250
+2025-05-01  93.723  87.694     NaN  False     False  0.063  0.122  0.262
+2025-05-20 101.370  99.978     NaN  False     False  0.039  0.043  0.124
+2025-08-26 114.956 110.229     NaN   True      True -0.099 -0.097 -0.399
+2026-08-05  39.765  39.247     NaN  False     False  0.095 -0.068    NaN
+2026-08-20  43.033  42.306     NaN  False     False -0.123 -0.252    NaN
+2026-10-21  39.770  39.247     NaN  False     False    NaN    NaN    NaN
+
+-- WTC breakout + volume: 3
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2024-10-25 111.093 100.851     NaN   True      True  0.140  0.076  0.070
+2025-05-26 104.031  99.978     NaN  False     False  0.007  0.014  0.059
+2025-08-26 114.956 110.229     NaN   True      True -0.099 -0.097 -0.399
+
+-- WTC 20/50 EMA cross down: 6
+      date      px  level  target  wk_up  above200    r10    r20    r60
+2024-10-29 115.110    NaN     NaN   True      True  0.125  0.077  0.031
+2024-12-19 118.294    NaN     NaN   True      True  0.068  0.029 -0.286
+2025-01-13 120.040    NaN     NaN   True      True  0.016  0.021 -0.346
+2025-02-20 120.714    NaN     NaN   True      True -0.271 -0.305 -0.168
+2025-08-29 101.092    NaN     NaN   True     False -0.022 -0.069 -0.329
+2026-09-10  33.847    NaN     NaN  False     False -0.054  0.015    NaN
+
+-- WTC 20/50 EMA cross up: 6
+      date      px  level  target  wk_up  above200    r10    r20    r60
+2024-11-07 123.858    NaN     NaN   True      True -0.034  0.042  0.012
+2025-01-08 126.021    NaN     NaN   True      True -0.028  0.035 -0.403
+2025-02-07 128.848    NaN     NaN   True      True -0.234 -0.309 -0.250
+2025-05-15 103.058    NaN     NaN  False     False  0.022  0.023  0.105
+2026-08-10  40.901    NaN     NaN  False     False  0.094 -0.152    NaN
+2026-10-22  41.000    NaN     NaN  False      True    NaN    NaN    NaN
+
+-- WTC resistance touch: 11
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2024-11-19 137.715 137.894     NaN   True      True -0.066 -0.121 -0.111
+2025-02-05 125.773 126.388     NaN   True      True -0.057 -0.290 -0.285
+2025-02-19 120.714 126.388     NaN   True      True -0.247 -0.302 -0.160
+2025-04-29  86.999  87.694     NaN  False     False  0.151  0.215  0.355
+2025-05-19  98.728  99.661     NaN  False     False  0.044  0.079  0.132
+2025-08-27 101.320 110.229     NaN   True     False -0.062 -0.056 -0.360
+2025-10-07  85.366  87.694     NaN  False     False -0.016 -0.212 -0.226
+2025-10-27  84.541  87.694     NaN  False     False -0.114 -0.165 -0.217
+2026-08-06  39.158  39.247     NaN  False     False  0.073 -0.044    NaN
+2026-08-26  40.742  42.306     NaN  False     False -0.146 -0.191    NaN
+2026-10-20  38.640  39.247     NaN  False     False    NaN    NaN    NaN
+
+-- WTC resistance + shooting star/engulfing: 4
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2024-11-21 137.805 137.894     NaN   True      True  0.157  0.069  0.072
+2025-02-17 122.708 126.388     NaN   True      True -0.273 -0.314 -0.179
+2026-08-28  40.463  42.306     NaN  False     False -0.198 -0.213    NaN
+2026-10-20  38.640  39.247     NaN  False     False    NaN    NaN    NaN
+
+-- WTC support touch: 27
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2025-01-28 118.671 113.672 137.894   True      True  0.012 -0.209 -0.289
+2025-02-24  96.462  90.027  99.661   True     False -0.111 -0.120  0.034
+2025-03-10  87.059  86.003  96.826   True     False  0.008 -0.049  0.249
+2025-03-25  84.596  82.375  99.661  False     False -0.086  0.003  0.260
+2025-04-10  84.625  82.375  99.661  False     False  0.073  0.235  0.361
+2025-05-01  93.723  90.027  99.661  False     False  0.063  0.122  0.262
+2025-05-19  98.728  97.107 126.388  False     False  0.044  0.079  0.132
+2025-07-04 111.331 111.212 126.388  False      True  0.041  0.013 -0.175
+2025-07-18 114.390 114.068 126.388  False      True -0.009  0.005 -0.275
+2025-08-01 115.542 114.068 126.388   True      True  0.006 -0.147 -0.261
+2025-08-15 114.827 114.068 126.388   True      True -0.145 -0.150 -0.388
+2025-08-29 101.092  97.107 110.229   True     False -0.022 -0.069 -0.329
+2025-11-03  69.158  67.335  87.694  False     False -0.099 -0.001 -0.189
+2025-11-27  69.327  67.335  86.430  False     False  0.004 -0.041 -0.307
+2025-12-16  68.024  67.335  86.430  False     False -0.031 -0.065 -0.338
+2026-01-02  68.163  67.335  86.430  False     False -0.071 -0.168 -0.447
+2026-01-21  61.670  61.143  75.860  False     False -0.239 -0.247 -0.270
+2026-03-23  40.543  40.361  75.860  False     False -0.080  0.057 -0.122
+2026-04-08  43.193  40.361  75.860  False     False  0.065  0.064 -0.209
+2026-04-29  41.160  40.361  53.129  False     False -0.123 -0.130 -0.282
+2026-05-26  36.278  35.411  47.019  False     False  0.027 -0.128  0.199
+2026-06-17  38.161  35.411  47.019  False     False -0.132 -0.062 -0.089
+2026-07-07  37.235  35.690  42.306  False     False -0.069  0.099 -0.103
+2026-07-30  37.753  35.690  42.306  False     False  0.174  0.099  0.089
+2026-08-13  40.951  40.361  42.306  False     False -0.035 -0.220    NaN
+2026-08-28  40.463  40.361  42.306  False     False -0.198 -0.213    NaN
+2026-10-16  37.610  35.690  39.247  False     False    NaN    NaN    NaN
+
+-- WTC support + hammer/engulfing: 12
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2025-01-28 118.671 113.672 137.894   True      True  0.012 -0.209 -0.289
+2025-03-03  89.816  86.003  96.826   True     False -0.044 -0.063  0.209
+2025-03-18  84.208  82.375  99.661  False     False  0.002  0.000  0.281
+2025-05-07  91.091  90.027  99.661  False     False  0.069  0.154  0.260
+2025-05-23  99.364  97.107 126.388  False     False  0.048  0.055  0.117
+2025-07-08 112.145 111.212 126.388  False      True  0.061  0.022 -0.196
+2025-08-06 114.827 114.068 126.388   True      True -0.009 -0.180 -0.391
+2025-08-21 113.824 113.672 126.388   True      True -0.182 -0.157 -0.432
+2025-12-24  68.382  67.335  86.430  False     False -0.026 -0.119 -0.424
+2026-06-03  41.200  40.361  47.019  False     False -0.070 -0.169  0.024
+2026-08-03  36.607  35.690  42.306  False     False  0.162  0.064  0.089
+2026-08-17  42.117  40.361  47.019  False     False -0.055 -0.210    NaN
+
+-- WTC support + strong close: 22
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2025-01-28 118.671 113.672 137.894   True      True  0.012 -0.209 -0.289
+2025-03-03  89.816  86.003  96.826   True     False -0.044 -0.063  0.209
+2025-03-18  84.208  82.375  99.661  False     False  0.002  0.000  0.281
+2025-04-01  82.500  82.375  99.661  False     False -0.005  0.117  0.281
+2025-04-23  83.871  82.375  99.661  False     False  0.132  0.177  0.381
+2025-05-08  94.537  90.027  99.661  False     False  0.032  0.088  0.179
+2025-05-23  99.364  97.107 126.388  False     False  0.048  0.055  0.117
+2025-07-04 111.331 111.212 126.388  False      True  0.041  0.013 -0.175
+2025-07-18 114.390 114.068 126.388  False      True -0.009  0.005 -0.275
+2025-08-07 115.889 114.068 126.388   True      True -0.025 -0.190 -0.401
+2025-08-26 114.956 111.212 120.478   True      True -0.099 -0.097 -0.399
+2025-11-03  69.158  67.335  87.694  False     False -0.099 -0.001 -0.189
+2025-11-27  69.327  67.335  86.430  False     False  0.004 -0.041 -0.307
+2025-12-23  68.352  67.335  86.430  False     False -0.016 -0.078 -0.426
+2026-01-27  62.714  61.143  75.860  False     False -0.189 -0.240 -0.291
+2026-04-08  43.193  40.361  75.860  False     False  0.065  0.064 -0.209
+2026-05-11  42.127  40.361  53.129  False     False -0.118 -0.078 -0.033
+2026-05-27  36.796  35.411  47.019  False     False  0.036 -0.128  0.169
+2026-06-17  38.161  35.411  47.019  False     False -0.132 -0.062 -0.089
+2026-07-30  37.753  35.690  42.306  False     False  0.174  0.099  0.089
+2026-08-13  40.951  40.361  42.306  False     False -0.035 -0.220    NaN
+2026-10-16  37.610  35.690  39.247  False     False    NaN    NaN    NaN
+
+-- WTC support + strong close + volume: 6
+      date      px   level  target  wk_up  above200    r10    r20    r60
+2025-03-03  89.816  86.003  96.826   True     False -0.044 -0.063  0.209
+2025-07-22 118.233 114.068 126.388  False      True -0.017 -0.038 -0.277
+2025-08-26 114.956 111.212 120.478   True      True -0.099 -0.097 -0.399
+2025-11-03  69.158  67.335  87.694  False     False -0.099 -0.001 -0.189
+2026-06-02  42.077  40.361  47.019  False     False -0.108 -0.220 -0.047
+2026-10-16  37.610  35.690  39.247  False     False    NaN    NaN    NaN
+
+-- WTC reclaims 200-day: 2
+      date      px  level  target  wk_up  above200   r10   r20    r60
+2025-07-04 111.331    NaN     NaN  False      True 0.041 0.013 -0.175
+2026-10-22  41.000    NaN     NaN  False      True   NaN   NaN    NaN
+
+-- WTC 50/200 golden cross: 1
+      date      px  level  target  wk_up  above200    r10    r20    r60
+2025-07-30 117.389    NaN     NaN   True      True -0.027 -0.158 -0.298
+
+
+######## ALL STOCKS, 2005+ (liquid). Train <2018 | test 2018+
+   baseline (any day)                           train n=30988 | 10d med +0.4% up 54% | 20d med +1.0% up 56% | 60d med +2.8% up 60%
+                                                test  n=37667 | 10d med +0.3% up 52% | 20d med +0.7% up 54% | 60d med +1.9% up 55%
+   resistance touch                             train n=17377 | 10d med +0.5% up 55% | 20d med +1.1% up 57% | 60d med +3.0% up 61%
+                                                test  n=21390 | 10d med +0.3% up 53% | 20d med +0.6% up 54% | 60d med +1.8% up 56%
+   resistance touch + weekly up                 train n=12371 | 10d med +0.6% up 56% | 20d med +1.2% up 58% | 60d med +3.3% up 62%
+                                                test  n=14194 | 10d med +0.2% up 52% | 20d med +0.5% up 53% | 60d med +1.6% up 55%
+   resistance touch + weekly down               train n= 5006 | 10d med +0.2% up 51% | 20d med +0.7% up 54% | 60d med +2.0% up 57%
+                                                test  n= 7196 | 10d med +0.4% up 54% | 20d med +0.9% up 55% | 60d med +2.3% up 57%
+   breakout                                     train n=11491 | 10d med +0.3% up 53% | 20d med +0.9% up 56% | 60d med +2.8% up 60% || trade win 49% avg +2.0% pf 1.52 hold 60d
+                                                test  n=14077 | 10d med +0.2% up 52% | 20d med +0.6% up 53% | 60d med +1.5% up 55% || trade win 42% avg +1.0% pf 1.21 hold 59d
+   breakout + weekly up                         train n= 8614 | 10d med +0.5% up 54% | 20d med +1.0% up 57% | 60d med +3.0% up 61% || trade win 51% avg +2.3% pf 1.62 hold 60d
+                                                test  n= 9864 | 10d med +0.2% up 52% | 20d med +0.5% up 53% | 60d med +1.4% up 54% || trade win 42% avg +1.0% pf 1.20 hold 59d
+   breakout + weekly down                       train n= 2877 | 10d med +0.0% up 50% | 20d med +0.6% up 53% | 60d med +2.0% up 56% || trade win 43% avg +1.3% pf 1.27 hold 60d
+                                                test  n= 4213 | 10d med +0.2% up 51% | 20d med +0.7% up 54% | 60d med +1.9% up 55% || trade win 42% avg +1.0% pf 1.21 hold 58d
+   resistance + shooting star/engulfing         train n= 9078 | 10d med +0.6% up 55% | 20d med +1.2% up 57% | 60d med +3.0% up 61%
+                                                test  n=11238 | 10d med +0.4% up 53% | 20d med +0.6% up 54% | 60d med +1.9% up 56%
+   resistance + shooting star/engulfing + weekly up train n= 6507 | 10d med +0.7% up 57% | 20d med +1.3% up 58% | 60d med +3.4% up 63%
+                                                test  n= 7556 | 10d med +0.3% up 53% | 20d med +0.5% up 53% | 60d med +1.7% up 55%
+   resistance + shooting star/engulfing + weekly down train n= 2571 | 10d med +0.2% up 51% | 20d med +0.8% up 55% | 60d med +1.8% up 57%
+                                                test  n= 3682 | 10d med +0.4% up 53% | 20d med +0.9% up 55% | 60d med +2.4% up 57%
+   50/200 golden cross                          train n=  782 | 10d med +0.1% up 51% | 20d med +1.0% up 56% | 60d med +3.1% up 60%
+                                                test  n= 1165 | 10d med +0.1% up 51% | 20d med +0.5% up 53% | 60d med +1.1% up 53%
+   50/200 golden cross + weekly up              train n=  559 | 10d med +0.0% up 50% | 20d med +0.7% up 54% | 60d med +3.1% up 59%
+                                                test  n=  866 | 10d med +0.0% up 50% | 20d med +0.4% up 53% | 60d med +0.2% up 51%
+   50/200 golden cross + weekly down            train n=  223 | 10d med +0.4% up 54% | 20d med +1.9% up 61% | 60d med +3.0% up 61%
+                                                test  n=  299 | 10d med +0.5% up 55% | 20d med +1.1% up 55% | 60d med +3.4% up 62%
+   20/50 EMA cross down                         train n= 2760 | 10d med +0.6% up 55% | 20d med +1.1% up 57% | 60d med +3.0% up 60%
+                                                test  n= 3599 | 10d med +0.1% up 51% | 20d med +0.0% up 50% | 60d med +1.4% up 55%
+   20/50 EMA cross down + weekly up             train n= 2037 | 10d med +0.7% up 56% | 20d med +1.4% up 58% | 60d med +3.6% up 62%
+                                                test  n= 2633 | 10d med +0.2% up 51% | 20d med +0.1% up 51% | 60d med +1.3% up 54%
+   20/50 EMA cross down + weekly down           train n=  723 | 10d med +0.4% up 54% | 20d med +0.3% up 52% | 60d med +1.5% up 55%
+                                                test  n=  966 | 10d med -0.1% up 49% | 20d med -0.0% up 49% | 60d med +1.8% up 55%
+   support touch                                train n=13939 | 10d med +0.4% up 53% | 20d med +1.0% up 55% | 60d med +2.5% up 59% || trade win 51% avg +0.3% pf 1.11 hold 10d
+                                                test  n=18567 | 10d med +0.3% up 52% | 20d med +0.6% up 53% | 60d med +1.8% up 55% || trade win 48% avg -0.0% pf 1.00 hold 10d
+   support touch + weekly up                    train n= 6937 | 10d med +0.6% up 55% | 20d med +1.2% up 57% | 60d med +3.1% up 62% || trade win 56% avg +0.9% pf 1.32 hold 11d
+                                                test  n= 8698 | 10d med +0.3% up 52% | 20d med +0.4% up 52% | 60d med +1.6% up 55% || trade win 51% avg -0.1% pf 0.97 hold 10d
+   support touch + weekly down                  train n= 7002 | 10d med +0.2% up 52% | 20d med +0.7% up 53% | 60d med +2.0% up 56% || trade win 46% avg -0.2% pf 0.95 hold 10d
+                                                test  n= 9869 | 10d med +0.3% up 52% | 20d med +0.7% up 54% | 60d med +2.1% up 56% || trade win 46% avg +0.1% pf 1.02 hold 10d
+   breakout + volume                            train n= 5115 | 10d med +0.5% up 54% | 20d med +1.0% up 56% | 60d med +2.6% up 60% || trade win 48% avg +2.0% pf 1.49 hold 60d
+                                                test  n= 6331 | 10d med +0.0% up 50% | 20d med +0.2% up 51% | 60d med +1.4% up 54% || trade win 41% avg +0.8% pf 1.15 hold 56d
+   breakout + volume + weekly up                train n= 3821 | 10d med +0.6% up 55% | 20d med +1.2% up 58% | 60d med +2.8% up 61% || trade win 51% avg +2.3% pf 1.61 hold 60d
+                                                test  n= 4319 | 10d med +0.0% up 50% | 20d med +0.4% up 52% | 60d med +1.4% up 54% || trade win 42% avg +1.0% pf 1.20 hold 59d
+   breakout + volume + weekly down              train n= 1294 | 10d med +0.2% up 51% | 20d med +0.5% up 52% | 60d med +1.8% up 55% || trade win 42% avg +1.1% pf 1.22 hold 60d
+                                                test  n= 2012 | 10d med -0.1% up 49% | 20d med +0.0% up 50% | 60d med +1.4% up 54% || trade win 39% avg +0.3% pf 1.06 hold 53d
+   support + strong close                       train n=10866 | 10d med +0.4% up 53% | 20d med +0.9% up 56% | 60d med +2.5% up 59% || trade win 53% avg +0.4% pf 1.14 hold 11d
+                                                test  n=14709 | 10d med +0.3% up 52% | 20d med +0.7% up 54% | 60d med +1.8% up 56% || trade win 50% avg +0.1% pf 1.03 hold 10d
+   support + strong close + weekly up           train n= 5276 | 10d med +0.5% up 54% | 20d med +1.1% up 57% | 60d med +3.0% up 61% || trade win 57% avg +1.0% pf 1.36 hold 11d
+                                                test  n= 6762 | 10d med +0.2% up 52% | 20d med +0.5% up 53% | 60d med +1.5% up 55% || trade win 52% avg -0.0% pf 0.99 hold 10d
+   support + strong close + weekly down         train n= 5590 | 10d med +0.3% up 52% | 20d med +0.7% up 54% | 60d med +1.9% up 56% || trade win 48% avg -0.1% pf 0.98 hold 10d
+                                                test  n= 7947 | 10d med +0.4% up 52% | 20d med +0.8% up 54% | 60d med +2.2% up 56% || trade win 48% avg +0.2% pf 1.06 hold 10d
+   reclaims 200-day                             train n= 3272 | 10d med +0.3% up 52% | 20d med +0.6% up 53% | 60d med +2.4% up 58%
+                                                test  n= 4503 | 10d med +0.2% up 52% | 20d med +0.7% up 54% | 60d med +2.0% up 56%
+   reclaims 200-day + weekly up                 train n= 1546 | 10d med +0.3% up 53% | 20d med +0.7% up 54% | 60d med +3.1% up 59%
+                                                test  n= 2086 | 10d med +0.3% up 52% | 20d med +0.5% up 52% | 60d med +1.6% up 55%
+   reclaims 200-day + weekly down               train n= 1726 | 10d med +0.1% up 51% | 20d med +0.4% up 52% | 60d med +1.7% up 56%
+                                                test  n= 2417 | 10d med +0.2% up 52% | 20d med +0.8% up 55% | 60d med +2.2% up 57%
+   support + hammer/engulfing                   train n= 7234 | 10d med +0.4% up 53% | 20d med +0.9% up 56% | 60d med +2.4% up 59% || trade win 52% avg +0.4% pf 1.14 hold 11d
+                                                test  n= 9536 | 10d med +0.2% up 52% | 20d med +0.6% up 53% | 60d med +1.6% up 55% || trade win 49% avg +0.0% pf 1.01 hold 10d
+   support + hammer/engulfing + weekly up       train n= 3588 | 10d med +0.4% up 54% | 20d med +1.1% up 57% | 60d med +3.0% up 61% || trade win 56% avg +0.8% pf 1.31 hold 12d
+                                                test  n= 4384 | 10d med +0.1% up 51% | 20d med +0.5% up 53% | 60d med +1.2% up 54% || trade win 52% avg -0.0% pf 1.00 hold 10d
+   support + hammer/engulfing + weekly down     train n= 3646 | 10d med +0.4% up 53% | 20d med +0.7% up 54% | 60d med +1.8% up 56% || trade win 48% avg +0.0% pf 1.01 hold 10d
+                                                test  n= 5152 | 10d med +0.3% up 52% | 20d med +0.7% up 54% | 60d med +2.0% up 56% || trade win 47% avg +0.0% pf 1.01 hold 10d
+   20/50 EMA cross up                           train n= 2698 | 10d med +0.3% up 53% | 20d med +0.8% up 56% | 60d med +2.5% up 58%
+                                                test  n= 3497 | 10d med +0.3% up 52% | 20d med +0.5% up 53% | 60d med +1.7% up 54%
+   20/50 EMA cross up + weekly up               train n= 1280 | 10d med +0.6% up 55% | 20d med +1.2% up 59% | 60d med +3.5% up 63%
+                                                test  n= 1463 | 10d med +0.2% up 52% | 20d med +0.1% up 51% | 60d med +1.1% up 53%
+   20/50 EMA cross up + weekly down             train n= 1418 | 10d med +0.0% up 51% | 20d med +0.5% up 53% | 60d med +1.2% up 54%
+                                                test  n= 2034 | 10d med +0.3% up 52% | 20d med +0.7% up 54% | 60d med +2.1% up 55%
+   support + strong close + volume              train n= 4546 | 10d med +0.7% up 55% | 20d med +1.3% up 57% | 60d med +2.7% up 59% || trade win 56% avg +0.7% pf 1.24 hold 11d
+                                                test  n= 6143 | 10d med +0.0% up 51% | 20d med +0.5% up 52% | 60d med +1.6% up 55% || trade win 50% avg -0.2% pf 0.95 hold 11d
+   support + strong close + volume + weekly up  train n= 2240 | 10d med +0.9% up 57% | 20d med +1.5% up 59% | 60d med +3.2% up 62% || trade win 60% avg +1.5% pf 1.55 hold 11d
+                                                test  n= 2823 | 10d med +0.0% up 50% | 20d med +0.5% up 53% | 60d med +1.4% up 54% || trade win 52% avg -0.4% pf 0.89 hold 10d
+   support + strong close + volume + weekly down train n= 2306 | 10d med +0.4% up 53% | 20d med +1.0% up 56% | 60d med +2.0% up 56% || trade win 51% avg +0.0% pf 1.01 hold 10d
+                                                test  n= 3320 | 10d med +0.1% up 51% | 20d med +0.5% up 52% | 60d med +1.8% up 55% || trade win 48% avg +0.0% pf 1.01 hold 11d
