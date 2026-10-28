@@ -1,18 +1,24 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Tue 27 Oct 2026
-No new signals on the daily bar ending Tue 27 Oct 2026.
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 28 Oct 2026
+#1 BUY BEN.AX    10.460  score 0.56, 6m +1%  [no free slot]
+      fund: no file yet
+      yield 6.0% | next ex-div ~Feb 2027 (4 mo)
 
-Crosses blocked by filters: GDI.AX (blocked by turnover < $500k/day), HLS.AX (blocked by weekly_trend), LCL.AX (blocked by weekly_trend, turnover < $500k/day)
+Crosses blocked by filters: ASB.AX (blocked by weekly_trend), DXI.AX (blocked by weekly_trend), SEK.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
+Sells when the 20-day avg closes below the 50-day avg.
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
-logged 3 new row(s) to live/signal_log.csv
+sent to: discord
+logged 4 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 27 Oct 2026
-No new signals on the daily bar ending Tue 27 Oct 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 28 Oct 2026
+No new signals on the daily bar ending Wed 28 Oct 2026.
+
+Crosses blocked by filters: ARU.AX (blocked by market_trend), LYC.AX (blocked by market_trend), NEC.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 

@@ -172,3 +172,10 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-27 08:48,2026-10-27,daily_fast_wk_state,GDI.AX,BUY_FILTERED,0.645,turnover < $500k/day
 2026-10-27 08:48,2026-10-27,daily_fast_wk_state,HLS.AX,BUY_FILTERED,0.455,weekly_trend
 2026-10-27 08:48,2026-10-27,daily_fast_wk_state,LCL.AX,BUY_FILTERED,0.008,"weekly_trend, turnover < $500k/day"
+2026-10-28 08:48,2026-10-28,daily_fast_wk_state,BEN.AX,BUY_SKIPPED,10.46,"no free slot (rank 1, score 0.56)"
+2026-10-28 08:48,2026-10-28,daily_fast_wk_state,ASB.AX,BUY_FILTERED,4.65,weekly_trend
+2026-10-28 08:48,2026-10-28,daily_fast_wk_state,DXI.AX,BUY_FILTERED,2.35,weekly_trend
+2026-10-28 08:48,2026-10-28,daily_fast_wk_state,SEK.AX,BUY_FILTERED,13.39,weekly_trend
+2026-10-28 08:48,2026-10-28,reversal_daily_selloff,ARU.AX,BUY_FILTERED,0.16,market_trend
+2026-10-28 08:48,2026-10-28,reversal_daily_selloff,LYC.AX,BUY_FILTERED,12.51,market_trend
+2026-10-28 08:48,2026-10-28,reversal_daily_selloff,NEC.AX,BUY_FILTERED,0.67,market_trend
