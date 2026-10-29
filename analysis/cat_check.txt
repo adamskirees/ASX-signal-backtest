@@ -1,0 +1,33 @@
+/opt/hostedtoolcache/Python/3.11.17/x64/lib/python3.11/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  quotes.sort_index(inplace=True)
+/opt/hostedtoolcache/Python/3.11.17/x64/lib/python3.11/site-packages/yfinance/multi.py:220: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.rename(columns=ctx.isins, inplace=True)
+close 3.3299999237060547 2026-10-29 e20 3.193 e50 3.209 s200 3.335
+w10 3.184 w40 3.322 w40 4wk ago 3.406
+turnover med $ 1277765
+ret 5d 0.018
+ret 21d 0.054
+ret 63d 0.006
+ret 126d 0.018
+ret 252d -0.504
+52w hi 6.6 2025-11-03 lo 2.77 2026-06-23
+month-end: Jun25 5.86, Jul25 6.63, Aug25 6.23, Sep25 6.88, Oct25 6.72, Nov25 5.37, Dec25 4.15, Jan26 3.50, Feb26 3.56, Mar26 3.22, Apr26 3.26, May26 3.37, Jun26 3.07, Jul26 3.34, Aug26 3.23, Sep26 3.16, Oct26 3.33
+              chg   volx
+Date                    
+2026-01-13 -0.070  1.765
+2026-02-18  0.073  0.931
+2026-03-05  0.103  0.907
+2026-03-06  0.096  2.445
+2026-03-12 -0.078  1.393
+2026-03-30 -0.123  2.127
+2026-03-31  0.077  1.167
+2026-04-08  0.105  2.116
+2026-04-09 -0.083  1.030
+2026-05-20  0.177  7.675
+2026-05-21  0.109  3.188
+2026-06-01  0.101  1.284
+2026-06-10 -0.077  1.001
+2026-07-07  0.081  1.224
+2026-07-21  0.084  0.630
