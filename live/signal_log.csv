@@ -179,3 +179,9 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-28 08:48,2026-10-28,reversal_daily_selloff,ARU.AX,BUY_FILTERED,0.16,market_trend
 2026-10-28 08:48,2026-10-28,reversal_daily_selloff,LYC.AX,BUY_FILTERED,12.51,market_trend
 2026-10-28 08:48,2026-10-28,reversal_daily_selloff,NEC.AX,BUY_FILTERED,0.67,market_trend
+2026-10-29 08:48,2026-10-29,daily_fast_wk_state,MQG.AX,BUY_SKIPPED,252.38,"no free slot (rank 1, score 0.67)"
+2026-10-29 08:48,2026-10-29,daily_fast_wk_state,AZJ.AX,BUY_FILTERED,3.84,weekly_trend
+2026-10-29 08:48,2026-10-29,daily_fast_wk_state,CBA.AX,BUY_FILTERED,166.39,weekly_trend
+2026-10-29 08:48,2026-10-29,daily_fast_wk_state,DOW.AX,BUY_FILTERED,7.08,weekly_trend
+2026-10-29 08:48,2026-10-29,daily_fast_wk_state,FGH.AX,BUY_FILTERED,0.011,"weekly_trend, turnover < $500k/day"
+2026-10-29 08:48,2026-10-29,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.315,market_trend
