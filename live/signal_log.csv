@@ -185,3 +185,14 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-29 08:48,2026-10-29,daily_fast_wk_state,DOW.AX,BUY_FILTERED,7.08,weekly_trend
 2026-10-29 08:48,2026-10-29,daily_fast_wk_state,FGH.AX,BUY_FILTERED,0.011,"weekly_trend, turnover < $500k/day"
 2026-10-29 08:48,2026-10-29,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.315,market_trend
+2026-10-30 08:48,2026-10-30,daily_fast_wk_state,NUF.AX,BUY_SKIPPED,3.17,"no free slot (rank 1, score 0.90)"
+2026-10-30 08:48,2026-10-30,daily_fast_wk_state,MTS.AX,BUY_SKIPPED,3.21,"no free slot (rank 2, score 0.83)"
+2026-10-30 08:48,2026-10-30,daily_fast_wk_state,GPT.AX,BUY_FILTERED,4.88,weekly_trend
+2026-10-30 08:48,2026-10-30,daily_fast_wk_state,SGH.AX,BUY_FILTERED,40.76,weekly_trend
+2026-10-30 08:48,2026-10-30,daily_fast_wk_state,SGR.AX,BUY_FILTERED,0.155,turnover < $500k/day
+2026-10-30 08:48,2026-10-30,daily_fast_wk_state,TPW.AX,BUY_FILTERED,5.28,weekly_trend
+2026-10-30 08:48,2026-10-30,weekly_long_state,AFI.AX,BUY,6.85,"rank 1, score 0.66"
+2026-10-30 08:48,2026-10-30,weekly_long_state,IFT.AX,SELL,10.03,signal
+2026-10-30 08:48,2026-10-30,weekly_long_state,MTS.AX,BUY_FILTERED,3.21,40-week avg not rising
+2026-10-30 08:48,2026-10-30,weekly_long_state,ORI.AX,BUY_FILTERED,22.68,40-week avg not rising
+2026-10-30 08:48,2026-10-30,weekly_long_state,SCP.AX,BUY_FILTERED,4.91,"40-week avg not rising, turnover < $500k/day"

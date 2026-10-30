@@ -1,24 +1,44 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 29 Oct 2026
-#1 BUY MQG.AX   252.380  score 0.67, 6m +8%  [no free slot]
-      fund: no file yet
-      yield 2.8% | next ex-div ~Nov 2026 (1 mo) *window*
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 30 Oct 2026
+#1 BUY NUF.AX     3.170  score 0.90, 6m +32%  [no free slot]
+      fund 43/100 (Q47 G13 S45 V67 F6/9) - results overdue, update the download
+      no dividend in the last 12 months
+#2 BUY MTS.AX     3.210  score 0.83, 6m +21%  [no free slot]
+      fund 46/100 (Q57 G34 S28 V65 F5/9)
+      yield 5.6% | next ex-div ~Dec 2026 (1 mo) *window*
 
-Crosses blocked by filters: AZJ.AX (blocked by weekly_trend), CBA.AX (blocked by weekly_trend), DOW.AX (blocked by weekly_trend), FGH.AX (blocked by weekly_trend, turnover < $500k/day)
+Crosses blocked by filters: GPT.AX (blocked by weekly_trend), SGH.AX (blocked by weekly_trend), SGR.AX (blocked by turnover < $500k/day), TPW.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 5 new row(s) to live/signal_log.csv
+logged 6 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 29 Oct 2026
-No new signals on the daily bar ending Thu 29 Oct 2026.
-
-Crosses blocked by filters: VUL.AX (blocked by market_trend)
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 30 Oct 2026
+No new signals on the daily bar ending Fri 30 Oct 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
 
-logged 1 new row(s) to live/signal_log.csv
+sent to: discord
+logged 0 new row(s) to live/signal_log.csv
+
+weekly_long_state: 1 buy / 1 sell - weekly bar Fri 30 Oct 2026
+#1 BUY AFI.AX     6.850  score 0.66, 6m +7%
+      ~1,459 shares ($9,994) | sells if 5 closes < 6.263 (-8.6%, 10/40 SMA cross)
+      risk: 40w avg 6.540 (-4.5%) | 2xATR 6.484 (-5.3%)
+      LIC: 14% below pre-tax NTA ($7.87 at 23 Oct)
+      yield 5.9% | next ex-div ~Feb 2027 (3 mo)
+SELL IFT.AX    10.030  -18.9% since signal
+
+Crosses blocked by filters: MTS.AX (blocked by 40-week avg not rising), ORI.AX (blocked by 40-week avg not rising), SCP.AX (blocked by 40-week avg not rising, turnover < $500k/day)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 5 new row(s) to live/signal_log.csv
 
