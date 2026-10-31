@@ -116,4 +116,4 @@ for lab, uni in (("in an uptrend", (past126 > 0) & (C > s200)), ("in a downtrend
     r = pd.DataFrame(rows)
     for per, rr in (("train", r[r.date < SPLIT]), ("test ", r[r.date >= SPLIT])):
         dd = rr["pull"] - rr["pop"]; t = dd.mean() / (dd.std() / np.sqrt(len(dd)))
-        print(f"   {lab:<15} {per}: pullback {rr.pull.mean():+5.2%} | pop {rr["pop"].mean():+5.2%} | all {rr['all'].mean():+5.2%} | pullback minus pop {dd.mean():+5.2%} (t={t:+.1f}, overlapping)")
+        print(f"   {lab:<15} {per}: pullback {rr.pull.mean():+5.2%} | pop {rr['pop'].mean():+5.2%} | all {rr['all'].mean():+5.2%} | pullback minus pop {dd.mean():+5.2%} (t={t:+.1f}, overlapping)")
