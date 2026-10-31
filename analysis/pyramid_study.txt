@@ -1,0 +1,25 @@
+5178 trend trades
+
+rule                                   period trades  w/ adds |  P&L per trade (units) |    PF | P&L / capital | add tranches: n, win, avg, PF
+no pyramiding (current)                train    2470        0 |                 +5.70% |  2.59 |        +5.70% | 
+no pyramiding (current)                test     2708        0 |                 +2.44% |  1.48 |        +2.44% | 
+A pullback + new high, add 0.5         train    2470     1047 |                 +8.08% |  2.80 |        +6.02% | 1047 trades, add money avg +4.4%, win 41%
+A pullback + new high, add 0.5         test     2708     1068 |                 +3.52% |  1.54 |        +2.70% | 1068 trades, add money avg +0.7%, win 31%
+A pullback + new high, add 1.0         train    2470     1047 |                +10.45% |  2.87 |        +6.21% | 1047 trades, add money avg +4.4%, win 41%
+A pullback + new high, add 1.0         test     2708     1068 |                 +4.60% |  1.56 |        +2.87% | 1068 trades, add money avg +0.7%, win 31%
+B at +10% / +20%, add 0.5              train    2470     1104 |                 +8.34% |  2.86 |        +6.13% | 1104 trades, add money avg +4.3%, win 37%
+B at +10% / +20%, add 0.5              test     2708     1085 |                 +3.59% |  1.54 |        +2.72% | 1085 trades, add money avg +0.7%, win 31%
+B at +10% / +20%, add 1.0              train    2470     1104 |                +10.98% |  2.92 |        +6.37% | 1104 trades, add money avg +4.3%, win 37%
+B at +10% / +20%, add 1.0              test     2708     1085 |                 +4.75% |  1.56 |        +2.90% | 1085 trades, add money avg +0.7%, win 31%
+C new 20-day high, add 0.5             train    2470     1689 |                 +9.69% |  2.78 |        +6.05% | 1689 trades, add money avg +4.7%, win 41%
+C new 20-day high, add 0.5             test     2708     1767 |                 +3.97% |  1.51 |        +2.55% | 1767 trades, add money avg +0.8%, win 32%
+C new 20-day high, add 1.0             train    2470     1689 |                +13.67% |  2.83 |        +6.21% | 1689 trades, add money avg +4.7%, win 41%
+C new 20-day high, add 1.0             test     2708     1767 |                 +5.50% |  1.51 |        +2.60% | 1767 trades, add money avg +0.8%, win 32%
+
+Rule A: share of trades that got an add, by how the trade ended (all years):
+            trades   got_add
+bucket                      
+loser <-5%    1771  0.189723
+flat          2032  0.282480
++5-25%         878  0.818907
+big >25%       496  0.977823
