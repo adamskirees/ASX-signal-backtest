@@ -5581,7 +5581,7 @@ FPH.AX,daily_fast_wk_state,2024-03-22,not enough cash
 GOZ.AX,daily_fast_wk_state,2024-03-22,not enough cash
 COL.AX,daily_fast_wk_state,2024-03-22,not enough cash
 RHC.AX,daily_fast_wk_state,2024-03-22,not enough cash
-GCI.AX,daily_fast_wk_state,2024-03-25,not enough cash
+GCI.AX,daily_fast_wk_state,2024-03-26,not enough cash
 BRG.AX,daily_fast_wk_state,2024-03-28,not enough cash
 CSL.AX,daily_fast_wk_state,2024-03-28,not enough cash
 MPL.AX,daily_fast_wk_state,2024-03-28,not enough cash
@@ -7025,3 +7025,14 @@ RSG.AX,reversal_daily,2026-10-21,not enough cash
 NEC.AX,reversal_daily,2026-10-21,not enough cash
 AMC.AX,daily_fast_wk_state,2026-10-22,not enough cash
 NWL.AX,reversal_daily,2026-10-22,not enough cash
+VNT.AX,daily_fast_wk_state,2026-10-23,not enough cash
+XYZ.AX,daily_fast_wk_state,2026-10-23,not enough cash
+MPL.AX,daily_fast_wk_state,2026-10-23,not enough cash
+ARG.AX,daily_fast_wk_state,2026-10-23,not enough cash
+TPG.AX,daily_fast_wk_state,2026-10-23,not enough cash
+TPW.AX,reversal_daily,2026-10-23,not enough cash
+REA.AX,daily_fast_wk_state,2026-10-26,not enough cash
+APX.AX,reversal_daily,2026-10-26,not enough cash
+NEC.AX,reversal_daily,2026-10-28,not enough cash
+LYC.AX,reversal_daily,2026-10-28,not enough cash
+ARU.AX,reversal_daily,2026-10-28,not enough cash
