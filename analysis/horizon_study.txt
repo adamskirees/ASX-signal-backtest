@@ -1,4 +1,52 @@
-  File "/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/horizon.py", line 119
-    print(f"   {lab:<15} {per}: pullback {rr.pull.mean():+5.2%} | pop {rr["pop"].mean():+5.2%} | all {rr['all'].mean():+5.2%} | pullback minus pop {dd.mean():+5.2%} (t={t:+.1f}, overlapping)")
-                                                                           ^^^
-SyntaxError: f-string: unmatched '['
+/opt/hostedtoolcache/Python/3.11.17/x64/lib/python3.11/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: invalid value encountered in log
+  result = func(self.values, **kwargs)
+/opt/hostedtoolcache/Python/3.11.17/x64/lib/python3.11/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: invalid value encountered in log
+  result = func(self.values, **kwargs)
+/opt/hostedtoolcache/Python/3.11.17/x64/lib/python3.11/site-packages/pandas/core/internals/blocks.py:354: RuntimeWarning: invalid value encountered in log
+  result = func(self.values, **kwargs)
+242 stocks, 2003-01-01 to 2026-10-30
+
+== 1. Rank stocks by past return; top 20% minus bottom 20%, next 21 trading days (~1 month)
+   lookback                   train <2018: spread / month        IC               test 2018+: spread / month         IC
+   1 week (5d)                -0.69% t= -1.6 pos 40%             -0.029 t= -2.2   -0.65% t= -1.2 pos 47%             -0.027 t= -1.9
+   2 weeks (10d)              -0.69% t= -1.4 pos 41%             -0.031 t= -2.4   -0.08% t= -0.1 pos 50%             -0.008 t= -0.5
+   1 month (21d)              -0.01% t= -0.0 pos 55%             -0.010 t= -0.7   +0.30% t= +0.5 pos 55%             -0.008 t= -0.5
+   3 months (63d)             -0.03% t= -0.1 pos 56%             +0.006 t= +0.4   -0.43% t= -0.7 pos 50%             -0.015 t= -0.9
+   6 months (126d)            +1.84% t= +3.3 pos 68%             +0.032 t= +2.1   +0.03% t= +0.0 pos 56%             +0.005 t= +0.3
+   12 months (252d)           +2.06% t= +3.5 pos 68%             +0.045 t= +2.7   +0.59% t= +1.1 pos 58%             +0.017 t= +1.0
+   3m skipping last month     +0.12% t= +0.3 pos 55%             +0.006 t= +0.4   -0.43% t= -0.8 pos 51%             -0.013 t= -0.8
+   6m skipping last month     +1.70% t= +3.4 pos 67%             +0.029 t= +2.0   +0.24% t= +0.4 pos 57%             +0.010 t= +0.6
+   12m skipping last month    +1.87% t= +3.3 pos 67%             +0.046 t= +2.9   +0.89% t= +1.7 pos 56%             +0.025 t= +1.5
+
+   ...and for the next 5 trading days (1 week), re-ranked weekly
+   1 week (5d)                -0.44% t= -3.9 pos 44%             -0.037 t= -5.8   -0.10% t= -0.9 pos 46%             -0.013 t= -2.0
+   2 weeks (10d)              -0.33% t= -2.8 pos 48%             -0.029 t= -4.5   +0.01% t= +0.1 pos 50%             -0.009 t= -1.2
+   1 month (21d)              -0.24% t= -1.8 pos 47%             -0.019 t= -2.8   +0.02% t= +0.2 pos 53%             -0.005 t= -0.7
+   3 months (63d)             -0.05% t= -0.4 pos 52%             +0.001 t= +0.2   -0.06% t= -0.4 pos 52%             -0.001 t= -0.1
+   6 months (126d)            +0.32% t= +2.2 pos 56%             +0.012 t= +1.6   -0.01% t= -0.1 pos 53%             +0.009 t= +1.0
+
+== 2. Same stock: after its past L-day return was up vs down, next 21 days vs the index (median of stock-months)
+   1 week     train: after up +0.72% (n=6810) | after down +0.93% | gap -0.21%   test : after up -0.06% (n=9858) | after down +0.67% | gap -0.73%
+   1 month    train: after up +0.89% (n=6953) | after down +0.71% | gap +0.18%   test : after up +0.21% (n=10035) | after down +0.37% | gap -0.16%
+   3 months   train: after up +0.74% (n=7441) | after down +0.90% | gap -0.16%   test : after up +0.03% (n=10387) | after down +0.61% | gap -0.57%
+   6 months   train: after up +1.06% (n=7773) | after down +0.38% | gap +0.68%   test : after up +0.21% (n=10747) | after down +0.34% | gap -0.13%
+   12 months  train: after up +1.08% (n=8122) | after down +0.25% | gap +0.83%   test : after up +0.27% (n=11283) | after down +0.23% | gap +0.03%
+
+== 3. Autocorrelation (median across stocks, liquid days). Positive = moves continue, negative = moves reverse
+   daily returns, lag (days)      train: 1:-0.016  2:-0.010  3:-0.022  5:-0.006  10:-0.000
+   daily returns, lag (days)      test : 1:-0.031  2:+0.012  3:+0.000  5:+0.014  10:-0.008
+   weekly returns, lag (weeks)    train: 1:-0.054  2:+0.001  4:-0.002  8:+0.007  13:+0.002
+   weekly returns, lag (weeks)    test : 1:+0.002  2:+0.006  4:-0.010  8:-0.005  13:-0.007
+   monthly returns, lag (months)  train: 1:+0.017  2:+0.008  3:+0.041  6:-0.011  9:-0.007  12:+0.042
+   monthly returns, lag (months)  test : 1:-0.035  2:-0.076  3:+0.014  6:-0.010  9:-0.032  12:-0.011
+
+   variance ratio VR(k) = var(k-day return) / (k x var(1-day)); >1 trending, <1 mean-reverting (median across stocks)
+   train: 5d:0.95  21d:0.86  63d:0.81  126d:0.75  252d:0.74
+   test : 5d:0.96  21d:0.94  63d:0.84  126d:0.72  252d:0.65
+
+== 4. Short-term timing inside a long trend: among stocks with 6m return > 0 AND above their 200-day avg,
+   rank by 1-week return; bottom 20% (pullback) vs top 20% (pop), next 21 days. Re-ranked weekly.
+   in an uptrend   train: pullback +2.18% | pop +1.73% | all +1.83% | pullback minus pop +0.45% (t=+2.4, overlapping)
+   in an uptrend   test : pullback +0.98% | pop +0.82% | all +0.83% | pullback minus pop +0.16% (t=+0.7, overlapping)
+   in a downtrend  train: pullback +1.14% | pop +0.25% | all +0.65% | pullback minus pop +0.89% (t=+1.8, overlapping)
+   in a downtrend  test : pullback +1.21% | pop +0.86% | all +0.94% | pullback minus pop +0.35% (t=+1.0, overlapping)
