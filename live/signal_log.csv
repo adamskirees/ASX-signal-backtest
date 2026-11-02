@@ -196,3 +196,11 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-10-30 08:48,2026-10-30,weekly_long_state,MTS.AX,BUY_FILTERED,3.21,40-week avg not rising
 2026-10-30 08:48,2026-10-30,weekly_long_state,ORI.AX,BUY_FILTERED,22.68,40-week avg not rising
 2026-10-30 08:48,2026-10-30,weekly_long_state,SCP.AX,BUY_FILTERED,4.91,"40-week avg not rising, turnover < $500k/day"
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,REH.AX,BUY_SKIPPED,18.11,"no free slot (rank 1, score 0.91)"
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,MFF.AX,BUY_SKIPPED,5.23,"no free slot (rank 2, score 0.68)"
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,ADH.AX,BUY_FILTERED,1.375,"weekly_trend, turnover < $500k/day"
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,CHC.AX,BUY_FILTERED,20.78,weekly_trend
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,DXS.AX,BUY_FILTERED,5.79,weekly_trend
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,KGN.AX,BUY_FILTERED,3.97,weekly_trend
+2026-11-02 08:48,2026-11-02,daily_fast_wk_state,TCL.AX,BUY_FILTERED,14.06,weekly_trend
+2026-11-02 08:48,2026-11-02,reversal_daily_selloff,APX.AX,BUY_FILTERED,1.165,market_trend
