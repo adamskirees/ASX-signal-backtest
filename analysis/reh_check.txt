@@ -1,0 +1,24 @@
+REH.AX
+             Close  fast_ma  slow_ma  state  f_weekly_trend  long_entry  long_exit
+Date                                                                              
+2026-06-10  15.337   13.769   13.679      1            True        True      False
+2026-11-02  18.110   16.945   16.720      1            True        True      False
+            Close  fast_ma  slow_ma  state  f_weekly_trend  long_entry  long_exit
+Date                                                                             
+2026-10-29  15.76   16.795   16.646      1            True       False      False
+2026-10-30  17.09   16.823   16.664      1            True       False      False
+2026-11-02  18.11   16.945   16.720      1            True        True      False
+
+MFF.AX
+            Close  fast_ma  slow_ma  state  f_weekly_trend  long_entry  long_exit
+Date                                                                             
+2026-05-05  4.654    4.514    4.507      1           False       False      False
+2026-05-29  4.811    4.760    4.657      1            True        True      False
+2026-10-19  5.070    5.201    5.207     -1            True       False       True
+2026-11-02  5.230    5.205    5.205      1            True        True      False
+            Close  fast_ma  slow_ma  state  f_weekly_trend  long_entry  long_exit
+Date                                                                             
+2026-10-29   5.28    5.199    5.202     -1            True       False      False
+2026-10-30   5.23    5.202    5.204     -1            True       False      False
+2026-11-02   5.23    5.205    5.205      1            True        True      False
+
