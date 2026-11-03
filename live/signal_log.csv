@@ -204,3 +204,9 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-02 08:48,2026-11-02,daily_fast_wk_state,KGN.AX,BUY_FILTERED,3.97,weekly_trend
 2026-11-02 08:48,2026-11-02,daily_fast_wk_state,TCL.AX,BUY_FILTERED,14.06,weekly_trend
 2026-11-02 08:48,2026-11-02,reversal_daily_selloff,APX.AX,BUY_FILTERED,1.165,market_trend
+2026-11-03 08:48,2026-11-03,daily_fast_wk_state,RWC.AX,BUY,4.57,"rank 1, score 0.96"
+2026-11-03 08:48,2026-11-03,daily_fast_wk_state,MAH.AX,SELL,0.975,signal
+2026-11-03 08:48,2026-11-03,daily_fast_wk_state,AEF.AX,BUY_FILTERED,4.63,"weekly_trend, turnover < $500k/day"
+2026-11-03 08:48,2026-11-03,daily_fast_wk_state,AFG.AX,BUY_FILTERED,1.535,weekly_trend
+2026-11-03 08:48,2026-11-03,daily_fast_wk_state,IVZ.AX,BUY_FILTERED,0.065,turnover < $500k/day
+2026-11-03 08:48,2026-11-03,reversal_daily_selloff,CHN.AX,BUY_FILTERED,1.02,market_trend

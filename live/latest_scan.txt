@@ -1,24 +1,24 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 02 Nov 2026
-#1 BUY REH.AX    18.110  score 0.91, 6m +31%  [no free slot]
-      fund: no file yet
-      yield 1.0% | next ex-div ~Mar 2027 (4 mo)
-#2 BUY MFF.AX     5.230  score 0.68, 6m +8%  [no free slot]
-      LIC: 7% above pre-tax NTA ($4.91 at 31 Oct, usually 5% above)
-      yield 4.0% | next ex-div ~Apr 2027 (6 mo)
+daily_fast_wk_state: 1 buy / 1 sell - daily bar Tue 03 Nov 2026
+#1 BUY RWC.AX     4.570  score 0.96, 6m +44%
+      ~2,188 shares ($9,999) | sells if 5 closes < 4.184 (-8.4%, 20/50 EMA cross)
+      fund 62/100 (Q64 G52 S61 V69 F7/9)
+      yield 0.6% | next ex-div ~Mar 2027 (4 mo)
+SELL MAH.AX     0.975  +33.3% since signal
 
-Crosses blocked by filters: ADH.AX (blocked by weekly_trend, turnover < $500k/day), CHC.AX (blocked by weekly_trend), DXS.AX (blocked by weekly_trend), KGN.AX (blocked by weekly_trend), TCL.AX (blocked by weekly_trend)
+Crosses blocked by filters: AEF.AX (blocked by weekly_trend, turnover < $500k/day), AFG.AX (blocked by weekly_trend), IVZ.AX (blocked by turnover < $500k/day)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 7 new row(s) to live/signal_log.csv
+logged 5 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 02 Nov 2026
-No new signals on the daily bar ending Mon 02 Nov 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 03 Nov 2026
+No new signals on the daily bar ending Tue 03 Nov 2026.
 
-Crosses blocked by filters: APX.AX (blocked by market_trend)
+Crosses blocked by filters: CHN.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
