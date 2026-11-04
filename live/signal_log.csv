@@ -210,3 +210,5 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-03 08:48,2026-11-03,daily_fast_wk_state,AFG.AX,BUY_FILTERED,1.535,weekly_trend
 2026-11-03 08:48,2026-11-03,daily_fast_wk_state,IVZ.AX,BUY_FILTERED,0.065,turnover < $500k/day
 2026-11-03 08:48,2026-11-03,reversal_daily_selloff,CHN.AX,BUY_FILTERED,1.02,market_trend
+2026-11-04 08:48,2026-11-04,daily_fast_wk_state,ANG.AX,BUY_FILTERED,0.18,"weekly_trend, turnover < $500k/day"
+2026-11-04 08:48,2026-11-04,daily_fast_wk_state,EBO.AX,BUY_FILTERED,17.16,weekly_trend

@@ -1,27 +1,18 @@
-daily_fast_wk_state: 1 buy / 1 sell - daily bar Tue 03 Nov 2026
-#1 BUY RWC.AX     4.570  score 0.96, 6m +44%
-      ~2,188 shares ($9,999) | sells if 5 closes < 4.184 (-8.4%, 20/50 EMA cross)
-      fund 62/100 (Q64 G52 S61 V69 F7/9)
-      yield 0.6% | next ex-div ~Mar 2027 (4 mo)
-SELL MAH.AX     0.975  +33.3% since signal
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 04 Nov 2026
+No new signals on the daily bar ending Wed 04 Nov 2026.
 
-Crosses blocked by filters: AEF.AX (blocked by weekly_trend, turnover < $500k/day), AFG.AX (blocked by weekly_trend), IVZ.AX (blocked by turnover < $500k/day)
+Crosses blocked by filters: ANG.AX (blocked by weekly_trend, turnover < $500k/day), EBO.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-Sells when the 20-day avg closes below the 50-day avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 5 new row(s) to live/signal_log.csv
+logged 2 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 03 Nov 2026
-No new signals on the daily bar ending Tue 03 Nov 2026.
-
-Crosses blocked by filters: CHN.AX (blocked by market_trend)
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 04 Nov 2026
+No new signals on the daily bar ending Wed 04 Nov 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
 
-logged 1 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
