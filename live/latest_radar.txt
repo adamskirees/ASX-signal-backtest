@@ -1,21 +1,22 @@
-Reversal radar: 13 stock(s) set up - Wed 04 Nov 2026
+Reversal radar: 13 stock(s) set up - Thu 05 Nov 2026
 Market: ASX 200 is 2.3% above its 40-week avg -> reversal BUYs PAUSED - watch only until the market sells off
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-NAN.AX      2.920    2.948  +1.0%    -12%    -33%   11d    45   0.0%
-ARU.AX      0.145    0.150  +3.6%    -39%    -62%   60d    43   0.0%
-APX.AX      1.040    1.089  +4.7%    -18%    -45%   46d    45   0.0%
-KCN.AX      3.870    4.284 +10.7%    -26%    -45%   60d    81   5.2%
-VUL.AX      1.045    1.174 +12.4%    -65%    -85%   60d    53   0.0%
-AFG.AX      1.550    1.397  -9.9%     -5%    -32%   44d    46   6.1%  *
-CHN.AX      1.040    0.965  -7.2%    -27%    -60%   60d    36   0.0%  *
-HUB.AX     73.330   68.097  -7.1%     -9%    -36%   46d     -   1.1%  *
-CTD.AX      3.310    3.093  -6.6%    -75%    -79%   60d     -   0.0%  *
-NWL.AX     18.350   17.326  -5.6%    -15%    -38%   48d    55   2.3%  *
-NEC.AX      0.705    0.668  -5.2%    -20%    -37%   54d    48  10.6%  *
-LYC.AX     11.990   11.713  -2.3%    -28%    -46%   60d    49   0.0%  *
-XRO.AX     62.960   62.134  -1.3%    -16%    -56%   46d    54   0.0%  *
+VUL.AX      1.235    1.164  -5.7%    -58%    -82%   60d    53   0.0%  !
+ARU.AX      0.155    0.150  -3.4%    -35%    -60%   60d    43   0.0%  !
+KCN.AX      4.420    4.274  -3.3%    -15%    -37%   59d    81   4.5%  !
+APX.AX      1.120    1.088  -2.8%    -12%    -41%   45d    45   0.0%  !
+NAN.AX      2.950    2.954  +0.1%    -11%    -32%   10d    45   0.0%  !
+CHN.AX      1.150    0.970 -15.7%    -18%    -56%   59d    36   0.0%  *
+CTD.AX      3.670    3.163 -13.8%    -72%    -77%   60d     -   0.0%  *
+HUB.AX     79.780   68.837 -13.7%     -1%    -29%   45d     -   1.0%  *
+NWL.AX     20.000   17.466 -12.7%     -7%    -32%   47d    55   2.1%  *
+XRO.AX     70.860   62.715 -11.5%     -5%    -49%   45d    54   0.0%  *
+AFG.AX      1.570    1.413 -10.0%     -4%    -31%   43d    46   6.1%  *
+LYC.AX     12.950   11.741  -9.3%    -22%    -41%   59d    49   0.0%  *
+NEC.AX      0.730    0.671  -8.0%    -17%    -35%   53d    48  10.3%  *
+! turned up today, but the market filter blocked the BUY
 * already above its 20-day avg: it needs to dip back below, then reclaim it, to trigger
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: payers have done far better on reversal trades.

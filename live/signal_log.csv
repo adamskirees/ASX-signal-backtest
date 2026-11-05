@@ -212,3 +212,21 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-03 08:48,2026-11-03,reversal_daily_selloff,CHN.AX,BUY_FILTERED,1.02,market_trend
 2026-11-04 08:48,2026-11-04,daily_fast_wk_state,ANG.AX,BUY_FILTERED,0.18,"weekly_trend, turnover < $500k/day"
 2026-11-04 08:48,2026-11-04,daily_fast_wk_state,EBO.AX,BUY_FILTERED,17.16,weekly_trend
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,JHX.AX,BUY_SKIPPED,41.8,"no free slot (rank 1, score 0.94)"
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,TAH.AX,BUY_SKIPPED,0.92,"no free slot (rank 2, score 0.87)"
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,XYZ.AX,BUY_SKIPPED,124.88,"no free slot (rank 3, score 0.83)"
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,BRG.AX,BUY_SKIPPED,33.0,"no free slot (rank 4, score 0.77)"
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,L1G.AX,BUY_SKIPPED,1.275,"no free slot (rank 5, score 0.63)"
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,AVA.AX,BUY_FILTERED,0.044,"weekly_trend, turnover < $500k/day"
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,BBL.AX,BUY_FILTERED,1.62,turnover < $500k/day
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,CAR.AX,BUY_FILTERED,26.67,weekly_trend
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,CIP.AX,BUY_FILTERED,2.94,weekly_trend
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,CLW.AX,BUY_FILTERED,3.54,weekly_trend
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,CQR.AX,BUY_FILTERED,3.89,weekly_trend
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,PNI.AX,BUY_FILTERED,16.41,weekly_trend
+2026-11-05 08:48,2026-11-05,daily_fast_wk_state,VAP.AX,BUY_FILTERED,90.05,weekly_trend
+2026-11-05 08:48,2026-11-05,reversal_daily_selloff,APX.AX,BUY_FILTERED,1.12,market_trend
+2026-11-05 08:48,2026-11-05,reversal_daily_selloff,ARU.AX,BUY_FILTERED,0.155,market_trend
+2026-11-05 08:48,2026-11-05,reversal_daily_selloff,KCN.AX,BUY_FILTERED,4.42,market_trend
+2026-11-05 08:48,2026-11-05,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.95,market_trend
+2026-11-05 08:48,2026-11-05,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.235,market_trend
