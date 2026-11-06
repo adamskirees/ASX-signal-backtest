@@ -1,37 +1,44 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 05 Nov 2026
-#1 BUY JHX.AX    41.800  score 0.94, 6m +48%  [no free slot]
-      fund 37/100 (Q49 G24 S38 V38 F3/9)
-      no dividend in the last 12 months
-#2 BUY TAH.AX     0.920  score 0.87, 6m +29%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 06 Nov 2026
+#1 BUY ELD.AX     6.400  score 0.30, 6m -9%  [no free slot]
       fund: no file yet
-      yield 3.3% | next ex-div ~Mar 2027 (4 mo)
-#3 BUY XYZ.AX   124.880  score 0.83, 6m +25%  [no free slot]
-      fund 45/100 (Q51 G33 S64 V32 F6/9)
-      no dividend in the last 12 months
-#4 BUY BRG.AX    33.000  score 0.77, 6m +19%  [no free slot]
-      fund: no file yet
-      yield 1.2% | next ex-div ~Mar 2027 (4 mo)
-#5 BUY L1G.AX     1.275  score 0.63, 6m +9%  [no free slot]
-      fund 63/100 (Q72 G76 S49 V56 F4/9)
-      yield 2.4% | next ex-div ~Mar 2027 (4 mo)
+      yield 5.6% | next ex-div ~Nov 2026 (1 mo) *window*
 
-Crosses blocked by filters: AVA.AX (blocked by weekly_trend, turnover < $500k/day), BBL.AX (blocked by turnover < $500k/day), CAR.AX (blocked by weekly_trend), CIP.AX (blocked by weekly_trend), CLW.AX (blocked by weekly_trend), CQR.AX (blocked by weekly_trend), PNI.AX (blocked by weekly_trend), VAP.AX (blocked by weekly_trend)
+Crosses blocked by filters: AVA.AX (blocked by weekly_trend, turnover < $500k/day), HUB.AX (blocked by weekly_trend), HVN.AX (blocked by weekly_trend), SCG.AX (blocked by weekly_trend), SPK.AX (blocked by weekly_trend), WES.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 13 new row(s) to live/signal_log.csv
+logged 6 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 05 Nov 2026
-No new signals on the daily bar ending Thu 05 Nov 2026.
-
-Crosses blocked by filters: APX.AX (blocked by market_trend), ARU.AX (blocked by market_trend), KCN.AX (blocked by market_trend), NAN.AX (blocked by market_trend), VUL.AX (blocked by market_trend)
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 06 Nov 2026
+No new signals on the daily bar ending Fri 06 Nov 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 246 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
 
-logged 5 new row(s) to live/signal_log.csv
+sent to: discord
+logged 0 new row(s) to live/signal_log.csv
+
+weekly_long_state: 1 buy / 1 sell - weekly bar Fri 06 Nov 2026
+#1 BUY PME.AX   205.130  score 0.99, 6m +59%
+      ~48 shares ($9,846) | sells if 5 closes < 125.325 (-38.9%, 10/40 SMA cross)
+      risk: 40w avg 157.677 (-23.1%) | 2xATR 170.003 (-17.1%)
+      fund 60/100 (Q76 G90 S60 V12 F7/9)
+      yield 0.3% | next ex-div ~Feb 2027 (4 mo)
+#2 BUY MTS.AX     3.340  score 0.85, 6m +26%  [no free slot]
+      fund 46/100 (Q57 G34 S29 V66 F5/9)
+      yield 5.4% | next ex-div ~Dec 2026 (1 mo) *window*
+SELL RSG.AX     1.220  +8.9% since signal
+
+Crosses blocked by filters: ELD.AX (blocked by 40-week avg not rising)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+246 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 4 new row(s) to live/signal_log.csv
 

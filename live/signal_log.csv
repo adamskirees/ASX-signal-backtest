@@ -230,3 +230,13 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-05 08:48,2026-11-05,reversal_daily_selloff,KCN.AX,BUY_FILTERED,4.42,market_trend
 2026-11-05 08:48,2026-11-05,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.95,market_trend
 2026-11-05 08:48,2026-11-05,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.235,market_trend
+2026-11-06 08:48,2026-11-06,daily_fast_wk_state,ELD.AX,BUY_SKIPPED,6.4,"no free slot (rank 1, score 0.30)"
+2026-11-06 08:48,2026-11-06,daily_fast_wk_state,HUB.AX,BUY_FILTERED,77.72,weekly_trend
+2026-11-06 08:48,2026-11-06,daily_fast_wk_state,HVN.AX,BUY_FILTERED,4.45,weekly_trend
+2026-11-06 08:48,2026-11-06,daily_fast_wk_state,SCG.AX,BUY_FILTERED,3.61,weekly_trend
+2026-11-06 08:48,2026-11-06,daily_fast_wk_state,SPK.AX,BUY_FILTERED,1.685,weekly_trend
+2026-11-06 08:48,2026-11-06,daily_fast_wk_state,WES.AX,BUY_FILTERED,81.33,weekly_trend
+2026-11-06 08:48,2026-11-06,weekly_long_state,PME.AX,BUY,205.13,"rank 1, score 0.99"
+2026-11-06 08:48,2026-11-06,weekly_long_state,MTS.AX,BUY_SKIPPED,3.34,"no free slot (rank 2, score 0.85)"
+2026-11-06 08:48,2026-11-06,weekly_long_state,RSG.AX,SELL,1.22,signal
+2026-11-06 08:48,2026-11-06,weekly_long_state,ELD.AX,BUY_FILTERED,6.4,40-week avg not rising
