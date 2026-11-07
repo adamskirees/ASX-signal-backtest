@@ -6124,7 +6124,6 @@ NAB.AX,daily_fast_wk_state,2025-07-31,not enough cash
 GEM.AX,reversal_daily,2025-08-01,not enough cash
 SDF.AX,daily_fast_wk_state,2025-08-01,not enough cash
 PPT.AX,daily_fast_wk_state,2025-08-01,not enough cash
-FGG.AX,daily_fast_wk_state,2025-08-04,not enough cash
 HLI.AX,daily_fast_wk_state,2025-08-05,not enough cash
 CBA.AX,daily_fast_wk_state,2025-08-05,not enough cash
 TCL.AX,daily_fast_wk_state,2025-08-05,not enough cash
@@ -6145,7 +6144,7 @@ DNL.AX,daily_fast_wk_state,2025-08-08,not enough cash
 NIC.AX,daily_fast_wk_state,2025-08-08,not enough cash
 SPK.AX,daily_fast_wk_state,2025-08-08,not enough cash
 PNI.AX,daily_fast_wk_state,2025-08-08,not enough cash
-FGG.AX,daily_fast_wk_state,2025-08-11,not enough cash
+FGG.AX,daily_fast_wk_state,2025-08-12,not enough cash
 BSL.AX,daily_fast_wk_state,2025-08-13,not enough cash
 IFT.AX,daily_fast_wk_state,2025-08-15,not enough cash
 AZJ.AX,daily_fast_wk_state,2025-08-15,not enough cash
@@ -6524,7 +6523,6 @@ NEM.AX,daily_fast_wk_state,2026-05-14,not enough cash
 CNU.AX,daily_fast_wk_state,2026-05-15,not enough cash
 TNE.AX,reversal_daily,2026-05-18,not enough cash
 RMD.AX,reversal_daily,2026-05-20,not enough cash
-FGG.AX,daily_fast_wk_state,2026-05-20,not enough cash
 IMD.AX,daily_fast_wk_state,2026-05-22,not enough cash
 VNT.AX,daily_fast_wk_state,2026-05-22,not enough cash
 ASX.AX,daily_fast_wk_state,2026-05-22,not enough cash
@@ -6543,7 +6541,6 @@ AEF.AX,reversal_daily,2026-05-27,not enough cash
 ASB.AX,reversal_daily,2026-05-27,not enough cash
 AX1.AX,reversal_daily,2026-05-27,not enough cash
 PME.AX,reversal_daily,2026-05-27,not enough cash
-FGG.AX,daily_fast_wk_state,2026-05-27,not enough cash
 DOW.AX,daily_fast_wk_state,2026-05-27,not enough cash
 KGN.AX,daily_fast_wk_state,2026-05-28,not enough cash
 ALQ.AX,daily_fast_wk_state,2026-05-29,not enough cash
@@ -6768,3 +6765,17 @@ ARU.AX,reversal_daily,2026-10-28,not enough cash
 BEN.AX,daily_fast_wk_state,2026-10-28,not enough cash
 VUL.AX,reversal_daily,2026-10-29,not enough cash
 MQG.AX,daily_fast_wk_state,2026-10-29,not enough cash
+NUF.AX,daily_fast_wk_state,2026-10-30,not enough cash
+DNL.AX,daily_fast_wk_state,2026-10-30,not enough cash
+MTS.AX,daily_fast_wk_state,2026-10-30,not enough cash
+REH.AX,daily_fast_wk_state,2026-11-02,not enough cash
+MFF.AX,daily_fast_wk_state,2026-11-02,not enough cash
+CHN.AX,reversal_daily,2026-11-03,not enough cash
+RWC.AX,daily_fast_wk_state,2026-11-03,not enough cash
+REA.AX,daily_fast_wk_state,2026-11-03,not enough cash
+JHX.AX,daily_fast_wk_state,2026-11-05,not enough cash
+TAH.AX,daily_fast_wk_state,2026-11-05,not enough cash
+SUL.AX,daily_fast_wk_state,2026-11-05,not enough cash
+XYZ.AX,daily_fast_wk_state,2026-11-05,not enough cash
+BRG.AX,daily_fast_wk_state,2026-11-05,not enough cash
+L1G.AX,daily_fast_wk_state,2026-11-05,not enough cash
