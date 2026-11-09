@@ -1,2 +1,2 @@
 #!/bin/bash
-python scratch/double.py > all.txt 2>&1 || true
+python scratch/four.py > all.txt 2>&1 || true
