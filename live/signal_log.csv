@@ -240,3 +240,9 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-06 08:48,2026-11-06,weekly_long_state,MTS.AX,BUY_SKIPPED,3.34,"no free slot (rank 2, score 0.85)"
 2026-11-06 08:48,2026-11-06,weekly_long_state,RSG.AX,SELL,1.22,signal
 2026-11-06 08:48,2026-11-06,weekly_long_state,ELD.AX,BUY_FILTERED,6.4,40-week avg not rising
+2026-11-09 08:48,2026-11-09,daily_fast_wk_state,DNL.AX,SELL,3.4,signal
+2026-11-09 08:48,2026-11-09,daily_fast_wk_state,AIA.AX,BUY_FILTERED,7.16,weekly_trend
+2026-11-09 08:48,2026-11-09,daily_fast_wk_state,GWA.AX,BUY_FILTERED,2.09,"weekly_trend, turnover < $500k/day"
+2026-11-09 08:48,2026-11-09,daily_fast_wk_state,KLS.AX,BUY_FILTERED,4.23,weekly_trend
+2026-11-09 08:48,2026-11-09,reversal_daily_selloff,ARU.AX,BUY_FILTERED,0.15,market_trend
+2026-11-09 08:48,2026-11-09,reversal_daily_selloff,KCN.AX,BUY_FILTERED,4.44,market_trend
