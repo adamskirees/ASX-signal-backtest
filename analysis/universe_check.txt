@@ -1,0 +1,364 @@
+$AQ1.AX: No data found, symbol may be delisted
+
+1 Failed download:
+['AQ1.AX']: No data found, symbol may be delisted
+$SAU.AX: No data found, symbol may be delisted
+
+1 Failed download:
+['SAU.AX']: No data found, symbol may be delisted
+directory: 1825 companies from https://asx.api.markitdigital.com/asx-research/1.0/companies/directory/file
+checking 1829 codes (watchlist 246, ASX 300 298, in both 164)
+
+latest bar 2026-11-09; liquid = median daily turnover >= $500k over both 20 days and 6 months
+
+=== Summary
+  liquid stocks on the ASX: 381  (on watchlist 179)
+  ASX 300 members liquid: 293 of 298; on watchlist 164
+  watchlist stocks NOT liquid now: 67
+  watchlist codes with no data: []
+
+=== A. ASX 300 members missing from the watchlist (by 6m turnover)
+     36 SGP  STOCKLAND                          Equity Real Estate Investm px     4.440  turnover 20d    $38.1m 6m    $45.0m  1y  -30%  hist 506d  ASX300
+     39 GMD  GENESIS MINERALS LIMITED           Materials                  px     7.490  turnover 20d    $44.9m 6m    $43.0m  1y  +21%  hist 506d  ASX300
+     43 SIG  SIGMA HEALTHCARE LIMITED           Health Care Equipment & Se px     2.850  turnover 20d    $56.4m 6m    $41.5m  1y   -9%  hist 506d  ASX300
+     47 ZIP  ZIP CO LIMITED..                   Financial Services         px     2.040  turnover 20d    $45.4m 6m    $38.3m  1y  -38%  hist 506d  ASX300
+     53 SFR  SANDFIRE RESOURCES LIMITED         Materials                  px    20.190  turnover 20d    $49.2m 6m    $34.1m  1y  +23%  hist 506d  ASX300
+     57 TLC  THE LOTTERY CORPORATION LIMITED    Consumer Services          px     5.470  turnover 20d    $54.8m 6m    $32.4m  1y   +2%  hist 506d  ASX300
+     58 WHC  WHITEHAVEN COAL LIMITED            Energy                     px     7.200  turnover 20d    $37.8m 6m    $32.3m  1y   +3%  hist 506d  ASX300
+     63 RMS  RAMELIUS RESOURCES LIMITED         Materials                  px     3.890  turnover 20d    $27.3m 6m    $27.7m  1y   +9%  hist 506d  ASX300
+     66 VCX  VICINITY CENTRES                   Equity Real Estate Investm px     2.420  turnover 20d    $33.7m 6m    $27.0m  1y   -8%  hist 506d  ASX300
+     67 VAU  VAULT MINERALS LIMITED             Materials                  px     6.190  turnover 20d    $22.3m 6m    $26.7m  1y  +21%  hist 506d  ASX300
+     70 PDN  PALADIN ENERGY LTD                 Energy                     px     8.270  turnover 20d    $27.3m 6m    $26.0m  1y   +2%  hist 506d  ASX300
+     73 TLX  TELIX PHARMACEUTICALS LIMITED      Pharmaceuticals, Biotechno px    13.930  turnover 20d    $25.1m 6m    $25.4m  1y   -7%  hist 506d  ASX300
+     78 EOS  ELECTRO OPTIC SYSTEMS HOLDINGS LIM Capital Goods              px     7.480  turnover 20d    $22.8m 6m    $23.0m  1y  +50%  hist 506d  ASX300
+     79 LNW  LIGHT & WONDER INC.                Consumer Services          px   115.080  turnover 20d    $22.6m 6m    $22.5m  1y  -18%  hist 506d  ASX300
+     81 PRU  PERSEUS MINING LIMITED             Materials                  px     6.520  turnover 20d    $25.7m 6m    $22.1m  1y  +25%  hist 506d  ASX300
+     83 AGL  AGL ENERGY LIMITED.                Utilities                  px     9.000  turnover 20d    $25.9m 6m    $21.4m  1y   -3%  hist 506d  ASX300
+     88 360  LIFE360 INC.                       Software & Services        px    22.330  turnover 20d    $19.1m 6m    $19.8m  1y  -44%  hist 506d  ASX300
+     92 WGX  WESTGOLD RESOURCES LIMITED.        Materials                  px     5.870  turnover 20d    $22.9m 6m    $18.7m  1y   +2%  hist 506d  ASX300
+     94 GGP  GREATLAND RESOURCES LIMITED        Materials                  px    10.880  turnover 20d    $17.2m 6m    $18.4m  1y  +34%  hist 353d  ASX300
+     95 DRO  DRONESHIELD LIMITED                Capital Goods              px     1.260  turnover 20d    $10.3m 6m    $18.1m  1y  -62%  hist 506d  ASX300
+     97 SGM  SIMS LIMITED                       Materials                  px    20.120  turnover 20d    $13.1m 6m    $17.2m  1y  +29%  hist 506d  ASX300
+     98 4DX  4DMEDICAL LIMITED                  Health Care Equipment & Se px     2.340  turnover 20d    $14.5m 6m    $17.2m  1y  +51%  hist 506d  ASX300
+     99 ANN  ANSELL LIMITED                     Health Care Equipment & Se px    45.760  turnover 20d    $29.6m 6m    $17.2m  1y  +25%  hist 506d  ASX300
+    100 WOR  WORLEY LIMITED                     Capital Goods              px    10.040  turnover 20d    $19.9m 6m    $17.0m  1y  -29%  hist 506d  ASX300
+    102 CSC  CAPSTONE COPPER CORP.              Materials                  px    11.520  turnover 20d    $21.1m 6m    $16.3m  1y  -13%  hist 506d  ASX300
+    105 VEA  VIVA ENERGY GROUP LIMITED          Energy                     px     2.640  turnover 20d    $18.7m 6m    $14.7m  1y  +39%  hist 506d  ASX300
+    106 WAF  WEST AFRICAN RESOURCES LIMITED     Materials                  px     3.620  turnover 20d    $15.9m 6m    $14.1m  1y  +19%  hist 506d  ASX300
+    107 NHC  NEW HOPE CORPORATION LIMITED       Energy                     px     5.370  turnover 20d    $19.2m 6m    $14.1m  1y  +24%  hist 506d  ASX300
+    111 ELV  ELEVRA LITHIUM LIMITED             Materials                  px     3.580  turnover 20d    $11.2m 6m    $12.6m  1y  -22%  hist 506d  ASX300
+    113 FLT  FLIGHT CENTRE TRAVEL GROUP LIMITED Consumer Services          px    12.340  turnover 20d    $12.5m 6m    $12.4m  1y   +1%  hist 506d  ASX300
+    117 EDV  ENDEAVOUR GROUP LIMITED            Consumer Staples Distribut px     3.570  turnover 20d     $9.8m 6m    $11.5m  1y   -5%  hist 506d  ASX300
+    128 PDI  PDI GOLD LIMITED                   Materials                  px     4.770  turnover 20d     $9.7m 6m     $9.4m  1y  +75%  hist 506d  ASX300
+    130 KAR  KAROON ENERGY LTD                  Energy                     px     1.555  turnover 20d     $7.5m 6m     $9.2m  1y   -6%  hist 506d  ASX300
+    131 MGH  MAAS GROUP HOLDINGS LIMITED        Capital Goods              px     3.890  turnover 20d    $15.1m 6m     $9.1m  1y  -11%  hist 506d  ASX300
+    132 SRL  SUNRISE ENERGY METALS LIMITED      Materials                  px    12.590  turnover 20d     $8.9m 6m     $9.1m  1y +203%  hist 506d  ASX300
+    133 ELS  ELSIGHT LIMITED                    Technology Hardware & Equi px     1.450  turnover 20d     $7.4m 6m     $9.1m  1y   -8%  hist 506d  ASX300
+    135 BGL  BELLEVUE GOLD LIMITED              Materials                  px     1.455  turnover 20d     $7.7m 6m     $8.6m  1y  +16%  hist 506d  ASX300
+    136 NXG  NEXGEN ENERGY (CANADA) LTD         Energy                     px    12.230  turnover 20d     $8.6m 6m     $8.5m  1y   -7%  hist 506d  ASX300
+    137 EQR  EQ RESOURCES LIMITED               Materials                  px     0.305  turnover 20d     $9.6m 6m     $8.4m  1y +522%  hist 506d  ASX300
+    138 NWS  NEWS CORPORATION..                 Media & Entertainment      px    42.550  turnover 20d     $8.5m 6m     $8.3m  1y   -7%  hist 506d  ASX300
+    139 NWH  NRW HOLDINGS LIMITED               Capital Goods              px     6.120  turnover 20d    $10.1m 6m     $8.2m  1y  +21%  hist 506d  ASX300
+    140 OBM  ORA BANDA MINING LTD               Materials                  px     1.530  turnover 20d    $10.9m 6m     $8.2m  1y  +30%  hist 506d  ASX300
+    143 PNR  PANTORO GOLD LIMITED               Materials                  px     3.280  turnover 20d     $7.6m 6m     $8.1m  1y  -35%  hist 506d  ASX300
+    144 EMR  EMERALD RESOURCES NL               Materials                  px     6.950  turnover 20d     $9.2m 6m     $7.9m  1y  +30%  hist 506d  ASX300
+    145 ALK  ALKANE RESOURCES LIMITED           Materials                  px     1.850  turnover 20d     $8.7m 6m     $7.8m  1y  +68%  hist 506d  ASX300
+    147 CYL  CATALYST METALS LIMITED            Materials                  px     4.440  turnover 20d     $8.0m 6m     $7.6m  1y  -39%  hist 506d  ASX300
+    148 WBT  WEEBIT NANO LTD                    Semiconductors & Semicondu px     2.270  turnover 20d     $4.1m 6m     $7.5m  1y  -45%  hist 506d  ASX300
+    150 GYG  GUZMAN Y GOMEZ LIMITED             Consumer Services          px    25.990  turnover 20d     $9.4m 6m     $7.3m  1y   +7%  hist 506d  ASX300
+    151 INA  INGENIA COMMUNITIES GROUP          Equity Real Estate Investm px     5.200  turnover 20d    $21.5m 6m     $7.3m  1y   -6%  hist 506d  ASX300
+    153 NEU  NEUREN PHARMACEUTICALS LIMITED     Pharmaceuticals, Biotechno px    23.840  turnover 20d     $7.9m 6m     $7.2m  1y  +28%  hist 506d  ASX300
+    154 CIA  CHAMPION IRON LIMITED              Materials                  px     2.100  turnover 20d     $7.1m 6m     $7.2m  1y  -61%  hist 506d  ASX300
+    155 MI6  MINERALS 260 LIMITED               Materials                  px     0.810  turnover 20d     $6.1m 6m     $7.1m  1y +175%  hist 506d  ASX300
+    157 DYL  DEEP YELLOW LIMITED                Energy                     px     0.835  turnover 20d     $7.1m 6m     $7.0m  1y  -50%  hist 506d  ASX300
+    158 LLC  LENDLEASE GROUP                    Real Estate Management & D px     2.440  turnover 20d     $6.5m 6m     $7.0m  1y  -55%  hist 506d  ASX300
+    159 LOV  LOVISA HOLDINGS LIMITED            Consumer Discretionary Dis px    28.000  turnover 20d     $6.7m 6m     $7.0m  1y  -21%  hist 506d  ASX300
+    160 SXE  SOUTHERN CROSS ELECTRICAL ENGINEER Capital Goods              px     3.610  turnover 20d    $10.7m 6m     $6.9m  1y  +58%  hist 506d  ASX300
+    163 CXO  CORE LITHIUM LTD                   Materials                  px     0.250  turnover 20d     $6.2m 6m     $6.8m  1y  +67%  hist 506d  ASX300
+    165 GDG  GENERATION DEVELOPMENT GROUP LIMIT Insurance                  px     3.160  turnover 20d     $6.1m 6m     $6.6m  1y  -52%  hist 506d  ASX300
+    167 GNP  GENUSPLUS GROUP LTD                Capital Goods              px     8.470  turnover 20d     $6.6m 6m     $6.4m  1y  +27%  hist 506d  ASX300
+    168 DDR  DICKER DATA LIMITED                Technology Hardware & Equi px    14.170  turnover 20d     $5.4m 6m     $6.4m  1y  +38%  hist 506d  ASX300
+    169 RGN  REGION GROUP                       Equity Real Estate Investm px     2.320  turnover 20d     $6.5m 6m     $6.3m  1y   -6%  hist 506d  ASX300
+    172 DBI  DALRYMPLE BAY INFRASTRUCTURE LIMIT Transportation             px     5.500  turnover 20d     $6.9m 6m     $6.1m  1y  +26%  hist 506d  ASX300
+    173 DVP  DEVELOP GLOBAL LIMITED             Materials                  px     3.760  turnover 20d     $5.8m 6m     $6.1m  1y  +12%  hist 506d  ASX300
+    176 SRG  SRG GLOBAL LIMITED                 Capital Goods              px     3.300  turnover 20d     $6.0m 6m     $6.0m  1y  +19%  hist 506d  ASX300
+    177 FFM  FIREFLY METALS LTD                 Materials                  px     1.425  turnover 20d     $6.3m 6m     $5.9m  1y  -22%  hist 506d  ASX300
+    178 LIN  LINDIAN RESOURCES LIMITED          Materials                  px     0.380  turnover 20d     $4.1m 6m     $5.9m  1y  +17%  hist 506d  ASX300
+    180 JDO  JUDO CAPITAL HOLDINGS LIMITED      Banks                      px     0.910  turnover 20d     $4.0m 6m     $5.8m  1y  -42%  hist 506d  ASX300
+    182 SIQ  SMARTGROUP CORPORATION LTD         Commercial & Professional  px    11.250  turnover 20d     $5.4m 6m     $5.7m  1y  +34%  hist 506d  ASX300
+    183 MND  MONADELPHOUS GROUP LIMITED         Capital Goods              px    28.300  turnover 20d     $5.5m 6m     $5.7m  1y   +6%  hist 506d  ASX300
+    184 NCK  NICK SCALI LIMITED                 Consumer Discretionary Dis px    13.780  turnover 20d     $6.3m 6m     $5.7m  1y  -43%  hist 506d  ASX300
+    185 SBM  ST BARBARA LIMITED                 Materials                  px     0.750  turnover 20d    $10.6m 6m     $5.6m  1y  +36%  hist 506d  ASX300
+    186 TEA  TASMEA LIMITED                     Capital Goods              px     9.080  turnover 20d     $5.8m 6m     $5.6m  1y  +71%  hist 506d  ASX300
+    191 IPX  IPERIONX LIMITED                   Materials                  px     2.150  turnover 20d     $2.8m 6m     $5.2m  1y  -62%  hist 506d  ASX300
+    193 CU6  CLARITY PHARMACEUTICALS LTD        Pharmaceuticals, Biotechno px     1.570  turnover 20d     $5.6m 6m     $5.0m  1y  -64%  hist 506d  ASX300
+    194 SLC  SUPERLOOP LIMITED                  Telecommunication Services px     2.750  turnover 20d     $4.7m 6m     $4.9m  1y  -11%  hist 506d  ASX300
+    195 CNI  CENTURIA CAPITAL GROUP             Equity Real Estate Investm px     1.195  turnover 20d     $3.5m 6m     $4.9m  1y  -49%  hist 506d  ASX300
+    198 GQG  GQG PARTNERS INC.                  Financial Services         px     0.955  turnover 20d     $6.1m 6m     $4.7m  1y  -34%  hist 506d  ASX300
+    202 SLX  SILEX SYSTEMS LIMITED              Capital Goods              px     3.330  turnover 20d     $4.3m 6m     $4.5m  1y  -65%  hist 506d  ASX300
+    203 SDR  SITEMINDER LIMITED                 Software & Services        px     3.560  turnover 20d     $3.8m 6m     $4.5m  1y  -48%  hist 506d  ASX300
+    207 DTL  DATA#3 LIMITED                     Software & Services        px    14.290  turnover 20d     $7.7m 6m     $4.4m  1y  +58%  hist 506d  ASX300
+    208 ABB  AUSSIE BROADBAND LIMITED           Telecommunication Services px     4.610  turnover 20d     $4.3m 6m     $4.4m  1y  -20%  hist 506d  ASX300
+    211 MLX  METALS X LIMITED                   Materials                  px     1.610  turnover 20d     $3.6m 6m     $4.2m  1y  +91%  hist 506d  ASX300
+    213 PXA  PEXA GROUP LIMITED                 Real Estate Management & D px     7.300  turnover 20d     $3.0m 6m     $4.1m  1y  -50%  hist 506d  ASX300
+    216 MMS  MCMILLAN SHAKESPEARE LIMITED       Commercial & Professional  px    18.730  turnover 20d     $5.1m 6m     $4.0m  1y  +17%  hist 506d  ASX300
+    221 ARF  ARENA REIT.                        Equity Real Estate Investm px     2.800  turnover 20d     $5.1m 6m     $3.9m  1y  -24%  hist 506d  ASX300
+    222 HDN  HOMECO DAILY NEEDS REIT            Equity Real Estate Investm px     1.160  turnover 20d     $3.8m 6m     $3.9m  1y  -17%  hist 506d  ASX300
+    224 TUA  TUAS LIMITED                       Telecommunication Services px     1.455  turnover 20d     $4.2m 6m     $3.8m  1y  -79%  hist 506d  ASX300
+    225 SKS  SKS TECHNOLOGIES GROUP LIMITED     Capital Goods              px     5.460  turnover 20d     $7.2m 6m     $3.7m  1y  +69%  hist 506d  ASX300
+    227 DGT  DIGICO INFRASTRUCTURE REIT         Class Pend                 px     2.450  turnover 20d     $4.1m 6m     $3.7m  1y   -6%  hist 482d  ASX300
+    228 SMR  STANMORE RESOURCES LIMITED         Materials                  px     2.520  turnover 20d     $3.6m 6m     $3.5m  1y  +11%  hist 506d  ASX300
+    229 PYC  PYC THERAPEUTICS LIMITED           Pharmaceuticals, Biotechno px     1.990  turnover 20d     $5.4m 6m     $3.5m  1y  +67%  hist 506d  ASX300
+    232 SSM  SERVICE STREAM LIMITED             Capital Goods              px     2.200  turnover 20d     $4.3m 6m     $3.5m  1y   -3%  hist 505d  ASX300
+    235 EIQ  ECHOIQ LIMITED                     Software & Services        px     0.480  turnover 20d     $2.1m 6m     $3.4m  1y +134%  hist 506d  ASX300
+    236 HMC  HMC CAPITAL LIMITED                Financial Services         px     3.340  turnover 20d     $3.5m 6m     $3.4m  1y  +10%  hist 506d  ASX300
+    237 IPH  IPH LIMITED                        Commercial & Professional  px     3.990  turnover 20d     $3.7m 6m     $3.3m  1y   +7%  hist 506d  ASX300
+    240 AYA  ARTRYA LIMITED                     Health Care Equipment & Se px     3.480  turnover 20d     $3.2m 6m     $3.3m  1y   -3%  hist 506d  ASX300
+    243 BMN  BANNERMAN ENERGY LTD               Energy                     px     3.690  turnover 20d     $3.2m 6m     $3.2m  1y  +16%  hist 506d  ASX300
+    244 REG  REGIS HEALTHCARE LIMITED           Health Care Equipment & Se px     5.080  turnover 20d     $2.7m 6m     $3.2m  1y  -33%  hist 506d  ASX300
+    246 CAT  CATAPULT SPORTS LTD                Software & Services        px     3.760  turnover 20d     $1.6m 6m     $3.1m  1y  -38%  hist 506d  ASX300
+    249 ING  INGHAMS GROUP LIMITED              Food, Beverage & Tobacco   px     2.180  turnover 20d     $1.6m 6m     $2.9m  1y  -10%  hist 506d  ASX300
+    250 BNZ  BENZ MINING CORP.                  Materials                  px     4.520  turnover 20d     $2.7m 6m     $2.9m  1y +199%  hist 506d  ASX300
+    253 BC8  BLACK CAT SYNDICATE LIMITED        Materials                  px     0.670  turnover 20d     $2.6m 6m     $2.8m  1y  -38%  hist 506d  ASX300
+    254 BVS  BRAVURA SOLUTIONS LIMITED.         Software & Services        px     3.400  turnover 20d     $2.2m 6m     $2.7m  1y  +31%  hist 506d  ASX300
+    256 MAQ  MACQUARIE TECHNOLOGY GROUP LIMITED Software & Services        px    50.050  turnover 20d     $2.2m 6m     $2.5m  1y  -23%  hist 506d  ASX300
+    257 VGN  VIRGIN AUSTRALIA HOLDINGS LIMITED. Transportation             px     2.810  turnover 20d     $2.4m 6m     $2.4m  1y  -12%  hist 353d  ASX300
+    258 SX2  SOUTHERN CROSS GOLD CONSOLIDATED L Materials                  px     9.010  turnover 20d     $2.4m 6m     $2.4m  1y  +13%  hist 460d  ASX300
+    264 WA1  WA1 RESOURCES LTD                  Materials                  px     8.590  turnover 20d     $3.4m 6m     $2.2m  1y  -45%  hist 506d  ASX300
+    266 BRE  BRAZILIAN RARE EARTHS LIMITED      Materials                  px     1.910  turnover 20d     $3.4m 6m     $2.2m  1y  -59%  hist 506d  ASX300
+    268 GNG  GR ENGINEERING SERVICES LIMITED    Materials                  px     7.120  turnover 20d     $3.4m 6m     $2.2m  1y  +71%  hist 506d  ASX300
+    271 SHV  SELECT HARVESTS LIMITED            Food, Beverage & Tobacco   px     3.950  turnover 20d     $1.6m 6m     $2.0m  1y   +9%  hist 506d  ASX300
+    272 CBO  COBRAM ESTATE OLIVES LIMITED       Food, Beverage & Tobacco   px     2.770  turnover 20d     $1.3m 6m     $2.0m  1y  -16%  hist 506d  ASX300
+    274 APZ  ASPEN GROUP                        Equity Real Estate Investm px     4.990  turnover 20d     $2.9m 6m     $1.9m  1y   -4%  hist 506d  ASX300
+    276 HSN  HANSEN TECHNOLOGIES LIMITED        Software & Services        px     3.550  turnover 20d     $2.0m 6m     $1.9m  1y  -42%  hist 506d  ASX300
+    278 GLF  GEMLIFE COMMUNITIES GROUP          Real Estate Management & D px     3.860  turnover 20d     $1.9m 6m     $1.9m  1y  -24%  hist 346d  ASX300
+    279 CQE  CHARTER HALL SOCIAL INFRASTRUCTURE Equity Real Estate Investm px     2.610  turnover 20d     $2.0m 6m     $1.9m  1y  -18%  hist 506d  ASX300
+    285 MAF  MA FINANCIAL GROUP LIMITED         Financial Services         px     4.950  turnover 20d     $1.6m 6m     $1.6m  1y  -50%  hist 506d  ASX300
+    287 SKG  STORAGE KING GROUP                 Equity Real Estate Investm px     1.130  turnover 20d     $2.3m 6m     $1.6m  1y  -20%  hist 506d  ASX300
+    294 FPR  FLEETPARTNERS GROUP LIMITED        Financial Services         px     5.110  turnover 20d     $2.7m 6m     $1.5m  1y  +79%  hist 506d  ASX300
+    295 PWH  PWR HOLDINGS LIMITED               Automobiles & Components   px    11.250  turnover 20d     $2.1m 6m     $1.5m  1y  +35%  hist 506d  ASX300
+    297 RIC  RIDLEY CORPORATION LIMITED         Food, Beverage & Tobacco   px     2.660  turnover 20d     $1.4m 6m     $1.5m  1y   -6%  hist 506d  ASX300
+    301 RDX  REDOX LIMITED                      Capital Goods              px     3.330  turnover 20d     $1.4m 6m     $1.4m  1y  +25%  hist 506d  ASX300
+    313 TCG  TURACO GOLD LIMITED                Materials                  px     0.755  turnover 20d     $1.3m 6m     $1.3m  1y  +74%  hist 506d  ASX300
+    317 NGI  NAVIGATOR GLOBAL INVESTMENTS LIMIT Financial Services         px     2.030  turnover 20d     $1.5m 6m     $1.2m  1y  -30%  hist 506d  ASX300
+    318 QRI  QUALITAS REAL ESTATE INCOME FUND   Financial Services         px     1.480  turnover 20d     $1.1m 6m     $1.2m  1y   -8%  hist 506d  ASX300
+    321 DPM  DPM METALS INC.                    Materials                  px    57.120  turnover 20d     $1.1m 6m     $1.2m  1y  +66%  hist 291d  ASX300
+    324 ACL  AUSTRALIAN CLINICAL LABS LIMITED   Health Care Equipment & Se px     3.220  turnover 20d     $1.4m 6m     $1.1m  1y  +19%  hist 506d  ASX300
+    325 SNL  SUPPLY NETWORK LIMITED             Consumer Discretionary Dis px    34.500  turnover 20d     $662k 6m     $1.1m  1y   +7%  hist 506d  ASX300
+    326 RFF  RURAL FUNDS GROUP                  Equity Real Estate Investm px     1.940  turnover 20d     $907k 6m     $1.1m  1y   -1%  hist 506d  ASX300
+    330 PMT  PMET RESOURCES INC.                Materials                  px     0.345  turnover 20d     $688k 6m     $1.1m  1y  -13%  hist 506d  ASX300
+    338 UNI  UNIVERSAL STORE HOLDINGS LIMITED   Consumer Discretionary Dis px     7.870  turnover 20d     $912k 6m     $1.0m  1y   -8%  hist 506d  ASX300
+    351 SMI  SANTANA MINERALS LIMITED           Materials                  px     0.495  turnover 20d     $499k 6m     $903k  1y  -42%  hist 506d  ASX300
+    373 MYS  MYSTATE LIMITED                    Banks                      px     4.920  turnover 20d     $619k 6m     $695k  1y  +10%  hist 506d  ASX300
+    378 IMR  IMRICOR MEDICAL SYSTEMS INC.       Health Care Equipment & Se px     1.275  turnover 20d     $601k 6m     $635k  1y  -12%  hist 506d  ASX300
+    484 VSL  VULCAN STEEL LIMITED               Materials                  px     5.850  turnover 20d     $212k 6m     $252k  1y  -15%  hist 506d  ASX300
+
+=== B. Outside the ASX 300, liquid, missing from the watchlist
+     69 GLC  GLENCORE PLC                       Materials                  px     9.820  turnover 20d    $26.0m 6m    $26.0m  1y  -13%  hist  19d
+    149 BJY  BARRENJOEY GROUP LIMITED           Financial Services         px     8.730  turnover 20d     $7.4m 6m     $7.4m  1y   +3%  hist   5d
+    220 AIS  AERIS RESOURCES LIMITED            Materials                  px     0.395  turnover 20d     $3.3m 6m     $3.9m  1y  -11%  hist 506d
+    239 MXT  METRICS MASTER INCOME TRUST        Not Applic                 px     1.625  turnover 20d     $3.0m 6m     $3.3m  1y  -16%  hist 506d
+    247 VMM  VIRIDIS MINING AND MINERALS LIMITE Materials                  px     3.220  turnover 20d     $2.8m 6m     $3.1m  1y +123%  hist 506d
+    252 BTR  BRIGHTSTAR RESOURCES LIMITED       Materials                  px     0.680  turnover 20d     $4.4m 6m     $2.8m  1y  +49%  hist 506d
+    277 AMI  AURELIA METALS LIMITED             Materials                  px     0.415  turnover 20d     $1.9m 6m     $1.9m  1y  +77%  hist 506d
+    281 WAM  WAM CAPITAL LIMITED                Not Applic                 px     0.955  turnover 20d     $1.8m 6m     $1.8m  1y  -46%  hist 506d
+    282 USL  UNICO SILVER LIMITED               Materials                  px     0.610  turnover 20d     $1.3m 6m     $1.8m  1y   +1%  hist 506d
+    283 LRV  LARVOTTO RESOURCES LIMITED         Materials                  px     0.785  turnover 20d     $1.4m 6m     $1.7m  1y  -32%  hist 506d
+    284 WC8  WILDCAT RESOURCES LIMITED          Materials                  px     0.220  turnover 20d     $1.0m 6m     $1.7m  1y   -6%  hist 506d
+    288 ASL  ANDEAN SILVER LIMITED              Materials                  px     1.650  turnover 20d     $1.5m 6m     $1.6m  1y  -12%  hist 506d
+    290 WGN  WAGNERS HOLDING COMPANY LIMITED    Materials                  px     4.710  turnover 20d     $1.6m 6m     $1.6m  1y  +43%  hist 506d
+    291 MEK  MEEKA METALS LIMITED               Materials                  px     0.081  turnover 20d     $1.1m 6m     $1.5m  1y  -66%  hist 506d
+    293 PGF  PM CAPITAL GLOBAL OPPORTUNITIES FU Not Applic                 px     3.210  turnover 20d     $1.7m 6m     $1.5m  1y  +16%  hist 506d
+    298 MYR  MYER HOLDINGS LIMITED              Consumer Discretionary Dis px     0.240  turnover 20d     $1.2m 6m     $1.5m  1y  -38%  hist 506d
+    299 FRS  FORRESTANIA RESOURCES LIMITED      Materials                  px     0.330  turnover 20d     $978k 6m     $1.5m  1y  +65%  hist 506d
+    300 DXN  DXN LIMITED                        Software & Services        px     0.125  turnover 20d     $1.4m 6m     $1.5m  1y +150%  hist 506d
+    302 GLS  L1 GLOBAL LONG SHORT FUND LIMITED  Not Applic                 px     1.895  turnover 20d     $3.6m 6m     $1.4m  1y  +10%  hist 506d
+    303 CBE  COBRE LIMITED                      Materials                  px     0.235  turnover 20d     $1.5m 6m     $1.4m  1y +153%  hist 506d
+    304 WLE  WAM LEADERS LIMITED                Not Applic                 px     1.295  turnover 20d     $1.4m 6m     $1.4m  1y   -1%  hist 506d
+    306 MEI  METEORIC RESOURCES LIMITED         Materials                  px     0.235  turnover 20d     $3.1m 6m     $1.4m  1y  +34%  hist 506d
+    307 JIN  JUMBO INTERACTIVE LIMITED          Consumer Services          px     6.210  turnover 20d     $845k 6m     $1.4m  1y  -40%  hist 506d
+    308 LOT  LOTUS RESOURCES LIMITED            Materials                  px     0.195  turnover 20d     $900k 6m     $1.4m  1y  -90%  hist 506d
+    309 IPG  IPD GROUP LTD                      Capital Goods              px     5.200  turnover 20d     $1.1m 6m     $1.4m  1y  +47%  hist 506d
+    310 C79  CHRYSOS CORPORATION LIMITED        Commercial & Professional  px     6.110  turnover 20d     $2.3m 6m     $1.4m  1y  -32%  hist 506d
+    314 NXL  NUIX LIMITED                       Software & Services        px     1.895  turnover 20d     $1.3m 6m     $1.3m  1y   -7%  hist 506d
+    320 LYL  LYCOPODIUM LIMITED                 Capital Goods              px    19.750  turnover 20d     $1.5m 6m     $1.2m  1y  +55%  hist 506d
+    322 PPC  PEET LIMITED                       Real Estate Management & D px     1.465  turnover 20d     $3.1m 6m     $1.2m  1y  -22%  hist 506d
+    323 GLN  GALAN LITHIUM LIMITED              Materials                  px     0.225  turnover 20d     $587k 6m     $1.2m  1y  +36%  hist 506d
+    328 29M  29METALS LIMITED                   Materials                  px     0.255  turnover 20d     $1.1m 6m     $1.1m  1y  -45%  hist 506d
+    329 MTM  METALLIUM LIMITED                  Materials                  px     0.230  turnover 20d     $950k 6m     $1.1m  1y  -71%  hist 506d
+    332 NMG  NEW MURCHISON GOLD LIMITED         Materials                  px     0.061  turnover 20d     $890k 6m     $1.1m  1y  +69%  hist 506d
+    334 AXQ  AURA CONSOLIDATED GROUP, INC.      Class Pend                 px     3.580  turnover 20d     $877k 6m     $1.0m  1y  -48%  hist  88d
+    335 DTR  DATELINE RESOURCES LIMITED         Materials                  px     0.086  turnover 20d     $917k 6m     $1.0m  1y  -72%  hist 506d
+    336 SLS  SOLSTICE MINERALS LIMITED          Materials                  px     2.000  turnover 20d     $1.2m 6m     $1.0m  1y +578%  hist 506d
+    337 SGQ  ST GEORGE MINING LIMITED           Materials                  px     0.057  turnover 20d     $537k 6m     $1.0m  1y  -50%  hist 506d
+    339 LGF  L1 GOLD FUND LIMITED               Not Applic                 px     2.380  turnover 20d     $846k 6m     $1.0m  1y  +37%  hist 136d
+    340 RXL  ROX RESOURCES LIMITED              Materials                  px     0.580  turnover 20d     $1.5m 6m     $1.0m  1y  +27%  hist 506d
+    341 AUC  AUSGOLD LIMITED                    Materials                  px     1.350  turnover 20d     $2.9m 6m     $991k  1y  +69%  hist 506d
+    342 SPL  STARPHARMA HOLDINGS LIMITED        Pharmaceuticals, Biotechno px     0.450  turnover 20d     $608k 6m     $985k  1y   +1%  hist 506d
+    345 MOT  METRICS INCOME OPPORTUNITIES TRUST Not Applic                 px     1.320  turnover 20d     $731k 6m     $967k  1y  -29%  hist 506d
+    348 CWP  CEDAR WOODS PROPERTIES LIMITED     Real Estate Management & D px     6.260  turnover 20d     $969k 6m     $956k  1y  -28%  hist 506d
+    349 QAL  QUALITAS LIMITED                   Real Estate Management & D px     2.780  turnover 20d     $1.0m 6m     $934k  1y  -30%  hist 506d
+    352 MAD  MADER GROUP LIMITED                Commercial & Professional  px     5.460  turnover 20d     $2.3m 6m     $887k  1y  -38%  hist 506d
+    354 SHA  SHAPE AUSTRALIA CORPORATION LIMITE Capital Goods              px     6.600  turnover 20d     $1.5m 6m     $885k  1y  +10%  hist 506d
+    356 OCL  OBJECTIVE CORPORATION LIMITED      Software & Services        px     6.500  turnover 20d     $692k 6m     $880k  1y  -64%  hist 506d
+    357 SVL  SILVER MINES LIMITED               Materials                  px     0.135  turnover 20d     $853k 6m     $840k  1y  -21%  hist 506d
+    358 MMI  METRO MINING LIMITED               Materials                  px     0.900  turnover 20d     $1.0m 6m     $829k  1y  -39%  hist 506d
+    359 PCI  PERPETUAL CREDIT INCOME TRUST      Not Applic                 px     1.065  turnover 20d     $621k 6m     $779k  1y   -9%  hist 505d
+    360 GTK  GENTRACK GROUP LIMITED             Software & Services        px     3.490  turnover 20d     $526k 6m     $768k  1y  -54%  hist 506d
+    362 TBN  TAMBORAN RESOURCES CORPORATION     Energy                     px     0.215  turnover 20d     $824k 6m     $766k  1y  +13%  hist 506d
+    363 BML  BOAB METALS LIMITED                Materials                  px     0.335  turnover 20d     $662k 6m     $759k  1y  -11%  hist 506d
+    364 KKC  KKR CREDIT INCOME FUND             Not Applic                 px     1.970  turnover 20d     $744k 6m     $751k  1y  -13%  hist 506d
+    365 AUI  AUSTRALIAN UNITED INVESTMENT COMPA Not Applic                 px    12.370  turnover 20d     $892k 6m     $748k  1y  +11%  hist 506d
+    366 AVH  AVITA MEDICAL INC.                 Pharmaceuticals, Biotechno px     4.890  turnover 20d     $1.9m 6m     $742k  1y +322%  hist 506d
+    367 MA1  MA CREDIT INCOME TRUST             Not Applic                 px     1.805  turnover 20d     $610k 6m     $741k  1y  -10%  hist 425d
+    369 HCW  HEALTHCO HEALTHCARE AND WELLNESS R Equity Real Estate Investm px     0.760  turnover 20d     $567k 6m     $715k  1y   +1%  hist 506d
+    370 CGS  COGSTATE LTD                       Health Care Equipment & Se px     3.360  turnover 20d     $1.1m 6m     $704k  1y  +17%  hist 506d
+    374 CNB  CARNABY RESOURCES LIMITED          Materials                  px     0.790  turnover 20d     $591k 6m     $683k  1y +108%  hist 505d
+    377 PL8  PLATO INCOME MAXIMISER LIMITED.    Not Applic                 px     1.385  turnover 20d     $598k 6m     $636k  1y   -3%  hist 506d
+    380 WGB  WAM GLOBAL LIMITED                 Not Applic                 px     1.900  turnover 20d     $700k 6m     $620k  1y  -21%  hist 506d
+    381 KAN  KANTRA COPPER LIMITED              Materials                  px     1.035  turnover 20d     $578k 6m     $619k  1y +103%  hist 506d
+    382 WIA  WIA GOLD LIMITED                   Materials                  px     0.410  turnover 20d     $835k 6m     $610k  1y  +17%  hist 506d
+    390 RF1  REGAL INVESTMENT FUND              Not Applic                 px     3.020  turnover 20d     $581k 6m     $580k  1y   -8%  hist 506d
+    391 DUR  DURATEC LIMITED                    Capital Goods              px     1.925  turnover 20d     $572k 6m     $552k  1y   +5%  hist 506d
+    397 MYG  MAYFIELD GROUP HOLDINGS LIMITED    Capital Goods              px     1.565  turnover 20d     $753k 6m     $529k  1y  -31%  hist 506d
+    402 OMA  OMEGA OIL & GAS LIMITED            Energy                     px     0.775  turnover 20d     $759k 6m     $516k  1y +115%  hist 506d
+    406 CTT  CETTIRE LIMITED                    Consumer Discretionary Dis px     0.350  turnover 20d     $926k 6m     $512k  1y  -43%  hist 506d
+    408 DJW  DJERRIWARRH INVESTMENTS LIMITED    Not Applic                 px     2.980  turnover 20d     $518k 6m     $500k  1y   -3%  hist 506d
+
+=== C. Just below the line ($250k-$500k 6m turnover), not on the watchlist (first 60)
+    409 WMX  WAM INCOME MAXIMISER LIMITED       Not Applic                 px     1.610  turnover 20d     $383k 6m     $499k  1y   -1%  hist 387d
+    410 BCI  BCI MINERALS LIMITED               Materials                  px     0.560  turnover 20d     $456k 6m     $497k  1y  +49%  hist 506d
+    411 SYL  SYMAL GROUP LIMITED                Capital Goods              px     2.650  turnover 20d     $401k 6m     $492k  1y  +10%  hist 498d
+    412 PEN  PENINSULA ENERGY LIMITED           Energy                     px     0.205  turnover 20d     $230k 6m     $480k  1y  -58%  hist 506d
+    413 WTM  WARATAH MINERALS LIMITED           Materials                  px     0.790  turnover 20d     $1.2m 6m     $479k  1y  +36%  hist 506d
+    414 AUE  AURUM RESOURCES LIMITED            Materials                  px     0.490  turnover 20d     $497k 6m     $471k  1y  -11%  hist 506d
+    415 AI1  ADISYN LTD                         Software & Services        px     0.068  turnover 20d     $245k 6m     $467k  1y  -11%  hist 506d
+    416 PE1  PENGANA PRIVATE EQUITY TRUST       Not Applic                 px     1.395  turnover 20d     $469k 6m     $462k  1y   +6%  hist 506d
+    417 FWD  FLEETWOOD LIMITED                  Consumer Durables & Appare px     2.060  turnover 20d     $352k 6m     $461k  1y  -25%  hist 506d
+    419 MYX  MAYNE PHARMA GROUP LIMITED         Pharmaceuticals, Biotechno px     3.270  turnover 20d     $306k 6m     $443k  1y  -30%  hist 506d
+    421 WQG  WCM GLOBAL GROWTH LIMITED          Not Applic                 px     1.910  turnover 20d     $478k 6m     $440k  1y   -8%  hist 506d
+    422 MM8  MEDALLION METALS LIMITED.          Materials                  px     0.435  turnover 20d     $519k 6m     $439k  1y   -2%  hist 506d
+    423 AZY  ANTIPA MINERALS LIMITED            Materials                  px     0.490  turnover 20d     $309k 6m     $432k  1y  -17%  hist 506d
+    425 CVL  CIVMEC LIMITED                     Capital Goods              px     1.630  turnover 20d     $318k 6m     $427k  1y  +19%  hist 506d
+    426 BHM  BROKEN HILL MINES LIMITED          Materials                  px     0.470  turnover 20d     $503k 6m     $423k  1y  -45%  hist 506d
+    427 NVX  NOVONIX LIMITED                    Technology Hardware & Equi px     0.081  turnover 20d     $267k 6m     $410k  1y  -83%  hist 506d
+    428 MIR  MIRRABOOKA INVESTMENTS LIMITED     Not Applic                 px     2.430  turnover 20d     $387k 6m     $410k  1y  -25%  hist 506d
+    429 AGE  ALLIGATOR ENERGY LIMITED           Energy                     px     0.037  turnover 20d     $238k 6m     $410k  1y  +42%  hist 506d
+    430 RML  RESOLUTION MINERALS LTD            Materials                  px     0.030  turnover 20d     $202k 6m     $400k  1y  -62%  hist 506d
+    431 CTM  CENTAURUS METALS LIMITED           Materials                  px     0.385  turnover 20d     $501k 6m     $397k  1y  -13%  hist 506d
+    432 FML  FOCUS MINERALS LTD                 Materials                  px     1.820  turnover 20d     $253k 6m     $394k  1y  -36%  hist 506d
+    433 PPM  PEPPER MONEY LIMITED               Financial Services         px     1.810  turnover 20d     $277k 6m     $393k  1y  -25%  hist 506d
+    434 TVN  TIVAN LIMITED                      Materials                  px     0.155  turnover 20d     $216k 6m     $390k  1y  -21%  hist 506d
+    435 MM1  MIDAS MINERALS LTD                 Materials                  px     0.920  turnover 20d     $333k 6m     $387k  1y +136%  hist 506d
+    436 MKR  MANUKA RESOURCES LTD.              Materials                  px     0.048  turnover 20d     $211k 6m     $380k  1y  -27%  hist 506d
+    437 JMS  JUPITER MINES LIMITED.             Materials                  px     0.245  turnover 20d     $381k 6m     $376k  1y  -11%  hist 506d
+    439 BTL  BEETALOO ENERGY AUSTRALIA LIMITED  Energy                     px     0.200  turnover 20d     $258k 6m     $370k  1y  -30%  hist 506d
+    440 STK  STRICKLAND METALS LIMITED          Materials                  px     0.048  turnover 20d     $256k 6m     $369k  1y  -74%  hist 506d
+    441 PIC  PERPETUAL EQUITY INVESTMENT COMPAN Not Applic                 px     1.100  turnover 20d     $441k 6m     $366k  1y  -11%  hist 506d
+    442 MRT  MARITANA MINERALS LIMITED          Materials                  px     0.565  turnover 20d     $386k 6m     $364k  1y  -32%  hist 506d
+    443 WMI  WAM MICROCAP LIMITED               Not Applic                 px     1.125  turnover 20d     $298k 6m     $361k  1y  -31%  hist 506d
+    444 CXU  CAULDRON ENERGY LIMITED            Energy                     px     0.060  turnover 20d     $132k 6m     $361k  1y +216%  hist 506d
+    445 TGN  TUNGSTEN MINING NL                 Materials                  px     0.200  turnover 20d     $489k 6m     $357k  1y +104%  hist 506d
+    446 AR1  AUSTRAL RESOURCES AUSTRALIA LTD    Materials                  px     0.049  turnover 20d     $234k 6m     $356k  1y   +0%  hist 506d
+    447 FGX  FUTURE GENERATION AUSTRALIA LIMITE Not Applic                 px     1.330  turnover 20d     $376k 6m     $352k  1y   -3%  hist 506d
+    448 WHF  WHITEFIELD INDUSTRIALS LIMITED     Not Applic                 px     4.870  turnover 20d     $417k 6m     $350k  1y  -13%  hist 506d
+    449 JNS  JANUS ELECTRIC HOLDINGS LIMITED    Utilities                  px     0.645  turnover 20d     $801k 6m     $349k  1y +279%  hist 506d
+    451 JGH  JADE GAS HOLDINGS LIMITED          Materials                  px     0.067  turnover 20d     $181k 6m     $344k  1y  +86%  hist 506d
+    452 ASG  AUTOSPORTS GROUP LIMITED.          Consumer Discretionary Dis px     1.120  turnover 20d     $439k 6m     $340k  1y  -75%  hist 506d
+    453 IVR  INVESTIGATOR SILVER LIMITED        Materials                  px     0.046  turnover 20d     $192k 6m     $337k  1y  -15%  hist 506d
+    454 IMM  IMMUTEP LIMITED                    Pharmaceuticals, Biotechno px     0.026  turnover 20d     $103k 6m     $334k  1y  -90%  hist 506d
+    455 OFX  OFX GROUP LIMITED                  Financial Services         px     0.450  turnover 20d     $402k 6m     $333k  1y  -22%  hist 506d
+    457 EXR  ELIXIR ENERGY LIMITED              Energy                     px     0.060  turnover 20d     $230k 6m     $325k  1y  +46%  hist 506d
+    458 IGL  IVE GROUP LIMITED                  Media & Entertainment      px     2.280  turnover 20d     $377k 6m     $319k  1y  -25%  hist 506d
+    459 PAF  PAN AFRICAN RESOURCES PLC          Class Pend                 px     2.250  turnover 20d     $201k 6m     $310k  1y  +12%  hist 100d
+    460 BBN  BABY BUNTING GROUP LIMITED         Consumer Discretionary Dis px     1.310  turnover 20d     $237k 6m     $308k  1y  -55%  hist 506d
+    461 SKK  STAKK LIMITED                      Telecommunication Services px     0.016  turnover 20d     $406k 6m     $306k  1y  -64%  hist 506d
+    462 SPZ  SMART PARKING LIMITED              Commercial & Professional  px     0.765  turnover 20d     $221k 6m     $301k  1y  -43%  hist 506d
+    463 WHI  WHITEFIELD INCOME LIMITED          Not Applic                 px     1.225  turnover 20d     $193k 6m     $299k  1y  -12%  hist 459d
+    464 LKE  LAKE RESOURCES N.L.                Materials                  px     0.029  turnover 20d     $204k 6m     $296k  1y  -36%  hist 506d
+    465 WAA  WAM ACTIVE LIMITED                 Not Applic                 px     0.895  turnover 20d     $291k 6m     $296k  1y  -15%  hist 506d
+    466 GBR  GREAT BOULDER RESOURCES LIMITED    Materials                  px     0.068  turnover 20d     $323k 6m     $293k  1y  -16%  hist 506d
+    467 HUM  HUMM GROUP LIMITED                 Financial Services         px     0.520  turnover 20d     $232k 6m     $287k  1y  -16%  hist 506d
+    468 MVF  MONASH IVF GROUP LIMITED           Health Care Equipment & Se px     0.740  turnover 20d     $176k 6m     $287k  1y  +16%  hist 506d
+    469 MRE  METRICS REAL ESTATE MULTI-STRATEGY Not Applic                 px     1.465  turnover 20d     $138k 6m     $284k  1y  -25%  hist 505d
+    470 BCM  BRAZILIAN CRITICAL MINERALS LIMITE Materials                  px     0.052  turnover 20d     $259k 6m     $284k  1y  +73%  hist 506d
+    472 PNN  POWER MINERALS LIMITED             Materials                  px     0.150  turnover 20d     $181k 6m     $282k  1y  +58%  hist 506d
+    473 SYR  SYRAH RESOURCES LIMITED            Materials                  px     0.067  turnover 20d     $132k 6m     $281k  1y  -79%  hist 506d
+    474 SVM  SOVEREIGN METALS LIMITED           Materials                  px     0.400  turnover 20d     $274k 6m     $277k  1y  -29%  hist 506d
+    475 CYM  CYPRIUM METALS LIMITED             Materials                  px     0.310  turnover 20d     $148k 6m     $277k  1y  -14%  hist 506d
+
+=== D. Airtasker and friends
+     56 MP1  MEGAPORT LIMITED                   Software & Services        px    17.340  turnover 20d    $34.9m 6m    $32.4m  1y  +15%  hist 506d  ASX300  [watch]
+    203 SDR  SITEMINDER LIMITED                 Software & Services        px     3.560  turnover 20d     $3.8m 6m     $4.5m  1y  -48%  hist 506d  ASX300
+    246 CAT  CATAPULT SPORTS LTD                Software & Services        px     3.760  turnover 20d     $1.6m 6m     $3.1m  1y  -38%  hist 506d  ASX300
+    618 BTI  BAILADOR TECHNOLOGY INVESTMENTS LI Financial Services         px     0.875  turnover 20d      $71k 6m     $104k  1y  -27%  hist 506d
+    839 ART  AIRTASKER LIMITED                  Media & Entertainment      px     0.190  turnover 20d      $29k 6m      $27k  1y  -45%  hist 506d
+
+=== E. Watchlist stocks below the liquidity line now (still scanned, but the $500k filter blocks their signals)
+    355 COF  CENTURIA OFFICE REIT               Equity Real Estate Investm px     0.895  turnover 20d     $461k 6m     $885k  1y  -26%  hist 506d  [watch]
+    371 AX1  ACCENT GROUP LIMITED               Consumer Discretionary Dis px     0.655  turnover 20d     $385k 6m     $700k  1y  -47%  hist 506d  [watch]
+    372 GWA  GWA GROUP LIMITED.                 Capital Goods              px     2.090  turnover 20d     $441k 6m     $699k  1y  -16%  hist 506d  ASX300  [watch]
+    388 LIC  LIFESTYLE COMMUNITIES LIMITED      Real Estate Management & D px     4.280  turnover 20d     $485k 6m     $590k  1y  -18%  hist 506d  ASX300  [watch]
+    389 AD8  AUDINATE GROUP LIMITED             Technology Hardware & Equi px     2.080  turnover 20d     $364k 6m     $583k  1y  -51%  hist 506d  [watch]
+    399 ADH  ADAIRS LIMITED                     Consumer Discretionary Dis px     1.470  turnover 20d     $497k 6m     $523k  1y  -22%  hist 506d  [watch]
+    404 INR  IONEER LTD                         Materials                  px     0.100  turnover 20d     $382k 6m     $513k  1y  -41%  hist 506d  [watch]
+    418 FGG  FUTURE GENERATION GLOBAL LIMITED   Not Applic                 px     1.550  turnover 20d     $380k 6m     $457k  1y   -4%  hist 506d  [watch]
+    420 AEF  AUSTRALIAN ETHICAL INVESTMENT LIMI Financial Services         px     4.500  turnover 20d     $352k 6m     $442k  1y  -31%  hist 506d  ASX300  [watch]
+    424 SGR  THE STAR ENTERTAINMENT GROUP LIMIT Consumer Services          px     0.170  turnover 20d     $388k 6m     $430k  1y  +93%  hist 506d  [watch]
+    438 BRN  BRAINCHIP HOLDINGS LTD             Software & Services        px     0.105  turnover 20d     $241k 6m     $375k  1y  -40%  hist 506d  [watch]
+    450 SRV  SERVCORP LIMITED                   Real Estate Management & D px     5.500  turnover 20d     $435k 6m     $347k  1y  -26%  hist 506d  [watch]
+    456 GEM  G8 EDUCATION LIMITED               Consumer Services          px     0.098  turnover 20d     $206k 6m     $328k  1y  -86%  hist 506d  [watch]
+    471 EML  EML PAYMENTS LIMITED               Financial Services         px     0.310  turnover 20d     $211k 6m     $282k  1y  -66%  hist 506d  [watch]
+    480 GL1  GLOBAL LITHIUM RESOURCES LIMITED   Materials                  px     0.910  turnover 20d     $588k 6m     $271k  1y  +75%  hist 506d  [watch]
+    496 GDI  GDI PROPERTY GROUP                 Equity Real Estate Investm px     0.640  turnover 20d     $182k 6m     $230k  1y   -2%  hist 506d  [watch]
+    504 BLS  BLS PHARMACEUTICALS LIMITED        Household & Personal Produ px     0.880  turnover 20d     $199k 6m     $217k  1y +120%  hist 506d  [watch]
+    523 ALU  ALURION RESOURCES LIMITED          Materials                  px     0.370  turnover 20d     $105k 6m     $192k  1y  -59%  hist  72d  [watch]
+    558 ZIM  ZIMPLATS HOLDINGS LIMITED          Materials                  px    14.520  turnover 20d      $86k 6m     $155k  1y  -23%  hist 506d  [watch]
+    576 BOT  BOTANIX PHARMACEUTICALS LTD        Pharmaceuticals, Biotechno px     0.010  turnover 20d      $76k 6m     $137k  1y  -92%  hist 506d  [watch]
+    587 BOL  BOOM LOGISTICS LIMITED             Capital Goods              px     2.170  turnover 20d     $121k 6m     $125k  1y  +52%  hist 506d  [watch]
+    589 LGI  LGI LIMITED                        Utilities                  px     2.500  turnover 20d     $101k 6m     $125k  1y  -43%  hist 506d  [watch]
+    592 IVZ  INVICTUS ENERGY LTD                Energy                     px     0.071  turnover 20d      $92k 6m     $122k  1y  -57%  hist 506d  [watch]
+    609 MTO  MOTORCYCLE HOLDINGS LIMITED        Consumer Discretionary Dis px     2.850  turnover 20d     $131k 6m     $110k  1y  -21%  hist 506d  [watch]
+    611 SKC  SKYCITY ENTERTAINMENT GROUP LIMITE Consumer Services          px     0.570  turnover 20d      $32k 6m     $109k  1y  -17%  hist 506d  [watch]
+    663 AVE  AVECHO BIOTECHNOLOGY LIMITED       Pharmaceuticals, Biotechno px     0.012  turnover 20d      $26k 6m      $75k  1y +100%  hist 506d  [watch]
+    676 ANG  AUSTIN ENGINEERING LIMITED         Capital Goods              px     0.190  turnover 20d     $130k 6m      $69k  1y   -3%  hist 506d  [watch]
+    681 MEZ  MERIDIAN ENERGY LIMITED            Utilities                  px     4.520  turnover 20d      $43k 6m      $67k  1y  -12%  hist 506d  [watch]
+    701 HAR  HARANGA RESOURCES LIMITED.         Materials                  px     0.060  turnover 20d      $56k 6m      $61k  1y  -57%  hist 506d  [watch]
+    708 KMD  KMD BRANDS LIMITED                 Consumer Discretionary Dis px     1.720  turnover 20d      $38k 6m      $58k  1y  -56%  hist 506d  [watch]
+    722 CEN  CONTACT ENERGY LIMITED             Utilities                  px     6.900  turnover 20d      $22k 6m      $51k  1y  -15%  hist 506d  [watch]
+    772 COB  COBALT BLUE HOLDINGS LIMITED       Materials                  px     0.051  turnover 20d      $31k 6m      $38k  1y  -54%  hist 506d  [watch]
+    784 LFS  LATITUDE GROUP HOLDINGS LIMITED    Financial Services         px     0.855  turnover 20d      $36k 6m      $34k  1y  -25%  hist 506d  [watch]
+    816 DSK  DUSK GROUP LIMITED                 Consumer Discretionary Dis px     0.700  turnover 20d      $23k 6m      $30k  1y  -17%  hist 506d  [watch]
+    843 ARL  ARDEA RESOURCES LIMITED            Materials                  px     0.270  turnover 20d      $26k 6m      $27k  1y  -50%  hist 506d  [watch]
+    845 GNE  GENESIS ENERGY LIMITED             Utilities                  px     1.950  turnover 20d      $13k 6m      $27k  1y  -11%  hist 506d  [watch]
+    847 CDP  CARINDALE PROPERTY TRUST           Equity Real Estate Investm px     5.200  turnover 20d      $35k 6m      $27k  1y   -3%  hist 506d  [watch]
+    891 MCY  MERCURY NZ LIMITED                 Utilities                  px     5.320  turnover 20d      $10k 6m      $21k  1y   -6%  hist 506d  [watch]
+    893 DGL  DGL GROUP LIMITED                  Materials                  px     0.265  turnover 20d       $5k 6m      $21k  1y  -50%  hist 506d  [watch]
+    900 CMA  CARMA LIMITED                      Consumer Discretionary Dis px     0.600  turnover 20d       $3k 6m      $21k  1y  -75%  hist 256d  [watch]
+    920 EGR  ECOGRAF LIMITED                    Materials                  px     0.210  turnover 20d      $24k 6m      $19k  1y  -55%  hist 506d  [watch]
+    928 RKN  RECKON LIMITED                     Software & Services        px     0.405  turnover 20d      $20k 6m      $19k  1y  -32%  hist 506d  [watch]
+    934 PFG  PRIME FINANCIAL GROUP LIMITED      Financial Services         px     0.180  turnover 20d      $10k 6m      $19k  1y  -20%  hist 506d  [watch]
+    958 CBL  CONTROL BIONICS LIMITED            Health Care Equipment & Se px     0.050  turnover 20d      $10k 6m      $17k  1y  -21%  hist 506d  [watch]
+    974 CAV  CARNAVALE RESOURCES LIMITED        Materials                  px     0.063  turnover 20d      $15k 6m      $16k  1y  -16%  hist 506d  [watch]
+    983 DVL  DORSAVI LTD                        Pharmaceuticals, Biotechno px     0.019  turnover 20d       $3k 6m      $15k  1y  -65%  hist 506d  [watch]
+   1057 STP  STEP ONE CLOTHING LIMITED          Consumer Discretionary Dis px     0.130  turnover 20d       $8k 6m      $11k  1y  -74%  hist 506d  [watch]
+   1090 BBL  BRISBANE BRONCOS LIMITED           Media & Entertainment      px     1.500  turnover 20d       $3k 6m       $9k  1y  +19%  hist 506d  [watch]
+   1096 FCT  FIRSTWAVE CLOUD TECHNOLOGY LIMITED Software & Services        px     0.007  turnover 20d       $9k 6m       $9k  1y  -36%  hist 505d  [watch]
+   1125 CHM  CHIMERIC THERAPEUTICS LIMITED      Pharmaceuticals, Biotechno px     0.003  turnover 20d       $0k 6m       $8k  1y  -99%  hist 505d  [watch]
+   1129 PBH  POINTSBET HOLDINGS LIMITED         Consumer Services          px     0.750  turnover 20d       $2k 6m       $8k  1y  -18%  hist 506d  [watch]
+   1147 MAP  MICROBA LIFE SCIENCES LIMITED      Health Care Equipment & Se px     0.034  turnover 20d       $5k 6m       $7k  1y  -57%  hist 506d  [watch]
+   1177 PWN  PARKWAY CORPORATE LIMITED          Materials                  px     0.011  turnover 20d      $11k 6m       $6k  1y  -15%  hist 506d  [watch]
+   1197 AXL  AXEL REE LIMITED                   Materials                  px     0.058  turnover 20d       $8k 6m       $5k  1y  -42%  hist 506d  [watch]
+   1353 SCP  SCALARE PARTNERS HOLDINGS LIMITED  Financial Services         px     4.800  turnover 20d      $56k 6m       $2k  1y  -24%  hist 506d  [watch]
+   1362 AVA  AVA RISK GROUP LIMITED             Technology Hardware & Equi px     0.043  turnover 20d       $1k 6m       $2k  1y  -33%  hist 506d  [watch]
+   1387 FGH  FORESTA GROUP HOLDINGS LIMITED     Materials                  px     0.012  turnover 20d       $5k 6m       $2k  1y  -61%  hist 505d  [watch]
+   1411 FRE  FIREBRICK PHARMA LIMITED           Pharmaceuticals, Biotechno px     0.028  turnover 20d       $1k 6m       $2k  1y  -54%  hist 505d  [watch]
+   1442 AFL  AF LEGAL GROUP LTD                 Commercial & Professional  px     0.140  turnover 20d       $1k 6m       $1k  1y   +8%  hist 506d  [watch]
+   1459 LCL  LCL RESOURCES LIMITED              Materials                  px     0.008  turnover 20d       $3k 6m       $1k  1y  +33%  hist 506d  [watch]
+   1533 CGR  CGN RESOURCES LIMITED              Materials                  px     0.045  turnover 20d       $0k 6m       $1k  1y  -30%  hist 506d  [watch]
+   1660 SIO  SIMONDS GROUP LIMITED              Consumer Durables & Appare px     0.150  turnover 20d       $0k 6m       $0k  1y   -2%  hist 506d  [watch]
+   1662 CGO  CPT GLOBAL LIMITED                 Software & Services        px     0.090  turnover 20d       $0k 6m       $0k  1y  +12%  hist 505d  [watch]
+   1717 PIL  PEPPERMINT INNOVATION LIMITED      Software & Services        px     0.004  turnover 20d       $0k 6m       $0k  1y   +0%  hist 505d  [watch]
+   1722 SST  STEAMSHIPS TRADING COMPANY LIMITED Capital Goods              px     8.970  turnover 20d       $0k 6m       $0k  1y  -18%  hist 506d  [watch]
+   1724 CTD  CORPORATE TRAVEL MANAGEMENT LIMITE Consumer Services          px     3.550  turnover 20d     $3.1m 6m       $0k  1y  -78%  hist 506d  [watch]
+   1799 ICU  INVESTOR CENTRE LIMITED            Financial Services         px     0.001  turnover 20d       $0k 6m       $0k  1y   +0%  hist 505d  [watch]
