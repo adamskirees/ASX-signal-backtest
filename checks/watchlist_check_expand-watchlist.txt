@@ -1,0 +1,2 @@
+432 tickers checked: 431 trading, 0 stale, 1 no data
+NO DATA PIL.AX
