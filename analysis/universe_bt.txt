@@ -1,0 +1,37 @@
+$PIL.AX: possibly delisted; no timezone found
+
+1 Failed download:
+['PIL.AX']: possibly delisted; no timezone found
+download: {'+0 rows': 247, 'downloaded 6833 rows': 25, 'downloaded 1357 rows': 3, 'downloaded 1231 rows': 3, 'downloaded 6832 rows': 2, 'downloaded 3983 rows': 2, 'downloaded 1293 rows': 2, 'downloaded 353 rows': 2, 'downloaded 1902 rows': 1, 'downloaded 1585 rows': 1, 'downloaded 1535 rows': 1, 'downloaded 1391 rows': 1, 'downloaded 4938 rows': 1, 'downloaded 6813 rows': 1, 'downloaded 3386 rows': 1, 'downloaded 4273 rows': 1, 'downloaded 1252 rows': 1, 'downloaded 2224 rows': 1, 'downloaded 5284 rows': 1, 'downloaded 5651 rows': 1, 'downloaded 5451 rows': 1, 'downloaded 1487 rows': 1, 'downloaded 730 rows': 1, 'downloaded 5810 rows': 1, 'downloaded 2526 rows': 1, 'downloaded 1144 rows': 1, 'downloaded 3010 rows': 1, 'downloaded 1717 rows': 1, 'downloaded 1329 rows': 1, 'downloaded 5760 rows': 1, 'downloaded 4918 rows': 1, 'downloaded 2581 rows': 1, 'downloaded 6252 rows': 1, 'downloaded 5951 rows': 1, 'downloaded 659 rows': 1, 'downloaded 1490 rows': 1, 'downloaded 1319 rows': 1, 'downloaded 5135 rows': 1, 'downloaded 1498 rows': 1, 'downloaded 3996 rows': 1, 'downloaded 482 rows': 1, 'downloaded 291 rows': 1, 'downloaded 2631 rows': 1, 'downloaded 3894 rows': 1, 'downloaded 1522 rows': 1, 'downloaded 4945 rows': 1, 'downloaded 2175 rows': 1, 'downloaded 1363 rows': 1, 'downloaded 4019 rows': 1, 'downloaded 2387 rows': 1, 'downloaded 5728 rows': 1, 'downloaded 6623 rows': 1, 'downloaded 5171 rows': 1, 'downloaded 5348 rows': 1, 'downloaded 2928 rows': 1, 'downloaded 4786 rows': 1, 'downloaded 346 rows': 1, 'downloaded 3904 rows': 1, 'downloaded 4877 rows': 1, 'downloaded 3936 rows': 1, 'downloaded 1494 rows': 1, 'downloaded 1275 rows': 1, 'downloaded 3137 rows': 1, 'downloaded 608 rows': 1, 'downloaded 1311 rows': 1, 'downloaded 1509 rows': 1, 'downloaded 1230 rows': 1, 'downloaded 6725 rows': 1, 'downloaded 1823 rows': 1, 'downloaded 3651 rows': 1, 'downloaded 2533 rows': 1, 'downloaded 3032 rows': 1, 'downloaded 2172 rows': 1, 'downloaded 1271 rows': 1, 'downloaded 5677 rows': 1, 'downloaded 6791 rows': 1, 'downloaded 878 rows': 1, 'downloaded 4485 rows': 1, 'downloaded 3011 rows': 1, 'downloaded 1246 rows': 1, 'downloaded 5540 rows': 1, 'downloaded 1801 rows': 1, 'downloaded 2427 rows': 1, 'downloaded 5650 rows': 1, 'downloaded 1285 rows': 1, 'downloaded 5622 rows': 1, 'downloaded 4281 rows': 1, 'downloaded 5739 rows': 1, 'downloaded 1348 rows': 1, 'downloaded 4305 rows': 1, 'downloaded 4321 rows': 1, 'downloaded 5687 rows': 1, 'downloaded 5508 rows': 1, 'downloaded 5198 rows': 1, 'downloaded 5868 rows': 1, 'downloaded 6516 rows': 1, 'downloaded 4853 rows': 1, 'downloaded 6443 rows': 1, 'downloaded 1500 rows': 1, 'downloaded 4781 rows': 1, 'downloaded 6671 rows': 1, 'downloaded 1024 rows': 1, 'downloaded 4031 rows': 1, 'downloaded 993 rows': 1, 'downloaded 6713 rows': 1, 'downloaded 5636 rows': 1, 'downloaded 5602 rows': 1, 'downloaded 2779 rows': 1, 'downloaded 1358 rows': 1, 'downloaded 5471 rows': 1, 'downloaded 2010 rows': 1, 'downloaded 853 rows': 1, 'downloaded 3063 rows': 1, 'downloaded 3216 rows': 1, 'downloaded 3534 rows': 1, 'downloaded 5989 rows': 1, 'downloaded 5707 rows': 1, 'downloaded 1266 rows': 1, 'downloaded 5746 rows': 1, 'downloaded 4042 rows': 1, 'downloaded 3132 rows': 1, 'downloaded 832 rows': 1, 'downloaded 2897 rows': 1, 'downloaded 1148 rows': 1, 'downloaded 3423 rows': 1, 'downloaded 4248 rows': 1, 'downloaded 6641 rows': 1, 'downloaded 4866 rows': 1, 'downloaded 4806 rows': 1, 'downloaded 5753 rows': 1, 'downloaded 5011 rows': 1, 'downloaded 460 rows': 1, 'downloaded 4793 rows': 1, 'downloaded 4632 rows': 1, 'downloaded 645 rows': 1, 'downloaded 1132 rows': 1, 'downloaded 2274 rows': 1, 'downloaded 1613 rows': 1, 'downloaded 1513 rows': 1, 'downloaded 2422 rows': 1, 'downloaded 3780 rows': 1, 'downloaded 2110 rows': 1, 'downloaded 1214 rows': 1, 'downloaded 1268 rows': 1, 'downloaded 1204 rows': 1, 'downloaded 4153 rows': 1, 'downloaded 4017 rows': 1, 'downloaded 5637 rows': 1, 'downloaded 2257 rows': 1, 'downloaded 2512 rows': 1, 'downloaded 4920 rows': 1, 'downloaded 3965 rows': 1, 'downloaded 6076 rows': 1, 'downloaded 4278 rows': 1, 'no new data': 1}
+old 246  added 186 with data
+
+################ daily_fast_wk_state (daily), 25 slots
+== current list: 246 stocks, raw buy signals/yr since 2023: 549
+   all                  cagr +14.6%  maxDD -33%  trades 1447  win 36%  avg +5.4%  pf 2.13
+   train (<2018-01-01)  cagr +17.1%  maxDD -26%  trades  669  win 40%  avg +7.0%  pf 2.71
+   test (>=2018-01-01)  cagr +11.8%  maxDD -33%  trades  778  win 33%  avg +4.1%  pf 1.75
+== expanded list: 432 stocks, raw buy signals/yr since 2023: 1016
+   all                  cagr +18.7%  maxDD -31%  trades 1494  win 37%  avg +6.5%  pf 2.20  | in added stocks: 491 avg +7.1% win 36%
+   train (<2018-01-01)  cagr +15.6%  maxDD -31%  trades  718  win 38%  avg +5.9%  pf 2.30  | in added stocks: 144 avg +3.2% win 33%
+   test (>=2018-01-01)  cagr +22.1%  maxDD -29%  trades  776  win 35%  avg +7.1%  pf 2.13  | in added stocks: 347 avg +8.8% win 37%
+
+################ reversal_daily_selloff (daily), 25 slots
+== current list: 244 stocks, raw buy signals/yr since 2023: 45
+   all                  cagr +4.4%  maxDD -33%  trades  389  win 38%  avg +6.4%  pf 1.75
+   train (<2018-01-01)  cagr +1.4%  maxDD -33%  trades  181  win 30%  avg +3.1%  pf 1.30
+   test (>=2018-01-01)  cagr +7.7%  maxDD -25%  trades  208  win 46%  avg +9.3%  pf 2.33
+== expanded list: 430 stocks, raw buy signals/yr since 2023: 75
+   all                  cagr +3.7%  maxDD -32%  trades  479  win 36%  avg +4.4%  pf 1.50  | in added stocks: 143 avg -0.2% win 29%
+   train (<2018-01-01)  cagr +1.5%  maxDD -32%  trades  213  win 32%  avg +2.6%  pf 1.26  | in added stocks: 45 avg +2.2% win 36%
+   test (>=2018-01-01)  cagr +6.1%  maxDD -23%  trades  266  win 39%  avg +5.9%  pf 1.75  | in added stocks: 98 avg -1.4% win 27%
+
+################ weekly_long_state (weekly), 25 slots
+== current list: 244 stocks, raw buy signals/yr since 2023: 194
+   all                  cagr +15.6%  maxDD -40%  trades  464  win 45%  avg +19.7%  pf 3.53
+   train (<2018-01-01)  cagr +21.8%  maxDD -16%  trades  203  win 55%  avg +30.0%  pf 6.69
+   test (>=2018-01-01)  cagr +9.3%  maxDD -40%  trades  261  win 37%  avg +11.8%  pf 2.20
+== expanded list: 430 stocks, raw buy signals/yr since 2023: 370
+   all                  cagr +23.3%  maxDD -44%  trades  428  win 50%  avg +27.8%  pf 4.25  | in added stocks: 162 avg +26.4% win 47%
+   train (<2018-01-01)  cagr +21.6%  maxDD -20%  trades  217  win 50%  avg +26.5%  pf 4.45  | in added stocks: 63 avg +6.0% win 37%
+   test (>=2018-01-01)  cagr +24.8%  maxDD -44%  trades  211  win 50%  avg +29.0%  pf 4.08  | in added stocks: 99 avg +39.4% win 54%
+
