@@ -1,0 +1,50 @@
+== NEM.AX close 181.150 (2026-11-10)  e20 165.787 e50 164.933 s200 158.111 | w10 168.478 w40 157.890 (4wk ago 158.112)
+   ret 5d/1m/3m/6m/1y: [np.float64(0.173), np.float64(0.076), np.float64(0.097), np.float64(0.154), np.float64(0.324)] | 52w hi 187.61 2026-01-29 lo 125.6 2025-11-21 | turnover $m 42.08
+                 c    chg   volx
+Date                            
+2026-10-30  156.12 -0.019  1.822
+2026-11-02  152.50 -0.023  1.918
+2026-11-03  154.38  0.012  0.930
+2026-11-04  154.30 -0.001  0.880
+2026-11-05  174.39  0.130  2.561
+2026-11-06  171.57 -0.016  1.041
+2026-11-09  179.11  0.044  0.799
+2026-11-10  181.15  0.011  0.851
+   big days since Sep: {Timestamp('2026-11-05 00:00:00'): {'chg': 0.13, 'volx': 2.561}}
+== NHF.AX close 6.860 (2026-11-10)  e20 6.650 e50 6.645 s200 6.550 | w10 6.605 w40 6.578 (4wk ago 6.533)
+   ret 5d/1m/3m/6m/1y: [np.float64(0.032), np.float64(0.044), np.float64(-0.039), np.float64(0.068), np.float64(-0.043)] | 52w hi 7.43 2026-07-29 lo 5.63 2026-03-12 | turnover $m 6.2
+               c    chg   volx
+Date                          
+2026-10-30  6.61  0.012  1.522
+2026-11-02  6.58 -0.005  0.758
+2026-11-03  6.65  0.011  0.912
+2026-11-04  6.68  0.005  0.667
+2026-11-05  6.77  0.013  1.369
+2026-11-06  6.76 -0.001  1.293
+2026-11-09  6.70 -0.009  0.985
+2026-11-10  6.86  0.024  0.729
+   big days since Sep: {}
+2026-10-04 04:23,2026-09-11,daily_fast_wk_state,NEM.AX,BUY,175.4753,seeded from backtest (filled 2026-09-14)
+2026-10-07 11:40,2026-07-31,weekly_long_state,NHF.AX,BUY,7.3201,seeded from backtest (filled 2026-08-07)
+2026-10-26 08:48,2026-10-26,daily_fast_wk_state,NEM.AX,SELL,156.65,signal
+2026-11-10 08:48,2026-11-10,daily_fast_wk_state,NEM.AX,BUY,181.15,"rank 1, score 0.72"
+2026-11-10 08:48,2026-11-10,daily_fast_wk_state,NHF.AX,BUY,6.86,"rank 2, score 0.55"
+
+== NEM.AX past trend signals (signal close to exit close): n=10 win 30% avg +15.8% median -3.4%
+   (datetime.date(2025, 5, 22), datetime.date(2026, 3, 19), np.float64(0.778))
+   (datetime.date(2025, 11, 6), datetime.date(2026, 3, 19), np.float64(0.167))
+   (datetime.date(2026, 4, 15), datetime.date(2026, 4, 16), np.float64(-0.051))
+   (datetime.date(2026, 5, 14), datetime.date(2026, 5, 15), np.float64(-0.041))
+   (datetime.date(2026, 9, 11), datetime.date(2026, 10, 26), np.float64(-0.103))
+   (datetime.date(2026, 10, 13), datetime.date(2026, 10, 26), np.float64(-0.067))
+   (datetime.date(2026, 10, 22), datetime.date(2026, 10, 26), np.float64(-0.039))
+   (datetime.date(2026, 11, 10), 'open', np.float64(0.0))
+== NHF.AX past trend signals (signal close to exit close): n=54 win 37% avg +0.1% median -3.0%
+   (datetime.date(2023, 7, 26), datetime.date(2023, 8, 7), np.float64(-0.044))
+   (datetime.date(2024, 3, 8), datetime.date(2024, 4, 19), np.float64(-0.075))
+   (datetime.date(2024, 3, 28), datetime.date(2024, 4, 19), np.float64(-0.06))
+   (datetime.date(2025, 3, 28), datetime.date(2025, 6, 17), np.float64(-0.05))
+   (datetime.date(2025, 7, 2), datetime.date(2025, 11, 21), np.float64(0.009))
+   (datetime.date(2025, 10, 29), datetime.date(2025, 11, 21), np.float64(-0.051))
+   (datetime.date(2026, 6, 26), datetime.date(2026, 8, 28), np.float64(-0.037))
+   (datetime.date(2026, 11, 10), 'open', np.float64(0.0))
