@@ -1,1 +1,2 @@
-246 tickers checked: 246 trading, 0 stale, 0 no data
+432 tickers checked: 431 trading, 1 stale, 0 no data
+STALE   MFG.AX  last bar 2026-10-30 (suspended or delisted?)
