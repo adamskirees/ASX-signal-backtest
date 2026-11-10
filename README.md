@@ -294,7 +294,8 @@ It also runs automatically every Saturday.
 
 ```
 config/strategies.yaml     strategy parameters, costs, position sizing
-config/watchlist.txt       tickers (one per line), auto-checked against Yahoo when changed
+config/watchlist.txt       tickers (one per line), auto-checked against Yahoo when changed. Nov 2026: widened to the
+                           whole S&P/ASX 300 plus other stocks trading $500k+/day (no listed funds), ~430 stocks
 config/ticker_changes.yaml renamed / merged / delisted codes removed from the watchlist, and why
 src/asx_signals/
   data/     yahoo.py (download), store.py (local cache + incremental update), bars.py (adjust, weekly, completed-bar logic)

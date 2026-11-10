@@ -249,3 +249,192 @@ RPL.AX
 NEM.AX
 L1G.AX
 IDX.AX
+
+# --- Added Nov 2026: S&P/ASX 300 members that were missing ---
+360.AX  # Life360 Inc.
+4DX.AX  # 4Dmedical Limited
+ABB.AX  # Aussie Broadband Limited
+ACL.AX  # Australian Clinical Labs Limited
+AGL.AX  # Agl Energy Limited.
+ALK.AX  # Alkane Resources Limited
+ANN.AX  # Ansell Limited
+APZ.AX  # Aspen Group
+ARF.AX  # Arena Reit.
+AYA.AX  # Artrya Limited
+BC8.AX  # Black Cat Syndicate Limited
+BGL.AX  # Bellevue Gold Limited
+BMN.AX  # Bannerman Energy Ltd
+BNZ.AX  # Benz Mining Corp.
+BRE.AX  # Brazilian Rare Earths Limited
+BVS.AX  # Bravura Solutions Limited.
+CAT.AX  # Catapult Sports Ltd
+CBO.AX  # Cobram Estate Olives Limited
+CIA.AX  # Champion Iron Limited
+CNI.AX  # Centuria Capital Group
+CQE.AX  # Charter Hall Social Infrastructure Reit
+CSC.AX  # Capstone Copper Corp.
+CU6.AX  # Clarity Pharmaceuticals Ltd
+CXO.AX  # Core Lithium Ltd
+CYL.AX  # Catalyst Metals Limited
+DBI.AX  # Dalrymple Bay Infrastructure Limited
+DDR.AX  # Dicker Data Limited
+DGT.AX  # Digico Infrastructure Reit
+DPM.AX  # Dpm Metals Inc.
+DRO.AX  # Droneshield Limited
+DTL.AX  # Data#3 Limited
+DVP.AX  # Develop Global Limited
+DYL.AX  # Deep Yellow Limited
+EDV.AX  # Endeavour Group Limited
+EIQ.AX  # Echoiq Limited
+ELS.AX  # Elsight Limited
+ELV.AX  # Elevra Lithium Limited
+EMR.AX  # Emerald Resources Nl
+EOS.AX  # Electro Optic Systems Holdings Limited
+EQR.AX  # Eq Resources Limited
+FFM.AX  # Firefly Metals Ltd
+FLT.AX  # Flight Centre Travel Group Limited
+FPR.AX  # Fleetpartners Group Limited
+GDG.AX  # Generation Development Group Limited
+GGP.AX  # Greatland Resources Limited
+GLF.AX  # Gemlife Communities Group
+GMD.AX  # Genesis Minerals Limited
+GNG.AX  # Gr Engineering Services Limited
+GNP.AX  # Genusplus Group Ltd
+GQG.AX  # Gqg Partners Inc.
+GYG.AX  # Guzman Y Gomez Limited
+HDN.AX  # Homeco Daily Needs Reit
+HMC.AX  # Hmc Capital Limited
+HSN.AX  # Hansen Technologies Limited
+IMR.AX  # Imricor Medical Systems Inc.
+INA.AX  # Ingenia Communities Group
+ING.AX  # Inghams Group Limited
+IPH.AX  # Iph Limited
+IPX.AX  # Iperionx Limited
+JDO.AX  # Judo Capital Holdings Limited
+KAR.AX  # Karoon Energy Ltd
+LIN.AX  # Lindian Resources Limited
+LLC.AX  # Lendlease Group
+LNW.AX  # Light & Wonder Inc.
+LOV.AX  # Lovisa Holdings Limited
+MAF.AX  # Ma Financial Group Limited
+MAQ.AX  # Macquarie Technology Group Limited
+MGH.AX  # Maas Group Holdings Limited
+MI6.AX  # Minerals 260 Limited
+MLX.AX  # Metals X Limited
+MMS.AX  # Mcmillan Shakespeare Limited
+MND.AX  # Monadelphous Group Limited
+MYS.AX  # Mystate Limited
+NCK.AX  # Nick Scali Limited
+NEU.AX  # Neuren Pharmaceuticals Limited
+NGI.AX  # Navigator Global Investments Limited
+NHC.AX  # New Hope Corporation Limited
+NWH.AX  # Nrw Holdings Limited
+NWS.AX  # News Corporation..
+NXG.AX  # Nexgen Energy (Canada) Ltd
+OBM.AX  # Ora Banda Mining Ltd
+PDI.AX  # Pdi Gold Limited
+PDN.AX  # Paladin Energy Ltd
+PMT.AX  # Pmet Resources Inc.
+PNR.AX  # Pantoro Gold Limited
+PRU.AX  # Perseus Mining Limited
+PWH.AX  # Pwr Holdings Limited
+PXA.AX  # Pexa Group Limited
+PYC.AX  # Pyc Therapeutics Limited
+QRI.AX  # Qualitas Real Estate Income Fund
+RDX.AX  # Redox Limited
+REG.AX  # Regis Healthcare Limited
+RFF.AX  # Rural Funds Group
+RGN.AX  # Region Group
+RIC.AX  # Ridley Corporation Limited
+RMS.AX  # Ramelius Resources Limited
+SBM.AX  # St Barbara Limited
+SDR.AX  # Siteminder Limited
+SFR.AX  # Sandfire Resources Limited
+SGM.AX  # Sims Limited
+SGP.AX  # Stockland
+SHV.AX  # Select Harvests Limited
+SIG.AX  # Sigma Healthcare Limited
+SIQ.AX  # Smartgroup Corporation Ltd
+SKG.AX  # Storage King Group
+SKS.AX  # Sks Technologies Group Limited
+SLC.AX  # Superloop Limited
+SLX.AX  # Silex Systems Limited
+SMI.AX  # Santana Minerals Limited
+SMR.AX  # Stanmore Resources Limited
+SNL.AX  # Supply Network Limited
+SRG.AX  # Srg Global Limited
+SRL.AX  # Sunrise Energy Metals Limited
+SSM.AX  # Service Stream Limited
+SX2.AX  # Southern Cross Gold Consolidated Ltd.
+SXE.AX  # Southern Cross Electrical Engineering Lt
+TCG.AX  # Turaco Gold Limited
+TEA.AX  # Tasmea Limited
+TLC.AX  # The Lottery Corporation Limited
+TLX.AX  # Telix Pharmaceuticals Limited
+TUA.AX  # Tuas Limited
+UNI.AX  # Universal Store Holdings Limited
+VAU.AX  # Vault Minerals Limited
+VCX.AX  # Vicinity Centres
+VEA.AX  # Viva Energy Group Limited
+VGN.AX  # Virgin Australia Holdings Limited.
+VSL.AX  # Vulcan Steel Limited
+WA1.AX  # Wa1 Resources Ltd
+WAF.AX  # West African Resources Limited
+WBT.AX  # Weebit Nano Ltd
+WGX.AX  # Westgold Resources Limited.
+WHC.AX  # Whitehaven Coal Limited
+WOR.AX  # Worley Limited
+ZIP.AX  # Zip Co Limited..
+# --- Added Nov 2026: outside the ASX 300 but median daily turnover >= $500k (no listed funds/LICs) ---
+29M.AX  # 29Metals Limited
+AIS.AX  # Aeris Resources Limited
+AMI.AX  # Aurelia Metals Limited
+ASL.AX  # Andean Silver Limited
+AUC.AX  # Ausgold Limited
+AVH.AX  # Avita Medical Inc.
+BML.AX  # Boab Metals Limited
+BTR.AX  # Brightstar Resources Limited
+C79.AX  # Chrysos Corporation Limited
+CBE.AX  # Cobre Limited
+CGS.AX  # Cogstate Ltd
+CNB.AX  # Carnaby Resources Limited
+CTT.AX  # Cettire Limited
+CWP.AX  # Cedar Woods Properties Limited
+DTR.AX  # Dateline Resources Limited
+DUR.AX  # Duratec Limited
+DXN.AX  # Dxn Limited
+FRS.AX  # Forrestania Resources Limited
+GLN.AX  # Galan Lithium Limited
+GTK.AX  # Gentrack Group Limited
+HCW.AX  # Healthco Healthcare And Wellness Reit
+IPG.AX  # Ipd Group Ltd
+JIN.AX  # Jumbo Interactive Limited
+KAN.AX  # Kantra Copper Limited
+LOT.AX  # Lotus Resources Limited
+LRV.AX  # Larvotto Resources Limited
+LYL.AX  # Lycopodium Limited
+MAD.AX  # Mader Group Limited
+MEI.AX  # Meteoric Resources Limited
+MEK.AX  # Meeka Metals Limited
+MMI.AX  # Metro Mining Limited
+MTM.AX  # Metallium Limited
+MYG.AX  # Mayfield Group Holdings Limited
+MYR.AX  # Myer Holdings Limited
+NMG.AX  # New Murchison Gold Limited
+NXL.AX  # Nuix Limited
+OCL.AX  # Objective Corporation Limited
+OMA.AX  # Omega Oil & Gas Limited
+PPC.AX  # Peet Limited
+QAL.AX  # Qualitas Limited
+RXL.AX  # Rox Resources Limited
+SGQ.AX  # St George Mining Limited
+SHA.AX  # Shape Australia Corporation Limited
+SLS.AX  # Solstice Minerals Limited
+SPL.AX  # Starpharma Holdings Limited
+SVL.AX  # Silver Mines Limited
+TBN.AX  # Tamboran Resources Corporation
+USL.AX  # Unico Silver Limited
+VMM.AX  # Viridis Mining And Minerals Limited
+WC8.AX  # Wildcat Resources Limited
+WGN.AX  # Wagners Holding Company Limited
+WIA.AX  # Wia Gold Limited
