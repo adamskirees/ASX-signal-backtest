@@ -256,3 +256,20 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-10 08:48,2026-11-10,daily_fast_wk_state,WPR.AX,BUY_FILTERED,2.29,weekly_trend
 2026-11-10 08:48,2026-11-10,reversal_daily_selloff,APX.AX,BUY_FILTERED,1.1,market_trend
 2026-11-10 08:48,2026-11-10,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.22,market_trend
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,SGR.AX,BUY_SKIPPED,0.165,"no free slot (rank 1, score 0.94)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,AMI.AX,BUY_SKIPPED,0.455,"no free slot (rank 2, score 0.93)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,VGN.AX,BUY_SKIPPED,2.9,"no free slot (rank 3, score 0.84)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,BOE.AX,BUY_SKIPPED,1.65,"no free slot (rank 4, score 0.83)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,RMS.AX,BUY_SKIPPED,3.94,"no free slot (rank 5, score 0.78)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,EMR.AX,BUY_SKIPPED,7.23,"no free slot (rank 6, score 0.77)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,MND.AX,BUY_SKIPPED,34.99,"no free slot (rank 7, score 0.76)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,OBM.AX,BUY_SKIPPED,1.59,"no free slot (rank 8, score 0.74)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,ABG.AX,BUY_FILTERED,0.86,weekly_trend
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,BWP.AX,BUY_FILTERED,3.69,weekly_trend
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,GOZ.AX,BUY_FILTERED,2.04,weekly_trend
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,RSG.AX,BUY_FILTERED,1.285,weekly_trend
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,VGS.AX,BUY_FILTERED,163.29,50-day avg not rising
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,WOR.AX,BUY_FILTERED,10.25,weekly_trend
+2026-11-11 08:48,2026-11-11,reversal_daily_selloff,MYG.AX,BUY_FILTERED,1.77,market_trend
+2026-11-11 08:48,2026-11-11,reversal_daily_selloff,SKS.AX,BUY_FILTERED,6.0,market_trend
+2026-11-11 08:48,2026-11-11,reversal_daily_selloff,TUA.AX,BUY_FILTERED,1.5,market_trend
