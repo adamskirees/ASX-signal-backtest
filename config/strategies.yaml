@@ -20,7 +20,7 @@ costs:
 
 portfolio:
   trade_size: 10000         # AUD per position
-  max_positions: 25
+  max_positions: 35         # raised from 25 in Nov 2026 when the watchlist grew from 246 to 432 stocks
   sizing: equal_weight      # equal_weight = each new position is equity / max_positions ($10k at the start, grows
                             # with the account). fixed = always trade_size, so profits pile up as idle cash.
 
