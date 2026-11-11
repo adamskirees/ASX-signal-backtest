@@ -3,8 +3,8 @@ from asx_signals import dividends as divs
 from asx_signals.data.store import DataStore
 from asx_signals.data.bars import adjust, to_weekly
 from asx_signals.signals.indicators import moving_average, median_turnover
-st = DataStore("data"); st.update(["NEM.AX", "NHF.AX"])
-for t in ("NEM.AX", "NHF.AX"):
+st = DataStore("data"); st.update(["MND.AX", "VGN.AX"])
+for t in ("MND.AX", "VGN.AX"):
     d0 = st.load(t); d = adjust(d0); c = d.Close; v = d0.Volume
     e20, e50, s200 = moving_average(c,20,"ema"), moving_average(c,50,"ema"), moving_average(c,200,"sma")
     w = to_weekly(d).Close; w10, w40 = moving_average(w,10,"sma"), moving_average(w,40,"sma")
@@ -19,12 +19,12 @@ for t in ("NEM.AX", "NHF.AX"):
     b = pd.DataFrame({"chg": r, "volx": vx}).loc["2026-09-01":]; print("   big days since Sep:", b[b.chg.abs() > 0.06].round(3).to_dict("index"))
 # past signals on these two in the signal log, and strategy history
 import subprocess
-print(subprocess.run("git fetch -q --depth 1 origin backtest-results && git show FETCH_HEAD:live/signal_log.csv | grep -E 'NEM|NHF' | tail -12", shell=True, capture_output=True, text=True).stdout)
+print(subprocess.run("git fetch -q --depth 1 origin backtest-results && git show FETCH_HEAD:live/signal_log.csv | grep -E 'MND|VGN' | tail -12", shell=True, capture_output=True, text=True).stdout)
 from asx_signals.config import load_settings
 from asx_signals.signals.strategy import build_signals
 from asx_signals.data.bars import default_as_of
 S = load_settings(); cfg = S.strategies["daily_fast_wk_state"]; bd = st.load(S.benchmark)
-for t in ("NEM.AX", "NHF.AX"):
+for t in ("MND.AX", "VGN.AX"):
     bars, sig = build_signals(st.load(t), cfg, default_as_of(), bd)
     e = sig.index[sig.long_entry.fillna(False).astype(bool)]; x = sig.index[sig.long_exit.fillna(False).astype(bool)]
     rows = []
