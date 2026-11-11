@@ -1,0 +1,41 @@
+== MND.AX close 34.990 (2026-11-11)  e20 29.959 e50 29.699 s200 29.087 | w10 30.088 w40 29.138 (4wk ago 29.023)
+   ret 5d/1m/3m/6m/1y: [np.float64(0.2), np.float64(0.174), np.float64(0.117), np.float64(0.218), np.float64(0.361)] | 52w hi 34.99 2026-11-11 lo 24.35 2025-12-11 | turnover $m 5.47
+                c    chg   volx
+Date                           
+2026-11-02  29.67  0.009  0.817
+2026-11-03  29.71  0.001  0.876
+2026-11-04  29.17 -0.018  1.226
+2026-11-05  29.84  0.023  1.389
+2026-11-06  28.45 -0.047  1.309
+2026-11-09  28.30 -0.005  0.842
+2026-11-10  32.63  0.153  3.720
+2026-11-11  34.99  0.072  2.876
+   big days since Sep: {Timestamp('2026-11-10 00:00:00'): {'chg': 0.153, 'volx': 3.72}, Timestamp('2026-11-11 00:00:00'): {'chg': 0.072, 'volx': 2.876}}
+== VGN.AX close 2.900 (2026-11-11)  e20 2.660 e50 2.653 s200 2.661 | w10 2.667 w40 2.637 (4wk ago 2.681)
+   ret 5d/1m/3m/6m/1y: [np.float64(0.12), np.float64(0.103), np.float64(0.093), np.float64(0.303), np.float64(-0.056)] | 52w hi 3.42 2025-12-23 lo 2.1 2026-05-01 | turnover $m 2.44
+               c    chg   volx
+Date                          
+2026-11-02  2.48  0.029  0.680
+2026-11-03  2.70  0.089  2.387
+2026-11-04  2.59 -0.041  1.143
+2026-11-05  2.88  0.112  3.569
+2026-11-06  2.85 -0.010  0.813
+2026-11-09  2.81 -0.014  0.611
+2026-11-10  2.86  0.018  1.310
+2026-11-11  2.90  0.014  1.626
+   big days since Sep: {Timestamp('2026-11-03 00:00:00'): {'chg': 0.089, 'volx': 2.387}, Timestamp('2026-11-05 00:00:00'): {'chg': 0.112, 'volx': 3.569}}
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,VGN.AX,BUY_SKIPPED,2.9,"no free slot (rank 3, score 0.84)"
+2026-11-11 08:48,2026-11-11,daily_fast_wk_state,MND.AX,BUY_SKIPPED,34.99,"no free slot (rank 7, score 0.76)"
+
+== MND.AX past trend signals (signal close to exit close): n=50 win 38% avg +5.7% median -3.8%
+   (datetime.date(2026, 4, 10), datetime.date(2026, 7, 7), np.float64(-0.049))
+   (datetime.date(2026, 4, 22), datetime.date(2026, 7, 7), np.float64(-0.042))
+   (datetime.date(2026, 6, 17), datetime.date(2026, 7, 7), np.float64(-0.085))
+   (datetime.date(2026, 6, 23), datetime.date(2026, 7, 7), np.float64(-0.077))
+   (datetime.date(2026, 6, 25), datetime.date(2026, 7, 7), np.float64(-0.076))
+   (datetime.date(2026, 8, 6), datetime.date(2026, 9, 2), np.float64(-0.071))
+   (datetime.date(2026, 9, 21), datetime.date(2026, 10, 21), np.float64(-0.097))
+   (datetime.date(2026, 11, 11), 'open', np.float64(0.0))
+== VGN.AX past trend signals (signal close to exit close): n=2 win 0% avg -4.5% median -4.5%
+   (datetime.date(2026, 10, 9), datetime.date(2026, 10, 14), np.float64(-0.091))
+   (datetime.date(2026, 11, 11), 'open', np.float64(0.0))
