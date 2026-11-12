@@ -273,3 +273,13 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-11 08:48,2026-11-11,reversal_daily_selloff,MYG.AX,BUY_FILTERED,1.77,market_trend
 2026-11-11 08:48,2026-11-11,reversal_daily_selloff,SKS.AX,BUY_FILTERED,6.0,market_trend
 2026-11-11 08:48,2026-11-11,reversal_daily_selloff,TUA.AX,BUY_FILTERED,1.5,market_trend
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,ALK.AX,BUY_SKIPPED,1.81,"no free slot (rank 1, score 0.75)"
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,PPT.AX,BUY_SKIPPED,18.31,"no free slot (rank 2, score 0.71)"
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,VGS.AX,BUY_SKIPPED,164.64,"no free slot (rank 3, score 0.60)"
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,BKI.AX,BUY_SKIPPED,1.825,"no free slot (rank 4, score 0.53)"
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,ARB.AX,BUY_FILTERED,18.49,weekly_trend
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,FCT.AX,BUY_FILTERED,0.008,turnover < $500k/day
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,OCL.AX,BUY_FILTERED,6.54,weekly_trend
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,QRI.AX,BUY_FILTERED,1.505,weekly_trend
+2026-11-12 08:48,2026-11-12,daily_fast_wk_state,XRO.AX,BUY_FILTERED,75.17,weekly_trend
+2026-11-12 08:48,2026-11-12,reversal_daily_selloff,IMR.AX,BUY_FILTERED,1.33,market_trend

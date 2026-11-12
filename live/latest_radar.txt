@@ -1,26 +1,25 @@
-Reversal radar: 54 stock(s) set up - Wed 11 Nov 2026
+Reversal radar: 53 stock(s) set up - Thu 12 Nov 2026
 Market: ASX 200 is 3.5% above its 40-week avg -> reversal BUYs PAUSED - watch only until the market sells off
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-MYG.AX      1.770    1.646  -7.0%    -25%    -47%   59d     -   2.5%  !
-SKS.AX      6.000    5.931  -1.1%    -15%    -46%   57d     -   1.7%  !
-TUA.AX      1.500    1.490  -0.6%    -58%    -80%   60d     -   0.0%  !
-LRV.AX      0.795    0.793  -0.3%    -33%    -50%   60d     -   0.0%
-MAD.AX      5.830    5.874  +0.8%    -21%    -34%   58d     -   0.0%
-DVP.AX      3.840    3.881  +1.1%    -27%    -49%   60d     -   0.0%
-CYL.AX      4.530    4.664  +3.0%    -26%    -53%   60d     -   0.0%
-IMR.AX      1.270    1.321  +4.0%    -30%    -42%   60d     -   0.0%
-NAN.AX      2.780    2.961  +6.5%    -15%    -36%    6d    45   0.0%
-DRO.AX      1.290    1.396  +8.2%    -51%    -73%   60d     -   0.0%
-APE.AX     15.480   18.033 +16.5%    -28%    -47%   60d    45   4.8%
-4DX.AX      2.370    3.070 +29.5%    -41%    -65%   60d     -   0.0%
-ELS.AX      1.560    2.297 +47.3%    -72%    -81%   60d     -   0.0%
-MTM.AX      0.270    0.217 -19.5%    -44%    -75%   60d     -   0.0%  *
-AYA.AX      3.580    2.942 -17.8%    -12%    -43%   53d     -   0.0%  *
-... and 39 more in the sheet (Radar tab)
+IMR.AX      1.330    1.316  -1.0%    -26%    -40%   60d     -   0.0%  !
+FRS.AX      0.320    0.319  -0.4%    -28%    -55%   60d     -   0.0%
+ARU.AX      0.150    0.150  +0.2%    -36%    -61%   60d    43   0.0%
+DTR.AX      0.080    0.080  +0.3%    -60%    -86%   60d     -   0.0%
+GDG.AX      3.140    3.157  +0.5%    -16%    -52%   41d     -   0.6%
+WA1.AX      8.280    8.325  +0.5%    -34%    -58%   60d     -   0.0%
+BC8.AX      0.630    0.634  +0.6%    -40%    -60%   60d     -   0.0%
+SKS.AX      5.830    5.874  +0.8%    -17%    -48%   56d     -   1.7%
+USL.AX      0.580    0.589  +1.6%    -18%    -49%   46d     -   0.0%
+MAD.AX      5.750    5.861  +1.9%    -22%    -35%   57d     -   0.0%
+MEK.AX      0.075    0.078  +3.9%    -43%    -75%   60d    32   0.0%
+LRV.AX      0.755    0.787  +4.2%    -36%    -53%   60d     -   0.0%
+NAN.AX      2.830    2.959  +4.6%    -13%    -35%    5d    45   0.0%
+DVP.AX      3.670    3.858  +5.1%    -30%    -51%   60d     -   0.0%
+CYL.AX      4.360    4.599  +5.5%    -28%    -55%   60d     -   0.0%
+... and 38 more in the sheet (Radar tab)
 ! turned up today, but the market filter blocked the BUY
-* already above its 20-day avg: it needs to dip back below, then reclaim it, to trigger
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: payers have done far better on reversal trades.
 
