@@ -108,7 +108,7 @@ The sheet's **Radar** tab is rebuilt every day with the full list. Run it any ti
 Live tracking began on 30 Sep 2026, so stocks bought before that (Domino's, GrainCorp, ...) were never logged.
 `python -m asx_signals seed --reports reports --strategy daily_fast_wk_state,reversal_daily_selloff,weekly_long_state`
 copies the backtest portfolio's still-open positions into the log as BUYs with reason `seeded from backtest`. The
-signal date is the original one, and the price is the backtest fill. Stocks already held live, and slots beyond 25,
+signal date is the original one, and the price is the backtest fill. Stocks already held live, and slots beyond the limit (35),
 are left out. From then on they're managed like any other position: SELL alerts, stops, and the exit price in the
 sheet. The sheet marks each position's **Origin** (live or seeded). The Summary has an extra
 "… - live signals only" row, so the record of signals actually sent stays separate.
@@ -178,7 +178,7 @@ ranking:
 ```
 
 Live BUY alerts are listed best first, e.g. `#1 BUY WOW 39.200  score 0.81, 6m +12%, fund 72`. BUYs beyond the
-free slots (25 per strategy) are shown as `[no free slot]` and logged as `BUY_SKIPPED`, so the paper portfolio
+free slots (35 per strategy) are shown as `[no free slot]` and logged as `BUY_SKIPPED`, so the paper portfolio
 follows the backtest exactly.
 
 **Adding fundamentals:** put your scores in [`config/fundamentals.csv`](config/fundamentals.csv), one row per ticker
@@ -211,7 +211,7 @@ project, the folder shared with the service account's email, and its id in the `
 |---|---|---|
 | `golden_cross` (default) | trend-following: fast MA crosses above slow MA | `fast`, `slow`, `ma_type`, `filters`, `entry` |
 | `oversold_reversal` | the "CSL setup": a stock with a prior long-term uptrend falls far below its long-term average, then turns | `reversal: {min_discount, lookback, trigger, quality_bars, target_pct}` ([details](src/asx_signals/signals/reversal.py)) |
-| `combo` | several strategies share one 25-slot portfolio; each position keeps its own strategy's exits | `combine: [strategy, strategy, ...]` (first = first pick of slots) |
+| `combo` | several strategies share one 35-slot portfolio; each position keeps its own strategy's exits | `combine: [strategy, strategy, ...]` (first = first pick of slots) |
 
 Any strategy can add price-based exits: `exits: {stop_loss_pct: 0.15, trailing_stop_pct: 0.2, max_hold_bars: 250}`.
 
@@ -239,7 +239,7 @@ returns vs the index afterwards, split into train and test periods.
   returns are measured 6m/1y/2y/3y later (weekly) or 1w/2w/1m/3m (daily), **vs the ASX 200 over the same window**.
   `mean_excess` and `beat_index_rate` are the numbers to watch: a positive raw return in a rising market proves nothing.
 * `trades.csv` / `trade_summary.csv`: trade-by-trade results (enter on the cross, exit on the opposite cross), after commission and slippage.
-* `portfolio_*.csv`: a **portfolio simulation**. It starts with $250k, runs 25 slots × $10k, and every stock competes for the slots.
+* `portfolio_*.csv`: a **portfolio simulation**. It starts with $350k, runs 35 slots × $10k, and every stock competes for the slots.
   Signals are filled at the next open, the strongest 6-month momentum wins when slots run out, and cash drag and skipped
   signals are included. Results include CAGR, max drawdown, Sharpe and calendar-year returns vs the benchmark.
   This is the closest thing to "what would my account have done".
@@ -313,7 +313,7 @@ Dockerfile  Cloud Run Job image
 1. ✅ Golden cross (weekly + daily), honest baseline backtest
 2. ✅ Entry filters: weekly confirmation, market trend, relative strength, volume
 3. ✅ Walk-forward selection (choose strategy/settings on past data only, trade the next year)
-4. ✅ Portfolio simulation: 25 slots × $10k, momentum ranking when more signals fire than slots are free
+4. ✅ Portfolio simulation: 35 slots × $10k (25 until Nov 2026), momentum ranking when more signals fire than slots are free
 5. ✅ Oversold-reversal (CSL-type) signals, combo portfolios, candlestick library; next: feature store + ML
 6. ✅ Signal tracking sheet (auto-updated Google Sheet); next: full-ASX universe, survivorship-free data
 7. Interactive Brokers paper trading, then live
