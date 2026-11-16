@@ -307,3 +307,6 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-13 08:48,2026-11-13,weekly_long_state,CKF.AX,BUY_FILTERED,9.24,40-week avg not rising
 2026-11-13 08:48,2026-11-13,weekly_long_state,COH.AX,BUY_FILTERED,151.37,40-week avg not rising
 2026-11-13 08:48,2026-11-13,weekly_long_state,SKC.AX,BUY_FILTERED,0.575,"40-week avg not rising, turnover < $500k/day"
+2026-11-16 08:48,2026-11-16,reversal_daily_selloff,FRS.AX,BUY_FILTERED,0.32,market_trend
+2026-11-16 08:48,2026-11-16,reversal_daily_selloff,IMR.AX,BUY_FILTERED,1.345,market_trend
+2026-11-16 08:48,2026-11-16,reversal_daily_selloff,MAD.AX,BUY_FILTERED,5.85,market_trend

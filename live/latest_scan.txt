@@ -1,80 +1,18 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 13 Nov 2026
-#1 BUY COH.AX   151.370  score 0.95, 6m +61%  [no free slot]
-      fund: no file yet
-      yield 2.3% | next ex-div ~Mar 2027 (4 mo)
-#2 BUY PMV.AX    14.440  score 0.84, 6m +31%  [no free slot]
-      fund: no file yet
-      yield 6.6% | next ex-div ~Dec 2026 (1 mo) *window*
-#3 BUY FBU.AX     2.990  score 0.80, 6m +24%  [no free slot]
-      fund: no file yet
-      no dividend in the last 12 months
-#4 BUY CKF.AX     9.240  score 0.71, 6m +17%  [no free slot]
-      fund: no file yet
-      yield 3.0% | next ex-div ~Dec 2026 (1 mo) *window*
-#5 BUY STO.AX     8.820  score 0.63, 6m +11%  [no free slot]
-      fund 43/100 (Q56 G14 S44 V57 F5/9)
-      yield 3.5% | next ex-div ~Feb 2027 (3 mo)
-#6 BUY ORI.AX    23.560  score 0.54, 6m +5%  [no free slot]
-      fund: no file yet
-      yield 2.6% | next ex-div ~Nov 2026 (0 mo) *window*
-
-Crosses blocked by filters: GEM.AX (blocked by weekly_trend, turnover < $500k/day), HACK.AX (blocked by 50-day avg not rising), LFS.AX (blocked by weekly_trend, turnover < $500k/day), NEC.AX (blocked by weekly_trend)
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 16 Nov 2026
+No new signals on the daily bar ending Mon 16 Nov 2026.
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-Sells when the 20-day avg closes below the 50-day avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
-432 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
+432 tickers scanned, 25 of 35 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 10 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 13 Nov 2026
-No new signals on the daily bar ending Fri 13 Nov 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 16 Nov 2026
+No new signals on the daily bar ending Mon 16 Nov 2026.
 
-Crosses blocked by filters: DTR.AX (blocked by market_trend)
+Crosses blocked by filters: FRS.AX (blocked by market_trend), IMR.AX (blocked by market_trend), MAD.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-432 tickers scanned, 18 of 25 slots in use after these signals. Act at the next open.
+432 tickers scanned, 18 of 35 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 1 new row(s) to live/signal_log.csv
-
-weekly_long_state: 0 buy / 0 sell - weekly bar Fri 13 Nov 2026
-#1 BUY GNC.AX     7.370  score 0.91, 6m +46%  [no free slot]
-      fund 43/100 (Q44 G24 S46 V59 F7/9)
-      yield 5.2% | next ex-div ~Nov 2026 (0 mo) *window*
-#2 BUY INA.AX     5.290  score 0.90, 6m +39%  [no free slot]
-      fund: no file yet
-      yield 1.8% | next ex-div ~Feb 2027 (3 mo)
-#3 BUY AUB.AX    31.970  score 0.89, 6m +35%  [no free slot]
-      fund 54/100 (Q48 G66 S53 V50 F5/9)
-      yield 3.1% | next ex-div ~Mar 2027 (4 mo)
-#4 BUY PMV.AX    14.440  score 0.88, 6m +32%  [no free slot]
-      fund: no file yet
-      yield 6.6% | next ex-div ~Dec 2026 (1 mo) *window*
-#5 BUY PPT.AX    18.420  score 0.77, 6m +18%  [no free slot]
-      fund: no file yet
-      yield 6.6% | next ex-div ~Mar 2027 (4 mo)
-#6 BUY MND.AX    33.940  score 0.75, 6m +16%  [no free slot]
-      fund: no file yet
-      yield 3.2% | next ex-div ~Mar 2027 (4 mo)
-#7 BUY NXL.AX     1.645  score 0.74, 6m +15%  [no free slot]
-      fund: no file yet
-      no dividend in the last 12 months
-#8 BUY MEI.AX     0.230  score 0.73, 6m +15%  [no free slot]
-      fund: no file yet
-      no dividend in the last 12 months
-#9 BUY PDI.AX     4.530  score 0.43, 6m -3%  [no free slot]
-      fund: no file yet
-      no dividend in the last 12 months
-
-Crosses blocked by filters: AEL.AX (blocked by 40-week avg not rising), CKF.AX (blocked by 40-week avg not rising), COH.AX (blocked by 40-week avg not rising), SKC.AX (blocked by 40-week avg not rising, turnover < $500k/day)
-
-weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
-Sells when the 10-week avg closes below the 40-week avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
-432 tickers scanned, 25 of 25 slots in use after these signals. Act at the next open.
-
-sent to: discord
-logged 13 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 
