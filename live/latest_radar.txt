@@ -1,25 +1,24 @@
-Reversal radar: 54 stock(s) set up - Mon 16 Nov 2026
+Reversal radar: 53 stock(s) set up - Tue 17 Nov 2026
 Market: ASX 200 is 4.3% above its 40-week avg -> reversal BUYs PAUSED - watch only until the market sells off
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-IMR.AX      1.345    1.310  -2.6%    -25%    -39%   60d     -   0.0%  !
-FRS.AX      0.320    0.316  -1.2%    -27%    -55%   60d     -   0.0%  !
-MAD.AX      5.850    5.828  -0.4%    -20%    -34%   55d     -   0.0%  !
-ARU.AX      0.150    0.150  +0.2%    -36%    -61%   60d    43   0.0%
-NAN.AX      2.940    2.949  +0.3%    -10%    -32%    3d    46   0.0%
-BC8.AX      0.620    0.622  +0.4%    -40%    -61%   60d     -   0.0%
-BML.AX      0.310    0.311  +0.4%    -28%    -56%   60d     -   0.0%
-OCL.AX      6.420    6.457  +0.6%    -29%    -63%   60d     -   4.0%
-CTD.AX      3.490    3.529  +1.1%    -72%    -78%   60d     -   0.0%
-FFM.AX      1.360    1.377  +1.2%    -24%    -41%   54d    39   0.0%
-KCN.AX      4.110    4.195  +2.1%    -20%    -42%   52d    81   4.9%
-DYL.AX      0.745    0.761  +2.1%    -53%    -74%   60d     -   0.0%
-LIN.AX      0.400    0.409  +2.2%    -42%    -60%   60d     -   0.0%
-EIQ.AX      0.490    0.502  +2.5%    -50%    -72%   60d     -   0.0%
-MAF.AX      4.660    4.779  +2.6%    -27%    -58%   60d     -   4.7%
-... and 39 more in the sheet (Radar tab)
-! turned up today, but the market filter blocked the BUY
+FRS.AX      0.315    0.314  -0.3%    -28%    -56%   60d     -   0.0%
+ZIP.AX      1.910    1.910  +0.0%    -17%    -46%   46d     -   0.0%
+HSN.AX      3.600    3.609  +0.3%    -14%    -38%   35d     -   2.8%
+NAN.AX      2.920    2.943  +0.8%    -10%    -33%    2d    46   0.0%
+REG.AX      4.800    4.923  +2.6%    -17%    -38%   37d     -   3.8%
+JDO.AX      0.905    0.931  +2.8%    -26%    -53%   60d    94   0.0%
+PXA.AX      6.860    7.063  +3.0%    -32%    -57%   60d     -   0.0%
+EIQ.AX      0.490    0.506  +3.3%    -50%    -72%   60d     -   0.0%
+BML.AX      0.300    0.310  +3.4%    -30%    -57%   60d     -   0.0%
+LYC.AX     12.030   12.444  +3.4%    -27%    -45%   60d    49   0.0%
+BC8.AX      0.595    0.616  +3.5%    -42%    -63%   60d     -   0.0%
+KCN.AX      4.030    4.175  +3.6%    -21%    -43%   51d    81   5.0%
+CHN.AX      0.980    1.021  +4.2%    -28%    -63%   60d    36   0.0%
+OCL.AX      6.200    6.464  +4.3%    -31%    -65%   60d     -   4.2%
+MAD.AX      5.550    5.794  +4.4%    -24%    -37%   54d     -   0.0%
+... and 38 more in the sheet (Radar tab)
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: payers have done far better on reversal trades.
 

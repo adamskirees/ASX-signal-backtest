@@ -310,3 +310,7 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-16 08:48,2026-11-16,reversal_daily_selloff,FRS.AX,BUY_FILTERED,0.32,market_trend
 2026-11-16 08:48,2026-11-16,reversal_daily_selloff,IMR.AX,BUY_FILTERED,1.345,market_trend
 2026-11-16 08:48,2026-11-16,reversal_daily_selloff,MAD.AX,BUY_FILTERED,5.85,market_trend
+2026-11-17 08:48,2026-11-17,daily_fast_wk_state,SHA.AX,BUY,7.31,"rank 1, score 0.50"
+2026-11-17 08:48,2026-11-17,daily_fast_wk_state,BBL.AX,BUY_FILTERED,1.54,"50-day avg not rising, turnover < $500k/day"
+2026-11-17 08:48,2026-11-17,daily_fast_wk_state,SCG.AX,BUY_FILTERED,3.54,weekly_trend
+2026-11-17 08:48,2026-11-17,daily_fast_wk_state,SKG.AX,BUY_FILTERED,1.17,weekly_trend

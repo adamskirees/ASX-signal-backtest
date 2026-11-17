@@ -1,18 +1,23 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 16 Nov 2026
-No new signals on the daily bar ending Mon 16 Nov 2026.
+daily_fast_wk_state: 1 buy / 0 sell - daily bar Tue 17 Nov 2026
+#1 BUY SHA.AX     7.310  score 0.50, 6m +1%
+      ~1,367 shares ($9,993) | sells if next close < 7.078 (-3.2%, 20/50 EMA cross)
+      fund: no file yet
+      yield 4.4% | next ex-div ~Feb 2027 (3 mo)
+
+Crosses blocked by filters: BBL.AX (blocked by 50-day avg not rising, turnover < $500k/day), SCG.AX (blocked by weekly_trend), SKG.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-432 tickers scanned, 25 of 35 slots in use after these signals. Act at the next open.
+Sells when the 20-day avg closes below the 50-day avg.
+432 tickers scanned, 26 of 35 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+sent to: discord
+logged 4 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 16 Nov 2026
-No new signals on the daily bar ending Mon 16 Nov 2026.
-
-Crosses blocked by filters: FRS.AX (blocked by market_trend), IMR.AX (blocked by market_trend), MAD.AX (blocked by market_trend)
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 17 Nov 2026
+No new signals on the daily bar ending Tue 17 Nov 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 18 of 35 slots in use after these signals. Act at the next open.
 
-logged 3 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 

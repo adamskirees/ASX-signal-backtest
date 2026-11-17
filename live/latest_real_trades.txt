@@ -1,21 +1,21 @@
-Your trades: 1 SELL, 17 open - Mon 16 Nov 2026
-SELL BHP     57.210  -8.1% on your 62.240 (Axel Pearler) - trend already over (fast avg below slow)
+Your trades: 1 SELL, 17 open - Tue 17 Nov 2026
+SELL BHP     54.380  -12.6% on your 62.240 (Axel Pearler) - trend already over (fast avg below slow)
 
-QBE   trend      26.840 +13.7%  sells < 22.424 for 5 days (-16.5%)
-ASB   reversal    4.370  +0.9%  sells < 3.720 (-14.9%)
-ORG   weekly     12.360 +10.9%  sells < 10.157 on Friday (-17.8%)
-SEK   reversal   14.160 +16.4%  sells < 11.664 (-17.6%)
-WTC   reversal   47.400 +43.5%  sells < 37.920 (-20.0%)
-CAR   own pick   26.340 +17.1%  own pick - no exit rule
-GL1   trend       0.880 -12.9%  sells < 0.757 for 5 days (-14.0%)
-AEL   reversal    1.715  -2.6%  sells < 1.552 (-9.5%)
-GNC   trend       7.130  +9.9%  sells < 5.915 for 5 days (-17.0%)
-DMP   reversal   25.130 +20.4%  sells < 20.104 (-20.0%)
-SUL   trend      13.460  -0.2%  sells < 12.599 for 5 days (-6.4%)
-TNE   trend      32.290  +3.4%  sells < 29.608 for 5 days (-8.3%)
-MGH   own pick    3.860  +2.4%  own pick - no exit rule
-XRO   own pick   80.560 +44.2%  own pick - no exit rule
-REA   trend     173.050  +7.8%  sells < 151.728 for 5 days (-12.3%)
-PME   own pick  201.660 +10.8%  own pick - no exit rule
+QBE   trend      26.640 +12.8%  sells < 22.504 for 5 days (-15.5%)
+ASB   reversal    4.210  -2.8%  sells < 3.720 (-11.6%)
+ORG   weekly     12.560 +12.6%  sells < 10.157 on Friday (-19.1%)
+SEK   reversal   13.780 +13.2%  sells < 11.664 (-15.4%)
+WTC   reversal   47.310 +43.2%  sells < 37.920 (-19.8%)
+CAR   own pick   25.640 +14.0%  own pick - no exit rule
+GL1   trend       0.880 -12.9%  sells < 0.766 for 5 days (-13.0%)
+AEL   reversal    1.655  -6.0%  sells < 1.552 (-6.2%)
+GNC   trend       6.990  +7.7%  sells < 5.932 for 5 days (-15.1%)
+DMP   reversal   24.760 +18.6%  sells < 20.104 (-18.8%)
+SUL   trend      13.310  -1.3%  sells < 12.635 for 5 days (-5.1%)
+TNE   trend      35.150 +12.5%  sells < 29.335 for 5 days (-16.5%)
+MGH   own pick    3.500  -7.2%  own pick - no exit rule
+XRO   own pick   82.480 +47.7%  own pick - no exit rule
+REA   trend     165.080  +2.9%  sells < 152.671 for 5 days (-7.5%)
+PME   own pick  201.650 +10.8%  own pick - no exit rule
 
 Returns are from your buy price; exits are each strategy's rule from your buy date.
