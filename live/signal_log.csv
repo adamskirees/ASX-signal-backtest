@@ -314,3 +314,7 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-17 08:48,2026-11-17,daily_fast_wk_state,BBL.AX,BUY_FILTERED,1.54,"50-day avg not rising, turnover < $500k/day"
 2026-11-17 08:48,2026-11-17,daily_fast_wk_state,SCG.AX,BUY_FILTERED,3.54,weekly_trend
 2026-11-17 08:48,2026-11-17,daily_fast_wk_state,SKG.AX,BUY_FILTERED,1.17,weekly_trend
+2026-11-18 08:48,2026-11-18,daily_fast_wk_state,NXL.AX,BUY,2.31,"rank 1, score 0.99"
+2026-11-18 08:48,2026-11-18,daily_fast_wk_state,CWP.AX,BUY_FILTERED,6.45,weekly_trend
+2026-11-18 08:48,2026-11-18,daily_fast_wk_state,MCY.AX,BUY_FILTERED,5.48,turnover < $500k/day
+2026-11-18 08:48,2026-11-18,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.96,market_trend

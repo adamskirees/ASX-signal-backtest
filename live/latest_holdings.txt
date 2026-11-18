@@ -1,20 +1,20 @@
-Holdings watch: 0 alerts, 17 stocks - Tue 17 Nov 2026
-AEL      1.655 day  -3.5%  1m -11.7%  trend up
-ASB      4.210 day  -3.7%  1m  +7.7%  trend up
-BHP     54.380 day  -4.9%  1m -10.1%  trend down
-CAR     25.640 day  -2.7%  1m  +6.7%  trend up
-DMP     24.760 day  -1.5%  1m +16.8%  trend up
-GL1      0.880 day  +0.0%  1m  -7.4%  trend up
-GNC      6.990 day  -2.0%  1m  +8.0%  trend up
-MGH      3.500 day  -9.3%  1m  -7.4%  trend down
-ORG     12.560 day  +1.6%  1m  +4.1%  trend up
-PME    201.650 day  -0.0%  1m +13.5%  trend up
-QBE     26.640 day  -0.7%  1m  +2.7%  trend up
-REA    165.080 day  -4.6%  1m  +2.6%  trend up
-SEK     13.780 day  -2.7%  1m  +7.4%  trend up
-SUL     13.310 day  -1.1%  1m  -2.1%  trend up
-TNE     35.150 day  +8.9%  1m +12.3%  trend up
-WTC     47.310 day  -0.2%  1m +24.1%  trend up
-XRO     82.480 day  +2.4%  1m +36.7%  trend up
+Holdings watch: 0 alerts, 17 stocks - Wed 18 Nov 2026
+AEL      1.665 day  +0.6%  1m -11.7%  trend up
+ASB      4.250 day  +1.0%  1m  +1.7%  trend up
+BHP     54.340 day  -0.1%  1m  -8.7%  trend down
+CAR     25.520 day  -0.5%  1m  +6.0%  trend up
+DMP     24.580 day  -0.7%  1m +11.7%  trend up
+GL1      0.965 day  +9.7%  1m  +0.5%  trend up
+GNC      6.920 day  -1.0%  1m  +8.5%  trend up
+MGH      3.530 day  +0.9%  1m  -5.1%  trend down
+ORG     12.610 day  +0.4%  1m  +4.6%  trend up
+PME    193.390 day  -4.1%  1m  +7.5%  trend up
+QBE     26.470 day  -0.6%  1m  +2.2%  trend up
+REA    164.180 day  -0.5%  1m  +3.5%  trend up
+SEK     13.530 day  -1.8%  1m  +5.6%  trend up
+SUL     12.950 day  -2.7%  1m  -4.4%  trend up
+TNE     33.000 day  -6.1%  1m  +4.8%  trend up
+WTC     46.990 day  -0.7%  1m +21.6%  trend up
+XRO     79.340 day  -3.8%  1m +29.3%  trend up
 
 SHOCK = fell 8%+ on 3x+ normal volume. DAY 2 = fell again the next day. TREND = 20-day avg crossed below the 50-day (own holdings only).
