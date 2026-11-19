@@ -318,3 +318,5 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-18 08:48,2026-11-18,daily_fast_wk_state,CWP.AX,BUY_FILTERED,6.45,weekly_trend
 2026-11-18 08:48,2026-11-18,daily_fast_wk_state,MCY.AX,BUY_FILTERED,5.48,turnover < $500k/day
 2026-11-18 08:48,2026-11-18,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.96,market_trend
+2026-11-19 08:48,2026-11-19,reversal_daily_selloff,AMP.AX,SELL,2.1,trailing stop
+2026-11-19 08:48,2026-11-19,reversal_daily_selloff,LYC.AX,BUY_FILTERED,12.79,market_trend
