@@ -320,3 +320,19 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-18 08:48,2026-11-18,reversal_daily_selloff,NAN.AX,BUY_FILTERED,2.96,market_trend
 2026-11-19 08:48,2026-11-19,reversal_daily_selloff,AMP.AX,SELL,2.1,trailing stop
 2026-11-19 08:48,2026-11-19,reversal_daily_selloff,LYC.AX,BUY_FILTERED,12.79,market_trend
+2026-11-20 08:48,2026-11-20,daily_fast_wk_state,BXB.AX,BUY,21.83,"rank 1, score 0.90"
+2026-11-20 08:48,2026-11-20,daily_fast_wk_state,RGN.AX,BUY,2.36,"rank 2, score 0.70"
+2026-11-20 08:48,2026-11-20,daily_fast_wk_state,DXI.AX,BUY,2.47,"rank 3, score 0.67"
+2026-11-20 08:48,2026-11-20,daily_fast_wk_state,NEM.AX,SELL,144.71,signal
+2026-11-20 08:48,2026-11-20,reversal_daily_selloff,IMR.AX,BUY,1.325,"rank 1, score 0.24"
+2026-11-20 08:48,2026-11-20,reversal_daily_selloff,AEL.AX,SELL,1.55,trailing stop
+2026-11-20 08:48,2026-11-20,reversal_daily_selloff,ALD.AX,SELL,35.1,trailing stop
+2026-11-20 08:48,2026-11-20,weekly_long_state,SGR.AX,BUY,0.17,"rank 1, score 0.98"
+2026-11-20 08:48,2026-11-20,weekly_long_state,DMP.AX,BUY,24.74,"rank 2, score 0.95"
+2026-11-20 08:48,2026-11-20,weekly_long_state,VAU.AX,BUY,5.52,"rank 3, score 0.88"
+2026-11-20 08:48,2026-11-20,weekly_long_state,TCG.AX,BUY,0.605,"rank 4, score 0.73"
+2026-11-20 08:48,2026-11-20,weekly_long_state,DXI.AX,BUY,2.47,"rank 5, score 0.69"
+2026-11-20 08:48,2026-11-20,weekly_long_state,RGN.AX,BUY,2.36,"rank 6, score 0.68"
+2026-11-20 08:48,2026-11-20,weekly_long_state,OBM.AX,BUY,1.185,"rank 7, score 0.39"
+2026-11-20 08:48,2026-11-20,weekly_long_state,BXB.AX,BUY_FILTERED,21.83,40-week avg not rising
+2026-11-20 08:48,2026-11-20,weekly_long_state,VSL.AX,BUY_FILTERED,5.87,"40-week avg not rising, turnover < $500k/day"

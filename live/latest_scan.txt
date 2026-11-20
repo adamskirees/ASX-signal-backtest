@@ -1,19 +1,85 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 19 Nov 2026
-No new signals on the daily bar ending Thu 19 Nov 2026.
+daily_fast_wk_state: 3 buy / 1 sell - daily bar Fri 20 Nov 2026
+#1 BUY BXB.AX    21.830  score 0.90, 6m +31%
+      ~458 shares ($9,998) | sells if 5 closes < 18.186 (-16.7%, 20/50 EMA cross)
+      fund: no file yet
+      yield 3.0% | next ex-div ~Mar 2027 (4 mo)
+#2 BUY RGN.AX     2.360  score 0.70, 6m +7%
+      ~4,237 shares ($9,999) | sells if 5 closes < 2.181 (-7.6%, 20/50 EMA cross)
+      fund: no file yet
+      yield 6.0% | next ex-div ~Dec 2026 (1 mo) *window*
+#3 BUY DXI.AX     2.470  score 0.67, 6m +5%
+      ~4,048 shares ($9,999) | sells if 5 closes < 2.251 (-8.9%, 20/50 EMA cross)
+      fund 53/100 (Q25 G75 S35 V75 F5/9) - results overdue, update the download
+      yield 6.7% | next ex-div ~Dec 2026 (1 mo) *window*
+SELL NEM.AX   144.710  -20.1% since signal
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-432 tickers scanned, 27 of 35 slots in use after these signals. Act at the next open.
-
-logged 0 new row(s) to live/signal_log.csv
-
-reversal_daily_selloff: 0 buy / 1 sell - daily bar Thu 19 Nov 2026
-SELL AMP.AX     2.100  +74.2% since signal  [trailing stop]
-
-Crosses blocked by filters: LYC.AX (blocked by market_trend)
-
-Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-432 tickers scanned, 17 of 35 slots in use after these signals. Act at the next open.
+Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 29 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 2 new row(s) to live/signal_log.csv
+logged 4 new row(s) to live/signal_log.csv
+
+reversal_daily_selloff: 1 buy / 2 sell - daily bar Fri 20 Nov 2026
+#1 BUY IMR.AX     1.325  score 0.24, 6m -25%
+      ~7,547 shares ($10,000) | sells if next close < 1.126 (-15.0%, stop loss)
+      fund: no file yet
+      no dividend in the last 12 months
+SELL AEL.AX     1.550  -13.4% since signal  [trailing stop]
+SELL ALD.AX    35.100  +67.8% since signal  [trailing stop]
+
+Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
+Sells when 15% stop loss, or 20% trailing stop from the highest close, or after 500 days.
+432 tickers scanned, 16 of 35 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 3 new row(s) to live/signal_log.csv
+
+weekly_long_state: 7 buy / 0 sell - weekly bar Fri 20 Nov 2026
+#1 BUY SGR.AX     0.170  score 0.98, 6m +70%
+      ~58,823 shares ($10,000) | sells if 5 closes < 0.084 (-50.4%, 10/40 SMA cross)
+      risk: 40w avg 0.124 (-27.2%) | 2xATR 0.134 (-21.1%)
+      fund: no file yet
+      no dividend in the last 12 months
+#2 BUY DMP.AX    24.740  score 0.95, 6m +47%
+      ~404 shares ($9,995) | sells if 5 closes < 12.540 (-49.3%, 10/40 SMA cross)
+      risk: 40w avg 18.536 (-25.1%) | 2xATR 21.197 (-14.3%)
+      fund 52/100 (Q64 G50 S33 V60 F7/9)
+      yield 2.3% | next ex-div ~Mar 2027 (3 mo)
+#3 BUY VAU.AX     5.520  score 0.88, 6m +25%
+      ~1,811 shares ($9,997) | sells if 5 closes < 4.770 (-13.6%, 10/40 SMA cross)
+      risk: 40w avg 5.198 (-5.8%) | 2xATR 4.320 (-21.7%)
+      fund: no file yet
+      yield 1.3% | next ex-div ~Mar 2027 (4 mo)
+#4 BUY TCG.AX     0.605  score 0.73, 6m +11%
+      ~16,528 shares ($9,999) | sells if 5 closes < 0.614 (+1.4%, 10/40 SMA cross)
+      risk: 40w avg 0.662 (+9.4%) | 2xATR 0.401 (-33.7%)
+      fund: no file yet
+      no dividend in the last 12 months
+#5 BUY DXI.AX     2.470  score 0.69, 6m +7%
+      ~4,048 shares ($9,999) | sells if 5 closes < 2.234 (-9.5%, 10/40 SMA cross)
+      risk: 40w avg 2.352 (-4.8%) | 2xATR 2.270 (-8.1%)
+      fund 53/100 (Q25 G75 S35 V75 F5/9) - results overdue, update the download
+      yield 6.7% | next ex-div ~Dec 2026 (1 mo) *window*
+#6 BUY RGN.AX     2.360  score 0.68, 6m +7%
+      ~4,237 shares ($9,999) | sells if next close < 2.144 (-9.2%, 10/40 SMA cross)
+      risk: 40w avg 2.257 (-4.4%) | 2xATR 2.173 (-7.9%)
+      fund: no file yet
+      yield 6.0% | next ex-div ~Dec 2026 (1 mo) *window*
+#7 BUY OBM.AX     1.185  score 0.39, 6m -11%
+      ~8,438 shares ($9,999) | sells if 5 closes < 1.371 (+15.7%, 10/40 SMA cross)
+      risk: 40w avg 1.318 (+11.3%) | 2xATR 0.770 (-35.0%)
+      fund: no file yet
+      no dividend in the last 12 months
+
+Crosses blocked by filters: BXB.AX (blocked by 40-week avg not rising), VSL.AX (blocked by 40-week avg not rising, turnover < $500k/day)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 32 of 35 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 9 new row(s) to live/signal_log.csv
 
