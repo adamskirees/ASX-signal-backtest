@@ -10076,8 +10076,11 @@ RMS.AX,daily_fast_wk_state,2026-11-11,not enough cash
 EMR.AX,daily_fast_wk_state,2026-11-11,not enough cash
 MND.AX,daily_fast_wk_state,2026-11-11,not enough cash
 OBM.AX,daily_fast_wk_state,2026-11-11,not enough cash
-IMR.AX,reversal_daily,2026-11-12,not enough cash
-ALK.AX,daily_fast_wk_state,2026-11-12,not enough cash
-PPT.AX,daily_fast_wk_state,2026-11-12,not enough cash
-VGS.AX,daily_fast_wk_state,2026-11-12,not enough cash
-BKI.AX,daily_fast_wk_state,2026-11-12,not enough cash
+BKI.AX,daily_fast_wk_state,2026-11-12,no free slot
+DTR.AX,reversal_daily,2026-11-13,no free slot
+COH.AX,daily_fast_wk_state,2026-11-13,no free slot
+PMV.AX,daily_fast_wk_state,2026-11-13,no free slot
+FBU.AX,daily_fast_wk_state,2026-11-13,no free slot
+CKF.AX,daily_fast_wk_state,2026-11-13,no free slot
+STO.AX,daily_fast_wk_state,2026-11-13,no free slot
+ORI.AX,daily_fast_wk_state,2026-11-13,no free slot
