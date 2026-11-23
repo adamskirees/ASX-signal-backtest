@@ -1,25 +1,24 @@
-Reversal radar: 52 stock(s) set up - Fri 20 Nov 2026
+Reversal radar: 51 stock(s) set up - Mon 23 Nov 2026
 Market: ASX 200 is 1.2% below its 40-week avg -> reversal BUYs LIVE - a trigger is a BUY
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-MMI.AX      0.815    0.823  +1.0%    -38%    -55%   60d    26   0.0%
-TUA.AX      1.390    1.409  +1.4%    -59%    -82%   60d     -   0.0%
-AFG.AX      1.495    1.521  +1.8%     -7%    -34%   32d    46   6.4%
-LYC.AX     12.440   12.667  +1.8%    -25%    -44%   58d    49   0.0%
-CTD.AX      3.410    3.486  +2.2%    -72%    -79%   60d     -   0.0%
-HSN.AX      3.500    3.602  +2.9%    -16%    -39%   32d     -   2.9%
-CNI.AX      1.150    1.184  +3.0%    -25%    -48%   60d     -   9.0%
-MAD.AX      5.480    5.696  +3.9%    -25%    -38%   51d     -   0.0%
-PXA.AX      6.760    7.064  +4.5%    -32%    -58%   60d     -   0.0%
-NWL.AX     17.870   18.706  +4.7%    -16%    -36%   36d    56   2.4%
-PNR.AX      2.910    3.053  +4.9%     -7%    -51%   14d     -   0.0%
-HUB.AX     71.240   74.893  +5.1%    -10%    -31%   34d     -   1.1%
-JDO.AX      0.880    0.926  +5.2%    -27%    -54%   60d    94   0.0%
-MTM.AX      0.215    0.227  +5.6%    -53%    -80%   60d     -   0.0%
-DTR.AX      0.076    0.080  +5.7%    -60%    -86%   60d     -   0.0%
-... and 37 more in the sheet (Radar tab)
+LYC.AX     12.520   12.713  +1.5%    -24%    -43%   57d    49   0.0%
+DTR.AX      0.079    0.080  +1.8%    -59%    -86%   60d     -   0.0%
+MMI.AX      0.810    0.830  +2.4%    -38%    -55%   60d    26   0.0%
+SGQ.AX      0.055    0.056  +2.5%    -42%    -66%   60d     -   0.0%
+PNR.AX      2.980    3.063  +2.8%     -4%    -49%   13d     -   0.0%
+BRE.AX      1.780    1.833  +3.0%    -57%    -73%   60d     -   0.0%
+MAD.AX      5.450    5.661  +3.9%    -25%    -38%   50d     -   0.0%
+TUA.AX      1.360    1.414  +4.0%    -59%    -82%   60d     -   0.0%
+HSN.AX      3.450    3.590  +4.1%    -17%    -39%   31d     -   2.9%
+AFG.AX      1.455    1.523  +4.7%     -9%    -36%   31d    46   6.5%
+HUB.AX     71.620   75.103  +4.9%    -10%    -30%   33d     -   1.1%
+CNI.AX      1.125    1.185  +5.3%    -27%    -49%   60d     -   9.2%
+NWL.AX     17.780   18.734  +5.4%    -16%    -37%   35d    56   2.4%
+JDO.AX      0.870    0.924  +6.2%    -28%    -55%   60d    94   0.0%
+REG.AX      4.610    4.904  +6.4%    -20%    -40%   33d     -   4.0%
+... and 36 more in the sheet (Radar tab)
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: payers have done far better on reversal trades.
 
-sent to: discord
