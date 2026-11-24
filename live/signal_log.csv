@@ -336,3 +336,11 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-20 08:48,2026-11-20,weekly_long_state,OBM.AX,BUY,1.185,"rank 7, score 0.39"
 2026-11-20 08:48,2026-11-20,weekly_long_state,BXB.AX,BUY_FILTERED,21.83,40-week avg not rising
 2026-11-20 08:48,2026-11-20,weekly_long_state,VSL.AX,BUY_FILTERED,5.87,"40-week avg not rising, turnover < $500k/day"
+2026-11-24 08:48,2026-11-24,daily_fast_wk_state,MEI.AX,BUY,0.225,"rank 1, score 0.87"
+2026-11-24 08:48,2026-11-24,daily_fast_wk_state,SHV.AX,BUY,4.8,"rank 2, score 0.86"
+2026-11-24 08:48,2026-11-24,daily_fast_wk_state,DGT.AX,BUY_FILTERED,2.4,weekly_trend
+2026-11-24 08:48,2026-11-24,reversal_daily_selloff,TUA.AX,BUY,1.8,"rank 1, score 0.37"
+2026-11-24 08:48,2026-11-24,reversal_daily_selloff,LYC.AX,BUY,13.01,"rank 2, score 0.19"
+2026-11-24 08:48,2026-11-24,reversal_daily_selloff,SGQ.AX,BUY,0.057,"rank 3, score 0.07"
+2026-11-24 08:48,2026-11-24,reversal_daily_selloff,DTR.AX,BUY,0.082,"rank 4, score 0.07"
+2026-11-24 08:48,2026-11-24,reversal_daily_selloff,CTD.AX,BUY,3.64,"rank 5, score 0.01"

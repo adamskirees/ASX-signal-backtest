@@ -1,16 +1,50 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 23 Nov 2026
-No new signals on the daily bar ending Mon 23 Nov 2026.
+daily_fast_wk_state: 2 buy / 0 sell - daily bar Tue 24 Nov 2026
+#1 BUY MEI.AX     0.225  score 0.87, 6m +25%
+      ~44,444 shares ($10,000) | sells if 5 closes < 0.203 (-9.6%, 20/50 EMA cross)
+      fund: no file yet
+      no dividend in the last 12 months
+#2 BUY SHV.AX     4.800  score 0.86, 6m +23%
+      ~2,083 shares ($9,998) | sells if 5 closes < 4.131 (-13.9%, 20/50 EMA cross)
+      fund 63/100 (Q52 G94 S46 V61 F8/9)
+      yield 0.7% | next ex-div ~Jun 2027 (7 mo)
+
+Crosses blocked by filters: DGT.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-432 tickers scanned, 29 of 35 slots in use after these signals. Act at the next open.
+Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 31 of 35 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+sent to: discord
+logged 3 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 23 Nov 2026
-No new signals on the daily bar ending Mon 23 Nov 2026.
+reversal_daily_selloff: 5 buy / 0 sell - daily bar Tue 24 Nov 2026
+#1 BUY TUA.AX     1.800  score 0.37, 6m -13%
+      ~5,555 shares ($9,999) | sells if next close < 1.530 (-15.0%, stop loss)
+      fund: no file yet
+      no dividend in the last 12 months
+#2 BUY LYC.AX    13.010  score 0.19, 6m -32%
+      ~768 shares ($9,992) | sells if next close < 11.059 (-15.0%, stop loss)
+      fund 49/100 (Q47 G68 S55 V27 F7/9)
+      no dividend in the last 12 months
+#3 BUY SGQ.AX     0.057  score 0.07, 6m -52%
+      ~175,438 shares ($10,000) | sells if next close < 0.048 (-15.0%, stop loss)
+      fund: no file yet
+      no dividend in the last 12 months
+#4 BUY DTR.AX     0.082  score 0.07, 6m -54%
+      ~121,951 shares ($10,000) | sells if next close < 0.070 (-15.0%, stop loss)
+      fund: no file yet
+      no dividend in the last 12 months
+#5 BUY CTD.AX     3.640  score 0.01, 6m -77%
+      ~2,747 shares ($9,999) | sells if next close < 3.094 (-15.0%, stop loss)
+      fund: no file yet
+      no dividend in the last 12 months
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-432 tickers scanned, 16 of 35 slots in use after these signals. Act at the next open.
+Sells when 15% stop loss, or 20% trailing stop from the highest close, or after 500 days.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 21 of 35 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+sent to: discord
+logged 5 new row(s) to live/signal_log.csv
 
