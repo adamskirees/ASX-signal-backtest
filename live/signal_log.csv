@@ -344,3 +344,10 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-24 08:48,2026-11-24,reversal_daily_selloff,SGQ.AX,BUY,0.057,"rank 3, score 0.07"
 2026-11-24 08:48,2026-11-24,reversal_daily_selloff,DTR.AX,BUY,0.082,"rank 4, score 0.07"
 2026-11-24 08:48,2026-11-24,reversal_daily_selloff,CTD.AX,BUY,3.64,"rank 5, score 0.01"
+2026-11-25 08:48,2026-11-25,daily_fast_wk_state,ING.AX,BUY,2.12,"rank 1, score 0.67"
+2026-11-25 08:48,2026-11-25,daily_fast_wk_state,NST.AX,SELL,22.09,signal
+2026-11-25 08:48,2026-11-25,daily_fast_wk_state,SUL.AX,SELL,12.58,signal
+2026-11-25 08:48,2026-11-25,daily_fast_wk_state,ABG.AX,BUY_FILTERED,0.85,"weekly_trend, 50-day avg not rising"
+2026-11-25 08:48,2026-11-25,daily_fast_wk_state,APX.AX,BUY_FILTERED,1.205,weekly_trend
+2026-11-25 08:48,2026-11-25,reversal_daily_selloff,HSN.AX,BUY,3.6,"rank 1, score 0.27"
+2026-11-25 08:48,2026-11-25,reversal_daily_selloff,BRE.AX,BUY,1.84,"rank 2, score 0.03"
