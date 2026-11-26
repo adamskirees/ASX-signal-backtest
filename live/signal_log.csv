@@ -351,3 +351,6 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-11-25 08:48,2026-11-25,daily_fast_wk_state,APX.AX,BUY_FILTERED,1.205,weekly_trend
 2026-11-25 08:48,2026-11-25,reversal_daily_selloff,HSN.AX,BUY,3.6,"rank 1, score 0.27"
 2026-11-25 08:48,2026-11-25,reversal_daily_selloff,BRE.AX,BUY,1.84,"rank 2, score 0.03"
+2026-11-26 08:48,2026-11-26,daily_fast_wk_state,SHA.AX,SELL,6.87,signal
+2026-11-26 08:48,2026-11-26,daily_fast_wk_state,WEB.AX,SELL,2.5,signal
+2026-11-26 08:48,2026-11-26,daily_fast_wk_state,TYR.AX,BUY_FILTERED,0.805,weekly_trend

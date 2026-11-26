@@ -1,34 +1,20 @@
-daily_fast_wk_state: 1 buy / 2 sell - daily bar Wed 25 Nov 2026
-#1 BUY ING.AX     2.120  score 0.67, 6m +6%
-      ~4,716 shares ($9,998) | sells if 5 closes < 2.037 (-3.9%, 20/50 EMA cross)
-      fund: no file yet
-      yield 4.8% | next ex-div ~Mar 2027 (4 mo)
-SELL NST.AX    22.090  -8.0% since signal
-SELL SUL.AX    12.580  -7.6% since signal
+daily_fast_wk_state: 0 buy / 2 sell - daily bar Thu 26 Nov 2026
+SELL SHA.AX     6.870  -6.0% since signal
+SELL WEB.AX     2.500  -27.4% since signal
 
-Crosses blocked by filters: ABG.AX (blocked by weekly_trend, 50-day avg not rising), APX.AX (blocked by weekly_trend)
+Crosses blocked by filters: TYR.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-Sells when the 20-day avg closes below the 50-day avg.
-432 tickers scanned, 30 of 35 slots in use after these signals. Act at the next open.
+432 tickers scanned, 28 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 5 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 2 buy / 0 sell - daily bar Wed 25 Nov 2026
-#1 BUY HSN.AX     3.600  score 0.27, 6m -23%
-      ~2,777 shares ($9,997) | sells if next close < 3.060 (-15.0%, stop loss)
-      fund: no file yet
-      yield 2.8% | next ex-div ~Feb 2027 (3 mo) *window*
-#2 BUY BRE.AX     1.840  score 0.03, 6m -69%
-      ~5,434 shares ($9,999) | sells if next close < 1.564 (-15.0%, stop loss)
-      fund: no file yet
-      no dividend in the last 12 months
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 26 Nov 2026
+No new signals on the daily bar ending Thu 26 Nov 2026.
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-Sells when 15% stop loss, or 20% trailing stop from the highest close, or after 500 days.
 432 tickers scanned, 23 of 35 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 2 new row(s) to live/signal_log.csv
+logged 0 new row(s) to live/signal_log.csv
 
