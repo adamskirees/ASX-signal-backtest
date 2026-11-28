@@ -1067,9 +1067,9 @@ NXT.AX,main,2015-01-06,not enough cash
 ABG.AX,main,2015-01-08,not enough cash
 NXT.AX,main,2015-01-08,not enough cash
 BGA.AX,main,2015-01-12,not enough cash
-HVN.AX,main,2015-01-14,not enough cash
+ELD.AX,main,2015-01-15,not enough cash
 TWE.AX,main,2015-01-15,not enough cash
-HVN.AX,main,2015-01-23,not enough cash
+NEU.AX,main,2015-01-23,not enough cash
 ABG.AX,main,2015-01-23,not enough cash
 DNL.AX,main,2015-01-23,not enough cash
 NUF.AX,main,2015-01-23,not enough cash
@@ -1137,6 +1137,7 @@ FBU.AX,main,2015-02-20,not enough cash
 HLI.AX,main,2015-02-20,not enough cash
 TAH.AX,main,2015-02-24,not enough cash
 SEK.AX,main,2015-02-24,not enough cash
+NEU.AX,main,2015-02-26,not enough cash
 SUL.AX,main,2015-02-27,not enough cash
 SUN.AX,main,2015-02-27,not enough cash
 HSN.AX,main,2015-03-03,not enough cash
@@ -1180,6 +1181,7 @@ FBU.AX,main,2015-04-15,not enough cash
 IGO.AX,main,2015-04-16,not enough cash
 HLI.AX,main,2015-04-17,not enough cash
 WHC.AX,main,2015-04-17,not enough cash
+NUF.AX,main,2015-04-24,not enough cash
 MGR.AX,main,2015-04-24,not enough cash
 ANZ.AX,main,2015-04-24,not enough cash
 GDI.AX,main,2015-04-24,not enough cash
@@ -1188,7 +1190,6 @@ ELD.AX,main,2015-04-27,not enough cash
 CBA.AX,main,2015-04-27,not enough cash
 CCP.AX,main,2015-04-27,not enough cash
 AZJ.AX,main,2015-04-27,not enough cash
-VAP.AX,main,2015-04-28,not enough cash
 SCG.AX,main,2015-04-28,not enough cash
 SIG.AX,main,2015-04-28,not enough cash
 REA.AX,main,2015-04-28,not enough cash
@@ -4566,7 +4567,6 @@ HSN.AX,main,2023-01-31,not enough cash
 AVH.AX,main,2023-02-01,not enough cash
 NWL.AX,main,2023-02-01,not enough cash
 VGS.AX,main,2023-02-02,not enough cash
-OML.AX,main,2023-02-03,not enough cash
 DXI.AX,main,2023-02-03,not enough cash
 REH.AX,main,2023-02-03,not enough cash
 FBU.AX,main,2023-02-03,not enough cash
@@ -4579,6 +4579,7 @@ COH.AX,main,2023-02-03,not enough cash
 IDX.AX,main,2023-02-03,not enough cash
 BGA.AX,main,2023-02-03,not enough cash
 CQE.AX,main,2023-02-03,not enough cash
+OML.AX,main,2023-02-06,not enough cash
 AZJ.AX,main,2023-02-06,not enough cash
 ORI.AX,main,2023-02-07,not enough cash
 AGL.AX,main,2023-02-08,not enough cash
