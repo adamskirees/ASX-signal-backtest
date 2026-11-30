@@ -1,46 +1,18 @@
-daily_fast_wk_state: 7 buy / 0 sell - daily bar Fri 27 Nov 2026
-#1 BUY HLS.AX     0.580  score 0.98, 6m +78%
-      ~17,241 shares ($10,000) | sells if 5 closes < 0.339 (-41.5%, 20/50 EMA cross)
-      fund 26/100 (Q18 G5 S15 V65 F6/9) - results overdue, update the download
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 30 Nov 2026
+#1 BUY AUC.AX     1.350  score 0.96, 6m +57%  [no free slot]
+      fund: no file yet
       no dividend in the last 12 months
-#2 BUY ORA.AX     1.655  score 0.90, 6m +34%
-      ~6,042 shares ($10,000) | sells if 5 closes < 1.353 (-18.2%, 20/50 EMA cross)
+#2 BUY PRU.AX     6.530  score 0.87, 6m +31%  [no free slot]
       fund: no file yet
-      yield 5.4% | next ex-div ~Feb 2027 (3 mo) *window*
-#3 BUY WTC.AX    53.870  score 0.88, 6m +31%
-      ~185 shares ($9,966) | sells if 5 closes < 31.391 (-41.7%, 20/50 EMA cross)
-      fund 50/100 (Q73 G66 S32 V28 F5/9)
-      yield 0.4% | next ex-div ~Mar 2027 (3 mo)
-#4 BUY LOV.AX    26.940  score 0.88, 6m +31%
-      ~371 shares ($9,995) | sells if 5 closes < 23.866 (-11.4%, 20/50 EMA cross)
-      fund 51/100 (Q75 G65 S26 V36 F8/9)
-      yield 3.2% | next ex-div ~Mar 2027 (3 mo)
-#5 BUY KGN.AX     4.740  score 0.80, 6m +17%
-      ~2,109 shares ($9,997) | sells if 5 closes < 3.157 (-33.4%, 20/50 EMA cross)
-      fund 53/100 (Q75 G43 S62 V32 F7/9)
-      yield 3.4% | next ex-div ~Mar 2027 (3 mo)
-#6 BUY SPK.AX     1.710  score 0.76, 6m +14%
-      ~5,847 shares ($9,998) | sells if 5 closes < 1.522 (-11.0%, 20/50 EMA cross)
-      fund 46/100 (Q67 G26 S33 V59 F9/9)
-      yield 7.1% | next ex-div ~Mar 2027 (4 mo)
-#7 BUY HACK.AX   18.590  score 0.73, 6m +12%
-      ~537 shares ($9,983) | sells if next close < 17.887 (-3.8%, 20/50 EMA cross)
+      yield 2.1% | next ex-div ~Mar 2027 (3 mo)
+#3 BUY XYZ.AX   116.560  score 0.80, 6m +19%  [no free slot]
+      fund 46/100 (Q51 G33 S64 V35 F6/9)
+      no dividend in the last 12 months
+#4 BUY VGS.AX   164.090  score 0.60, 6m +5%  [no free slot]
       fund: no file yet
-      yield 3.3% | next ex-div ~Jul 2027 (7 mo)
-#8 BUY AIA.AX     7.500  score 0.72, 6m +11%  [no free slot]
-      fund 46/100 (Q49 G53 S39 V43 F4/9)
-      yield 1.5% | next ex-div ~Mar 2027 (4 mo)
-#9 BUY GPT.AX     5.050  score 0.71, 6m +11%  [no free slot]
-      fund: no file yet
-      yield 4.8% | next ex-div ~Dec 2026 (1 mo) *window*
-#10 BUY AGL.AX     9.050  score 0.71, 6m +11%  [no free slot]
-      fund: no file yet
-      yield 5.5% | next ex-div ~Feb 2027 (3 mo) *window*
-#11 BUY ARG.AX     9.310  score 0.64, 6m +7%  [no free slot]
-      LIC: 15% below pre-tax NTA ($10.67 at 20 Nov, usually 15% below) - WIDE GAP
-      yield 4.1% | next ex-div ~Feb 2027 (3 mo) *window*
+      yield 1.2% | next ex-div ~Jan 2027 (1 mo) *window*
 
-Crosses blocked by filters: ABG.AX (blocked by weekly_trend, 50-day avg not rising), JIN.AX (blocked by weekly_trend), SMI.AX (blocked by weekly_trend, turnover < $500k/day)
+Crosses blocked by filters: CEN.AX (blocked by weekly_trend, turnover < $500k/day), PIL.AX (blocked by weekly_trend, turnover < $500k/day), WOR.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -48,64 +20,15 @@ fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth,
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 14 new row(s) to live/signal_log.csv
+logged 7 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 27 Nov 2026
-No new signals on the daily bar ending Fri 27 Nov 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 30 Nov 2026
+No new signals on the daily bar ending Mon 30 Nov 2026.
 
-Crosses blocked by filters: 4DX.AX (blocked by market_trend), BC8.AX (blocked by market_trend), BML.AX (blocked by market_trend), CYL.AX (blocked by market_trend), FFM.AX (blocked by market_trend), MAD.AX (blocked by market_trend), MEK.AX (blocked by market_trend)
+Crosses blocked by filters: ASL.AX (blocked by market_trend), DRO.AX (blocked by market_trend), EOS.AX (blocked by market_trend), HUB.AX (blocked by market_trend), KCN.AX (blocked by market_trend), SKS.AX (blocked by market_trend), SRL.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 23 of 35 slots in use after these signals. Act at the next open.
 
-sent to: discord
 logged 7 new row(s) to live/signal_log.csv
-
-weekly_long_state: 4 buy / 1 sell - weekly bar Fri 27 Nov 2026
-#1 BUY SHV.AX     4.940  score 0.86, 6m +27%
-      ~2,024 shares ($9,999) | sells if 5 closes < 3.795 (-23.2%, 10/40 SMA cross)
-      risk: 40w avg 4.056 (-17.9%) | 2xATR 4.152 (-15.9%)
-      fund 63/100 (Q52 G94 S46 V61 F8/9)
-      yield 0.7% | next ex-div ~Jun 2027 (7 mo)
-#2 BUY RXL.AX     0.520  score 0.84, 6m +22%
-      ~19,230 shares ($10,000) | sells if 5 closes < 0.439 (-15.6%, 10/40 SMA cross)
-      risk: 40w avg 0.490 (-5.7%) | 2xATR 0.381 (-26.7%)
-      fund: no file yet
-      no dividend in the last 12 months
-#3 BUY KGN.AX     4.740  score 0.79, 6m +16%
-      ~2,109 shares ($9,997) | sells if 5 closes < 3.228 (-31.9%, 10/40 SMA cross)
-      risk: 40w avg 3.852 (-18.7%) | 2xATR 3.995 (-15.7%)
-      fund 53/100 (Q75 G43 S62 V32 F7/9)
-      yield 3.4% | next ex-div ~Mar 2027 (3 mo)
-#4 BUY MGR.AX     1.900  score 0.79, 6m +16%
-      ~5,263 shares ($10,000) | sells if 5 closes < 1.565 (-17.6%, 10/40 SMA cross)
-      risk: 40w avg 1.767 (-7.0%) | 2xATR 1.711 (-9.9%)
-      fund: no file yet
-      yield 5.0% | next ex-div ~Dec 2026 (1 mo) *window*
-#5 BUY WAF.AX     3.330  score 0.73, 6m +11%  [no free slot]
-      fund: no file yet
-      yield 6.0% | next ex-div ~Sep 2027 (10 mo)
-#6 BUY AIA.AX     7.500  score 0.72, 6m +10%  [no free slot]
-      fund 46/100 (Q49 G53 S39 V43 F4/9)
-      yield 1.5% | next ex-div ~Mar 2027 (4 mo)
-#7 BUY REA.AX   161.850  score 0.71, 6m +10%  [no free slot]
-      fund 54/100 (Q78 G65 S45 V28 F8/9)
-      yield 1.8% | next ex-div ~Mar 2027 (3 mo)
-#8 BUY GPT.AX     5.050  score 0.66, 6m +7%  [no free slot]
-      fund: no file yet
-      yield 4.8% | next ex-div ~Dec 2026 (1 mo) *window*
-#9 BUY S32.AX     4.400  score 0.41, 6m -7%  [no free slot]
-      fund: no file yet
-      yield 3.0% | next ex-div ~Mar 2027 (3 mo)
-SELL VNT.AX     4.710  -21.5% since signal
-
-Crosses blocked by filters: AGL.AX (blocked by 40-week avg not rising), HLS.AX (blocked by 40-week avg not rising), ORA.AX (blocked by 40-week avg not rising), SPK.AX (blocked by 40-week avg not rising), WTC.AX (blocked by 40-week avg not rising)
-
-weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
-Sells when the 10-week avg closes below the 40-week avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
-432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
-
-sent to: discord
-logged 15 new row(s) to live/signal_log.csv
 
