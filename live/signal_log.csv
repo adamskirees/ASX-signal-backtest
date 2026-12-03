@@ -429,3 +429,17 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-02 06:11,2026-12-02,daily_fast_wk_state,QAL.AX,BUY_FILTERED,2.57,"weekly_trend, 50-day avg not rising"
 2026-12-02 06:11,2026-12-02,reversal_daily_selloff,IPX.AX,BUY_FILTERED,2.07,market_trend
 2026-12-02 06:11,2026-12-02,reversal_daily_selloff,TBN.AX,BUY_FILTERED,0.195,market_trend
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,AMI.AX,BUY_SKIPPED,0.46,"no free slot (rank 1, score 0.97)"
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,SBM.AX,BUY_SKIPPED,0.795,"no free slot (rank 2, score 0.96)"
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,WAF.AX,BUY_SKIPPED,3.77,"no free slot (rank 3, score 0.91)"
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,SHA.AX,BUY_SKIPPED,7.4,"no free slot (rank 4, score 0.72)"
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,BPT.AX,BUY_FILTERED,0.94,weekly_trend
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,DTR.AX,BUY_FILTERED,0.11,weekly_trend
+2026-12-03 08:48,2026-12-03,daily_fast_wk_state,PNI.AX,BUY_FILTERED,15.13,weekly_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,ARU.AX,BUY_FILTERED,0.145,market_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,ASL.AX,BUY_FILTERED,1.43,market_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,CHN.AX,BUY_FILTERED,1.065,market_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,DYL.AX,BUY_FILTERED,0.745,market_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,JDO.AX,BUY_FILTERED,0.935,market_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.13,market_trend
+2026-12-03 08:48,2026-12-03,reversal_daily_selloff,WBT.AX,BUY_FILTERED,2.32,market_trend

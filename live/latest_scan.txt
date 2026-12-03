@@ -1,33 +1,34 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 02 Dec 2026
-#1 BUY EMR.AX     6.890  score 0.85, 6m +29%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 03 Dec 2026
+#1 BUY AMI.AX     0.460  score 0.97, 6m +75%  [no free slot]
       fund: no file yet
-      no dividend in the last 12 months
-#2 BUY NST.AX    24.210  score 0.84, 6m +28%  [no free slot]
+      yield 2.2% | next ex-div ~Sep 2027 (9 mo)
+#2 BUY SBM.AX     0.795  score 0.96, 6m +67%  [no free slot]
+      fund 33/100 (Q9 G21 S81 V20 F2/9) - results overdue, update the download
+      yield 6.3% | next ex-div ~Sep 2027 (10 mo)
+#3 BUY WAF.AX     3.770  score 0.91, 6m +41%  [no free slot]
       fund: no file yet
-      yield 2.3% | next ex-div ~Mar 2027 (3 mo) *window*
-#3 BUY WGN.AX     4.550  score 0.60, 6m +8%  [no free slot]
+      yield 5.3% | next ex-div ~Sep 2027 (9 mo)
+#4 BUY SHA.AX     7.400  score 0.72, 6m +16%  [no free slot]
       fund: no file yet
-      yield 1.1% | next ex-div ~Aug 2027 (9 mo)
-#4 BUY DBI.AX     5.560  score 0.43, 6m -3%  [no free slot]
-      fund: no file yet
-      yield 6.0% | next ex-div ~Dec 2026 (0 mo) *window*
+      yield 4.3% | next ex-div ~Feb 2027 (3 mo) *window*
 
-Crosses blocked by filters: FGG.AX (blocked by turnover < $500k/day), GDI.AX (blocked by turnover < $500k/day), LYC.AX (blocked by weekly_trend), QAL.AX (blocked by weekly_trend, 50-day avg not rising)
+Crosses blocked by filters: BPT.AX (blocked by weekly_trend), DTR.AX (blocked by weekly_trend), PNI.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 8 new row(s) to live/signal_log.csv
+logged 7 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 02 Dec 2026
-No new signals on the daily bar ending Wed 02 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 03 Dec 2026
+No new signals on the daily bar ending Thu 03 Dec 2026.
 
-Crosses blocked by filters: IPX.AX (blocked by market_trend), TBN.AX (blocked by market_trend)
+Crosses blocked by filters: ARU.AX (blocked by market_trend), ASL.AX (blocked by market_trend), CHN.AX (blocked by market_trend), DYL.AX (blocked by market_trend), JDO.AX (blocked by market_trend), VUL.AX (blocked by market_trend), WBT.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 23 of 35 slots in use after these signals. Act at the next open.
 
-logged 2 new row(s) to live/signal_log.csv
+logged 7 new row(s) to live/signal_log.csv
 
