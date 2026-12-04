@@ -1,27 +1,47 @@
 
 1 Failed download:
-['BOQ.AX']: OperationalError('database is locked')
+['BSL.AX']: OperationalError('database is locked')
 prices to 2026-12-04  ASX200 since 25 Sep: +4.9%
 
 daily_fast_wk_state
   BUY                                          n= 36 win  78% avg  +5.0% med  +4.9% beat index  56% avg vs index  +0.4%
   BUY_FILTERED                                 n=121 win  58% avg  +1.3% med  +1.3% beat index  46% avg vs index  -1.5%
   BUY_SKIPPED                                  n= 84 win  48% avg  +0.3% med  +0.0% beat index  37% avg vs index  -1.4%
-Traceback (most recent call last):
-  File "/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/perf.py", line 37, in <module>
-    f["k"] = f.why.str.split(",").map(lambda xs: "+".join(sorted(x.strip().split(" ")[0] for x in xs)))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/series.py", line 5190, in map
-    new_values = self._map_values(func, na_action=na_action)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/base.py", line 1078, in _map_values
-    return algorithms.map_array(arr, mapper, na_action=na_action)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/algorithms.py", line 2007, in map_array
-    return lib.map_infer(values, mapper)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "pandas/_libs/lib.pyx", line 3390, in pandas._libs.lib.map_infer
-  File "/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/perf.py", line 37, in <lambda>
-    f["k"] = f.why.str.split(",").map(lambda xs: "+".join(sorted(x.strip().split(" ")[0] for x in xs)))
-                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: 'float' object is not iterable
+    filtered by 50-day                         n=  5 win  80% avg  +5.9% med  +5.2% beat index  80% avg vs index  +2.8%
+    filtered by 50-day+weekly_trend            n=  3 win  33% avg  -1.8% med  -2.9% beat index  33% avg vs index  -5.1%
+    filtered by turnover                       n= 10 win  60% avg  -4.7% med  +1.0% beat index  40% avg vs index  -7.4%
+    filtered by turnover+weekly_trend          n= 19 win  37% avg  -2.5% med  -3.1% beat index  26% avg vs index  -5.4%
+    filtered by weekly_trend                   n= 80 win  61% avg  +2.7% med  +2.5% beat index  51% avg vs index  +0.0%
+  taken+skipped signals, Sep-Oct               n= 37 win  70% avg  +4.6% med  +5.3% beat index  57% avg vs index  -0.1%
+  taken+skipped signals, Nov-Dec               n= 83 win  51% avg  +0.4% med  +0.3% beat index  36% avg vs index  -1.2%
+
+reversal_daily_selloff
+  BUY                                          n= 13 win  77% avg +15.9% med  +9.1% beat index  62% avg vs index +10.7%
+  BUY_FILTERED                                 n= 66 win  56% avg  +4.9% med  +1.4% beat index  52% avg vs index  +2.6%
+    filtered by market_trend                   n= 66 win  56% avg  +4.9% med  +1.4% beat index  52% avg vs index  +2.6%
+  taken+skipped signals, Sep-Oct               n=  5 win  80% avg +28.8% med  +8.3% beat index  60% avg vs index +23.7%
+  taken+skipped signals, Nov-Dec               n=  8 win  75% avg  +7.9% med +10.3% beat index  62% avg vs index  +2.6%
+
+weekly_long
+  BUY                                          n=  1 win 100% avg +18.3% med +18.3% beat index 100% avg vs index +13.4%
+  BUY_FILTERED                                 n=  7 win  57% avg  +0.8% med  +0.0% beat index  43% avg vs index  -4.8%
+    filtered by 40-week                        n=  7 win  57% avg  +0.8% med  +0.0% beat index  43% avg vs index  -4.8%
+  taken+skipped signals, Sep-Oct               n=  1 win 100% avg +18.3% med +18.3% beat index 100% avg vs index +13.4%
+
+weekly_long_state
+  BUY                                          n= 18 win  83% avg  +6.7% med  +5.8% beat index  56% avg vs index  +1.6%
+  BUY_FILTERED                                 n= 39 win  33% avg  -1.4% med  +0.0% beat index  21% avg vs index  -3.6%
+  BUY_SKIPPED                                  n= 25 win  32% avg  +1.2% med  +0.0% beat index  24% avg vs index  +0.1%
+    filtered by 40-week                        n= 30 win  40% avg  +0.9% med  +0.0% beat index  23% avg vs index  -1.3%
+    filtered by 40-week+turnover               n=  6 win  17% avg -13.9% med  -2.8% beat index  17% avg vs index -17.2%
+    filtered by turnover                       n=  3 win   0% avg  +0.0% med  +0.0% beat index   0% avg vs index  +0.0%
+  taken+skipped signals, Sep-Oct               n=  6 win 100% avg  +9.9% med  +8.4% beat index  83% avg vs index  +5.1%
+  taken+skipped signals, Nov-Dec               n= 37 win  46% avg  +2.5% med  +0.0% beat index  30% avg vs index  +0.1%
+
+trend, taken vs skipped by signal month:
+   2026-09 BUY          n=  4 avg  +3.2% vs index  -1.5%
+   2026-10 BUY          n= 14 avg  +6.7% vs index  +1.5%
+   2026-10 BUY_SKIPPED  n= 19 avg  +3.3% vs index  -1.0%
+   2026-11 BUY          n= 18 avg  +4.0% vs index  +0.1%
+   2026-11 BUY_SKIPPED  n= 34 avg  -1.5% vs index  -2.9%
+   2026-12 BUY_SKIPPED  n= 31 avg  +0.4% vs index  +0.0%
