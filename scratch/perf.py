@@ -34,10 +34,15 @@ for s, g in D.groupby("strategy"):
     for a, gg in g.groupby("action"): line(a, gg)
     f = g[g.action == "BUY_FILTERED"].copy()
     if len(f):
-        f["k"] = f.why.str.split(",").map(lambda xs: "+".join(sorted(x.strip().split(" ")[0] for x in xs)))
+        f["k"] = f.why.fillna("?").astype(str).str.split(",").map(lambda xs: "+".join(sorted(x.strip().split(" ")[0] for x in xs)))
         for k, gg in f.groupby("k"):
             if len(gg) >= 3: line("  filtered by " + k[:30], gg)
     for per, gg in (("Sep-Oct", g[g.date < "2026-11-01"]), ("Nov-Dec", g[g.date >= "2026-11-01"])):
         tk = gg[gg.action.isin(["BUY", "BUY_SKIPPED"])]
         if len(tk): line(f"taken+skipped signals, {per}", tk)
     print()
+# fairness check: same entry month, taken vs skipped (trend)
+g = D[(D.strategy == "daily_fast_wk_state") & D.action.isin(["BUY", "BUY_SKIPPED"])].copy()
+g["m"] = g.date.dt.to_period("M")
+print("trend, taken vs skipped by signal month:")
+for (m, a), gg in g.groupby(["m", "action"]): print(f"   {m} {a:<12} n={len(gg):3d} avg {gg.ret.mean():+6.1%} vs index {gg.x.mean():+6.1%}")
