@@ -1,0 +1,27 @@
+
+1 Failed download:
+['BOQ.AX']: OperationalError('database is locked')
+prices to 2026-12-04  ASX200 since 25 Sep: +4.9%
+
+daily_fast_wk_state
+  BUY                                          n= 36 win  78% avg  +5.0% med  +4.9% beat index  56% avg vs index  +0.4%
+  BUY_FILTERED                                 n=121 win  58% avg  +1.3% med  +1.3% beat index  46% avg vs index  -1.5%
+  BUY_SKIPPED                                  n= 84 win  48% avg  +0.3% med  +0.0% beat index  37% avg vs index  -1.4%
+Traceback (most recent call last):
+  File "/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/perf.py", line 37, in <module>
+    f["k"] = f.why.str.split(",").map(lambda xs: "+".join(sorted(x.strip().split(" ")[0] for x in xs)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/series.py", line 5190, in map
+    new_values = self._map_values(func, na_action=na_action)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/base.py", line 1078, in _map_values
+    return algorithms.map_array(arr, mapper, na_action=na_action)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/algorithms.py", line 2007, in map_array
+    return lib.map_infer(values, mapper)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/lib.pyx", line 3390, in pandas._libs.lib.map_infer
+  File "/home/runner/work/ASX-signal-backtest/ASX-signal-backtest/scratch/perf.py", line 37, in <lambda>
+    f["k"] = f.why.str.split(",").map(lambda xs: "+".join(sorted(x.strip().split(" ")[0] for x in xs)))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'float' object is not iterable
