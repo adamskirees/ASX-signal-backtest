@@ -443,3 +443,53 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-03 08:48,2026-12-03,reversal_daily_selloff,JDO.AX,BUY_FILTERED,0.935,market_trend
 2026-12-03 08:48,2026-12-03,reversal_daily_selloff,VUL.AX,BUY_FILTERED,1.13,market_trend
 2026-12-03 08:48,2026-12-03,reversal_daily_selloff,WBT.AX,BUY_FILTERED,2.32,market_trend
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,CDA.AX,BUY_SKIPPED,60.79,"no free slot (rank 1, score 0.92)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,PNR.AX,BUY_SKIPPED,3.29,"no free slot (rank 2, score 0.91)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,TPW.AX,BUY_SKIPPED,6.89,"no free slot (rank 3, score 0.88)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,ASB.AX,BUY_SKIPPED,4.62,"no free slot (rank 4, score 0.75)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,SHL.AX,BUY_SKIPPED,22.23,"no free slot (rank 5, score 0.69)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,DXS.AX,BUY_SKIPPED,6.2,"no free slot (rank 6, score 0.66)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,CQR.AX,BUY_SKIPPED,4.11,"no free slot (rank 7, score 0.65)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,WDS.AX,BUY_SKIPPED,33.58,"no free slot (rank 8, score 0.64)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,MFF.AX,BUY_SKIPPED,5.34,"no free slot (rank 9, score 0.62)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,BEN.AX,BUY_SKIPPED,10.74,"no free slot (rank 10, score 0.62)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,SIG.AX,BUY_SKIPPED,2.84,"no free slot (rank 11, score 0.59)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,CQE.AX,BUY_SKIPPED,2.71,"no free slot (rank 12, score 0.59)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,COF.AX,BUY_SKIPPED,0.925,"no free slot (rank 13, score 0.59)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,TLC.AX,BUY_SKIPPED,5.69,"no free slot (rank 14, score 0.56)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,TLS.AX,BUY_SKIPPED,5.26,"no free slot (rank 15, score 0.54)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,CHC.AX,BUY_SKIPPED,22.36,"no free slot (rank 16, score 0.52)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,TCL.AX,BUY_SKIPPED,15.29,"no free slot (rank 17, score 0.48)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,LNW.AX,BUY_SKIPPED,124.1,"no free slot (rank 18, score 0.47)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,JBH.AX,BUY_SKIPPED,74.87,"no free slot (rank 19, score 0.47)"
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,BGL.AX,BUY_FILTERED,1.59,weekly_trend
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,DUR.AX,BUY_FILTERED,2.23,weekly_trend
+2026-12-04 08:47,2026-12-04,daily_fast_wk_state,WES.AX,BUY_FILTERED,79.23,weekly_trend
+2026-12-04 08:47,2026-12-04,reversal_daily_selloff,TUA.AX,SELL,1.49,stop loss
+2026-12-04 08:47,2026-12-04,reversal_daily_selloff,MAF.AX,BUY_FILTERED,4.49,market_trend
+2026-12-04 08:47,2026-12-04,weekly_long_state,WTC.AX,BUY_SKIPPED,61.44,"no free slot (rank 1, score 0.96)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,LOV.AX,BUY_SKIPPED,28.04,"no free slot (rank 2, score 0.90)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,ELD.AX,BUY_SKIPPED,6.85,"no free slot (rank 3, score 0.87)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,HMC.AX,BUY_SKIPPED,3.6,"no free slot (rank 4, score 0.82)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,CQR.AX,BUY_SKIPPED,4.11,"no free slot (rank 5, score 0.71)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,CHC.AX,BUY_SKIPPED,22.36,"no free slot (rank 6, score 0.65)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,TLC.AX,BUY_SKIPPED,5.69,"no free slot (rank 7, score 0.65)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,TLS.AX,BUY_SKIPPED,5.26,"no free slot (rank 8, score 0.62)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,ING.AX,BUY_SKIPPED,2.17,"no free slot (rank 9, score 0.60)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,TCL.AX,BUY_SKIPPED,15.29,"no free slot (rank 10, score 0.53)"
+2026-12-04 08:47,2026-12-04,weekly_long_state,ASB.AX,BUY_FILTERED,4.62,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,C79.AX,BUY_FILTERED,6.97,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,COF.AX,BUY_FILTERED,0.925,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,CQE.AX,BUY_FILTERED,2.71,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,DXS.AX,BUY_FILTERED,6.2,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,EDV.AX,BUY_FILTERED,3.36,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,JBH.AX,BUY_FILTERED,74.87,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,KMD.AX,BUY_FILTERED,1.76,"40-week avg not rising, turnover < $500k/day"
+2026-12-04 08:47,2026-12-04,weekly_long_state,LCL.AX,BUY_FILTERED,0.009,turnover < $500k/day
+2026-12-04 08:47,2026-12-04,weekly_long_state,LNW.AX,BUY_FILTERED,124.1,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,MEZ.AX,BUY_FILTERED,4.66,turnover < $500k/day
+2026-12-04 08:47,2026-12-04,weekly_long_state,PIL.AX,BUY_FILTERED,0.005,turnover < $500k/day
+2026-12-04 08:47,2026-12-04,weekly_long_state,PNR.AX,BUY_FILTERED,3.29,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,SHL.AX,BUY_FILTERED,22.23,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,SIG.AX,BUY_FILTERED,2.84,40-week avg not rising
+2026-12-04 08:47,2026-12-04,weekly_long_state,TPW.AX,BUY_FILTERED,6.89,40-week avg not rising

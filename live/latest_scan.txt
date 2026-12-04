@@ -1,18 +1,63 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 03 Dec 2026
-#1 BUY AMI.AX     0.460  score 0.97, 6m +75%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Fri 04 Dec 2026
+#1 BUY CDA.AX    60.790  score 0.92, 6m +44%  [no free slot]
       fund: no file yet
-      yield 2.2% | next ex-div ~Sep 2027 (9 mo)
-#2 BUY SBM.AX     0.795  score 0.96, 6m +67%  [no free slot]
-      fund 33/100 (Q9 G21 S81 V20 F2/9) - results overdue, update the download
-      yield 6.3% | next ex-div ~Sep 2027 (10 mo)
-#3 BUY WAF.AX     3.770  score 0.91, 6m +41%  [no free slot]
+      yield 0.8% | next ex-div ~Feb 2027 (3 mo) *window*
+#2 BUY PNR.AX     3.290  score 0.91, 6m +43%  [no free slot]
       fund: no file yet
-      yield 5.3% | next ex-div ~Sep 2027 (9 mo)
-#4 BUY SHA.AX     7.400  score 0.72, 6m +16%  [no free slot]
+      no dividend in the last 12 months
+#3 BUY TPW.AX     6.890  score 0.88, 6m +35%  [no free slot]
+      fund 42/100 (Q55 G39 S53 V22 F6/9)
+      no dividend in the last 12 months
+#4 BUY ASB.AX     4.620  score 0.75, 6m +20%  [no free slot]
+      fund 35/100 (Q15 G64 S35 V28 F4/9)
+      no dividend in the last 12 months
+#5 BUY SHL.AX    22.230  score 0.69, 6m +13%  [no free slot]
       fund: no file yet
-      yield 4.3% | next ex-div ~Feb 2027 (3 mo) *window*
+      yield 4.9% | next ex-div ~Mar 2027 (3 mo) *window*
+#6 BUY DXS.AX     6.200  score 0.66, 6m +10%  [no free slot]
+      fund: no file yet
+      yield 6.0% | next ex-div ~Dec 2026 (1 mo) *window*
+#7 BUY CQR.AX     4.110  score 0.65, 6m +9%  [no free slot]
+      fund: no file yet
+      yield 6.3% | next ex-div ~Dec 2026 (1 mo) *window*
+#8 BUY WDS.AX    33.580  score 0.64, 6m +9%  [no free slot]
+      fund 56/100 (Q58 G26 S61 V78 F5/9)
+      yield 4.9% | next ex-div ~Mar 2027 (3 mo) *window*
+#9 BUY MFF.AX     5.340  score 0.62, 6m +8%  [no free slot]
+      LIC: 0% above pre-tax NTA ($5.20 at 30 Nov, usually 4% above)
+      yield 3.9% | next ex-div ~Apr 2027 (5 mo)
+#10 BUY BEN.AX    10.740  score 0.62, 6m +7%  [no free slot]
+      fund: no file yet
+      yield 5.9% | next ex-div ~Feb 2027 (3 mo) *window*
+#11 BUY SIG.AX     2.840  score 0.59, 6m +6%  [no free slot]
+      fund: no file yet
+      yield 1.4% | next ex-div ~Mar 2027 (3 mo) *window*
+#12 BUY CQE.AX     2.710  score 0.59, 6m +6%  [no free slot]
+      fund: no file yet
+      yield 6.4% | next ex-div ~Dec 2026 (1 mo) *window*
+#13 BUY COF.AX     0.925  score 0.59, 6m +6%  [no free slot]
+      fund 39/100 (Q43 G20 S19 V72 F5/9) - results overdue, update the download
+      yield 10.6% | next ex-div ~Dec 2026 (1 mo) *window*
+#14 BUY TLC.AX     5.690  score 0.56, 6m +4%  [no free slot]
+      fund: no file yet
+      yield 2.9% | next ex-div ~Feb 2027 (3 mo) *window*
+#15 BUY TLS.AX     5.260  score 0.54, 6m +3%  [no free slot]
+      fund: no file yet
+      yield 4.0% | next ex-div ~Feb 2027 (3 mo) *window*
+#16 BUY CHC.AX    22.360  score 0.52, 6m +2%  [no free slot]
+      fund: no file yet
+      yield 2.3% | next ex-div ~Dec 2026 (1 mo) *window*
+#17 BUY TCL.AX    15.290  score 0.48, 6m +1%  [no free slot]
+      fund: no file yet
+      yield 4.5% | next ex-div ~Dec 2026 (1 mo) *window*
+#18 BUY LNW.AX   124.100  score 0.47, 6m +0%  [no free slot]
+      fund: no file yet
+      no dividend in the last 12 months
+#19 BUY JBH.AX    74.870  score 0.47, 6m +0%  [no free slot]
+      fund 52/100 (Q64 G45 S50 V47 F7/9)
+      yield 4.5% | next ex-div ~Feb 2027 (3 mo) *window*
 
-Crosses blocked by filters: BPT.AX (blocked by weekly_trend), DTR.AX (blocked by weekly_trend), PNI.AX (blocked by weekly_trend)
+Crosses blocked by filters: BGL.AX (blocked by weekly_trend), DUR.AX (blocked by weekly_trend), WES.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -20,15 +65,58 @@ fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth,
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 7 new row(s) to live/signal_log.csv
+logged 22 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 03 Dec 2026
-No new signals on the daily bar ending Thu 03 Dec 2026.
+reversal_daily_selloff: 0 buy / 1 sell - daily bar Fri 04 Dec 2026
+SELL TUA.AX     1.490  -17.2% since signal  [stop loss]
 
-Crosses blocked by filters: ARU.AX (blocked by market_trend), ASL.AX (blocked by market_trend), CHN.AX (blocked by market_trend), DYL.AX (blocked by market_trend), JDO.AX (blocked by market_trend), VUL.AX (blocked by market_trend), WBT.AX (blocked by market_trend)
+Crosses blocked by filters: MAF.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-432 tickers scanned, 23 of 35 slots in use after these signals. Act at the next open.
+432 tickers scanned, 22 of 35 slots in use after these signals. Act at the next open.
 
-logged 7 new row(s) to live/signal_log.csv
+sent to: discord
+logged 2 new row(s) to live/signal_log.csv
+
+weekly_long_state: 0 buy / 0 sell - weekly bar Fri 04 Dec 2026
+#1 BUY WTC.AX    61.440  score 0.96, 6m +55%  [no free slot]
+      fund 49/100 (Q73 G66 S32 V26 F5/9)
+      yield 0.4% | next ex-div ~Mar 2027 (3 mo)
+#2 BUY LOV.AX    28.040  score 0.90, 6m +39%  [no free slot]
+      fund 50/100 (Q75 G65 S26 V34 F8/9)
+      yield 3.1% | next ex-div ~Mar 2027 (3 mo) *window*
+#3 BUY ELD.AX     6.850  score 0.87, 6m +32%  [no free slot]
+      fund: no file yet
+      yield 5.3% | next ex-div ~May 2027 (6 mo)
+#4 BUY HMC.AX     3.600  score 0.82, 6m +26%  [no free slot]
+      fund: no file yet
+      yield 3.3% | next ex-div ~Mar 2027 (3 mo) *window*
+#5 BUY CQR.AX     4.110  score 0.71, 6m +15%  [no free slot]
+      fund: no file yet
+      yield 6.3% | next ex-div ~Dec 2026 (1 mo) *window*
+#6 BUY CHC.AX    22.360  score 0.65, 6m +11%  [no free slot]
+      fund: no file yet
+      yield 2.3% | next ex-div ~Dec 2026 (1 mo) *window*
+#7 BUY TLC.AX     5.690  score 0.65, 6m +11%  [no free slot]
+      fund: no file yet
+      yield 2.9% | next ex-div ~Feb 2027 (3 mo) *window*
+#8 BUY TLS.AX     5.260  score 0.62, 6m +8%  [no free slot]
+      fund: no file yet
+      yield 4.0% | next ex-div ~Feb 2027 (3 mo) *window*
+#9 BUY ING.AX     2.170  score 0.60, 6m +8%  [no free slot]
+      fund: no file yet
+      yield 4.7% | next ex-div ~Mar 2027 (3 mo)
+#10 BUY TCL.AX    15.290  score 0.53, 6m +4%  [no free slot]
+      fund: no file yet
+      yield 4.5% | next ex-div ~Dec 2026 (1 mo) *window*
+
+Crosses blocked by filters: ASB.AX (blocked by 40-week avg not rising), C79.AX (blocked by 40-week avg not rising), COF.AX (blocked by 40-week avg not rising), CQE.AX (blocked by 40-week avg not rising), DXS.AX (blocked by 40-week avg not rising), EDV.AX (blocked by 40-week avg not rising), JBH.AX (blocked by 40-week avg not rising), KMD.AX (blocked by 40-week avg not rising, turnover < $500k/day), LCL.AX (blocked by turnover < $500k/day), LNW.AX (blocked by 40-week avg not rising), MEZ.AX (blocked by turnover < $500k/day), PIL.AX (blocked by turnover < $500k/day), PNR.AX (blocked by 40-week avg not rising), SHL.AX (blocked by 40-week avg not rising), SIG.AX (blocked by 40-week avg not rising), TPW.AX (blocked by 40-week avg not rising)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 26 new row(s) to live/signal_log.csv
 
