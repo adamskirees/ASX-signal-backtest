@@ -1,39 +1,31 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 07 Dec 2026
-#1 BUY GMD.AX     7.670  score 0.93, 6m +45%  [no free slot]
-      fund: no file yet
-      yield 0.7% | next ex-div ~Sep 2027 (9 mo)
-#2 BUY RMS.AX     4.000  score 0.88, 6m +34%  [no free slot]
-      fund: no file yet
-      yield 1.5% | next ex-div ~Mar 2027 (3 mo)
-#3 BUY ALK.AX     1.860  score 0.88, 6m +33%  [no free slot]
-      fund: no file yet
-      yield 1.1% | next ex-div ~Sep 2027 (9 mo)
-#4 BUY PDI.AX     4.920  score 0.81, 6m +25%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Tue 08 Dec 2026
+#1 BUY NEM.AX   173.510  score 0.77, 6m +18%  [no free slot]
+      fund 75/100 (Q75 G94 S76 V53 F9/9)
+      yield 0.6% | next ex-div ~Mar 2027 (3 mo) *window*
+#2 BUY C79.AX     7.030  score 0.66, 6m +8%  [no free slot]
       fund: no file yet
       no dividend in the last 12 months
-#5 BUY LSF.AX     4.560  score 0.53, 6m +1%  [no free slot]
+#3 BUY EDV.AX     3.370  score 0.61, 6m +5%  [no free slot]
       fund: no file yet
-      yield 3.3% | next ex-div ~Mar 2027 (3 mo) *window*
-#6 BUY IPG.AX     5.800  score 0.47, 6m -1%  [no free slot]
-      fund: no file yet
-      yield 2.5% | next ex-div ~Mar 2027 (4 mo)
+      yield 3.6% | next ex-div ~Mar 2027 (3 mo)
 
-Crosses blocked by filters: BMN.AX (blocked by weekly_trend), RSG.AX (blocked by weekly_trend)
+Crosses blocked by filters: SMR.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 8 new row(s) to live/signal_log.csv
+logged 4 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 07 Dec 2026
-No new signals on the daily bar ending Mon 07 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 08 Dec 2026
+No new signals on the daily bar ending Tue 08 Dec 2026.
 
-Crosses blocked by filters: APE.AX (blocked by market_trend), REG.AX (blocked by market_trend), WIA.AX (blocked by market_trend)
+Crosses blocked by filters: AFG.AX (blocked by market_trend), DYL.AX (blocked by market_trend), MAF.AX (blocked by market_trend), PXA.AX (blocked by market_trend), USL.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 22 of 35 slots in use after these signals. Act at the next open.
 
-logged 3 new row(s) to live/signal_log.csv
+logged 5 new row(s) to live/signal_log.csv
 

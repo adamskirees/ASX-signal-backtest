@@ -504,3 +504,12 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-07 08:48,2026-12-07,reversal_daily_selloff,APE.AX,BUY_FILTERED,14.53,market_trend
 2026-12-07 08:48,2026-12-07,reversal_daily_selloff,REG.AX,BUY_FILTERED,4.8,market_trend
 2026-12-07 08:48,2026-12-07,reversal_daily_selloff,WIA.AX,BUY_FILTERED,0.39,market_trend
+2026-12-08 08:48,2026-12-08,daily_fast_wk_state,NEM.AX,BUY_SKIPPED,173.51,"no free slot (rank 1, score 0.77)"
+2026-12-08 08:48,2026-12-08,daily_fast_wk_state,C79.AX,BUY_SKIPPED,7.03,"no free slot (rank 2, score 0.66)"
+2026-12-08 08:48,2026-12-08,daily_fast_wk_state,EDV.AX,BUY_SKIPPED,3.37,"no free slot (rank 3, score 0.61)"
+2026-12-08 08:48,2026-12-08,daily_fast_wk_state,SMR.AX,BUY_FILTERED,2.72,weekly_trend
+2026-12-08 08:48,2026-12-08,reversal_daily_selloff,AFG.AX,BUY_FILTERED,1.515,market_trend
+2026-12-08 08:48,2026-12-08,reversal_daily_selloff,DYL.AX,BUY_FILTERED,0.71,market_trend
+2026-12-08 08:48,2026-12-08,reversal_daily_selloff,MAF.AX,BUY_FILTERED,4.5,market_trend
+2026-12-08 08:48,2026-12-08,reversal_daily_selloff,PXA.AX,BUY_FILTERED,6.69,market_trend
+2026-12-08 08:48,2026-12-08,reversal_daily_selloff,USL.AX,BUY_FILTERED,0.49,market_trend
