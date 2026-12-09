@@ -1,15 +1,15 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Tue 08 Dec 2026
-#1 BUY NEM.AX   173.510  score 0.77, 6m +18%  [no free slot]
-      fund 75/100 (Q75 G94 S76 V53 F9/9)
-      yield 0.6% | next ex-div ~Mar 2027 (3 mo) *window*
-#2 BUY C79.AX     7.030  score 0.66, 6m +8%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 09 Dec 2026
+#1 BUY GNG.AX     7.300  score 0.87, 6m +27%  [no free slot]
+      fund 44/100 (Q59 G44 S45 V27 F7/9) - results overdue, update the download
+      yield 3.4% | next ex-div ~Mar 2027 (3 mo) *window*
+#2 BUY CMM.AX    15.530  score 0.76, 6m +16%  [no free slot]
+      fund 65/100 (Q77 G89 S54 V39 F6/9)
+      yield 0.6% | next ex-div ~Mar 2027 (3 mo)
+#3 BUY OBM.AX     1.435  score 0.67, 6m +9%  [no free slot]
       fund: no file yet
       no dividend in the last 12 months
-#3 BUY EDV.AX     3.370  score 0.61, 6m +5%  [no free slot]
-      fund: no file yet
-      yield 3.6% | next ex-div ~Mar 2027 (3 mo)
 
-Crosses blocked by filters: SMR.AX (blocked by weekly_trend)
+Crosses blocked by filters: BOE.AX (blocked by weekly_trend), CNU.AX (blocked by weekly_trend), EML.AX (blocked by weekly_trend, 50-day avg not rising, turnover < $500k/day), IMD.AX (blocked by weekly_trend), STP.AX (blocked by weekly_trend, turnover < $500k/day), WHC.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -17,15 +17,16 @@ fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth,
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 4 new row(s) to live/signal_log.csv
+logged 9 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 08 Dec 2026
-No new signals on the daily bar ending Tue 08 Dec 2026.
+reversal_daily_selloff: 0 buy / 1 sell - daily bar Wed 09 Dec 2026
+SELL DTR.AX     0.088  +7.3% since signal  [trailing stop]
 
-Crosses blocked by filters: AFG.AX (blocked by market_trend), DYL.AX (blocked by market_trend), MAF.AX (blocked by market_trend), PXA.AX (blocked by market_trend), USL.AX (blocked by market_trend)
+Crosses blocked by filters: AIS.AX (blocked by market_trend), CNI.AX (blocked by market_trend), LRV.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
-432 tickers scanned, 22 of 35 slots in use after these signals. Act at the next open.
+432 tickers scanned, 21 of 35 slots in use after these signals. Act at the next open.
 
-logged 5 new row(s) to live/signal_log.csv
+sent to: discord
+logged 4 new row(s) to live/signal_log.csv
 
