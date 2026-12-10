@@ -1,15 +1,15 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 09 Dec 2026
-#1 BUY GNG.AX     7.300  score 0.87, 6m +27%  [no free slot]
-      fund 44/100 (Q59 G44 S45 V27 F7/9) - results overdue, update the download
-      yield 3.4% | next ex-div ~Mar 2027 (3 mo) *window*
-#2 BUY CMM.AX    15.530  score 0.76, 6m +16%  [no free slot]
-      fund 65/100 (Q77 G89 S54 V39 F6/9)
-      yield 0.6% | next ex-div ~Mar 2027 (3 mo)
-#3 BUY OBM.AX     1.435  score 0.67, 6m +9%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 10 Dec 2026
+#1 BUY BNZ.AX     4.730  score 0.99, 6m +152%  [no free slot]
       fund: no file yet
       no dividend in the last 12 months
+#2 BUY AEL.AX     1.865  score 0.88, 6m +28%  [no free slot]
+      fund 40/100 (Q16 G46 S52 V44 F7/9)
+      no dividend in the last 12 months
+#3 BUY RDX.AX     3.450  score 0.44, 6m -6%  [no free slot]
+      fund: no file yet
+      yield 3.8% | next ex-div ~Mar 2027 (3 mo) *window*
 
-Crosses blocked by filters: BOE.AX (blocked by weekly_trend), CNU.AX (blocked by weekly_trend), EML.AX (blocked by weekly_trend, 50-day avg not rising, turnover < $500k/day), IMD.AX (blocked by weekly_trend), STP.AX (blocked by weekly_trend, turnover < $500k/day), WHC.AX (blocked by weekly_trend)
+Crosses blocked by filters: ALX.AX (blocked by weekly_trend), FDC.AX (blocked by weekly_trend), GGP.AX (blocked by weekly_trend), NWH.AX (blocked by weekly_trend), NXT.AX (blocked by weekly_trend), YAL.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -19,14 +19,13 @@ fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth,
 sent to: discord
 logged 9 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 1 sell - daily bar Wed 09 Dec 2026
-SELL DTR.AX     0.088  +7.3% since signal  [trailing stop]
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 10 Dec 2026
+No new signals on the daily bar ending Thu 10 Dec 2026.
 
-Crosses blocked by filters: AIS.AX (blocked by market_trend), CNI.AX (blocked by market_trend), LRV.AX (blocked by market_trend)
+Crosses blocked by filters: 4DX.AX (blocked by market_trend), DTR.AX (blocked by market_trend), DYL.AX (blocked by market_trend), EOS.AX (blocked by market_trend), GDG.AX (blocked by market_trend), IPX.AX (blocked by market_trend), TUA.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 21 of 35 slots in use after these signals. Act at the next open.
 
-sent to: discord
-logged 4 new row(s) to live/signal_log.csv
+logged 7 new row(s) to live/signal_log.csv
 

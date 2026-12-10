@@ -526,3 +526,19 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-09 08:48,2026-12-09,reversal_daily_selloff,AIS.AX,BUY_FILTERED,0.34,market_trend
 2026-12-09 08:48,2026-12-09,reversal_daily_selloff,CNI.AX,BUY_FILTERED,1.17,market_trend
 2026-12-09 08:48,2026-12-09,reversal_daily_selloff,LRV.AX,BUY_FILTERED,0.68,market_trend
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,BNZ.AX,BUY_SKIPPED,4.73,"no free slot (rank 1, score 0.99)"
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,AEL.AX,BUY_SKIPPED,1.865,"no free slot (rank 2, score 0.88)"
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,RDX.AX,BUY_SKIPPED,3.45,"no free slot (rank 3, score 0.44)"
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,ALX.AX,BUY_FILTERED,4.14,weekly_trend
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,FDC.AX,BUY_FILTERED,3.77,weekly_trend
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,GGP.AX,BUY_FILTERED,11.46,weekly_trend
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,NWH.AX,BUY_FILTERED,7.43,weekly_trend
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,NXT.AX,BUY_FILTERED,12.1,weekly_trend
+2026-12-10 08:48,2026-12-10,daily_fast_wk_state,YAL.AX,BUY_FILTERED,6.14,weekly_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,4DX.AX,BUY_FILTERED,2.27,market_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,DTR.AX,BUY_FILTERED,0.091,market_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,DYL.AX,BUY_FILTERED,0.72,market_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,EOS.AX,BUY_FILTERED,7.34,market_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,GDG.AX,BUY_FILTERED,2.75,market_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,IPX.AX,BUY_FILTERED,1.925,market_trend
+2026-12-10 08:48,2026-12-10,reversal_daily_selloff,TUA.AX,BUY_FILTERED,1.545,market_trend
