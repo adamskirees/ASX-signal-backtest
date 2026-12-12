@@ -1,4 +1,1 @@
-ERROR 
-1 Failed download:
-ERROR ['BWP.AX']: OperationalError('database is locked')
 updated 433 tickers; 0 returned no data
