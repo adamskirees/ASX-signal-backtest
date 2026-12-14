@@ -1,21 +1,21 @@
-Your trades: 4 SELL, 17 open - Fri 11 Dec 2026
-SELL GNC      6.440  -0.8% on your 6.490 (Strawman) - trend already over (fast avg below slow)
-SELL BHP     56.100  -9.9% on your 62.240 (Axel Pearler) - trend already over (fast avg below slow)
-SELL SUL     12.190  -9.6% on your 13.490 (Axel Pearler) - trend already over (fast avg below slow)
-SELL REA    156.370  -2.6% on your 160.470 (Strawman) - strategy exit signal
+Your trades: 4 SELL, 17 open - Mon 14 Dec 2026
+SELL GNC      6.420  -1.1% on your 6.490 (Strawman) - trend already over (fast avg below slow)
+SELL BHP     56.210  -9.7% on your 62.240 (Axel Pearler) - trend already over (fast avg below slow)
+SELL SUL     12.300  -8.8% on your 13.490 (Axel Pearler) - trend already over (fast avg below slow)
+SELL REA    158.720  -1.1% on your 160.470 (Strawman) - trend already over (fast avg below slow)
 
-QBE   trend      28.300 +19.9%  sells < 23.101 for 5 days (-18.4%)
-ASB   reversal    4.400  +1.6%  sells < 3.720 (-15.5%)
-ORG   weekly     12.690 +13.8%  sells < 9.837 on Friday (-22.5%)
-SEK   reversal   13.050  +7.2%  sells < 11.664 (-10.6%)
-WTC   reversal   52.910 +60.2%  sells < 49.152 (-7.1%)
-CAR   own pick   26.490 +17.7%  own pick - no exit rule
-GL1   trend       1.085  +7.4%  sells < 0.793 for 5 days (-26.9%)
-AEL   reversal    1.860  +5.7%  sells < 1.552 (-16.6%)
-DMP   reversal   24.260 +16.2%  sells < 20.840 (-14.1%)
-TNE   trend      30.560  -2.2%  sells < 28.928 (-5.3%)
-MGH   own pick    3.360 -10.9%  own pick - no exit rule
-XRO   own pick   77.440 +38.7%  own pick - no exit rule
-PME   own pick  213.850 +17.5%  own pick - no exit rule
+QBE   trend      27.690 +17.3%  sells < 23.285 for 5 days (-15.9%)
+ASB   reversal    4.370  +0.9%  sells < 3.720 (-14.9%)
+ORG   weekly     12.360 +10.9%  sells < 9.837 on Friday (-20.4%)
+SEK   reversal   13.430 +10.4%  sells < 11.664 (-13.1%)
+WTC   reversal   54.220 +64.2%  sells < 49.152 (-9.3%)
+CAR   own pick   27.320 +21.4%  own pick - no exit rule
+GL1   trend       1.075  +6.4%  sells < 0.788 for 5 days (-26.7%)
+AEL   reversal    1.835  +4.3%  sells < 1.552 (-15.4%)
+DMP   reversal   24.660 +18.2%  sells < 20.840 (-15.5%)
+TNE   trend      30.160  -3.5%  sells < 30.351 (+0.6%)
+MGH   own pick    3.840  +1.9%  own pick - no exit rule
+XRO   own pick   79.370 +42.1%  own pick - no exit rule
+PME   own pick  215.730 +18.5%  own pick - no exit rule
 
 Returns are from your buy price; exits are each strategy's rule from your buy date.

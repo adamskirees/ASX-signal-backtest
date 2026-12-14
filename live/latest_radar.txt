@@ -1,26 +1,25 @@
-Reversal radar: 44 stock(s) set up - Fri 11 Dec 2026
+Reversal radar: 46 stock(s) set up - Mon 14 Dec 2026
 Market: ASX 200 is 1.9% above its 40-week avg -> reversal BUYs PAUSED - watch only until the market sells off
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-SLC.AX      2.220    2.184  -1.6%    -26%    -41%   60d     -   0.0%  !
-CNI.AX      1.165    1.162  -0.2%    -21%    -47%   48d     -   8.9%
-IPX.AX      1.830    1.827  -0.2%    -48%    -78%   60d     -   0.0%
-ARU.AX      0.135    0.135  -0.0%    -40%    -65%   60d    43   0.0%
-SLX.AX      2.740    2.763  +0.8%    -43%    -72%   60d     -   0.0%
-AFG.AX      1.470    1.487  +1.1%     -7%    -31%   17d    46   6.5%
-REG.AX      4.620    4.704  +1.8%    -18%    -35%   19d     -   4.0%
-TUA.AX      1.490    1.522  +2.1%    -50%    -80%   60d     -   0.0%
-USL.AX      0.450    0.462  +2.6%    -33%    -61%   60d     -   0.0%
-DYL.AX      0.665    0.683  +2.7%    -52%    -77%   60d     -   0.0%
-ASL.AX      1.325    1.363  +2.9%    -31%    -54%   60d     -   0.0%
-CHN.AX      0.955    0.983  +2.9%    -26%    -64%   60d    36   0.0%
-EIQ.AX      0.335    0.348  +3.8%    -65%    -81%   60d     -   0.0%
-GDG.AX      2.560    2.659  +3.9%    -28%    -59%   60d     -   0.8%
-4DX.AX      2.130    2.215  +4.0%    -45%    -69%   60d     -   0.0%
-... and 29 more in the sheet (Radar tab)
+DYL.AX      0.745    0.685  -8.1%    -46%    -74%   60d     -   0.0%  !
+SLX.AX      2.890    2.766  -4.3%    -40%    -70%   60d     -   0.0%  !
+IPX.AX      1.820    1.823  +0.2%    -48%    -78%   60d     -   0.0%
+AFG.AX      1.470    1.484  +0.9%     -7%    -31%   16d    46   6.5%
+AIS.AX      0.320    0.324  +1.2%    -22%    -53%   50d     -   0.0%
+REG.AX      4.630    4.695  +1.4%    -17%    -35%   18d     -   4.0%
+EIQ.AX      0.335    0.340  +1.4%    -65%    -81%   60d     -   0.0%
+GDG.AX      2.590    2.644  +2.1%    -27%    -58%   60d     -   0.8%
+SVL.AX      0.125    0.128  +2.1%    -15%    -55%   47d     -   0.0%
+TUA.AX      1.485    1.522  +2.5%    -50%    -81%   60d     -   0.0%
+WIA.AX      0.360    0.369  +2.6%    -20%    -38%   47d    39   0.0%
+USL.AX      0.445    0.460  +3.4%    -33%    -61%   60d     -   0.0%
+ARU.AX      0.130    0.134  +3.4%    -42%    -66%   60d    43   0.0%
+CNI.AX      1.115    1.158  +3.8%    -25%    -49%   47d     -   9.3%
+CHN.AX      0.940    0.981  +4.4%    -26%    -64%   60d    36   0.0%
+... and 31 more in the sheet (Radar tab)
 ! turned up today, but the market filter blocked the BUY
 Gap = rise needed from today's close. 'left' = days until the setup lapses.
 Fund = fundamentals score 0-100 (- = no file yet). Yield = cash dividends, last 12 months: payers have done far better on reversal trades.
 
-sent to: discord

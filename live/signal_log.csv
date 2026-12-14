@@ -577,3 +577,12 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-11 08:48,2026-12-11,weekly_long_state,EBO.AX,BUY_FILTERED,17.97,40-week avg not rising
 2026-12-11 08:48,2026-12-11,weekly_long_state,WBC.AX,BUY_FILTERED,35.59,40-week avg not rising
 2026-12-11 08:48,2026-12-11,weekly_long_state,WGX.AX,BUY_FILTERED,6.07,40-week avg not rising
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,DDR.AX,BUY_SKIPPED,14.74,"no free slot (rank 1, score 0.83)"
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,GCI.AX,BUY_SKIPPED,2.0,"no free slot (rank 2, score 0.58)"
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,CMA.AX,BUY_FILTERED,0.795,"weekly_trend, turnover < $500k/day"
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,CUV.AX,BUY_FILTERED,8.54,weekly_trend
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,IFT.AX,BUY_FILTERED,11.06,weekly_trend
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,NAN.AX,BUY_FILTERED,3.13,weekly_trend
+2026-12-14 08:48,2026-12-14,daily_fast_wk_state,VGN.AX,BUY_FILTERED,2.76,50-day avg not rising
+2026-12-14 08:48,2026-12-14,reversal_daily_selloff,DYL.AX,BUY_FILTERED,0.745,market_trend
+2026-12-14 08:48,2026-12-14,reversal_daily_selloff,SLX.AX,BUY_FILTERED,2.89,market_trend
