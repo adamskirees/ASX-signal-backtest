@@ -1,12 +1,15 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Mon 14 Dec 2026
-#1 BUY DDR.AX    14.740  score 0.83, 6m +21%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Tue 15 Dec 2026
+#1 BUY RXL.AX     0.585  score 0.88, 6m +31%  [no free slot]
       fund: no file yet
-      yield 3.1% | next ex-div ~Mar 2027 (3 mo) *window*
-#2 BUY GCI.AX     2.000  score 0.58, 6m +1%  [no free slot]
+      no dividend in the last 12 months
+#2 BUY VGN.AX     2.770  score 0.59, 6m +2%  [no free slot]
       fund: no file yet
-      yield 7.8% | next ex-div ~Dec 2026 (1 mo) *window*
+      yield 2.7% | next ex-div ~Sep 2027 (9 mo)
+#3 BUY SIQ.AX    12.200  score 0.58, 6m +1%  [no free slot]
+      fund: no file yet
+      yield 4.5% | next ex-div ~Mar 2027 (3 mo) *window*
 
-Crosses blocked by filters: CMA.AX (blocked by weekly_trend, turnover < $500k/day), CUV.AX (blocked by weekly_trend), IFT.AX (blocked by weekly_trend), NAN.AX (blocked by weekly_trend), VGN.AX (blocked by 50-day avg not rising)
+Crosses blocked by filters: ABB.AX (blocked by weekly_trend), ARB.AX (blocked by weekly_trend), MAQ.AX (blocked by weekly_trend), SEK.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -15,13 +18,13 @@ Sells when the 20-day avg closes below the 50-day avg.
 sent to: discord
 logged 7 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Mon 14 Dec 2026
-No new signals on the daily bar ending Mon 14 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 15 Dec 2026
+No new signals on the daily bar ending Tue 15 Dec 2026.
 
-Crosses blocked by filters: DYL.AX (blocked by market_trend), SLX.AX (blocked by market_trend)
+Crosses blocked by filters: AIS.AX (blocked by market_trend), CNI.AX (blocked by market_trend), EIQ.AX (blocked by market_trend), REG.AX (blocked by market_trend), TUA.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 19 of 35 slots in use after these signals. Act at the next open.
 
-logged 2 new row(s) to live/signal_log.csv
+logged 5 new row(s) to live/signal_log.csv
 
