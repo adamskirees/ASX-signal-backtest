@@ -1,2 +1,2 @@
 #!/bin/bash
-python scratch/wtc_now.py > all.txt 2>&1 || true
+python scratch/rmd_eqt.py > all.txt 2>&1 || true
