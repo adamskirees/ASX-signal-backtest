@@ -1,23 +1,23 @@
-Reversal radar: 45 stock(s) set up - Tue 15 Dec 2026
+Reversal radar: 45 stock(s) set up - Wed 16 Dec 2026
 Market: ASX 200 is 1.9% above its 40-week avg -> reversal BUYs PAUSED - watch only until the market sells off
 Set up = fell 25%+ below its 200-day avg in the last 60 days, after a long uptrend. Trigger = a close above its 20-day avg.
 
 Ticker      Close  Trigger    Gap vs 200d  off hi  left  Fund  Yield
-REG.AX      5.100    4.719  -7.5%     -9%    -27%   17d     -   3.6%  !
-AIS.AX      0.330    0.322  -2.3%    -20%    -51%   49d     -   0.0%  !
-EIQ.AX      0.340    0.333  -2.2%    -65%    -81%   60d     -   0.0%  !
-CNI.AX      1.175    1.158  -1.5%    -20%    -47%   46d     -   8.8%  !
-TUA.AX      1.525    1.530  +0.3%    -48%    -80%   60d     -   0.0%  !
-GDG.AX      2.640    2.631  -0.4%    -25%    -57%   60d     -   0.8%
-FRS.AX      0.265    0.265  -0.1%    -35%    -63%   60d     -   0.0%
-MAD.AX      5.780    5.826  +0.8%    -18%    -35%   34d     -   0.0%
-WBT.AX      2.140    2.159  +0.9%    -52%    -75%   60d    37   0.0%
-WIA.AX      0.365    0.369  +1.2%    -19%    -38%   46d    39   0.0%
-IPX.AX      1.790    1.821  +1.7%    -49%    -79%   60d     -   0.0%
+CXO.AX      0.235    0.224  -4.7%    -16%    -44%   59d     -   0.0%  !
+ARU.AX      0.135    0.133  -1.2%    -39%    -65%   60d    43   0.0%  !
+WBT.AX      2.170    2.149  -1.0%    -51%    -75%   60d    37   0.0%  !
+FRS.AX      0.265    0.264  -0.2%    -35%    -63%   60d     -   0.0%  !
+MAD.AX      5.800    5.839  +0.7%    -18%    -34%   33d     -   0.0%
+TUA.AX      1.525    1.538  +0.9%    -48%    -80%   60d     -   0.0%
 USL.AX      0.450    0.459  +1.9%    -32%    -61%   60d     -   0.0%
-HUB.AX     68.700   72.015  +4.8%    -12%    -33%   17d     -   1.1%
-ASL.AX      1.285    1.356  +5.5%    -33%    -56%   60d     -   0.0%
-4DX.AX      2.080    2.210  +6.3%    -46%    -69%   60d     -   0.0%
+IPX.AX      1.765    1.821  +3.1%    -49%    -79%   60d     -   0.0%
+GDG.AX      2.530    2.615  +3.4%    -28%    -59%   60d     -   0.8%
+4DX.AX      2.120    2.203  +3.9%    -45%    -69%   60d     -   0.0%
+DVP.AX      2.400    2.500  +4.2%    -51%    -68%   60d     -   0.0%
+WIA.AX      0.355    0.370  +4.2%    -21%    -39%   45d    39   0.0%
+EOS.AX      6.780    7.084  +4.5%    -25%    -45%   59d     -   0.0%
+DTR.AX      0.086    0.090  +4.9%    -49%    -85%   60d     -   0.0%
+LIN.AX      0.325    0.343  +5.5%    -52%    -68%   60d     -   0.0%
 ... and 30 more in the sheet (Radar tab)
 ! turned up today, but the market filter blocked the BUY
 Gap = rise needed from today's close. 'left' = days until the setup lapses.

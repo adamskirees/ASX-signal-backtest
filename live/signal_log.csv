@@ -598,3 +598,11 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-15 08:47,2026-12-15,reversal_daily_selloff,EIQ.AX,BUY_FILTERED,0.34,market_trend
 2026-12-15 08:47,2026-12-15,reversal_daily_selloff,REG.AX,BUY_FILTERED,5.1,market_trend
 2026-12-15 08:47,2026-12-15,reversal_daily_selloff,TUA.AX,BUY_FILTERED,1.525,market_trend
+2026-12-16 08:48,2026-12-16,daily_fast_wk_state,ING.AX,SELL,1.905,signal
+2026-12-16 08:48,2026-12-16,daily_fast_wk_state,GNP.AX,BUY_FILTERED,9.1,weekly_trend
+2026-12-16 08:48,2026-12-16,daily_fast_wk_state,SGQ.AX,BUY_FILTERED,0.066,weekly_trend
+2026-12-16 08:48,2026-12-16,daily_fast_wk_state,SRL.AX,BUY_FILTERED,17.9,weekly_trend
+2026-12-16 08:48,2026-12-16,reversal_daily_selloff,ARU.AX,BUY_FILTERED,0.135,market_trend
+2026-12-16 08:48,2026-12-16,reversal_daily_selloff,CXO.AX,BUY_FILTERED,0.235,market_trend
+2026-12-16 08:48,2026-12-16,reversal_daily_selloff,FRS.AX,BUY_FILTERED,0.265,market_trend
+2026-12-16 08:48,2026-12-16,reversal_daily_selloff,WBT.AX,BUY_FILTERED,2.17,market_trend
