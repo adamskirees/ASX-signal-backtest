@@ -1,21 +1,21 @@
-daily_fast_wk_state: 0 buy / 1 sell - daily bar Wed 16 Dec 2026
-SELL ING.AX     1.905  -10.1% since signal
+daily_fast_wk_state: 0 buy / 1 sell - daily bar Thu 17 Dec 2026
+SELL APA.AX    10.110  +14.5% since signal
 
-Crosses blocked by filters: GNP.AX (blocked by weekly_trend), SGQ.AX (blocked by weekly_trend), SRL.AX (blocked by weekly_trend)
+Crosses blocked by filters: AD8.AX (blocked by weekly_trend, turnover < $500k/day), IRE.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-432 tickers scanned, 34 of 35 slots in use after these signals. Act at the next open.
+432 tickers scanned, 33 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 4 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 16 Dec 2026
-No new signals on the daily bar ending Wed 16 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 17 Dec 2026
+No new signals on the daily bar ending Thu 17 Dec 2026.
 
-Crosses blocked by filters: ARU.AX (blocked by market_trend), CXO.AX (blocked by market_trend), FRS.AX (blocked by market_trend), WBT.AX (blocked by market_trend)
+Crosses blocked by filters: MAD.AX (blocked by market_trend), TUA.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 19 of 35 slots in use after these signals. Act at the next open.
 
-logged 4 new row(s) to live/signal_log.csv
+logged 2 new row(s) to live/signal_log.csv
 

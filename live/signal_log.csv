@@ -606,3 +606,8 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-16 08:48,2026-12-16,reversal_daily_selloff,CXO.AX,BUY_FILTERED,0.235,market_trend
 2026-12-16 08:48,2026-12-16,reversal_daily_selloff,FRS.AX,BUY_FILTERED,0.265,market_trend
 2026-12-16 08:48,2026-12-16,reversal_daily_selloff,WBT.AX,BUY_FILTERED,2.17,market_trend
+2026-12-17 08:48,2026-12-17,daily_fast_wk_state,APA.AX,SELL,10.11,signal
+2026-12-17 08:48,2026-12-17,daily_fast_wk_state,AD8.AX,BUY_FILTERED,2.28,"weekly_trend, turnover < $500k/day"
+2026-12-17 08:48,2026-12-17,daily_fast_wk_state,IRE.AX,BUY_FILTERED,5.95,weekly_trend
+2026-12-17 08:48,2026-12-17,reversal_daily_selloff,MAD.AX,BUY_FILTERED,5.96,market_trend
+2026-12-17 08:48,2026-12-17,reversal_daily_selloff,TUA.AX,BUY_FILTERED,1.645,market_trend
