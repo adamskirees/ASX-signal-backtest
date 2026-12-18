@@ -1,21 +1,100 @@
-daily_fast_wk_state: 0 buy / 1 sell - daily bar Thu 17 Dec 2026
-SELL APA.AX    10.110  +14.5% since signal
+daily_fast_wk_state: 2 buy / 0 sell - daily bar Fri 18 Dec 2026
+#1 BUY SMI.AX     1.000  score 0.98, 6m +111%
+      ~10,000 shares ($10,000) | sells if 5 closes < 0.241 (-75.9%, 20/50 EMA cross)
+      fund 33/100 (Q18 G22 S74 V17 F1/9) - results overdue, update the download
+      no dividend in the last 12 months
+#2 BUY APX.AX     1.770  score 0.97, 6m +86%
+      ~5,649 shares ($9,999) | sells if 5 closes < 0.856 (-51.6%, 20/50 EMA cross)
+      fund 44/100 (Q30 G30 S84 V32 F5/9)
+      no dividend in the last 12 months
+#3 BUY NEU.AX    22.430  score 0.95, 6m +77%  [no free slot]
+      fund: no file yet
+      yield 0.7% | next ex-div ~Sep 2027 (9 mo)
+#4 BUY GTK.AX     4.370  score 0.90, 6m +41%  [no free slot]
+      fund 60/100 (Q61 G65 S75 V38 F7/9) - results overdue, update the download
+      no dividend in the last 12 months
+#5 BUY IEL.AX     2.750  score 0.87, 6m +33%  [no free slot]
+      fund: no file yet
+      yield 3.3% | next ex-div ~Mar 2027 (2 mo) *window*
+#6 BUY SMR.AX     2.890  score 0.80, 6m +22%  [no free slot]
+      fund: no file yet
+      yield 5.4% | next ex-div ~Feb 2027 (2 mo) *window*
+#7 BUY HMC.AX     3.440  score 0.78, 6m +20%  [no free slot]
+      fund: no file yet
+      yield 3.5% | next ex-div ~Mar 2027 (2 mo) *window*
+#8 BUY SGP.AX     4.550  score 0.70, 6m +12%  [no free slot]
+      fund: no file yet
+      yield 5.5% | next ex-div ~Dec 2026 (0 mo) *window*
+#9 BUY SEK.AX    13.490  score 0.67, 6m +9%  [no free slot]
+      fund 33/100 (Q46 G26 S23 V35 F4/9)
+      yield 3.9% | next ex-div ~Mar 2027 (3 mo) *window*
+#10 BUY VGS.AX   164.440  score 0.59, 6m +3%  [no free slot]
+      fund: no file yet
+      yield 1.2% | next ex-div ~Jan 2027 (0 mo) *window*
+#11 BUY HDN.AX     1.275  score 0.55, 6m +1%  [no free slot]
+      fund: no file yet
+      yield 6.7% | next ex-div ~Dec 2026 (0 mo) *window*
+#12 BUY RDX.AX     3.780  score 0.42, 6m -5%  [no free slot]
+      fund: no file yet
+      yield 3.4% | next ex-div ~Mar 2027 (2 mo) *window*
 
-Crosses blocked by filters: AD8.AX (blocked by weekly_trend, turnover < $500k/day), IRE.AX (blocked by weekly_trend)
+Crosses blocked by filters: GNE.AX (blocked by weekly_trend, turnover < $500k/day), ILU.AX (blocked by weekly_trend), REG.AX (blocked by weekly_trend), SIO.AX (blocked by turnover < $500k/day)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
-432 tickers scanned, 33 of 35 slots in use after these signals. Act at the next open.
+Sells when the 20-day avg closes below the 50-day avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 3 new row(s) to live/signal_log.csv
+logged 16 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 17 Dec 2026
-No new signals on the daily bar ending Thu 17 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Fri 18 Dec 2026
+No new signals on the daily bar ending Fri 18 Dec 2026.
 
-Crosses blocked by filters: MAD.AX (blocked by market_trend), TUA.AX (blocked by market_trend)
+Crosses blocked by filters: CHN.AX (blocked by market_trend), CNI.AX (blocked by market_trend), DVP.AX (blocked by market_trend), WIA.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 19 of 35 slots in use after these signals. Act at the next open.
 
-logged 2 new row(s) to live/signal_log.csv
+sent to: discord
+logged 4 new row(s) to live/signal_log.csv
+
+weekly_long_state: 1 buy / 1 sell - weekly bar Fri 18 Dec 2026
+#1 BUY SMR.AX     2.890  score 0.83, 6m +19%
+      ~3,460 shares ($9,999) | sells if 5 closes < 2.449 (-15.2%, 10/40 SMA cross)
+      risk: 40w avg 2.548 (-11.8%) | 2xATR 2.397 (-17.1%)
+      fund: no file yet
+      yield 5.4% | next ex-div ~Feb 2027 (2 mo) *window*
+#2 BUY CMM.AX    15.010  score 0.75, 6m +13%  [no free slot]
+      fund 65/100 (Q77 G89 S54 V38 F6/9)
+      yield 0.7% | next ex-div ~Mar 2027 (3 mo) *window*
+#3 BUY FBU.AX     2.860  score 0.66, 6m +8%  [no free slot]
+      fund: no file yet
+      no dividend in the last 12 months
+#4 BUY CQE.AX     2.720  score 0.65, 6m +6%  [no free slot]
+      fund: no file yet
+      yield 6.4% | next ex-div ~Dec 2026 (0 mo) *window*
+#5 BUY PDI.AX     4.940  score 0.63, 6m +5%  [no free slot]
+      fund: no file yet
+      no dividend in the last 12 months
+#6 BUY HDN.AX     1.275  score 0.58, 6m +1%  [no free slot]
+      fund: no file yet
+      yield 6.7% | next ex-div ~Dec 2026 (0 mo) *window*
+#7 BUY BEN.AX     9.990  score 0.50, 6m -2%  [no free slot]
+      fund: no file yet
+      yield 6.3% | next ex-div ~Feb 2027 (2 mo) *window*
+#8 BUY RDX.AX     3.780  score 0.49, 6m -3%  [no free slot]
+      fund: no file yet
+      yield 3.4% | next ex-div ~Mar 2027 (2 mo) *window*
+SELL COL.AX    23.310  +3.1% since signal
+
+Crosses blocked by filters: APX.AX (blocked by 40-week avg not rising), FLT.AX (blocked by 40-week avg not rising), GTK.AX (blocked by 40-week avg not rising), IEL.AX (blocked by 40-week avg not rising), SEK.AX (blocked by 40-week avg not rising), SGH.AX (blocked by 40-week avg not rising), SMI.AX (blocked by 40-week avg not rising)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
+432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
+
+sent to: discord
+logged 16 new row(s) to live/signal_log.csv
 
