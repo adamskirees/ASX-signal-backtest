@@ -3,35 +3,35 @@
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       26     1416     0.059       0.037     0.579        0.025            0.476 long
-                all       52     1364     0.132       0.072     0.619        0.056            0.489 long
+                all       26     1422     0.060       0.038     0.579        0.026            0.477 long
+                all       52     1365     0.132       0.072     0.619        0.057            0.490 long
                 all      104     1219     0.235       0.124     0.637        0.071            0.486 long
-                all      156     1089     0.357       0.208     0.657        0.089            0.454 long
+                all      156     1096     0.358       0.209     0.658        0.091            0.455 long
 train (<2018-01-01)       26      569     0.069       0.057     0.640        0.044            0.544 long
 train (<2018-01-01)       52      569     0.121       0.080     0.643        0.077            0.530 long
 train (<2018-01-01)      104      569     0.241       0.178     0.675        0.120            0.575 long
 train (<2018-01-01)      156      569     0.373       0.228     0.685        0.161            0.539 long
-test (>=2018-01-01)       26      847     0.053       0.022     0.538        0.015            0.443 long
-test (>=2018-01-01)       52      795     0.139       0.057     0.601        0.045            0.468 long
+test (>=2018-01-01)       26      853     0.055       0.024     0.539        0.017            0.444 long
+test (>=2018-01-01)       52      796     0.140       0.058     0.602        0.046            0.469 long
 test (>=2018-01-01)      104      650     0.230       0.097     0.603        0.040            0.428 long
-test (>=2018-01-01)      156      520     0.339       0.173     0.627        0.031            0.385 long
+test (>=2018-01-01)      156      527     0.342       0.178     0.628        0.035            0.387 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    1411     0.411     0.106      -0.031 11.544 -0.858         39.449          2.320 1502285.262
-train (<2018-01-01) long     569     0.483     0.196      -0.006 11.544 -0.532         46.496          4.555 1115004.300
-test (>=2018-01-01) long     842     0.362     0.046      -0.053  5.206 -0.858         34.686          1.470  387280.962
+                all long    1413     0.412     0.108      -0.031 11.544 -0.858         39.504          2.343 1528051.122
+train (<2018-01-01) long     569     0.483     0.196      -0.006 11.544 -0.532         46.496          4.555 1115004.308
+test (>=2018-01-01) long     844     0.364     0.049      -0.052  5.206 -0.858         34.790          1.501  413046.814
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-10 2026-12-11 0.099         4.572        -0.383       0.153   0.692         24.629             0.846
-                all benchmark 2008-10-10 2026-12-11 0.076         2.810        -0.311       0.150   0.565            NaN               NaN
+                all  strategy 2008-10-10 2026-12-18 0.099         4.610        -0.383       0.153   0.695         24.636             0.846
+                all benchmark 2008-10-10 2026-12-18 0.076         2.770        -0.311       0.150   0.561            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-10 2017-12-29 0.136         2.245        -0.166       0.108   1.233         22.554             0.763
 train (<2018-01-01) benchmark 2008-10-10 2017-12-29 0.069         0.853        -0.233       0.160   0.497            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.062         0.706        -0.383       0.189   0.411         26.771             0.932
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 601   entry signals skipped: 719 ({'not enough cash': 719})
-final equity: $1,950,275
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.062         0.717        -0.383       0.189   0.414         26.780             0.932
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 605   entry signals skipped: 719 ({'not enough cash': 719})
+final equity: $1,963,386
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -54,7 +54,7 @@ year
 2023     0.013      0.122      -0.109
 2024     0.229      0.138       0.091
 2025     0.244      0.095       0.149
-2026    -0.061      0.048      -0.109
+2026    -0.055      0.037      -0.091
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/weekly_long
 
@@ -62,35 +62,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/wee
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       26     4934     0.106       0.056     0.607        0.067            0.513 long
-                all       52     4805     0.210       0.098     0.632        0.136            0.526 long
-                all      104     4382     0.377       0.169     0.649        0.196            0.509 long
-                all      156     3989     0.544       0.268     0.672        0.254            0.513 long
+                all       26     4944     0.106       0.056     0.607        0.068            0.513 long
+                all       52     4813     0.210       0.098     0.632        0.136            0.527 long
+                all      104     4385     0.377       0.168     0.649        0.196            0.509 long
+                all      156     4000     0.543       0.268     0.672        0.253            0.513 long
 train (<2018-01-01)       26     2266     0.099       0.068     0.640        0.066            0.564 long
 train (<2018-01-01)       52     2266     0.185       0.107     0.656        0.123            0.573 long
 train (<2018-01-01)      104     2266     0.382       0.206     0.669        0.212            0.584 long
 train (<2018-01-01)      156     2266     0.577       0.316     0.693        0.310            0.584 long
-test (>=2018-01-01)       26     2668     0.112       0.045     0.579        0.068            0.482 long
-test (>=2018-01-01)       52     2539     0.233       0.088     0.611        0.144            0.497 long
-test (>=2018-01-01)      104     2116     0.372       0.134     0.627        0.184            0.452 long
-test (>=2018-01-01)      156     1723     0.499       0.213     0.645        0.201            0.446 long
+test (>=2018-01-01)       26     2678     0.112       0.045     0.579        0.069            0.482 long
+test (>=2018-01-01)       52     2547     0.233       0.088     0.611        0.144            0.497 long
+test (>=2018-01-01)      104     2119     0.371       0.133     0.626        0.184            0.452 long
+test (>=2018-01-01)      156     1734     0.498       0.213     0.644        0.200            0.446 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    3122     0.440     0.191      -0.027 54.178 -0.858         41.596          3.213 5954970.708
-train (<2018-01-01) long    1394     0.500     0.258      -0.000 54.178 -0.836         47.290          4.676 3597585.419
-test (>=2018-01-01) long    1728     0.391     0.136      -0.046 13.396 -0.858         37.003          2.377 2357385.289
+                all long    3130     0.441     0.192      -0.026 54.178 -0.858         41.650          3.235 6013711.851
+train (<2018-01-01) long    1394     0.500     0.258      -0.000 54.178 -0.836         47.290          4.676 3597585.415
+test (>=2018-01-01) long    1736     0.394     0.139      -0.044 13.396 -0.858         37.122          2.411 2416126.436
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-10 2026-12-11 0.213        32.376        -0.444       0.212   1.017         26.232             0.940
-                all benchmark 2008-10-10 2026-12-11 0.076         2.810        -0.311       0.150   0.565            NaN               NaN
+                all  strategy 2008-10-10 2026-12-18 0.214        33.082        -0.444       0.212   1.022         26.237             0.940
+                all benchmark 2008-10-10 2026-12-18 0.076         2.770        -0.311       0.150   0.561            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-10 2017-12-29 0.201         4.404        -0.181       0.146   1.324         26.344             0.910
 train (<2018-01-01) benchmark 2008-10-10 2017-12-29 0.069         0.853        -0.233       0.160   0.497            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.225         5.134        -0.444       0.263   0.903         26.116             0.970
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 588   entry signals skipped: 3378 ({'not enough cash': 3378})
-final equity: $11,681,448
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.228         5.264        -0.444       0.263   0.911         26.126             0.970
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 589   entry signals skipped: 3388 ({'not enough cash': 3388})
+final equity: $11,928,700
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -113,7 +113,7 @@ year
 2023     0.165      0.122       0.043
 2024     0.277      0.138       0.139
 2025     0.577      0.095       0.482
-2026     0.072      0.048       0.024
+2026     0.095      0.037       0.058
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/weekly_long_state
 
@@ -121,35 +121,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/wee
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       26     1792     0.072       0.045     0.594        0.032            0.488 long
-                all       52     1748     0.147       0.080     0.612        0.067            0.509 long
-                all      104     1570     0.291       0.161     0.662        0.111            0.485 long
-                all      156     1417     0.406       0.231     0.667        0.138            0.492 long
+                all       26     1794     0.074       0.045     0.594        0.034            0.488 long
+                all       52     1750     0.146       0.080     0.611        0.067            0.508 long
+                all      104     1571     0.291       0.161     0.661        0.110            0.485 long
+                all      156     1418     0.406       0.231     0.667        0.137            0.492 long
 train (<2018-01-01)       26      701     0.066       0.054     0.625        0.031            0.530 long
 train (<2018-01-01)       52      701     0.128       0.087     0.638        0.062            0.528 long
 train (<2018-01-01)      104      701     0.287       0.185     0.683        0.129            0.552 long
 train (<2018-01-01)      156      701     0.402       0.277     0.683        0.171            0.553 long
-test (>=2018-01-01)       26     1091     0.076       0.041     0.575        0.033            0.466 long
-test (>=2018-01-01)       52     1047     0.160       0.074     0.595        0.071            0.499 long
-test (>=2018-01-01)      104      869     0.295       0.138     0.644        0.098            0.442 long
-test (>=2018-01-01)      156      716     0.410       0.202     0.651        0.111            0.444 long
+test (>=2018-01-01)       26     1093     0.079       0.041     0.575        0.036            0.466 long
+test (>=2018-01-01)       52     1049     0.159       0.073     0.594        0.070            0.498 long
+test (>=2018-01-01)      104      870     0.294       0.138     0.644        0.098            0.441 long
+test (>=2018-01-01)      156      717     0.409       0.201     0.651        0.111            0.444 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    1747     0.420     0.146      -0.043 10.823 -0.899         57.576          2.490 2541895.100
-train (<2018-01-01) long     699     0.498     0.249      -0.003  7.101 -0.899         69.552          4.263 1741149.115
-test (>=2018-01-01) long    1048     0.367     0.076      -0.067 10.823 -0.855         49.589          1.683  800745.985
+                all long    1752     0.420     0.146      -0.043 10.823 -0.899         57.516          2.495 2554141.534
+train (<2018-01-01) long     699     0.498     0.249      -0.003  7.101 -0.899         69.552          4.263 1741149.109
+test (>=2018-01-01) long    1053     0.368     0.077      -0.067 10.823 -0.855         49.526          1.692  812992.425
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2009-02-27 2026-12-11 0.112         5.652        -0.337       0.157   0.757         26.372             0.932
-                all benchmark 2009-02-27 2026-12-11 0.090         3.631        -0.311       0.144   0.670            NaN               NaN
+                all  strategy 2009-02-27 2026-12-18 0.113         5.755        -0.337       0.157   0.762         26.370             0.932
+                all benchmark 2009-02-27 2026-12-18 0.089         3.582        -0.311       0.144   0.665            NaN               NaN
 train (<2018-01-01)  strategy 2009-02-27 2017-12-29 0.124         1.809        -0.181       0.133   0.943         26.623             0.904
 train (<2018-01-01) benchmark 2009-02-27 2017-12-29 0.096         1.251        -0.212       0.149   0.690            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.100         1.339        -0.337       0.177   0.625         26.124             0.959
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 399   entry signals skipped: 1318 ({'not enough cash': 1318})
-final equity: $2,328,176
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.101         1.375        -0.337       0.177   0.634         26.120             0.959
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 400   entry signals skipped: 1321 ({'not enough cash': 1321})
+final equity: $2,364,185
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -171,7 +171,7 @@ year
 2023     0.092      0.122      -0.030
 2024     0.400      0.138       0.262
 2025     0.101      0.095       0.006
-2026    -0.035      0.048      -0.082
+2026    -0.020      0.037      -0.056
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/weekly_15_60
 
@@ -179,35 +179,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/wee
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       26     2959     0.063       0.039     0.583        0.024            0.489 long
-                all       52     2863     0.133       0.074     0.599        0.053            0.485 long
-                all      104     2582     0.280       0.147     0.652        0.107            0.485 long
-                all      156     2367     0.415       0.230     0.664        0.145            0.473 long
+                all       26     2963     0.063       0.039     0.583        0.024            0.489 long
+                all       52     2866     0.133       0.074     0.598        0.052            0.485 long
+                all      104     2588     0.280       0.147     0.651        0.107            0.485 long
+                all      156     2379     0.421       0.229     0.665        0.152            0.472 long
 train (<2018-01-01)       26     1177     0.057       0.048     0.611        0.030            0.539 long
 train (<2018-01-01)       52     1177     0.117       0.081     0.613        0.062            0.534 long
 train (<2018-01-01)      104     1177     0.277       0.176     0.683        0.144            0.562 long
 train (<2018-01-01)      156     1177     0.413       0.265     0.692        0.200            0.552 long
-test (>=2018-01-01)       26     1782     0.068       0.030     0.564        0.021            0.462 long
-test (>=2018-01-01)       52     1686     0.144       0.069     0.588        0.047            0.457 long
-test (>=2018-01-01)      104     1405     0.283       0.123     0.626        0.082            0.433 long
-test (>=2018-01-01)      156     1190     0.417       0.180     0.636        0.102            0.409 long
+test (>=2018-01-01)       26     1786     0.068       0.030     0.564        0.021            0.463 long
+test (>=2018-01-01)       52     1689     0.144       0.068     0.588        0.047            0.457 long
+test (>=2018-01-01)      104     1411     0.283       0.122     0.625        0.081            0.433 long
+test (>=2018-01-01)      156     1202     0.428       0.179     0.637        0.114            0.408 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    2989     0.326     0.095      -0.049 11.302 -0.827         34.940          2.259 2826821.931
-train (<2018-01-01) long    1173     0.380     0.159      -0.036  9.930 -0.474         41.462          3.714 1867058.793
-test (>=2018-01-01) long    1816     0.291     0.053      -0.057 11.302 -0.827         30.727          1.616  959763.138
+                all long    2995     0.326     0.095      -0.049 11.302 -0.827         34.953          2.268 2851906.861
+train (<2018-01-01) long    1173     0.380     0.159      -0.036  9.930 -0.474         41.462          3.714 1867058.792
+test (>=2018-01-01) long    1822     0.290     0.054      -0.057 11.302 -0.827         30.762          1.631  984848.068
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2009-01-23 2026-12-11 0.139         9.198        -0.337       0.169   0.852         26.175             0.932
-                all benchmark 2009-01-23 2026-12-11 0.088         3.507        -0.311       0.145   0.654            NaN               NaN
+                all  strategy 2009-01-23 2026-12-18 0.140         9.479        -0.337       0.169   0.860         26.176             0.932
+                all benchmark 2009-01-23 2026-12-18 0.087         3.459        -0.311       0.144   0.649            NaN               NaN
 train (<2018-01-01)  strategy 2009-01-23 2017-12-29 0.164         2.895        -0.179       0.145   1.122         26.062             0.911
 train (<2018-01-01) benchmark 2009-01-23 2017-12-29 0.092         1.191        -0.212       0.150   0.659            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.112         1.574        -0.337       0.190   0.651         26.287             0.954
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 681   entry signals skipped: 2176 ({'not enough cash': 2176})
-final equity: $3,569,150
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.115         1.645        -0.337       0.190   0.666         26.291             0.954
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 685   entry signals skipped: 2179 ({'not enough cash': 2179})
+final equity: $3,667,502
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -229,7 +229,7 @@ year
 2023     0.061      0.122      -0.061
 2024     0.137      0.138      -0.001
 2025     0.297      0.095       0.202
-2026    -0.050      0.048      -0.097
+2026    -0.024      0.037      -0.060
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/weekly_5_55
 
@@ -237,35 +237,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/wee
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all        5     8447     0.002       0.000     0.507        0.001            0.497 long
-                all       10     8425     0.004       0.003     0.524        0.002            0.503 long
-                all       20     8414     0.008       0.005     0.528        0.004            0.498 long
-                all       60     8264     0.022       0.016     0.544        0.006            0.487 long
+                all        5     8477     0.002       0.000     0.507        0.001            0.498 long
+                all       10     8447     0.004       0.003     0.524        0.002            0.503 long
+                all       20     8419     0.008       0.005     0.528        0.004            0.498 long
+                all       60     8275     0.022       0.016     0.544        0.006            0.486 long
 train (<2018-01-01)        5     3375     0.000       0.000     0.508        0.001            0.508 long
 train (<2018-01-01)       10     3375     0.002       0.002     0.516        0.002            0.514 long
 train (<2018-01-01)       20     3375     0.005       0.006     0.537        0.004            0.531 long
 train (<2018-01-01)       60     3375     0.022       0.019     0.569        0.012            0.523 long
-test (>=2018-01-01)        5     5072     0.003       0.000     0.507        0.001            0.492 long
-test (>=2018-01-01)       10     5050     0.006       0.004     0.530        0.003            0.497 long
-test (>=2018-01-01)       20     5039     0.010       0.005     0.522        0.004            0.482 long
-test (>=2018-01-01)       60     4889     0.023       0.013     0.528        0.004            0.468 long
+test (>=2018-01-01)        5     5102     0.003       0.000     0.506        0.001            0.493 long
+test (>=2018-01-01)       10     5072     0.006       0.003     0.530        0.003            0.498 long
+test (>=2018-01-01)       20     5044     0.010       0.004     0.522        0.004            0.482 long
+test (>=2018-01-01)       60     4900     0.022       0.012     0.527        0.003            0.467 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    8302     0.329     0.025      -0.036 3.808 -0.597         59.252          1.490 2036319.186
-train (<2018-01-01) long    3371     0.354     0.034      -0.030 3.808 -0.392         63.926          1.785 1132351.779
-test (>=2018-01-01) long    4931     0.312     0.018      -0.041 3.236 -0.597         56.058          1.333  903967.406
+                all long    8321     0.329     0.024      -0.036 3.808 -0.597         59.225          1.486 2025679.543
+train (<2018-01-01) long    3371     0.354     0.034      -0.030 3.808 -0.392         63.926          1.785 1132351.762
+test (>=2018-01-01) long    4950     0.311     0.018      -0.041 3.236 -0.597         56.024          1.328  893327.781
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-03-13 2026-12-11 0.085         3.584        -0.298       0.149   0.616         28.116             0.900
-                all benchmark 2008-03-13 2026-12-11 0.058         1.866        -0.492       0.173   0.410            NaN               NaN
+                all  strategy 2008-03-13 2026-12-18 0.085         3.595        -0.298       0.149   0.617         28.119             0.900
+                all benchmark 2008-03-13 2026-12-18 0.057         1.835        -0.492       0.173   0.406            NaN               NaN
 train (<2018-01-01)  strategy 2008-03-13 2017-12-29 0.085         1.227        -0.298       0.135   0.672         27.153             0.857
 train (<2018-01-01) benchmark 2008-03-13 2017-12-29 0.034         0.393        -0.492       0.193   0.271            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.084         1.061        -0.282       0.164   0.573         29.169             0.948
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 2252   entry signals skipped: 5322 ({'not enough cash': 5322})
-final equity: $1,604,289
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.084         1.066        -0.282       0.164   0.573         29.172             0.948
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 2259   entry signals skipped: 5332 ({'not enough cash': 5332})
+final equity: $1,608,217
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -288,7 +288,7 @@ year
 2023     0.003      0.122      -0.119
 2024     0.223      0.126       0.097
 2025     0.388      0.102       0.286
-2026    -0.212      0.052      -0.265
+2026    -0.210      0.041      -0.251
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_fast
 
@@ -296,35 +296,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     2746     0.010       0.005     0.531        0.004            0.486 long
-                all       60     2706     0.028       0.019     0.553        0.011            0.480 long
-                all      120     2615     0.058       0.036     0.577        0.017            0.482 long
-                all      250     2529     0.124       0.075     0.607        0.042            0.487 long
+                all       20     2754     0.010       0.006     0.532        0.004            0.486 long
+                all       60     2710     0.028       0.019     0.553        0.011            0.480 long
+                all      120     2619     0.058       0.036     0.577        0.017            0.483 long
+                all      250     2531     0.124       0.075     0.607        0.042            0.487 long
 train (<2018-01-01)       20     1060     0.014       0.010     0.562        0.009            0.523 long
-train (<2018-01-01)       60     1060     0.031       0.028     0.586        0.016            0.530 long
+train (<2018-01-01)       60     1060     0.031       0.028     0.587        0.016            0.530 long
 train (<2018-01-01)      120     1060     0.061       0.052     0.619        0.026            0.536 long
 train (<2018-01-01)      250     1060     0.118       0.086     0.634        0.053            0.528 long
-test (>=2018-01-01)       20     1686     0.008       0.002     0.512        0.002            0.467 long
-test (>=2018-01-01)       60     1646     0.027       0.012     0.532        0.008            0.454 long
-test (>=2018-01-01)      120     1555     0.056       0.026     0.548        0.013            0.453 long
-test (>=2018-01-01)      250     1469     0.129       0.062     0.587        0.036            0.463 long
+test (>=2018-01-01)       20     1694     0.008       0.002     0.512        0.002            0.468 long
+test (>=2018-01-01)       60     1650     0.026       0.012     0.531        0.007            0.454 long
+test (>=2018-01-01)      120     1559     0.055       0.026     0.548        0.012            0.453 long
+test (>=2018-01-01)      250     1471     0.129       0.062     0.587        0.036            0.463 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    2615     0.400     0.109      -0.034 11.987 -0.721        189.787          2.380 2843111.031
-train (<2018-01-01) long    1060     0.459     0.166      -0.017 11.987 -0.659        218.781          3.626 1756247.071
-test (>=2018-01-01) long    1555     0.359     0.070      -0.051  6.113 -0.721        170.022          1.781 1086863.961
+                all long    2620     0.401     0.110      -0.034 11.987 -0.721        190.113          2.404 2891224.686
+train (<2018-01-01) long    1060     0.459     0.166      -0.017 11.987 -0.659        218.781          3.626 1756247.075
+test (>=2018-01-01) long    1560     0.362     0.073      -0.050  6.113 -0.721        170.634          1.816 1134977.610
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.134         8.769        -0.375       0.166   0.838         26.504             0.903
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.136         9.078        -0.375       0.166   0.847         26.503             0.903
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.165         3.066        -0.168       0.141   1.147         25.813             0.853
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.103         1.402        -0.375       0.188   0.614         27.213             0.955
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 634   entry signals skipped: 1884 ({'not enough cash': 1884})
-final equity: $3,418,992
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.107         1.478        -0.375       0.188   0.631         27.210             0.955
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 636   entry signals skipped: 1893 ({'not enough cash': 1893})
+final equity: $3,527,422
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -347,7 +347,7 @@ year
 2023     0.041      0.122      -0.081
 2024     0.024      0.126      -0.102
 2025     0.359      0.102       0.257
-2026     0.062      0.052       0.010
+2026     0.096      0.041       0.055
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_50_200
 
@@ -355,35 +355,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all        5     3470     0.003       0.002     0.524        0.003            0.520 long
-                all       10     3459     0.006       0.003     0.532        0.005            0.518 long
-                all       20     3455     0.011       0.007     0.540        0.008            0.523 long
-                all       60     3396     0.029       0.021     0.556        0.015            0.510 long
+                all        5     3486     0.003       0.002     0.523        0.003            0.520 long
+                all       10     3470     0.006       0.003     0.532        0.005            0.519 long
+                all       20     3457     0.011       0.007     0.539        0.008            0.523 long
+                all       60     3404     0.029       0.021     0.556        0.015            0.509 long
 train (<2018-01-01)        5     1440     0.003       0.004     0.544        0.003            0.539 long
 train (<2018-01-01)       10     1440     0.005       0.003     0.535        0.004            0.538 long
 train (<2018-01-01)       20     1440     0.010       0.009     0.564        0.008            0.566 long
 train (<2018-01-01)       60     1440     0.032       0.029     0.603        0.018            0.547 long
-test (>=2018-01-01)        5     2030     0.004       0.000     0.509        0.003            0.511 long
-test (>=2018-01-01)       10     2019     0.007       0.003     0.529        0.006            0.507 long
-test (>=2018-01-01)       20     2015     0.011       0.003     0.522        0.008            0.501 long
-test (>=2018-01-01)       60     1956     0.027       0.011     0.521        0.014            0.491 long
+test (>=2018-01-01)        5     2046     0.004       0.000     0.507        0.003            0.511 long
+test (>=2018-01-01)       10     2030     0.007       0.003     0.530        0.006            0.509 long
+test (>=2018-01-01)       20     2017     0.011       0.003     0.522        0.008            0.501 long
+test (>=2018-01-01)       60     1964     0.026       0.010     0.521        0.013            0.490 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    3428     0.331     0.031      -0.032 3.808 -0.575         60.029          1.672 1059861.696
-train (<2018-01-01) long    1440     0.384     0.045      -0.024 3.808 -0.392         67.853          2.269  645724.267
-test (>=2018-01-01) long    1988     0.293     0.021      -0.040 2.782 -0.575         54.361          1.388  414137.429
+                all long    3435     0.331     0.031      -0.032 3.808 -0.575         60.030          1.670 1058403.123
+train (<2018-01-01) long    1440     0.384     0.045      -0.024 3.808 -0.392         67.853          2.269  645724.282
+test (>=2018-01-01) long    1995     0.293     0.021      -0.040 2.782 -0.575         54.383          1.385  412678.841
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-03-13 2026-12-11 0.097         4.715        -0.249       0.127   0.791         23.144             0.743
-                all benchmark 2008-03-13 2026-12-11 0.058         1.866        -0.492       0.173   0.410            NaN               NaN
+                all  strategy 2008-03-13 2026-12-18 0.097         4.689        -0.249       0.127   0.789         23.151             0.743
+                all benchmark 2008-03-13 2026-12-18 0.057         1.835        -0.492       0.173   0.406            NaN               NaN
 train (<2018-01-01)  strategy 2008-03-13 2017-12-29 0.084         1.205        -0.123       0.090   0.942         20.051             0.631
 train (<2018-01-01) benchmark 2008-03-13 2017-12-29 0.034         0.393        -0.492       0.193   0.271            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.113         1.595        -0.249       0.159   0.748         26.524             0.866
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 1780   entry signals skipped: 1258 ({'not enough cash': 1258})
-final equity: $2,000,136
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.112         1.583        -0.249       0.159   0.744         26.532             0.866
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 1782   entry signals skipped: 1261 ({'not enough cash': 1261})
+final equity: $1,991,139
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -406,7 +406,7 @@ year
 2023     0.043      0.122      -0.079
 2024     0.304      0.126       0.178
 2025     0.401      0.102       0.299
-2026    -0.110      0.052      -0.162
+2026    -0.114      0.041      -0.155
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_fast_wk
 
@@ -414,35 +414,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all        5    12931     0.002       0.001     0.514        0.002            0.504 long
-                all       10    12895     0.006       0.003     0.526        0.003            0.505 long
-                all       20    12875     0.012       0.008     0.541        0.007            0.505 long
-                all       60    12718     0.037       0.021     0.562        0.020            0.504 long
+                all        5    12957     0.002       0.001     0.513        0.002            0.504 long
+                all       10    12931     0.006       0.003     0.525        0.003            0.505 long
+                all       20    12880     0.012       0.008     0.541        0.007            0.506 long
+                all       60    12744     0.037       0.021     0.562        0.020            0.503 long
 train (<2018-01-01)        5     5465     0.003       0.003     0.531        0.003            0.525 long
-train (<2018-01-01)       10     5465     0.006       0.004     0.537        0.004            0.523 long
-train (<2018-01-01)       20     5465     0.014       0.010     0.563        0.009            0.539 long
+train (<2018-01-01)       10     5465     0.007       0.004     0.537        0.004            0.523 long
+train (<2018-01-01)       20     5465     0.014       0.010     0.564        0.009            0.539 long
 train (<2018-01-01)       60     5465     0.038       0.029     0.599        0.023            0.544 long
-test (>=2018-01-01)        5     7466     0.002       0.000     0.501        0.001            0.493 long
-test (>=2018-01-01)       10     7430     0.005       0.003     0.517        0.003            0.496 long
-test (>=2018-01-01)       20     7410     0.011       0.005     0.525        0.006            0.488 long
-test (>=2018-01-01)       60     7253     0.036       0.015     0.535        0.019            0.482 long
+test (>=2018-01-01)        5     7492     0.002       0.000     0.500        0.001            0.493 long
+test (>=2018-01-01)       10     7466     0.005       0.003     0.516        0.003            0.497 long
+test (>=2018-01-01)       20     7415     0.011       0.005     0.525        0.006            0.488 long
+test (>=2018-01-01)       60     7279     0.036       0.014     0.535        0.019            0.482 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    7156     0.356     0.041      -0.031 10.966 -0.864         65.729          1.810 2919313.876
-train (<2018-01-01) long    2992     0.406     0.054      -0.022  3.808 -0.666         72.726          2.352 1613507.760
-test (>=2018-01-01) long    4164     0.319     0.031      -0.040 10.966 -0.864         60.702          1.542 1305806.116
+                all long    7170     0.355     0.041      -0.031 10.966 -0.864         65.685          1.805 2910543.582
+train (<2018-01-01) long    2992     0.406     0.054      -0.022  3.808 -0.666         72.726          2.352 1613507.781
+test (>=2018-01-01) long    4178     0.319     0.031      -0.040 10.966 -0.864         60.644          1.536 1297035.801
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-03-13 2026-12-11 0.178        20.590        -0.290       0.176   1.014         27.709             0.900
-                all benchmark 2008-03-13 2026-12-11 0.058         1.866        -0.492       0.173   0.410            NaN               NaN
+                all  strategy 2008-03-13 2026-12-18 0.180        21.172        -0.290       0.176   1.021         27.711             0.900
+                all benchmark 2008-03-13 2026-12-18 0.057         1.835        -0.492       0.173   0.406            NaN               NaN
 train (<2018-01-01)  strategy 2008-03-13 2017-12-29 0.157         3.181        -0.230       0.136   1.136         26.738             0.844
 train (<2018-01-01) benchmark 2008-03-13 2017-12-29 0.034         0.393        -0.492       0.193   0.271            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.201         4.126        -0.290       0.212   0.965         28.770             0.961
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 2028   entry signals skipped: 7519 ({'not enough cash': 7519})
-final equity: $7,556,408
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.204         4.264        -0.290       0.212   0.977         28.772             0.961
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 2031   entry signals skipped: 7531 ({'not enough cash': 7531})
+final equity: $7,760,267
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -465,7 +465,7 @@ year
 2023     0.057      0.122      -0.065
 2024     0.443      0.126       0.317
 2025     0.337      0.102       0.234
-2026    -0.195      0.052      -0.248
+2026    -0.174      0.041      -0.215
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_fast_wk_state
 
@@ -473,35 +473,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all        5     4906     0.002       0.000     0.508        0.001            0.498 long
-                all       10     4883     0.004       0.002     0.515        0.001            0.495 long
-                all       20     4867     0.013       0.007     0.537        0.008            0.496 long
-                all       60     4773     0.035       0.019     0.553        0.017            0.485 long
-train (<2018-01-01)        5     1890     0.004       0.003     0.527        0.004            0.525 long
-train (<2018-01-01)       10     1890     0.005       0.002     0.523        0.003            0.511 long
-train (<2018-01-01)       20     1890     0.015       0.008     0.544        0.011            0.520 long
-train (<2018-01-01)       60     1890     0.034       0.028     0.579        0.017            0.518 long
-test (>=2018-01-01)        5     3016     0.000       0.000     0.495        0.000            0.484 long
-test (>=2018-01-01)       10     2993     0.003       0.000     0.510        0.001            0.487 long
-test (>=2018-01-01)       20     2977     0.012       0.006     0.533        0.006            0.484 long
-test (>=2018-01-01)       60     2883     0.036       0.013     0.535        0.017            0.467 long
+                all        5     4923     0.002       0.000     0.507        0.001            0.498 long
+                all       10     4907     0.003       0.002     0.515        0.002            0.496 long
+                all       20     4872     0.013       0.007     0.538        0.008            0.497 long
+                all       60     4790     0.035       0.019     0.553        0.017            0.485 long
+train (<2018-01-01)        5     1891     0.004       0.003     0.526        0.004            0.525 long
+train (<2018-01-01)       10     1891     0.005       0.002     0.524        0.003            0.511 long
+train (<2018-01-01)       20     1891     0.015       0.008     0.545        0.011            0.520 long
+train (<2018-01-01)       60     1891     0.034       0.028     0.580        0.017            0.518 long
+test (>=2018-01-01)        5     3032     0.000       0.000     0.494        0.000            0.484 long
+test (>=2018-01-01)       10     3016     0.002       0.000     0.509        0.001            0.489 long
+test (>=2018-01-01)       20     2981     0.012       0.006     0.533        0.006            0.485 long
+test (>=2018-01-01)       60     2899     0.036       0.013     0.535        0.017            0.467 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    3469     0.367     0.041      -0.032 6.840 -0.864         68.660          1.755 1415601.878
-train (<2018-01-01) long    1355     0.408     0.052      -0.023 3.808 -0.666         74.178          2.162  698374.337
-test (>=2018-01-01) long    2114     0.340     0.034      -0.040 6.840 -0.864         65.123          1.562  717227.542
+                all long    3479     0.366     0.040      -0.032 6.840 -0.864         68.548          1.746 1406830.788
+train (<2018-01-01) long    1355     0.408     0.052      -0.023 3.808 -0.666         74.178          2.162  698374.351
+test (>=2018-01-01) long    2124     0.339     0.033      -0.040 6.840 -0.864         64.957          1.552  708456.437
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-03-13 2026-12-11 0.085         3.611        -0.314       0.145   0.634         24.094             0.772
-                all benchmark 2008-03-13 2026-12-11 0.058         1.866        -0.492       0.173   0.410            NaN               NaN
+                all  strategy 2008-03-13 2026-12-18 0.086         3.725        -0.314       0.145   0.643         24.100             0.772
+                all benchmark 2008-03-13 2026-12-18 0.057         1.835        -0.492       0.173   0.406            NaN               NaN
 train (<2018-01-01)  strategy 2008-03-13 2017-12-29 0.097         1.487        -0.167       0.112   0.887         20.759             0.655
 train (<2018-01-01) benchmark 2008-03-13 2017-12-29 0.034         0.393        -0.492       0.193   0.271            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.070         0.837        -0.314       0.174   0.477         27.739             0.900
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 1763   entry signals skipped: 2134 ({'not enough cash': 2134})
-final equity: $1,613,952
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.073         0.882        -0.314       0.174   0.491         27.745             0.900
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 1766   entry signals skipped: 2141 ({'not enough cash': 2141})
+final equity: $1,653,630
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -524,7 +524,7 @@ year
 2023     0.097      0.122      -0.025
 2024     0.152      0.126       0.026
 2025     0.459      0.102       0.357
-2026    -0.129      0.052      -0.182
+2026    -0.108      0.041      -0.149
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_fast_wk13
 
@@ -532,35 +532,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all        5    11042     0.002       0.000     0.508        0.002            0.501 long
-                all       10    11006     0.006       0.003     0.524        0.003            0.501 long
-                all       20    10921     0.012       0.007     0.535        0.007            0.502 long
-                all       60    10701     0.032       0.017     0.544        0.017            0.498 long
+                all        5    11068     0.002       0.000     0.508        0.002            0.501 long
+                all       10    11042     0.005       0.003     0.523        0.003            0.502 long
+                all       20    10923     0.012       0.007     0.535        0.007            0.502 long
+                all       60    10719     0.032       0.017     0.545        0.017            0.498 long
 train (<2018-01-01)        5     3503     0.002       0.003     0.530        0.001            0.506 long
 train (<2018-01-01)       10     3503     0.007       0.006     0.546        0.003            0.518 long
 train (<2018-01-01)       20     3503     0.015       0.011     0.566        0.008            0.534 long
 train (<2018-01-01)       60     3503     0.036       0.027     0.589        0.019            0.540 long
-test (>=2018-01-01)        5     7539     0.002       0.000     0.498        0.002            0.498 long
-test (>=2018-01-01)       10     7503     0.005       0.002     0.513        0.002            0.493 long
-test (>=2018-01-01)       20     7418     0.011       0.004     0.520        0.006            0.487 long
-test (>=2018-01-01)       60     7198     0.030       0.009     0.523        0.016            0.477 long
+test (>=2018-01-01)        5     7565     0.002       0.000     0.497        0.002            0.498 long
+test (>=2018-01-01)       10     7539     0.005       0.002     0.512        0.003            0.494 long
+test (>=2018-01-01)       20     7420     0.011       0.004     0.520        0.006            0.487 long
+test (>=2018-01-01)       60     7216     0.030       0.009     0.523        0.016            0.477 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    5904     0.346     0.038      -0.033 8.768 -0.864         64.516          1.705 2220143.028
-train (<2018-01-01) long    1886     0.415     0.051      -0.022 3.826 -0.758         72.982          2.255  959480.363
-test (>=2018-01-01) long    4018     0.314     0.031      -0.041 8.768 -0.864         60.542          1.529 1260662.665
+                all long    5918     0.345     0.037      -0.033 8.768 -0.864         64.466          1.700 2211195.997
+train (<2018-01-01) long    1886     0.415     0.051      -0.022 3.826 -0.758         72.982          2.255  959480.367
+test (>=2018-01-01) long    4032     0.313     0.031      -0.041 8.768 -0.864         60.482          1.523 1251715.630
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-03-13 2026-12-11 0.131         9.068        -0.272       0.164   0.830         23.880             0.775
-                all benchmark 2008-03-13 2026-12-11 0.058         1.866        -0.492       0.173   0.410            NaN               NaN
+                all  strategy 2008-03-13 2026-12-18 0.133         9.364        -0.272       0.164   0.838         23.887             0.775
+                all benchmark 2008-03-13 2026-12-18 0.057         1.835        -0.492       0.173   0.406            NaN               NaN
 train (<2018-01-01)  strategy 2008-03-13 2017-12-29 0.133         2.388        -0.162       0.120   1.095         22.232             0.696
 train (<2018-01-01) benchmark 2008-03-13 2017-12-29 0.034         0.393        -0.492       0.193   0.271            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.129         1.967        -0.272       0.202   0.701         25.682             0.860
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 1720   entry signals skipped: 7764 ({'not enough cash': 7764})
-final equity: $3,523,691
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.133         2.054        -0.272       0.202   0.716         25.691             0.861
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 1723   entry signals skipped: 7776 ({'not enough cash': 7776})
+final equity: $3,627,231
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -583,7 +583,7 @@ year
 2023     0.083      0.122      -0.039
 2024     0.373      0.126       0.247
 2025     0.335      0.102       0.233
-2026    -0.195      0.052      -0.248
+2026    -0.172      0.041      -0.213
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_fast_wk_mkt
 
@@ -591,35 +591,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all        5    25213     0.002       0.000     0.507        0.002            0.503 long
-                all       10    25139     0.005       0.003     0.517        0.003            0.503 long
-                all       20    25098     0.010       0.006     0.531        0.007            0.501 long
-                all       60    24853     0.033       0.018     0.550        0.021            0.510 long
+                all        5    25270     0.002       0.000     0.507        0.002            0.503 long
+                all       10    25213     0.005       0.003     0.517        0.004            0.503 long
+                all       20    25128     0.010       0.006     0.532        0.007            0.502 long
+                all       60    24881     0.033       0.017     0.550        0.021            0.510 long
 train (<2018-01-01)        5     8216     0.004       0.002     0.525        0.003            0.529 long
-train (<2018-01-01)       10     8216     0.007       0.005     0.542        0.006            0.532 long
+train (<2018-01-01)       10     8216     0.007       0.005     0.543        0.006            0.532 long
 train (<2018-01-01)       20     8216     0.014       0.010     0.561        0.009            0.527 long
 train (<2018-01-01)       60     8216     0.037       0.025     0.590        0.022            0.546 long
-test (>=2018-01-01)        5    16997     0.001       0.000     0.498        0.001            0.490 long
-test (>=2018-01-01)       10    16923     0.004       0.000     0.505        0.002            0.489 long
-test (>=2018-01-01)       20    16882     0.008       0.004     0.517        0.006            0.489 long
-test (>=2018-01-01)       60    16637     0.031       0.012     0.531        0.021            0.492 long
+test (>=2018-01-01)        5    17054     0.001       0.000     0.498        0.001            0.491 long
+test (>=2018-01-01)       10    16997     0.004       0.000     0.505        0.003            0.489 long
+test (>=2018-01-01)       20    16912     0.008       0.004     0.517        0.006            0.489 long
+test (>=2018-01-01)       60    16665     0.030       0.012     0.530        0.020            0.492 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    4371     0.375     0.039      -0.032 8.768 -0.861         69.402          1.676 1701173.266
-train (<2018-01-01) long    1392     0.440     0.054      -0.017 3.489 -0.741         78.770          2.311  755899.951
-test (>=2018-01-01) long    2979     0.345     0.032      -0.041 8.768 -0.861         65.025          1.488  945273.316
+                all long    4378     0.375     0.039      -0.032 8.768 -0.861         69.396          1.672 1695319.216
+train (<2018-01-01) long    1392     0.440     0.054      -0.017 3.489 -0.741         78.770          2.311  755899.944
+test (>=2018-01-01) long    2986     0.345     0.031      -0.041 8.768 -0.861         65.026          1.483  939419.271
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-03-13 2026-12-11 0.114         6.627        -0.353       0.166   0.733         24.087             0.774
-                all benchmark 2008-03-13 2026-12-11 0.058         1.866        -0.492       0.173   0.410            NaN               NaN
+                all  strategy 2008-03-13 2026-12-18 0.115         6.737        -0.353       0.166   0.737         24.095             0.775
+                all benchmark 2008-03-13 2026-12-18 0.057         1.835        -0.492       0.173   0.406            NaN               NaN
 train (<2018-01-01)  strategy 2008-03-13 2017-12-29 0.124         2.147        -0.157       0.119   1.043         22.286             0.698
 train (<2018-01-01) benchmark 2008-03-13 2017-12-29 0.034         0.393        -0.492       0.193   0.271            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.103         1.410        -0.353       0.206   0.579         26.056             0.858
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 1573   entry signals skipped: 15829 ({'not enough cash': 15826, 'no free slot': 3})
-final equity: $2,669,504
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.105         1.444        -0.353       0.206   0.585         26.069             0.858
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 1574   entry signals skipped: 15860 ({'not enough cash': 15857, 'no free slot': 3})
+final equity: $2,708,045
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -642,7 +642,7 @@ year
 2023    -0.022      0.122      -0.144
 2024     0.194      0.126       0.068
 2025     0.456      0.102       0.354
-2026    -0.150      0.052      -0.203
+2026    -0.138      0.041      -0.179
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/daily_fast_full
 
@@ -650,35 +650,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/dai
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       26     6183     0.091       0.051     0.599        0.047            0.514 long
-                all       52     5671     0.189       0.098     0.635        0.101            0.518 long
-                all      104     5169     0.322       0.162     0.655        0.149            0.499 long
-                all      156     4776     0.462       0.261     0.678        0.184            0.495 long
+                all       26     6193     0.091       0.051     0.599        0.047            0.515 long
+                all       52     5679     0.189       0.098     0.635        0.101            0.518 long
+                all      104     5172     0.322       0.161     0.655        0.149            0.499 long
+                all      156     4787     0.461       0.261     0.677        0.184            0.495 long
 train (<2018-01-01)       26     2172     0.099       0.070     0.661        0.060            0.588 long
 train (<2018-01-01)       52     2172     0.178       0.126     0.692        0.112            0.593 long
 train (<2018-01-01)      104     2172     0.341       0.227     0.727        0.192            0.599 long
 train (<2018-01-01)      156     2172     0.524       0.360     0.755        0.282            0.590 long
-test (>=2018-01-01)       26     4011     0.087       0.039     0.565        0.040            0.475 long
-test (>=2018-01-01)       52     3499     0.196       0.076     0.600        0.095            0.472 long
-test (>=2018-01-01)      104     2997     0.309       0.108     0.603        0.118            0.427 long
-test (>=2018-01-01)      156     2604     0.410       0.169     0.613        0.103            0.415 long
+test (>=2018-01-01)       26     4021     0.088       0.039     0.566        0.040            0.475 long
+test (>=2018-01-01)       52     3507     0.196       0.076     0.600        0.095            0.472 long
+test (>=2018-01-01)      104     3000     0.308       0.108     0.603        0.118            0.427 long
+test (>=2018-01-01)      156     2615     0.410       0.169     0.613        0.102            0.415 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    2630     0.425     0.146      -0.034 11.302 -0.858         40.321          2.619 3838748.933
-train (<2018-01-01) long     938     0.512     0.199       0.004  9.153 -0.836         46.739          3.902 1867150.328
-test (>=2018-01-01) long    1692     0.377     0.117      -0.053 11.302 -0.858         36.764          2.141 1971598.605
+                all long    2638     0.427     0.148      -0.033 11.302 -0.858         40.389          2.644 3897121.195
+train (<2018-01-01) long     938     0.512     0.199       0.004  9.153 -0.836         46.739          3.902 1867150.321
+test (>=2018-01-01) long    1700     0.380     0.119      -0.052 11.302 -0.858         36.885          2.175 2029970.874
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-10 2026-12-11 0.171        16.516        -0.448       0.219   0.828         24.401             0.876
-                all benchmark 2008-10-10 2026-12-11 0.076         2.810        -0.311       0.150   0.565            NaN               NaN
+                all  strategy 2008-10-10 2026-12-18 0.173        17.154        -0.448       0.219   0.836         24.406             0.876
+                all benchmark 2008-10-10 2026-12-18 0.076         2.770        -0.311       0.150   0.561            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-10 2017-12-29 0.188         3.896        -0.188       0.136   1.333         24.141             0.834
 train (<2018-01-01) benchmark 2008-10-10 2017-12-29 0.069         0.853        -0.233       0.160   0.497            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.152         2.541        -0.448       0.281   0.645         24.670             0.919
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 552   entry signals skipped: 5187 ({'not enough cash': 5187})
-final equity: $6,130,646
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.156         2.670        -0.448       0.281   0.658         24.679             0.919
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 552   entry signals skipped: 5198 ({'not enough cash': 5198})
+final equity: $6,353,758
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -701,7 +701,7 @@ year
 2023     0.265      0.122       0.143
 2024     0.302      0.138       0.164
 2025     0.836      0.095       0.741
-2026    -0.128      0.048      -0.176
+2026    -0.097      0.037      -0.133
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/weekly_long_mkt
 
@@ -709,35 +709,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/wee
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       26     7804     0.076       0.044     0.586        0.037            0.511 long
-                all       52     7284     0.165       0.083     0.620        0.086            0.515 long
-                all      104     6615     0.291       0.146     0.646        0.127            0.499 long
-                all      156     5977     0.427       0.247     0.671        0.164            0.498 long
+                all       26     7818     0.076       0.043     0.586        0.037            0.510 long
+                all       52     7300     0.164       0.082     0.620        0.085            0.514 long
+                all      104     6625     0.290       0.146     0.646        0.127            0.498 long
+                all      156     5988     0.427       0.247     0.670        0.164            0.498 long
 train (<2018-01-01)       26     2736     0.087       0.059     0.652        0.052            0.577 long
 train (<2018-01-01)       52     2736     0.169       0.119     0.696        0.103            0.593 long
 train (<2018-01-01)      104     2736     0.322       0.224     0.725        0.182            0.610 long
 train (<2018-01-01)      156     2736     0.503       0.350     0.747        0.276            0.601 long
-test (>=2018-01-01)       26     5068     0.070       0.030     0.550        0.030            0.474 long
-test (>=2018-01-01)       52     4548     0.162       0.053     0.575        0.075            0.467 long
-test (>=2018-01-01)      104     3879     0.268       0.092     0.591        0.088            0.420 long
-test (>=2018-01-01)      156     3241     0.363       0.148     0.606        0.070            0.412 long
+test (>=2018-01-01)       26     5082     0.070       0.030     0.550        0.030            0.474 long
+test (>=2018-01-01)       52     4564     0.162       0.053     0.574        0.075            0.467 long
+test (>=2018-01-01)      104     3889     0.268       0.092     0.591        0.088            0.420 long
+test (>=2018-01-01)      156     3252     0.363       0.148     0.606        0.070            0.412 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret   best  worst  avg_bars_held  profit_factor   total_pnl
-                all long    2388     0.438     0.159      -0.034 11.302 -0.858         42.466          2.674 3787394.927
-train (<2018-01-01) long     850     0.526     0.216       0.015  9.153 -0.836         49.389          4.017 1835089.319
-test (>=2018-01-01) long    1538     0.390     0.127      -0.058 11.302 -0.858         38.640          2.180 1952305.608
+                all long    2396     0.440     0.160      -0.034 11.302 -0.858         42.532          2.697 3843376.182
+train (<2018-01-01) long     850     0.526     0.216       0.015  9.153 -0.836         49.389          4.017 1835089.313
+test (>=2018-01-01) long    1546     0.393     0.130      -0.057 11.302 -0.858         38.762          2.212 2008286.869
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-10 2026-12-11 0.165        15.092        -0.424       0.217   0.813         24.452             0.876
-                all benchmark 2008-10-10 2026-12-11 0.076         2.810        -0.311       0.150   0.565            NaN               NaN
+                all  strategy 2008-10-10 2026-12-18 0.168        15.757        -0.424       0.217   0.822         24.458             0.876
+                all benchmark 2008-10-10 2026-12-18 0.076         2.770        -0.311       0.150   0.561            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-10 2017-12-29 0.172         3.336        -0.198       0.135   1.243         24.168             0.829
 train (<2018-01-01) benchmark 2008-10-10 2017-12-29 0.069         0.853        -0.233       0.160   0.497            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.157         2.680        -0.424       0.277   0.665         24.745             0.924
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 544   entry signals skipped: 6481 ({'not enough cash': 6481})
-final equity: $5,632,114
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.162         2.833        -0.424       0.277   0.680         24.756             0.924
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 545   entry signals skipped: 6495 ({'not enough cash': 6495})
+final equity: $5,865,096
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -760,7 +760,7 @@ year
 2023     0.258      0.122       0.136
 2024     0.361      0.138       0.223
 2025     0.877      0.095       0.782
-2026    -0.111      0.048      -0.158
+2026    -0.074      0.037      -0.110
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/weekly_long_full
 
@@ -768,35 +768,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/wee
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     4794     0.009       0.004     0.511        0.004            0.485 long
-                all       60     4676     0.017       0.004     0.505        0.002            0.475 long
-                all      120     4479     0.045       0.015     0.520        0.008            0.473 long
-                all      250     4155     0.115       0.076     0.553        0.011            0.472 long
-train (<2018-01-01)       20     1597    -0.003       0.000     0.501        0.008            0.525 long
-train (<2018-01-01)       60     1597    -0.007      -0.017     0.473        0.017            0.509 long
+                all       20     4800     0.009       0.004     0.511        0.004            0.485 long
+                all       60     4686     0.017       0.004     0.504        0.002            0.475 long
+                all      120     4502     0.045       0.016     0.520        0.008            0.474 long
+                all      250     4160     0.115       0.075     0.553        0.010            0.472 long
+train (<2018-01-01)       20     1597    -0.003       0.000     0.502        0.008            0.525 long
+train (<2018-01-01)       60     1597    -0.007      -0.017     0.472        0.017            0.509 long
 train (<2018-01-01)      120     1597     0.012      -0.021     0.478        0.025            0.511 long
 train (<2018-01-01)      250     1597     0.085       0.048     0.528        0.033            0.494 long
-test (>=2018-01-01)       20     3197     0.016       0.007     0.516        0.002            0.467 long
-test (>=2018-01-01)       60     3079     0.029       0.014     0.522       -0.005            0.458 long
-test (>=2018-01-01)      120     2882     0.064       0.039     0.542       -0.001            0.454 long
-test (>=2018-01-01)      250     2558     0.134       0.091     0.569       -0.003            0.459 long
+test (>=2018-01-01)       20     3203     0.016       0.007     0.516        0.002            0.467 long
+test (>=2018-01-01)       60     3089     0.029       0.014     0.522       -0.005            0.458 long
+test (>=2018-01-01)      120     2905     0.064       0.039     0.543       -0.001            0.455 long
+test (>=2018-01-01)      250     2563     0.134       0.091     0.568       -0.003            0.458 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
-                all long    1548     0.457     0.015      -0.133 4.084 -0.518         42.957          1.158 231458.949
-train (<2018-01-01) long     534     0.390    -0.014      -0.145 0.922 -0.431         42.556          0.869 -73850.232
-test (>=2018-01-01) long    1014     0.493     0.030      -0.049 4.084 -0.518         43.169          1.339 305309.181
+                all long    1553     0.457     0.014      -0.134 4.084 -0.518         42.845          1.153 225112.362
+train (<2018-01-01) long     534     0.390    -0.014      -0.145 0.922 -0.431         42.556          0.869 -73850.230
+test (>=2018-01-01) long    1019     0.492     0.029      -0.080 4.084 -0.518         42.996          1.329 298962.592
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end   cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11  0.001         0.013        -0.332       0.122   0.067         10.876             0.316
-                all benchmark 2008-10-15 2026-12-11  0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18  0.002         0.038        -0.332       0.122   0.077         10.902             0.317
+                all benchmark 2008-10-15 2026-12-18  0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 -0.008        -0.072        -0.289       0.090  -0.046          6.400             0.189
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29  0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11  0.010         0.094        -0.332       0.149   0.141         15.472             0.447
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11  0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 1266   entry signals skipped: 677 ({'not enough cash': 431, 'no free slot': 246})
-final equity: $354,714
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18  0.013         0.120        -0.332       0.149   0.158         15.514             0.449
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18  0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 1268   entry signals skipped: 685 ({'not enough cash': 438, 'no free slot': 247})
+final equity: $363,257
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -819,7 +819,7 @@ year
 2023     0.039      0.122      -0.083
 2024    -0.063      0.126      -0.188
 2025     0.116      0.102       0.014
-2026    -0.078      0.052      -0.131
+2026    -0.056      0.041      -0.097
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily
 
@@ -827,35 +827,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     1990     0.014       0.007     0.515        0.008            0.501 long
-                all       60     1895     0.044       0.032     0.546        0.017            0.521 long
-                all      120     1854     0.060       0.005     0.506        0.019            0.464 long
-                all      250     1683     0.150       0.026     0.516        0.044            0.456 long
+                all       20     1993     0.014       0.007     0.515        0.008            0.501 long
+                all       60     1898     0.045       0.032     0.546        0.017            0.522 long
+                all      120     1861     0.059       0.003     0.505        0.018            0.463 long
+                all      250     1690     0.149       0.021     0.515        0.043            0.455 long
 train (<2018-01-01)       20      658    -0.011      -0.002     0.482        0.001            0.502 long
 train (<2018-01-01)       60      658     0.005      -0.001     0.495        0.019            0.548 long
 train (<2018-01-01)      120      658     0.003      -0.028     0.464        0.024            0.520 long
 train (<2018-01-01)      250      658     0.087      -0.025     0.485        0.051            0.488 long
-test (>=2018-01-01)       20     1332     0.026       0.015     0.532        0.012            0.501 long
-test (>=2018-01-01)       60     1237     0.065       0.048     0.573        0.016            0.508 long
-test (>=2018-01-01)      120     1196     0.091       0.025     0.529        0.017            0.436 long
-test (>=2018-01-01)      250     1025     0.191       0.051     0.537        0.040            0.437 long
+test (>=2018-01-01)       20     1335     0.026       0.015     0.532        0.012            0.501 long
+test (>=2018-01-01)       60     1240     0.066       0.048     0.573        0.016            0.509 long
+test (>=2018-01-01)      120     1203     0.090       0.025     0.528        0.016            0.435 long
+test (>=2018-01-01)      250     1032     0.188       0.050     0.535        0.038            0.436 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
-                all long    1270     0.388     0.025      -0.149 5.339 -0.589         50.867          1.221 312639.989
-train (<2018-01-01) long     449     0.341    -0.016      -0.154 1.092 -0.431         48.742          0.865 -73306.337
-test (>=2018-01-01) long     821     0.414     0.047      -0.144 5.339 -0.589         52.029          1.444 385946.326
+                all long    1272     0.388     0.024      -0.149 5.339 -0.589         50.816          1.218 309141.032
+train (<2018-01-01) long     449     0.341    -0.016      -0.154 1.092 -0.431         48.742          0.865 -73306.336
+test (>=2018-01-01) long     823     0.413     0.046      -0.144 5.339 -0.589         51.948          1.438 382447.368
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end   cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 -0.007        -0.118        -0.354       0.126   0.008         10.687             0.316
-                all benchmark 2008-10-15 2026-12-11  0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 -0.006        -0.102        -0.354       0.126   0.016         10.704             0.316
+                all benchmark 2008-10-15 2026-12-18  0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 -0.002        -0.014        -0.242       0.097   0.033          6.320             0.191
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29  0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 -0.012        -0.104        -0.354       0.150  -0.007         15.171             0.444
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11  0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 986   entry signals skipped: 222 ({'not enough cash': 218, 'no free slot': 4})
-final equity: $308,576
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 -0.010        -0.087        -0.354       0.149   0.007         15.197             0.445
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18  0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 988   entry signals skipped: 222 ({'not enough cash': 218, 'no free slot': 4})
+final equity: $314,429
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -878,7 +878,7 @@ year
 2023     0.088      0.122      -0.034
 2024    -0.026      0.126      -0.152
 2025     0.075      0.102      -0.027
-2026    -0.211      0.052      -0.263
+2026    -0.196      0.041      -0.237
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_rsi
 
@@ -886,35 +886,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     2426     0.014       0.005     0.508        0.007            0.491 long
-                all       60     2344     0.018      -0.001     0.497       -0.002            0.453 long
-                all      120     2241     0.065       0.014     0.515        0.013            0.458 long
-                all      250     2075     0.172       0.115     0.571        0.031            0.468 long
-train (<2018-01-01)       20      772     0.001       0.003     0.506        0.014            0.534 long
-train (<2018-01-01)       60      772     0.001      -0.019     0.468        0.021            0.497 long
+                all       20     2428     0.014       0.005     0.508        0.007            0.491 long
+                all       60     2349     0.018      -0.000     0.496       -0.002            0.453 long
+                all      120     2252     0.065       0.015     0.516        0.013            0.460 long
+                all      250     2079     0.170       0.111     0.570        0.030            0.467 long
+train (<2018-01-01)       20      772     0.001       0.003     0.508        0.014            0.534 long
+train (<2018-01-01)       60      772     0.001      -0.019     0.465        0.021            0.497 long
 train (<2018-01-01)      120      772     0.057      -0.013     0.487        0.043            0.494 long
 train (<2018-01-01)      250      772     0.164       0.098     0.561        0.055            0.489 long
-test (>=2018-01-01)       20     1654     0.020       0.006     0.508        0.004            0.472 long
-test (>=2018-01-01)       60     1572     0.026       0.008     0.511       -0.013            0.433 long
-test (>=2018-01-01)      120     1469     0.069       0.032     0.530       -0.002            0.440 long
-test (>=2018-01-01)      250     1303     0.176       0.124     0.577        0.018            0.456 long
+test (>=2018-01-01)       20     1656     0.020       0.006     0.508        0.004            0.472 long
+test (>=2018-01-01)       60     1577     0.027       0.008     0.510       -0.012            0.432 long
+test (>=2018-01-01)      120     1480     0.069       0.033     0.532       -0.002            0.443 long
+test (>=2018-01-01)      250     1307     0.174       0.123     0.575        0.016            0.454 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
-                all long     944     0.349     0.065      -0.091 4.009 -0.488         73.352          1.704 611443.188
-train (<2018-01-01) long     319     0.317     0.031      -0.107 2.647 -0.431         68.580          1.306  97668.106
-test (>=2018-01-01) long     625     0.365     0.082      -0.082 4.009 -0.488         75.787          1.935 513775.082
+                all long     948     0.347     0.064      -0.092 4.009 -0.488         73.178          1.693 605701.818
+train (<2018-01-01) long     319     0.317     0.031      -0.107 2.647 -0.431         68.580          1.306  97668.107
+test (>=2018-01-01) long     629     0.362     0.081      -0.084 4.009 -0.488         75.510          1.915 508033.711
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.033         0.814        -0.316       0.126   0.321         10.457             0.353
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.035         0.882        -0.316       0.126   0.337         10.478             0.353
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.025         0.259        -0.173       0.101   0.298          6.957             0.237
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.042         0.440        -0.316       0.148   0.347         14.051             0.472
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 775   entry signals skipped: 371 ({'not enough cash': 371})
-final equity: $634,998
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.046         0.494        -0.316       0.148   0.374         14.085             0.473
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 777   entry signals skipped: 376 ({'not enough cash': 376})
+final equity: $658,715
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -937,7 +937,7 @@ year
 2023    -0.058      0.122      -0.180
 2024    -0.025      0.126      -0.151
 2025     0.111      0.102       0.009
-2026    -0.094      0.052      -0.147
+2026    -0.061      0.041      -0.102
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_ride
 
@@ -945,35 +945,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     2177    -0.001      -0.008     0.463       -0.007            0.440 long
-                all       60     2075    -0.012      -0.036     0.440       -0.028            0.409 long
-                all      120     1878    -0.014      -0.054     0.428       -0.047            0.387 long
-                all      250     1686     0.002      -0.071     0.437       -0.068            0.398 long
-train (<2018-01-01)       20      376     0.018       0.010     0.553        0.009            0.513 long
-train (<2018-01-01)       60      376     0.016      -0.014     0.487       -0.014            0.410 long
+                all       20     2182    -0.001      -0.008     0.463       -0.007            0.440 long
+                all       60     2084    -0.012      -0.036     0.438       -0.028            0.408 long
+                all      120     1901    -0.013      -0.053     0.430       -0.046            0.390 long
+                all      250     1691     0.001      -0.072     0.436       -0.069            0.397 long
+train (<2018-01-01)       20      376     0.018       0.010     0.556        0.009            0.513 long
+train (<2018-01-01)       60      376     0.016      -0.014     0.481       -0.014            0.410 long
 train (<2018-01-01)      120      376    -0.007      -0.020     0.473       -0.056            0.386 long
 train (<2018-01-01)      250      376     0.003      -0.026     0.476       -0.084            0.412 long
-test (>=2018-01-01)       20     1801    -0.005      -0.016     0.444       -0.010            0.424 long
-test (>=2018-01-01)       60     1699    -0.018      -0.044     0.429       -0.031            0.408 long
-test (>=2018-01-01)      120     1502    -0.016      -0.058     0.417       -0.044            0.387 long
-test (>=2018-01-01)      250     1310     0.001      -0.083     0.426       -0.063            0.394 long
+test (>=2018-01-01)       20     1806    -0.005      -0.016     0.444       -0.010            0.425 long
+test (>=2018-01-01)       60     1708    -0.018      -0.044     0.428       -0.031            0.407 long
+test (>=2018-01-01)      120     1525    -0.015      -0.058     0.420       -0.043            0.391 long
+test (>=2018-01-01)      250     1315    -0.000      -0.084     0.425       -0.064            0.393 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long     856     0.425    -0.013      -0.144 4.084 -0.518         36.889          0.875 -108432.782
-train (<2018-01-01) long     162     0.457    -0.005      -0.133 0.542 -0.336         42.025          0.945   -8074.979
-test (>=2018-01-01) long     694     0.418    -0.014      -0.146 4.084 -0.518         35.690          0.860 -100357.803
+                all long     862     0.423    -0.013      -0.146 4.084 -0.518         36.805          0.867 -116364.559
+train (<2018-01-01) long     162     0.457    -0.005      -0.133 0.542 -0.336         42.025          0.945   -8074.978
+test (>=2018-01-01) long     700     0.416    -0.015      -0.147 4.084 -0.518         35.597          0.851 -108289.582
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end   cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 -0.015        -0.243        -0.367       0.083  -0.142          6.891             0.201
-                all benchmark 2008-10-15 2026-12-11  0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 -0.014        -0.226        -0.367       0.084  -0.127          6.921             0.202
+                all benchmark 2008-10-15 2026-12-18  0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 -0.003        -0.028        -0.132       0.037  -0.065          2.905             0.085
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29  0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 -0.027        -0.220        -0.367       0.113  -0.190         10.985             0.321
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11  0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 854   entry signals skipped: 110 ({'not enough cash': 102, 'no free slot': 8})
-final equity: $264,852
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 -0.025        -0.203        -0.367       0.113  -0.168         11.035             0.322
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18  0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 858   entry signals skipped: 116 ({'not enough cash': 108, 'no free slot': 8})
+final equity: $270,820
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -996,7 +996,7 @@ year
 2023     0.034      0.122      -0.088
 2024    -0.084      0.126      -0.210
 2025     0.042      0.102      -0.061
-2026    -0.092      0.052      -0.144
+2026    -0.071      0.041      -0.112
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_mkt
 
@@ -1004,35 +1004,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     2121     0.029       0.024     0.574        0.015            0.529 long
-                all       60     2105     0.074       0.063     0.620        0.031            0.532 long
+                all       20     2122     0.028       0.024     0.574        0.015            0.529 long
+                all       60     2106     0.075       0.063     0.621        0.031            0.532 long
                 all      120     2105     0.155       0.127     0.669        0.056            0.539 long
                 all      250     1973     0.290       0.236     0.723        0.078            0.536 long
 train (<2018-01-01)       20      725     0.001       0.003     0.506        0.010            0.543 long
 train (<2018-01-01)       60      725     0.049       0.054     0.589        0.037            0.556 long
 train (<2018-01-01)      120      725     0.163       0.116     0.651        0.076            0.564 long
 train (<2018-01-01)      250      725     0.317       0.257     0.728        0.109            0.552 long
-test (>=2018-01-01)       20     1396     0.043       0.034     0.610        0.018            0.522 long
-test (>=2018-01-01)       60     1380     0.087       0.070     0.637        0.027            0.520 long
+test (>=2018-01-01)       20     1397     0.043       0.034     0.609        0.018            0.522 long
+test (>=2018-01-01)       60     1381     0.088       0.070     0.637        0.028            0.520 long
 test (>=2018-01-01)      120     1380     0.151       0.131     0.679        0.046            0.525 long
 test (>=2018-01-01)      250     1248     0.274       0.227     0.720        0.061            0.527 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor   total_pnl
-                all long     853     0.423     0.118      -0.055 4.009 -0.423        115.934          2.493 1004306.279
-train (<2018-01-01) long     292     0.336     0.065      -0.110 2.647 -0.382         98.449          1.663  189436.462
-test (>=2018-01-01) long     561     0.469     0.145      -0.024 4.009 -0.423        125.036          3.107  814869.817
+                all long     856     0.422     0.117      -0.058 4.009 -0.423        115.918          2.480 1000754.156
+train (<2018-01-01) long     292     0.336     0.065      -0.110 2.647 -0.382         98.449          1.663  189436.464
+test (>=2018-01-01) long     564     0.466     0.144      -0.024 4.009 -0.423        124.963          3.078  811317.691
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.041         1.057        -0.299       0.116   0.400         12.524             0.416
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.042         1.121        -0.299       0.116   0.414         12.534             0.417
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.019         0.185        -0.299       0.106   0.226         10.181             0.347
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.064         0.736        -0.211       0.125   0.552         14.930             0.487
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.067         0.790        -0.211       0.125   0.578         14.945             0.488
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
 positions taken: 583   entry signals skipped: 757 ({'not enough cash': 757})
-final equity: $719,993
+final equity: $742,416
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1055,7 +1055,7 @@ year
 2023     0.058      0.122      -0.064
 2024     0.008      0.126      -0.118
 2025     0.143      0.102       0.041
-2026     0.025      0.052      -0.028
+2026     0.057      0.041       0.015
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_selloff
 
@@ -1063,35 +1063,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     2121     0.029       0.024     0.574        0.015            0.529 long
-                all       60     2105     0.074       0.063     0.620        0.031            0.532 long
+                all       20     2122     0.028       0.024     0.574        0.015            0.529 long
+                all       60     2106     0.075       0.063     0.621        0.031            0.532 long
                 all      120     2105     0.155       0.127     0.669        0.056            0.539 long
                 all      250     1973     0.290       0.236     0.723        0.078            0.536 long
 train (<2018-01-01)       20      725     0.001       0.003     0.506        0.010            0.543 long
 train (<2018-01-01)       60      725     0.049       0.054     0.589        0.037            0.556 long
 train (<2018-01-01)      120      725     0.163       0.116     0.651        0.076            0.564 long
 train (<2018-01-01)      250      725     0.317       0.257     0.728        0.109            0.552 long
-test (>=2018-01-01)       20     1396     0.043       0.034     0.610        0.018            0.522 long
-test (>=2018-01-01)       60     1380     0.087       0.070     0.637        0.027            0.520 long
+test (>=2018-01-01)       20     1397     0.043       0.034     0.609        0.018            0.522 long
+test (>=2018-01-01)       60     1381     0.088       0.070     0.637        0.028            0.520 long
 test (>=2018-01-01)      120     1380     0.151       0.131     0.679        0.046            0.525 long
 test (>=2018-01-01)      250     1248     0.274       0.227     0.720        0.061            0.527 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
-                all long     821     0.554     0.059       0.071 1.192 -0.423         46.398          1.772 486517.648
-train (<2018-01-01) long     273     0.418     0.010      -0.139 0.922 -0.382         39.227          1.103  28554.889
-test (>=2018-01-01) long     548     0.622     0.084       0.107 1.192 -0.423         49.971          2.296 457962.759
+                all long     822     0.554     0.059       0.070 1.192 -0.423         46.360          1.769 485631.357
+train (<2018-01-01) long     273     0.418     0.010      -0.139 0.922 -0.382         39.227          1.103  28554.891
+test (>=2018-01-01) long     549     0.621     0.083       0.107 1.192 -0.423         49.907          2.290 457076.466
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.028         0.642        -0.289       0.097   0.330          6.136             0.177
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.029         0.666        -0.289       0.097   0.338          6.139             0.177
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.001         0.011        -0.289       0.082   0.056          4.123             0.122
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.056         0.624        -0.199       0.109   0.548          8.202             0.234
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.057         0.648        -0.199       0.109   0.562          8.204             0.234
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
 positions taken: 690   entry signals skipped: 494 ({'not enough cash': 250, 'no free slot': 244})
-final equity: $574,731
+final equity: $583,268
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1114,7 +1114,7 @@ year
 2023     0.024      0.122      -0.098
 2024     0.010      0.126      -0.115
 2025     0.118      0.102       0.016
-2026     0.094      0.052       0.041
+2026     0.110      0.041       0.069
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_selloff_target
 
@@ -1122,35 +1122,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       13     1567     0.014      -0.010     0.479       -0.008            0.447 long
-                all       26     1505     0.059       0.006     0.506        0.005            0.457 long
-                all       52     1404     0.159       0.100     0.566        0.027            0.469 long
-                all      104     1281     0.376       0.192     0.607        0.134            0.490 long
+                all       13     1572     0.013      -0.011     0.478       -0.009            0.445 long
+                all       26     1514     0.059       0.006     0.506        0.005            0.457 long
+                all       52     1405     0.159       0.100     0.566        0.026            0.469 long
+                all      104     1282     0.375       0.192     0.607        0.133            0.489 long
 train (<2018-01-01)       13      548    -0.004      -0.030     0.460        0.014            0.505 long
 train (<2018-01-01)       26      548     0.046      -0.019     0.478        0.035            0.507 long
 train (<2018-01-01)       52      548     0.135       0.068     0.542        0.044            0.486 long
 train (<2018-01-01)      104      548     0.356       0.125     0.584        0.151            0.509 long
-test (>=2018-01-01)       13     1019     0.023      -0.003     0.490       -0.019            0.417 long
-test (>=2018-01-01)       26      957     0.066       0.019     0.522       -0.011            0.429 long
-test (>=2018-01-01)       52      856     0.175       0.116     0.582        0.016            0.459 long
-test (>=2018-01-01)      104      733     0.390       0.237     0.625        0.122            0.476 long
+test (>=2018-01-01)       13     1024     0.021      -0.004     0.487       -0.021            0.415 long
+test (>=2018-01-01)       26      966     0.066       0.018     0.522       -0.011            0.430 long
+test (>=2018-01-01)       52      857     0.174       0.114     0.581        0.015            0.459 long
+test (>=2018-01-01)      104      734     0.389       0.235     0.624        0.120            0.475 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
-                all long     776     0.500     0.028      -0.000 3.961 -0.545         12.966          1.226 217810.259
-train (<2018-01-01) long     274     0.434    -0.019      -0.199 0.933 -0.545         12.131          0.873 -51007.973
-test (>=2018-01-01) long     502     0.536     0.054       0.074 3.961 -0.481         13.422          1.478 268818.232
+                all long     778     0.499     0.027      -0.011 3.961 -0.545         12.946          1.218 211644.052
+train (<2018-01-01) long     274     0.434    -0.019      -0.199 0.933 -0.545         12.131          0.873 -51007.979
+test (>=2018-01-01) long     504     0.534     0.052       0.073 3.961 -0.481         13.389          1.462 262652.031
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-10 2026-12-11 0.018         0.390        -0.240       0.118   0.212          8.760             0.251
-                all benchmark 2008-10-10 2026-12-11 0.076         2.810        -0.311       0.150   0.565            NaN               NaN
+                all  strategy 2008-10-10 2026-12-18 0.021         0.456        -0.240       0.119   0.233          8.787             0.252
+                all benchmark 2008-10-10 2026-12-18 0.076         2.770        -0.311       0.150   0.561            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-10 2017-12-29 0.004         0.033        -0.209       0.097   0.085          4.871             0.142
 train (<2018-01-01) benchmark 2008-10-10 2017-12-29 0.069         0.853        -0.233       0.160   0.497            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-05 2026-12-11 0.034         0.344        -0.240       0.137   0.309         12.773             0.364
-test (>=2018-01-01) benchmark 2018-01-05 2026-12-11 0.083         1.037        -0.311       0.139   0.642            NaN               NaN
-positions taken: 693   entry signals skipped: 160 ({'not enough cash': 138, 'no free slot': 22})
-final equity: $486,650
+test (>=2018-01-01)  strategy 2018-01-05 2026-12-18 0.039         0.408        -0.240       0.138   0.345         12.821             0.365
+test (>=2018-01-01) benchmark 2018-01-05 2026-12-18 0.081         1.016        -0.311       0.139   0.632            NaN               NaN
+positions taken: 695   entry signals skipped: 162 ({'not enough cash': 138, 'no free slot': 24})
+final equity: $509,739
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1173,7 +1173,7 @@ year
 2023     0.013      0.122      -0.109
 2024    -0.099      0.138      -0.237
 2025     0.115      0.095       0.020
-2026    -0.024      0.048      -0.071
+2026     0.023      0.037      -0.014
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_weekly
 
@@ -1181,35 +1181,35 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Forward returns after each entry signal (horizon in bars):
              period  horizon  signals  mean_ret  median_ret  hit_rate  mean_excess  beat_index_rate side
-                all       20     1014     0.015       0.007     0.521        0.007            0.478 long
-                all       60      986     0.025       0.018     0.521        0.006            0.488 long
-                all      120      933     0.031       0.008     0.507       -0.011            0.469 long
-                all      250      845     0.080       0.058     0.546       -0.026            0.446 long
-train (<2018-01-01)       20      326    -0.003      -0.005     0.485        0.002            0.511 long
-train (<2018-01-01)       60      326    -0.004      -0.016     0.472        0.010            0.505 long
-train (<2018-01-01)      120      326    -0.012      -0.062     0.429       -0.003            0.485 long
-train (<2018-01-01)      250      326     0.032      -0.002     0.500       -0.015            0.456 long
+                all       20     1013     0.015       0.009     0.521        0.007            0.479 long
+                all       60      989     0.024       0.017     0.519        0.005            0.486 long
+                all      120      938     0.032       0.009     0.509       -0.010            0.471 long
+                all      250      845     0.080       0.058     0.546       -0.025            0.446 long
+train (<2018-01-01)       20      325    -0.003      -0.005     0.486        0.003            0.513 long
+train (<2018-01-01)       60      325    -0.004      -0.017     0.471        0.010            0.503 long
+train (<2018-01-01)      120      325    -0.011      -0.062     0.431       -0.002            0.487 long
+train (<2018-01-01)      250      325     0.035       0.003     0.502       -0.012            0.458 long
 test (>=2018-01-01)       20      688     0.023       0.014     0.538        0.009            0.464 long
-test (>=2018-01-01)       60      660     0.039       0.031     0.545        0.004            0.480 long
-test (>=2018-01-01)      120      607     0.055       0.047     0.549       -0.015            0.461 long
-test (>=2018-01-01)      250      519     0.110       0.084     0.574       -0.032            0.439 long
+test (>=2018-01-01)       60      664     0.038       0.030     0.542        0.003            0.477 long
+test (>=2018-01-01)      120      613     0.055       0.047     0.550       -0.015            0.463 long
+test (>=2018-01-01)      250      520     0.108       0.083     0.573       -0.033            0.438 long
 
 Trades (each stock on its own: enter on signal, exit on signal/stop, after costs):
              period side  trades  win_rate  mean_ret  median_ret  best  worst  avg_bars_held  profit_factor  total_pnl
-                all long     662     0.495     0.018      -0.009 1.342 -0.488         41.426          1.211 120520.555
-train (<2018-01-01) long     223     0.471     0.005      -0.096 0.732 -0.382         38.274          1.061  11934.284
-test (>=2018-01-01) long     439     0.508     0.025       0.010 1.342 -0.488         43.027          1.290 108586.272
+                all long     664     0.492     0.017      -0.016 1.342 -0.488         41.450          1.199 114624.736
+train (<2018-01-01) long     222     0.468     0.005      -0.107 0.732 -0.382         38.324          1.057  11249.377
+test (>=2018-01-01) long     442     0.505     0.023       0.007 1.342 -0.488         43.020          1.272 103375.359
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.021         0.468        -0.158       0.074   0.322          5.283             0.153
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
-train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.016         0.159        -0.124       0.040   0.421          2.363             0.070
+                all  strategy 2008-10-15 2026-12-18 0.022         0.486        -0.158       0.074   0.331          5.289             0.153
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
+train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.016         0.157        -0.124       0.040   0.416          2.352             0.069
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.027         0.267        -0.158       0.097   0.320          8.281             0.239
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 590   entry signals skipped: 22 ({'not enough cash': 19, 'no free slot': 3})
-final equity: $513,921
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.028         0.285        -0.158       0.097   0.335          8.299             0.239
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 591   entry signals skipped: 22 ({'not enough cash': 19, 'no free slot': 3})
+final equity: $520,245
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1218,7 +1218,7 @@ year
 2009     0.077      0.318      -0.240
 2010     0.006     -0.022       0.027
 2011    -0.002     -0.153       0.151
-2012     0.053      0.148      -0.095
+2012     0.051      0.148      -0.097
 2013    -0.017      0.196      -0.213
 2014     0.004      0.051      -0.047
 2015    -0.014      0.025      -0.039
@@ -1232,7 +1232,7 @@ year
 2023     0.026      0.122      -0.096
 2024    -0.044      0.126      -0.170
 2025     0.044      0.102      -0.058
-2026    -0.033      0.052      -0.085
+2026    -0.019      0.041      -0.060
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/reversal_daily_candle
 
@@ -1240,20 +1240,20 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/rev
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.167        15.438        -0.300       0.186   0.918         29.640             0.952
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.169        16.076        -0.300       0.186   0.929         29.641             0.952
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.166         3.119        -0.300       0.161   1.030         29.630             0.929
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.167         2.972        -0.278       0.209   0.840         29.651             0.975
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 2265   entry signals skipped: 10826 ({'not enough cash': 10807, 'no free slot': 19})
-final equity: $5,753,289
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.171         3.126        -0.278       0.209   0.859         29.652             0.975
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 2268   entry signals skipped: 10854 ({'not enough cash': 10835, 'no free slot': 19})
+final equity: $5,976,458
 
 Positions by strategy inside the portfolio:
                      positions  win_rate  mean_ret   total_pnl
 sleeve                                                        
-daily_fast_wk_state       1839     0.375     0.058 4743397.172
-reversal_daily             426     0.512     0.021  659891.940
+daily_fast_wk_state       1842     0.376     0.059 4911500.769
+reversal_daily             426     0.514     0.022  714957.228
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1276,7 +1276,7 @@ year
 2023     0.068      0.122      -0.054
 2024     0.322      0.126       0.196
 2025     0.219      0.102       0.117
-2026    -0.174      0.052      -0.226
+2026    -0.141      0.041      -0.183
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/combo_trend_reversal
 
@@ -1284,20 +1284,20 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/com
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.161        14.033        -0.316       0.190   0.877         30.021             0.952
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.163        14.478        -0.316       0.190   0.885         30.024             0.952
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.170         3.244        -0.308       0.163   1.044         29.797             0.930
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.151         2.527        -0.316       0.215   0.761         30.251             0.974
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 2393   entry signals skipped: 10168 ({'not enough cash': 9598, 'no free slot': 570})
-final equity: $5,261,441
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.155         2.632        -0.316       0.215   0.774         30.257             0.974
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 2396   entry signals skipped: 10194 ({'not enough cash': 9624, 'no free slot': 570})
+final equity: $5,417,329
 
 Positions by strategy inside the portfolio:
                      positions  win_rate  mean_ret   total_pnl
 sleeve                                                        
-daily_fast_wk_state       1565     0.384     0.066 4584815.447
-reversal_daily             828     0.496     0.011  326625.941
+daily_fast_wk_state       1565     0.384     0.066 4663780.435
+reversal_daily             831     0.502     0.012  403549.006
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1320,7 +1320,7 @@ year
 2023     0.133      0.122       0.011
 2024     0.297      0.126       0.171
 2025     0.141      0.102       0.039
-2026    -0.187      0.052      -0.240
+2026    -0.163      0.041      -0.205
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/combo_reversal_first
 
@@ -1328,20 +1328,20 @@ reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/com
 
 Portfolio: $350,000 start, 35 slots x $10,000 (equal_weight sizing), benchmark STW.AX
              period    series      start        end  cagr  total_return  max_drawdown  volatility  sharpe  avg_positions  avg_invested_pct
-                all  strategy 2008-10-15 2026-12-11 0.098         4.479        -0.376       0.168   0.639         26.997             0.898
-                all benchmark 2008-10-15 2026-12-11 0.072         2.510        -0.343       0.167   0.496            NaN               NaN
+                all  strategy 2008-10-15 2026-12-18 0.099         4.569        -0.376       0.168   0.644         27.001             0.898
+                all benchmark 2008-10-15 2026-12-18 0.071         2.473        -0.343       0.167   0.492            NaN               NaN
 train (<2018-01-01)  strategy 2008-10-15 2017-12-29 0.126         1.984        -0.256       0.142   0.905         25.102             0.833
 train (<2018-01-01) benchmark 2008-10-15 2017-12-29 0.060         0.707        -0.284       0.184   0.407            NaN               NaN
-test (>=2018-01-01)  strategy 2018-01-02 2026-12-11 0.070         0.836        -0.376       0.191   0.449         28.943             0.965
-test (>=2018-01-01) benchmark 2018-01-02 2026-12-11 0.084         1.063        -0.343       0.148   0.620            NaN               NaN
-positions taken: 884   entry signals skipped: 1658 ({'not enough cash': 1658})
-final equity: $1,917,813
+test (>=2018-01-01)  strategy 2018-01-02 2026-12-18 0.072         0.866        -0.376       0.191   0.458         28.947             0.965
+test (>=2018-01-01) benchmark 2018-01-02 2026-12-18 0.083         1.041        -0.343       0.148   0.611            NaN               NaN
+positions taken: 887   entry signals skipped: 1664 ({'not enough cash': 1664})
+final equity: $1,949,165
 
 Positions by strategy inside the portfolio:
                  positions  win_rate  mean_ret   total_pnl
 sleeve                                                    
-reversal_weekly        317     0.530     0.038  253892.173
-weekly_long            567     0.434     0.108 1313920.904
+reversal_weekly        317     0.536     0.038  253930.730
+weekly_long            570     0.435     0.108 1345233.817
 
 Calendar-year returns:
       strategy  benchmark  difference
@@ -1364,33 +1364,33 @@ year
 2023    -0.015      0.122      -0.137
 2024     0.287      0.126       0.161
 2025     0.208      0.102       0.106
-2026    -0.163      0.052      -0.215
+2026    -0.149      0.041      -0.190
 
 reports -> /home/runner/work/ASX-signal-backtest/ASX-signal-backtest/reports/combo_weekly_reversal
 
 === COMPARISON - test period (>=2018-01-01), portfolio of 35 slots vs STW.AX ===
                strategy  signals fwd_horizon  fwd_excess   cagr  index_cagr  max_dd  sharpe  index_sharpe  invested
-            weekly_long      795       52 wk       0.045  0.062       0.083  -0.383   0.411         0.642     0.932
-      weekly_long_state     2539       52 wk       0.144  0.225       0.083  -0.444   0.903         0.642     0.970
-           weekly_15_60     1047       52 wk       0.071  0.100       0.083  -0.337   0.625         0.642     0.959
-            weekly_5_55     1686       52 wk       0.047  0.112       0.083  -0.337   0.651         0.642     0.954
-             daily_fast     5050        10 d       0.003  0.084       0.084  -0.282   0.573         0.620     0.948
-           daily_50_200     1646        60 d       0.008  0.103       0.084  -0.375   0.614         0.620     0.955
-          daily_fast_wk     2019        10 d       0.006  0.113       0.084  -0.249   0.748         0.620     0.866
-    daily_fast_wk_state     7430        10 d       0.003  0.201       0.084  -0.290   0.965         0.620     0.961
-        daily_fast_wk13     2993        10 d       0.001  0.070       0.084  -0.314   0.477         0.620     0.900
-      daily_fast_wk_mkt     7503        10 d       0.002  0.129       0.084  -0.272   0.701         0.620     0.860
-        daily_fast_full    16923        10 d       0.002  0.103       0.084  -0.353   0.579         0.620     0.858
-        weekly_long_mkt     3499       52 wk       0.095  0.152       0.083  -0.448   0.645         0.642     0.919
-       weekly_long_full     4548       52 wk       0.075  0.157       0.083  -0.424   0.665         0.642     0.924
-         reversal_daily     3079        60 d      -0.005  0.010       0.084  -0.332   0.141         0.620     0.447
-     reversal_daily_rsi     1237        60 d       0.016 -0.012       0.084  -0.354  -0.007         0.620     0.444
-    reversal_daily_ride     1572        60 d      -0.013  0.042       0.084  -0.316   0.347         0.620     0.472
-     reversal_daily_mkt     1699        60 d      -0.031 -0.027       0.084  -0.367  -0.190         0.620     0.321
- reversal_daily_selloff     1380        60 d       0.027  0.064       0.084  -0.211   0.552         0.620     0.487
-reversal_selloff_target     1380        60 d       0.027  0.056       0.084  -0.199   0.548         0.620     0.234
-        reversal_weekly      957       26 wk      -0.011  0.034       0.083  -0.240   0.309         0.642     0.364
-  reversal_daily_candle      660        60 d       0.004  0.027       0.084  -0.158   0.320         0.620     0.239
-   combo_trend_reversal     2265           -         NaN  0.167       0.084  -0.278   0.840         0.620     0.975
-   combo_reversal_first     2393           -         NaN  0.151       0.084  -0.316   0.761         0.620     0.974
-  combo_weekly_reversal      884           -         NaN  0.070       0.084  -0.376   0.449         0.620     0.965
+            weekly_long      796       52 wk       0.046  0.062       0.081  -0.383   0.414         0.632     0.932
+      weekly_long_state     2547       52 wk       0.144  0.228       0.081  -0.444   0.911         0.632     0.970
+           weekly_15_60     1049       52 wk       0.070  0.101       0.081  -0.337   0.634         0.632     0.959
+            weekly_5_55     1689       52 wk       0.047  0.115       0.081  -0.337   0.666         0.632     0.954
+             daily_fast     5072        10 d       0.003  0.084       0.083  -0.282   0.573         0.611     0.948
+           daily_50_200     1650        60 d       0.007  0.107       0.083  -0.375   0.631         0.611     0.955
+          daily_fast_wk     2030        10 d       0.006  0.112       0.083  -0.249   0.744         0.611     0.866
+    daily_fast_wk_state     7466        10 d       0.003  0.204       0.083  -0.290   0.977         0.611     0.961
+        daily_fast_wk13     3016        10 d       0.001  0.073       0.083  -0.314   0.491         0.611     0.900
+      daily_fast_wk_mkt     7539        10 d       0.003  0.133       0.083  -0.272   0.716         0.611     0.861
+        daily_fast_full    16997        10 d       0.003  0.105       0.083  -0.353   0.585         0.611     0.858
+        weekly_long_mkt     3507       52 wk       0.095  0.156       0.081  -0.448   0.658         0.632     0.919
+       weekly_long_full     4564       52 wk       0.075  0.162       0.081  -0.424   0.680         0.632     0.924
+         reversal_daily     3089        60 d      -0.005  0.013       0.083  -0.332   0.158         0.611     0.449
+     reversal_daily_rsi     1240        60 d       0.016 -0.010       0.083  -0.354   0.007         0.611     0.445
+    reversal_daily_ride     1577        60 d      -0.012  0.046       0.083  -0.316   0.374         0.611     0.473
+     reversal_daily_mkt     1708        60 d      -0.031 -0.025       0.083  -0.367  -0.168         0.611     0.322
+ reversal_daily_selloff     1381        60 d       0.028  0.067       0.083  -0.211   0.578         0.611     0.488
+reversal_selloff_target     1381        60 d       0.028  0.057       0.083  -0.199   0.562         0.611     0.234
+        reversal_weekly      966       26 wk      -0.011  0.039       0.081  -0.240   0.345         0.632     0.365
+  reversal_daily_candle      664        60 d       0.003  0.028       0.083  -0.158   0.335         0.611     0.239
+   combo_trend_reversal     2268           -         NaN  0.171       0.083  -0.278   0.859         0.611     0.975
+   combo_reversal_first     2396           -         NaN  0.155       0.083  -0.316   0.774         0.611     0.974
+  combo_weekly_reversal      887           -         NaN  0.072       0.083  -0.376   0.458         0.611     0.965
