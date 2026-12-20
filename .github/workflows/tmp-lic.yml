@@ -21,5 +21,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth 1 origin backtest-results && git worktree add /tmp/r FETCH_HEAD
-          mkdir -p /tmp/r/analysis && cp all.txt /tmp/r/analysis/rt_check.txt
-          git -C /tmp/r add -A && git -C /tmp/r commit -qm "analysis: rt check" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results
+          mkdir -p /tmp/r/analysis && cp all.txt /tmp/r/analysis/rt_check2.txt
+          git -C /tmp/r add -A && git -C /tmp/r commit -qm "analysis: rt check2" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results

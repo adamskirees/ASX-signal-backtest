@@ -19,4 +19,9 @@ for t in T:
           f"buy {t.buy} {t.account:<14} {t.status:<7} sell {t.sell} sell_date {t.sell_date.date() if t.sell_date is not None else ''} "
           f"shares {t.shares} {'<< ' + '; '.join(t.problems) if t.problems else ''}")
 mh = rt.read_tab(sid, creds, name="MY HOLDINGS")
-print("\nMY HOLDINGS tab:", "NOT FOUND" if mh is None else f"{len(mh)} rows: {mh[:12]}")
+print("\nMY HOLDINGS tab:", "NOT FOUND" if mh is None else f"{len(mh)} rows: {mh[:40]}")
+from asx_signals.live import holdings as hw
+if mh is not None:
+    H = hw.parse_holdings(mh)
+    print(f"\nparsed {len(H)} holdings:")
+    for h in H: print(f"   {h.stock:<12} {h.ticker} acct={getattr(h,'account','')} shares={h.shares} buy={h.buy} notes={h.notes} {h.problems or ''}")
