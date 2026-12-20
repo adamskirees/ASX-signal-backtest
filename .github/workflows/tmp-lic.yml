@@ -15,11 +15,8 @@ jobs:
       - uses: actions/cache/restore@v4
         with: {path: data, key: prices-none, restore-keys: prices-}
       - run: bash scratch/lic_try.sh; tail -5 all.txt
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --depth 1 origin backtest-results && git worktree add /tmp/r FETCH_HEAD
-          mkdir -p /tmp/r/analysis && cp all.txt /tmp/r/analysis/rt_check2.txt
-          git -C /tmp/r add -A && git -C /tmp/r commit -qm "analysis: rt check2" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results
+          mkdir -p /tmp/r/analysis && cp all.txt /tmp/r/analysis/perf_dec20.txt
+          git -C /tmp/r add -A && git -C /tmp/r commit -qm "analysis: perf dec20" && git -C /tmp/r push origin HEAD:refs/heads/backtest-results
