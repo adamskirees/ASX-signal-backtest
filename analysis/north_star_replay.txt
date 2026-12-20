@@ -1,0 +1,78 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/bin/python: No module named pytest
+ERROR 
+1 Failed download:
+ERROR ['BLS.AX']: OperationalError('database is locked')
+daily_fast_wk_state: 0 buy / 1 sell - daily bar Fri 11 Dec 2026
+#1 BUY EBO.AX    17.970  score 0.71, 6m +11%  [no free slot]
+      yield 4.8% | next ex-div ~Mar 2027 (3 mo) *window*
+#2 BUY CBA.AX   167.190  score 0.58, 6m +5%  [no free slot]
+      yield 3.0% | next ex-div ~Feb 2027 (2 mo) *window*
+#3 BUY WBC.AX    35.590  score 0.56, 6m +3%  [no free slot]
+      yield 4.3% | next ex-div ~May 2027 (5 mo)
+#4 BUY CLW.AX     3.650  score 0.55, 6m +2%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 11 Dec as well
+      yield 7.0% | next ex-div ~Dec 2026 (1 mo) *window*
+#5 BUY CIP.AX     2.920  score 0.52, 6m +1%  [no free slot]
+      yield 5.8% | next ex-div ~Dec 2026 (1 mo) *window*
+#6 BUY QAN.AX     9.570  score 0.47, 6m -2%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 11 Dec as well
+      yield 4.1% | next ex-div ~Mar 2027 (3 mo) *window*
+#7 BUY CAR.AX    26.490  score 0.44, 6m -3%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 11 Dec as well
+      yield 3.2% | next ex-div ~Mar 2027 (3 mo) *window*
+#8 BUY KLS.AX     4.230  score 0.42, 6m -4%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 11 Dec as well
+      yield 4.3% | next ex-div ~Mar 2027 (3 mo)
+SELL REA.AX   156.370  -5.8% since signal
+
+daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
+Sells when the 20-day avg closes below the 50-day avg.
+⭐ NORTH STAR = the daily trend and the weekly strategy both gave this stock a BUY within 4 weeks. Backtest 2018+: those trend trades won 40% vs 31% for a lone signal, avg +4.1% vs +2.4% - better odds, not a sure thing.
+246 tickers scanned, 34 of 25 slots in use after these signals. Act at the next open.
+
+logged 9 new row(s) to /tmp/log.csv
+
+weekly_long_state: 0 buy / 0 sell - weekly bar Fri 11 Dec 2026
+#1 BUY RMD.AX    35.660  score 0.87, 6m +29%  [no free slot]
+      yield 0.7% | next ex-div ~Feb 2027 (2 mo) *window*
+#2 BUY EQT.AX    21.690  score 0.82, 6m +23%  [no free slot]
+      yield 3.5% | next ex-div ~Mar 2027 (3 mo) *window*
+#3 BUY SPK.AX     1.840  score 0.80, 6m +19%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 27 Nov as well
+      yield 6.6% | next ex-div ~Mar 2027 (3 mo)
+#4 BUY SHL.AX    22.130  score 0.71, 6m +13%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 04 Dec as well
+      yield 4.9% | next ex-div ~Mar 2027 (3 mo) *window*
+#5 BUY QAN.AX     9.570  score 0.57, 6m +5%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 11 Dec as well
+      yield 4.1% | next ex-div ~Mar 2027 (3 mo) *window*
+#6 BUY KLS.AX     4.230  score 0.53, 6m +3%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 11 Dec as well
+      yield 4.3% | next ex-div ~Mar 2027 (3 mo)
+#7 BUY CAR.AX    26.490  score 0.51, 6m +2%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 11 Dec as well
+      yield 3.2% | next ex-div ~Mar 2027 (3 mo) *window*
+#8 BUY CLW.AX     3.650  score 0.49, 6m +1%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 11 Dec as well
+      yield 7.0% | next ex-div ~Dec 2026 (1 mo) *window*
+
+Crosses blocked by filters: ADH.AX (blocked by 40-week avg not rising, turnover < $500k/day), AEF.AX (blocked by 40-week avg not rising, turnover < $500k/day), ANG.AX (blocked by 40-week avg not rising, turnover < $500k/day), BBL.AX (blocked by 40-week avg not rising, turnover < $500k/day), CBA.AX (blocked by 40-week avg not rising), CIP.AX (blocked by 40-week avg not rising), EBO.AX (blocked by 40-week avg not rising), WBC.AX (blocked by 40-week avg not rising)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+⭐ NORTH STAR = the daily trend and the weekly strategy both gave this stock a BUY within 4 weeks. Backtest 2018+: those trend trades won 40% vs 31% for a lone signal, avg +4.1% vs +2.4% - better odds, not a sure thing.
+246 tickers scanned, 35 of 25 slots in use after these signals. Act at the next open.
+
+logged 16 new row(s) to /tmp/log.csv
+
+===== logged rows with north star =====
+2026-12-20 10:44,2026-12-11,daily_fast_wk_state,CLW.AX,BUY_SKIPPED,3.65,"no free slot (rank 4, score 0.55), north star"
+2026-12-20 10:44,2026-12-11,daily_fast_wk_state,QAN.AX,BUY_SKIPPED,9.57,"no free slot (rank 6, score 0.47), north star"
+2026-12-20 10:44,2026-12-11,daily_fast_wk_state,CAR.AX,BUY_SKIPPED,26.49,"no free slot (rank 7, score 0.44), north star"
+2026-12-20 10:44,2026-12-11,daily_fast_wk_state,KLS.AX,BUY_SKIPPED,4.23,"no free slot (rank 8, score 0.42), north star"
+2026-12-20 10:44,2026-12-11,weekly_long_state,SPK.AX,BUY_SKIPPED,1.84,"no free slot (rank 3, score 0.80), north star"
+2026-12-20 10:44,2026-12-11,weekly_long_state,SHL.AX,BUY_SKIPPED,22.13,"no free slot (rank 4, score 0.71), north star"
+2026-12-20 10:44,2026-12-11,weekly_long_state,QAN.AX,BUY_SKIPPED,9.57,"no free slot (rank 5, score 0.57), north star"
+2026-12-20 10:44,2026-12-11,weekly_long_state,KLS.AX,BUY_SKIPPED,4.23,"no free slot (rank 6, score 0.53), north star"
+2026-12-20 10:44,2026-12-11,weekly_long_state,CAR.AX,BUY_SKIPPED,26.49,"no free slot (rank 7, score 0.51), north star"
+2026-12-20 10:44,2026-12-11,weekly_long_state,CLW.AX,BUY_SKIPPED,3.65,"no free slot (rank 8, score 0.49), north star"
