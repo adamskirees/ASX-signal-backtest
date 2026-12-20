@@ -1,0 +1,38 @@
+{'GMD.AX': '+0 rows', 'EMR.AX': '+0 rows', 'SHL.AX': '+0 rows', 'TCG.AX': '+0 rows', 'WGX.AX': '+0 rows', 'RMD.AX': '+0 rows', 'STW.AX': '+0 rows'}
+daily_fast_wk_state: 0 buy / 1 sell - daily bar Fri 11 Dec 2026
+#1 BUY TCG.AX     0.795  score 0.85, 6m +46%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 20 Nov as well
+      no dividend in the last 12 months
+#2 BUY WGX.AX     6.070  score 0.44, 6m +19%  [no free slot]
+      yield 1.6% | next ex-div ~Sep 2027 (9 mo)
+SELL REA.AX   156.370  -5.8% since signal
+
+daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
+Sells when the 20-day avg closes below the 50-day avg.
+⭐ NORTH STAR = the daily trend and the weekly strategy both gave this stock a BUY within 4 weeks. Backtest 2018+: those trend trades won 40% vs 31% for a lone signal, avg +4.1% vs +2.4% - better odds, not a sure thing.
+6 tickers scanned, 34 of 25 slots in use after these signals. Act at the next open.
+
+logged 3 new row(s) to /tmp/log.csv
+
+weekly_long_state: 0 buy / 0 sell - weekly bar Fri 11 Dec 2026
+#1 BUY GMD.AX     7.800  score 0.90, 6m +48%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 07 Dec as well
+      yield 0.6% | next ex-div ~Sep 2027 (9 mo)
+#2 BUY EMR.AX     7.320  score 0.85, 6m +37%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 02 Dec as well
+      no dividend in the last 12 months
+#3 BUY RMD.AX    35.660  score 0.70, 6m +29%  [no free slot]
+      yield 0.7% | next ex-div ~Feb 2027 (2 mo) *window*
+#4 BUY SHL.AX    22.130  score 0.40, 6m +13%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: daily trend BUY 04 Dec as well
+      yield 4.9% | next ex-div ~Mar 2027 (3 mo) *window*
+
+Crosses blocked by filters: WGX.AX (blocked by 40-week avg not rising)
+
+weekly_long, but buy when the 10/40 trend is up AND the 40-week avg is rising, whichever comes last
+Sells when the 10-week avg closes below the 40-week avg.
+⭐ NORTH STAR = the daily trend and the weekly strategy both gave this stock a BUY within 4 weeks. Backtest 2018+: those trend trades won 40% vs 31% for a lone signal, avg +4.1% vs +2.4% - better odds, not a sure thing.
+6 tickers scanned, 35 of 25 slots in use after these signals. Act at the next open.
+
+logged 5 new row(s) to /tmp/log.csv
+
