@@ -4,6 +4,6 @@ python - <<'PY'
 import pandas as pd
 L = pd.read_csv("/tmp/full.csv"); L[L.bar_date < "2026-12-11"].to_csv("/tmp/log.csv", index=False)
 PY
-{ python -m pytest -q tests/test_north_star.py 2>&1 | tail -2
-  python -m asx_signals scan --strategy daily_fast_wk_state,weekly_long_state --as-of 2026-12-11 --log /tmp/log.csv --update
-  echo "===== logged rows with north star ====="; grep -i "north star" /tmp/log.csv; } > all.txt 2>&1
+printf "GMD.AX\nEMR.AX\nSHL.AX\nTCG.AX\nWGX.AX\nRMD.AX\n" > /tmp/wl.txt
+{ python -c "from asx_signals.data.store import DataStore; print(DataStore('data').update(['GMD.AX','EMR.AX','SHL.AX','TCG.AX','WGX.AX','RMD.AX','STW.AX']))"
+  python -m asx_signals scan --strategy daily_fast_wk_state,weekly_long_state --as-of 2026-12-11 --log /tmp/log.csv --watchlist /tmp/wl.txt; } > all.txt 2>&1
