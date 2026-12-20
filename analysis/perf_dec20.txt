@@ -1,0 +1,45 @@
+prices to 2026-12-18  ASX200 since 25 Sep: +0.6%
+
+daily_fast_wk_state
+  BUY                                          n= 39 win  67% avg  +4.1% med  +3.3% beat index  64% avg vs index  +3.9%
+  BUY_FILTERED                                 n=156 win  49% avg  +1.2% med  +0.0% beat index  58% avg vs index  +2.6%
+  BUY_SKIPPED                                  n=123 win  35% avg  -1.1% med  -0.6% beat index  55% avg vs index  +1.1%
+    filtered by 50-day                         n=  6 win  67% avg  +4.9% med  +2.1% beat index  67% avg vs index  +5.9%
+    filtered by 50-day+weekly_trend            n=  3 win   0% avg  -3.7% med  -3.5% beat index   0% avg vs index  -2.9%
+    filtered by turnover                       n= 11 win  36% avg  -7.7% med  -1.9% beat index  55% avg vs index  -6.5%
+    filtered by turnover+weekly_trend          n= 24 win  38% avg  +2.8% med  -2.8% beat index  46% avg vs index  +4.0%
+    filtered by weekly_trend                   n=107 win  53% avg  +1.7% med  +0.3% beat index  64% avg vs index  +3.3%
+  taken+skipped signals, Sep-Oct               n= 37 win  54% avg  +2.0% med  +1.8% beat index  54% avg vs index  +1.6%
+  taken+skipped signals, Nov-Dec               n=125 win  39% avg  -0.4% med  -0.1% beat index  58% avg vs index  +1.8%
+
+reversal_daily_selloff
+  BUY                                          n= 13 win  85% avg +16.4% med +11.4% beat index  85% avg vs index +15.5%
+  BUY_FILTERED                                 n=102 win  61% avg  +5.9% med  +3.0% beat index  64% avg vs index  +7.7%
+    filtered by market_trend                   n=102 win  61% avg  +5.9% med  +3.0% beat index  64% avg vs index  +7.7%
+  taken+skipped signals, Sep-Oct               n=  5 win 100% avg +27.3% med +11.4% beat index 100% avg vs index +26.4%
+  taken+skipped signals, Nov-Dec               n=  8 win  75% avg  +9.6% med +13.1% beat index  75% avg vs index  +8.7%
+
+weekly_long
+  BUY                                          n=  1 win 100% avg +13.2% med +13.2% beat index 100% avg vs index +12.6%
+  BUY_FILTERED                                 n=  7 win  43% avg  -0.2% med  -3.7% beat index  43% avg vs index  -1.5%
+    filtered by 40-week                        n=  7 win  43% avg  -0.2% med  -3.7% beat index  43% avg vs index  -1.5%
+  taken+skipped signals, Sep-Oct               n=  1 win 100% avg +13.2% med +13.2% beat index 100% avg vs index +12.6%
+
+weekly_long_state
+  BUY                                          n= 19 win  74% avg +10.2% med  +7.1% beat index  74% avg vs index  +9.4%
+  BUY_FILTERED                                 n= 55 win  38% avg  -1.7% med  +0.0% beat index  51% avg vs index  -0.1%
+  BUY_SKIPPED                                  n= 42 win  38% avg  -0.9% med  +0.0% beat index  50% avg vs index  +1.1%
+    filtered by 40-week                        n= 42 win  45% avg  +0.2% med  +0.0% beat index  55% avg vs index  +1.7%
+    filtered by 40-week+turnover               n= 10 win  10% avg -15.4% med  -3.9% beat index  30% avg vs index -14.5%
+    filtered by turnover                       n=  3 win  33% avg +18.4% med  -2.6% beat index  67% avg vs index +22.5%
+  taken+skipped signals, Sep-Oct               n=  6 win 100% avg +10.7% med +10.6% beat index 100% avg vs index +10.1%
+  taken+skipped signals, Nov-Dec               n= 55 win  44% avg  +1.7% med  +0.0% beat index  53% avg vs index  +3.0%
+
+trend, taken vs skipped by signal month:
+   2026-09 BUY          n=  4 avg  -1.8% vs index  -2.2%
+   2026-10 BUY          n= 14 avg  +6.0% vs index  +5.1%
+   2026-10 BUY_SKIPPED  n= 19 avg  -0.1% vs index  -0.2%
+   2026-11 BUY          n= 18 avg  +4.3% vs index  +4.5%
+   2026-11 BUY_SKIPPED  n= 34 avg  -3.2% vs index  -0.5%
+   2026-12 BUY          n=  3 avg  +2.3% vs index  +2.7%
+   2026-12 BUY_SKIPPED  n= 70 avg  -0.4% vs index  +2.2%
