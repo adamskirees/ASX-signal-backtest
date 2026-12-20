@@ -1,1 +1,1 @@
-python scratch/cands.py > all.txt 2>&1
+python scratch/dual.py > all.txt 2>&1
