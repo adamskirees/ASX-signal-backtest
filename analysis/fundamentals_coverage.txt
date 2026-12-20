@@ -1,5 +1,5 @@
-Fundamentals import: 548 file(s) read - 103 announcements, 92 dividends, 353 financials
-Stocks with financials: 166  |  watchlist stocks with no file yet: 283
+Fundamentals import: 631 file(s) read - 124 announcements, 112 dividends, 395 financials
+Stocks with financials: 187  |  watchlist stocks with no file yet: 262
 
 Ticker   WL  Layout     Annual       Half-year    Dividends                            Status
 A1M.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 2 dividends, last ex 02/2019    ok
@@ -37,6 +37,7 @@ BAP.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 22 dividends, last ex 09/
 BHP.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 93 dividends, last ex 09/2026   ok
 BOE.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 BOQ.AX   yes bank       08/2026 (11) 02/2026 (11) yes, 92 dividends, last ex 10/2026   ok
+BRG.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 50 dividends, last ex 09/2026   ok
 BSL.AX   yes industrial 06/2026 (12) 12/2025 (10) MISSING (financials show dividends)  dividend file missing
 CAR.AX   yes industrial 06/2026 (11) -            yes, 36 dividends, last ex 09/2026   no half-year file
 CBA.AX   yes bank       06/2026 (11) 12/2025 (10) yes, 70 dividends, last ex 08/2026   ok
@@ -47,9 +48,11 @@ CGF.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 43 dividends, last ex 08/
 CHN.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 1 dividends, last ex 12/2012    ok
 CMM.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 2 dividends, last ex 09/2026    ok
 COF.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+COH.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 61 dividends, last ex 09/2026   ok
 COL.AX   yes industrial 06/2026 (9)  12/2025 (8)  yes, 16 dividends, last ex 09/2026   ok
 CSL.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 66 dividends, last ex 09/2026   ok
 CUV.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+CWY.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 31 dividends, last ex 09/2026   ok
 DMP.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 45 dividends, last ex 09/2026   ok
 DXI.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 EHL.AX   yes industrial 06/2026 (12) 12/2025 (11) yes, 18 dividends, last ex 09/2023   ok
@@ -62,6 +65,7 @@ GWA.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show divid
 HLS.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 HVN.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 79 dividends, last ex 10/2026   ok
 IAG.AX   yes insurer    06/2026 (11) 12/2025 (10) yes, 54 dividends, last ex 08/2026   ok
+IEL.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 17 dividends, last ex 09/2026   ok
 JBH.AX   yes industrial 06/2026 (11) -            yes, 48 dividends, last ex 08/2026   no half-year file
 JHX.AX   yes industrial 03/2026 (11) 09/2025 (10) yes, 72 dividends, last ex 05/2022   HY stale (latest 09/2025)
 KCN.AX   yes industrial 06/2026 (12) 12/2025 (11) yes, 19 dividends, last ex 10/2026   ok
@@ -71,6 +75,7 @@ LGI.AX   yes industrial 06/2026 (5)  12/2025 (4)  yes, 8 dividends, last ex 09/2
 LIC.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 LYC.AX   yes industrial 06/2026 (11) 12/2025 (10) none (pays nil)                      ok
 MAH.AX   yes industrial 06/2026 (12) 12/2025 (11) yes, 50 dividends, last ex 09/2026   ok
+MGR.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 79 dividends, last ex 12/2026   ok
 MIN.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 36 dividends, last ex 09/2026   ok
 MP1.AX   yes industrial 06/2026 (11) 12/2025 (10) none (pays nil)                      ok
 MPL.AX   yes insurer    06/2026 (11) 12/2025 (10) yes, 25 dividends, last ex 09/2026   ok
@@ -78,16 +83,21 @@ MTO.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 17 dividends, last ex 09/
 MTS.AX   yes industrial 04/2026 (11) 10/2025 (10) yes, 54 dividends, last ex 07/2026   ok
 NAN.AX   yes industrial 06/2026 (11) 12/2025 (11) none (pays nil)                      ok
 NEC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 26 dividends, last ex 09/2026   ok
+NST.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 31 dividends, last ex 09/2026   ok
 NUF.AX   yes industrial 09/2024 (11) 03/2025 (12) MISSING (financials show dividends)  FY stale (latest 09/2024); HY stale (latest 03/2025); dividend file missing
          ! FY 09/2020: Operating Revenue looks 1/11 of its neighbouring periods - units error?
 NWL.AX   yes industrial 06/2026 (10) 12/2025 (9)  yes, 18 dividends, last ex 09/2026   ok
 OML.AX   yes industrial 12/2025 (10) 06/2026 (12) yes, 19 dividends, last ex 08/2026   ok
+ORA.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 27 dividends, last ex 08/2026   ok
 ORG.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 48 dividends, last ex 09/2026   ok
 PME.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 56 dividends, last ex 09/2026   ok
+PMV.AX   yes industrial 07/2026 (11) 01/2026 (12) yes, 66 dividends, last ex 12/2026   ok
 PNV.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+PPT.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 95 dividends, last ex 09/2026   ok
 QBE.AX   yes insurer    12/2025 (10) 06/2026 (11) yes, 89 dividends, last ex 08/2026   ok
          ! FY 12/2017: Net Earned Premium looks 10x its neighbouring periods - units error?
 REA.AX   yes industrial 06/2026 (12) 12/2025 (11) yes, 34 dividends, last ex 08/2026   ok
+REH.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 76 dividends, last ex 10/2026   ok
 RHC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 57 dividends, last ex 09/2026   ok
 RMD.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 57 dividends, last ex 08/2026   ok
 RRL.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 19 dividends, last ex 09/2026   ok
@@ -95,6 +105,7 @@ RSG.AX   yes industrial 12/2025 (11) 06/2026 (11) yes, 18 dividends, last ex 08/
 RWC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 19 dividends, last ex 03/2026   ok
 SDF.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 26 dividends, last ex 09/2026   ok
 SEK.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 42 dividends, last ex 09/2026   ok
+SHL.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 64 dividends, last ex 09/2026   ok
 SKC.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 SOL.AX   yes industrial 07/2026 (11) 01/2026 (11) yes, 97 dividends, last ex 10/2026   ok
 SPK.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 115 dividends, last ex 09/2026  ok
@@ -125,22 +136,32 @@ NEM.AX   yes industrial 12/2025 (6)  06/2025 (2)  MISSING (financials show divid
 L1G.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 38 dividends, last ex 09/2026   ok
 BMN.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 CAT.AX   yes industrial 03/2026 (11) 09/2025 (10) none (pays nil)                      HY stale (latest 09/2025)
+DDR.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 62 dividends, last ex 11/2026   ok
 ELV.AX   yes industrial -            12/2024 (10) none (pays nil)                      no annual file; HY stale (latest 12/2024)
+EMR.AX   yes industrial 06/2026 (11) 12/2025 (10) none (pays nil)                      ok
 FFM.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 FPR.AX   yes industrial 09/2025 (11) 03/2025 (10) MISSING (financials show dividends)  FY stale (latest 09/2025); HY stale (latest 03/2025); dividend file missing
+GMD.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 1 dividends, last ex 09/2026    ok
 GNG.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+HSN.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 48 dividends, last ex 08/2026   ok
+ING.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 21 dividends, last ex 09/2026   ok
 IPH.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 JDO.AX   yes bank       06/2026 (6)  12/2025 (5)  none (pays nil)                      ok
 LOV.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 22 dividends, last ex 09/2026   ok
 MGH.AX   yes industrial 06/2026 (7)  12/2025 (6)  yes, 11 dividends, last ex 03/2026   ok
 MLX.AX   yes industrial 12/2024 (11) 06/2025 (10) MISSING (financials show dividends)  FY stale (latest 12/2024); HY stale (latest 06/2025); dividend file missing
+MND.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 69 dividends, last ex 09/2026   ok
 MYS.AX   yes bank       06/2025 (11) -            MISSING (financials show dividends)  FY stale (latest 06/2025); no half-year file; dividend file missing
+NEU.AX   yes industrial 12/2025 (10) 06/2026 (11) yes, 1 dividends, last ex 09/2026    ok
 PWH.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 PYC.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 RFF.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+RMS.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 13 dividends, last ex 09/2026   ok
 SBM.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
+SGP.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 75 dividends, last ex 06/2026   ok
 SHV.AX   yes industrial 09/2025 (11) 03/2025 (10) MISSING (financials show dividends)  FY stale (latest 09/2025); HY stale (latest 03/2025); dividend file missing
 SMI.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
+SMR.AX   yes industrial 12/2025 (11) 06/2026 (10) yes, 10 dividends, last ex 10/2026   ok
 SRL.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
 SXE.AX   yes industrial 06/2025 (11) 12/2024 (10) MISSING (financials show dividends)  FY stale (latest 06/2025); HY stale (latest 12/2024); dividend file missing
 WBT.AX   yes industrial 06/2025 (11) 12/2024 (10) none (pays nil)                      FY stale (latest 06/2025); HY stale (latest 12/2024)
