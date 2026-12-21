@@ -45,6 +45,7 @@ class Alert:
     div_info: str = ""              # BUYs: yield, franking, next ex-dividend (estimate)
     fund_info: str = ""             # BUYs: fundamentals score (fundamentals/live.py)
     risk_info: str = ""             # weekly BUYs: distance to the slow avg and a 2xATR level
+    north_star: str = ""            # BUYs: the partner strategy also signalled BUY recently (tag_north_stars)
 
     def risk(self) -> str:
         return ("      risk: " + self.risk_info) if self.risk_info else ""
@@ -73,9 +74,12 @@ class Alert:
                 if self.fundamentals is not None and self.fundamentals == self.fundamentals:
                     parts.append(f"fund {self.fundamentals:g}")
                 tag = "  [no free slot]" if self.skipped else ""
-                head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{tag}"
+                star = f"  {STAR} NORTH STAR" if self.north_star else ""
+                head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{star}{tag}"
             plan = "" if self.skipped else self.plan()
             out = head + ("\n" + plan if plan else "")
+            if self.north_star:
+                out += f"\n      {STAR} NORTH STAR: {self.north_star}"
             if not self.skipped and self.risk_info:
                 out += "\n" + self.risk()
             for info in (self.fund_info, self.div_info):    # shown for skipped BUYs too: still worth knowing
@@ -178,6 +182,45 @@ def _risk_text(r, close: float) -> str:
     return " | ".join(parts)
 
 
+STAR = "\u2b50"
+NORTH_STAR_PAIRS = {"daily_fast_wk_state": "weekly_long_state", "weekly_long_state": "daily_fast_wk_state"}
+NORTH_STAR_DAYS = 28
+NORTH_STAR_LEGEND = (f"{STAR} NORTH STAR = the daily trend and the weekly strategy both gave this stock a BUY within "
+                     f"{NORTH_STAR_DAYS // 7} weeks. Backtest 2018+: those trend trades won 40% vs 31% for a lone signal, "
+                     "avg +4.1% vs +2.4% - better odds, not a sure thing")
+
+
+def tag_north_stars(batches: dict[str, list[Alert]], log: pd.DataFrame | None,
+                    days: int = NORTH_STAR_DAYS) -> int:
+    """Mark BUYs (taken or skipped) whose partner strategy (trend <-> weekly) also gave the same stock a BUY
+    within `days` before this one: earlier in the signal log, or in this same scan. Returns how many were tagged."""
+    past = None
+    if log is not None and not log.empty:
+        past = log[log["action"].isin(["BUY", "BUY_SKIPPED"])]
+    n = 0
+    for name, alerts in batches.items():
+        partner = NORTH_STAR_PAIRS.get(name)
+        if partner is None:
+            continue
+        what = "weekly" if "weekly" in partner else "daily trend"
+        today = {a.ticker: a.bar_date for a in batches.get(partner, []) if a.action == "BUY" and not a.filtered_out}
+        prev = past[past["strategy"] == partner] if past is not None else None
+        for a in alerts:
+            if a.action != "BUY" or a.filtered_out:
+                continue
+            when = today.get(a.ticker)
+            if when is None and prev is not None:
+                d = pd.Timestamp(a.bar_date)
+                hit = prev[(prev["ticker"] == a.ticker) & (prev["bar_date"] >= d - pd.Timedelta(days=days))
+                           & (prev["bar_date"] <= d)]
+                if len(hit):
+                    when = hit["bar_date"].max()
+            if when is not None:
+                a.north_star = f"{what} BUY {pd.Timestamp(when):%d %b} as well"
+                n += 1
+    return n
+
+
 def rank_and_allocate(alerts: list[Alert], scores: pd.DataFrame, open_positions: int | None,
                       max_positions: int) -> list[Alert]:
     """Attach scores to BUYs, order them best first, and mark those beyond the free slots as skipped."""
@@ -216,6 +259,8 @@ def format_report(cfg: StrategyConfig, alerts: list[Alert], bar_date: pd.Timesta
         lines.append(summary(cfg) + ".")
         if any(a.fund_info.startswith("fund ") for a in live):
             lines.append(LEGEND + ".")
+        if any(a.north_star for a in live):
+            lines.append(NORTH_STAR_LEGEND + ".")
     footer = f"{n_scanned} tickers scanned"
     if n_held is not None:
         slots = f" of {max_positions} slots" if max_positions else ""

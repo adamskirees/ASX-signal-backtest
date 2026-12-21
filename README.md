@@ -181,6 +181,14 @@ Live BUY alerts are listed best first, e.g. `#1 BUY WOW 39.200  score 0.81, 6m +
 free slots (35 per strategy) are shown as `[no free slot]` and logged as `BUY_SKIPPED`, so the paper portfolio
 follows the backtest exactly.
 
+**⭐ NORTH STAR (Dec 2026).** A BUY is tagged `⭐ NORTH STAR` when the other strategy of the pair
+(`daily_fast_wk_state` ↔ `weekly_long_state`) also gave the same stock a BUY (taken or `[no free slot]`) within the
+4 weeks before, or in the same scan, e.g. `⭐ NORTH STAR: daily trend BUY 07 Dec as well`. The log's reason gets
+`, north star`, so it also shows in the Signals tab. It is a tag only: ranking, slots and exits are unchanged.
+Why: trend BUYs with a weekly BUY within ±4 weeks did better than lone ones in both periods (2005–2017: win 47% vs 37%,
+avg trade +6.8% vs +3.9%, PF 2.86 vs 2.12; 2018+: win 40% vs 31%, +4.1% vs +2.4%, PF 1.84 vs 1.52; better in 7 of 9
+years since 2018), see `analysis/dual_signal.txt` on `backtest-results`. Better odds, not a sure thing.
+
 **Adding fundamentals:** put your scores in [`config/fundamentals.csv`](config/fundamentals.csv), one row per ticker
 per date (`date,ticker,score`, higher = better, any scale), then set `fundamentals` to a weight such as `0.5`. Scores
 are point-in-time: each applies from its date until that ticker's next row. If the file includes history, backtests

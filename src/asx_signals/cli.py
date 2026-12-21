@@ -280,7 +280,7 @@ def cmd_scan(args, settings):
     from datetime import datetime, timezone
 
     from .live.notify import notify
-    from .live.scan import format_report, rank_and_allocate, scan
+    from .live.scan import format_report, rank_and_allocate, scan, tag_north_stars
     from .live.tracker import append, load_log, open_positions
     from .ranking import snapshot
 
@@ -295,6 +295,8 @@ def cmd_scan(args, settings):
     from .lic.nta import alert_text, load_discounts
     fund = load_fund(args.fund_scores)
     lic = alert_text(load_discounts(args.lic_discounts))
+    # pass 1: scan and rank every strategy, so a trend + weekly BUY on the same day can tag each other
+    runs = []
     for cfg in _strategy_list(settings, args.strategy):
         held = open_positions(log, cfg.name) if log is not None else None
         closes: dict = {}
@@ -302,6 +304,10 @@ def cmd_scan(args, settings):
                                 trade_size=settings.trade_size, fund=fund, lic=lic)
         scores = snapshot(closes, cfg.timeframe, settings.ranking, as_of)
         alerts = rank_and_allocate(alerts, scores, len(held) if held is not None else None, settings.max_positions)
+        runs.append((cfg, held, alerts, bar_date))
+    tag_north_stars({cfg.name: alerts for cfg, _, alerts, _ in runs}, log)
+    # pass 2: report, notify and log
+    for cfg, held, alerts, bar_date in runs:
         title, body = format_report(cfg, alerts, bar_date, len(tickers), len(held) if held is not None else None,
                                     settings.max_positions)
         print(f"{title}\n{body}\n")
@@ -310,15 +316,15 @@ def cmd_scan(args, settings):
             sent = notify(title, body, cfg.name, args.notify)
             print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
         if args.log:
+            star = lambda a: ", north star" if a.north_star else ""  # noqa: E731
             rows = [{"logged_at": now, "bar_date": a.bar_date, "strategy": cfg.name, "ticker": a.ticker,
                      "action": "BUY_FILTERED" if a.filtered_out else "BUY_SKIPPED" if a.skipped else a.action,
                      "price": round(a.close, 4),
                      "reason": (", ".join(a.failed) if a.filtered_out
-                                else f"no free slot (rank {a.rank}, score {a.score:.2f})" if a.skipped
-                                else f"rank {a.rank}, score {a.score:.2f}" if a.rank else a.reason)}
+                                else f"no free slot (rank {a.rank}, score {a.score:.2f}){star(a)}" if a.skipped
+                                else f"rank {a.rank}, score {a.score:.2f}{star(a)}" if a.rank else a.reason)}
                     for a in alerts]
             added = append(args.log, rows)
-            log = load_log(args.log)
             print(f"logged {added} new row(s) to {args.log}\n")
 
 
