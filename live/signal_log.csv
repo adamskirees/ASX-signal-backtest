@@ -662,3 +662,9 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-21 08:48,2026-12-21,reversal_daily_selloff,HUB.AX,BUY_FILTERED,72.1,market_trend
 2026-12-21 08:48,2026-12-21,reversal_daily_selloff,IPX.AX,BUY_FILTERED,1.845,market_trend
 2026-12-21 08:48,2026-12-21,reversal_daily_selloff,KCN.AX,BUY_FILTERED,4.29,market_trend
+2026-12-22 08:48,2026-12-22,daily_fast_wk_state,SGH.AX,BUY_SKIPPED,41.61,"no free slot (rank 1, score 0.32)"
+2026-12-22 08:48,2026-12-22,daily_fast_wk_state,AOV.AX,BUY_FILTERED,5.58,weekly_trend
+2026-12-22 08:48,2026-12-22,daily_fast_wk_state,EHL.AX,BUY_FILTERED,1.225,turnover < $500k/day
+2026-12-22 08:48,2026-12-22,daily_fast_wk_state,MEK.AX,BUY_FILTERED,0.093,weekly_trend
+2026-12-22 08:48,2026-12-22,daily_fast_wk_state,TNE.AX,BUY_FILTERED,31.87,50-day avg not rising
+2026-12-22 08:48,2026-12-22,reversal_daily_selloff,VMM.AX,BUY_FILTERED,2.75,market_trend
