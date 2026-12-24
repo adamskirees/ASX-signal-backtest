@@ -684,3 +684,11 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-23 08:48,2026-12-23,reversal_daily_selloff,HUB.AX,BUY_FILTERED,71.64,market_trend
 2026-12-23 08:48,2026-12-23,reversal_daily_selloff,IPX.AX,BUY_FILTERED,1.89,market_trend
 2026-12-23 08:48,2026-12-23,reversal_daily_selloff,LIN.AX,BUY_FILTERED,0.35,market_trend
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,NEM.AX,BUY_SKIPPED,167.27,"no free slot (rank 1, score 0.82)"
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,TEA.AX,BUY_SKIPPED,9.55,"no free slot (rank 2, score 0.68)"
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,PPT.AX,BUY_SKIPPED,18.2,"no free slot (rank 3, score 0.57)"
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,GPT.AX,BUY_SKIPPED,4.95,"no free slot (rank 4, score 0.53), north star"
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,MI6.AX,BUY_FILTERED,0.82,weekly_trend
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,MYG.AX,BUY_FILTERED,1.985,"weekly_trend, turnover < $500k/day"
+2026-12-24 08:48,2026-12-24,daily_fast_wk_state,SRG.AX,BUY_FILTERED,3.6,weekly_trend
+2026-12-24 08:48,2026-12-24,reversal_daily_selloff,NXG.AX,BUY_FILTERED,11.44,market_trend
