@@ -18,8 +18,11 @@ STRATS = {"daily_fast_wk_state": "trend", "weekly_long_state": "weekly"}
 RANK_RE = re.compile(r"rank (\d+), score ([0-9.]+)")
 NO_FILE = 45.0          # fundamentals stand-in for ranking only, a little below the middle
 SPECULATIVE = 1.0       # a price under $1 is flagged as speculative
-LEGEND = (f"Ranked: {STAR} North Star first, then half momentum score + half fundamentals score (no file counts "
-          f"as {NO_FILE:.0f}). Includes BUYs the paper portfolio skipped because its slots were full.")
+STAR_BONUS = 15.0       # points for a North Star
+SPEC_PENALTY = 15.0     # points off for a price under $1
+LEGEND = (f"Ranked by points: 50 x momentum score + half the fundamentals score (no file counts as {NO_FILE:.0f}), "
+          f"+{STAR_BONUS:.0f} for a {STAR} North Star, -{SPEC_PENALTY:.0f} if under $1. Includes BUYs the paper "
+          "portfolio skipped because its slots were full.")
 
 
 @dataclass
@@ -45,7 +48,10 @@ class Pick:
     @property
     def rank_value(self) -> float:
         f = self.fund.total if self.fund else NO_FILE
-        return (1 if self.star else 0) * 1000 + 50 * self.score + 0.5 * f
+        pts = 50 * self.score + 0.5 * f + (STAR_BONUS if self.star else 0)
+        if self.close is not None and self.close < SPECULATIVE:
+            pts -= SPEC_PENALTY
+        return pts
 
     def line(self, n: int) -> str:
         star = f"{STAR} " if self.star else ""
@@ -85,10 +91,14 @@ def picks(log: pd.DataFrame, as_of: pd.Timestamp, fund: dict[str, FundInfo] | No
     if log is None or log.empty:
         return []
     as_of = pd.Timestamp(as_of)
-    lo = as_of - pd.Timedelta(days=days)
     buys = log[log["strategy"].isin(STRATS) & log["action"].isin(["BUY", "BUY_SKIPPED"])].copy()
     buys["bar_date"] = pd.to_datetime(buys["bar_date"])
-    week = buys[(buys["bar_date"] > lo) & (buys["bar_date"] <= as_of)].sort_values("bar_date")
+    # a holiday Friday: the weekly bar is dated Friday though the last trading day (as_of) was Thursday
+    near = buys.loc[(buys["bar_date"] > as_of) & (buys["bar_date"] <= as_of + pd.Timedelta(days=3)), "bar_date"]
+    end = max(as_of, near.max()) if len(near) else as_of
+    lo = end - pd.Timedelta(days=days)
+    buys = buys[buys["bar_date"] <= end]
+    week = buys[buys["bar_date"] > lo].sort_values("bar_date")
     lics = _lics() if lics is None else lics
     out = []
     for t, g in week.groupby("ticker", sort=False):
@@ -105,20 +115,18 @@ def picks(log: pd.DataFrame, as_of: pd.Timestamp, fund: dict[str, FundInfo] | No
         tr = mine.loc[mine["strategy"] == "daily_fast_wk_state", "bar_date"]
         wk = mine.loc[mine["strategy"] == "weekly_long_state", "bar_date"]
         p.star = any(abs((a - b).days) <= NORTH_STAR_DAYS and max(a, b) > lo for a in tr for b in wk)
-        if p.star:   # show the partner signal too when it came before this week
-            for a in tr:
-                if a <= lo and any(abs((a - b).days) <= NORTH_STAR_DAYS for b in wk):
-                    p.signals.insert(0, f"trend {a:%d %b}")
-                    break
-            for b in wk:
-                if b <= lo and any(abs((a - b).days) <= NORTH_STAR_DAYS for a in tr):
-                    p.signals.insert(0, f"weekly {b:%d %b}")
-                    break
+        kinds = set(g["strategy"])
+        if p.star and "daily_fast_wk_state" not in kinds:     # show the partner signal from before this week
+            a = max(x for x in tr if any(abs((x - b).days) <= NORTH_STAR_DAYS for b in wk))
+            p.signals.insert(0, f"trend {a:%d %b}")
+        if p.star and "weekly_long_state" not in kinds:
+            b = max(x for x in wk if any(abs((a - x).days) <= NORTH_STAR_DAYS for a in tr))
+            p.signals.insert(0, f"weekly {b:%d %b}")
         p.fund = (fund or {}).get(t)
         if store is not None:
             d = store.load(t)
             if d is not None and not d.empty:
-                d = d[d.index <= as_of]
+                d = d[d.index <= end]
                 if not d.empty:
                     p.close = float(d["Close"].iloc[-1])
                     try:
