@@ -1,0 +1,35 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/bin/python: No module named pytest
+Best signals this week: top 10 of 29 (12 ⭐) - week to Thu 24 Dec 2026
+1. ⭐ NEM.AX $167.270 (signal $167.270 on 24 Dec, +0.0%)
+      trend 08 Dec + trend #1 24 Dec | score 0.82 | fund 75/100 (Q73 G94 S79 V52 F9/9) | yield 0.6%
+      [paper full]
+2. ⭐ CMM.AX $15.940 (signal $15.010 on 18 Dec, +6.2%)
+      trend 09 Dec + weekly #2 18 Dec | score 0.75 | fund 64/100 (Q75 G89 S56 V35 F6/9) | yield 0.6%
+      [paper full]
+3. ⭐ SMI.AX $0.970 (signal $1.000 on 18 Dec, -3.0%)
+      trend #1 18 Dec | score 0.98 | fund 31/100 (Q14 G22 S74 V15 F1/9) - results overdue, update the download
+      [under $1, speculative, in paper portfolio]
+4. ⭐ SMR.AX $3.060 (signal $2.890 on 18 Dec, +5.9%)
+      weekly #1 18 Dec + trend #6 18 Dec | score 0.83 | fund 36/100 (Q15 G33 S35 V59 F5/9) | yield 5.1%
+      [in paper portfolio]
+5. ⭐ HMC.AX $3.530 (signal $3.440 on 18 Dec, +2.6%)
+      weekly 04 Dec + trend #7 18 Dec | score 0.78 | fund 35/100 (Q18 G30 S48 V45 F2/9) | yield 3.4%
+      [paper full]
+6. ⭐ GPT.AX $4.950 (signal $4.950 on 24 Dec, -0.0%)
+      weekly 27 Nov + trend 27 Nov + trend #4 24 Dec | score 0.53 | fund 58/100 (Q52 G81 S28 V72 F5/9) | yield 4.9%
+      [paper full]
+7. ⭐ CQE.AX $2.740 (signal $2.720 on 18 Dec, +0.7%)
+      trend 04 Dec + weekly #4 18 Dec | score 0.65 | fund: no file yet | yield 6.3%
+      [paper full]
+8. ⭐ PDI.AX $5.050 (signal $4.940 on 18 Dec, +2.2%)
+      trend 07 Dec + weekly #5 18 Dec | score 0.63 | fund: no file yet
+      [paper full]
+9. ⭐ HDN.AX $1.300 (signal $1.275 on 18 Dec, +2.0%)
+      weekly #6 18 Dec + trend #11 18 Dec | score 0.58 | fund: no file yet | yield 6.6%
+      [paper full]
+10. ⭐ BEN.AX $10.330 (signal $9.990 on 18 Dec, +3.4%)
+      trend 04 Dec + weekly #7 18 Dec | score 0.50 | fund: no file yet | yield 6.1%
+      [paper full]
+
+Ranked: ⭐ North Star first, then half momentum score + half fundamentals score (no file counts as 45). Includes BUYs the paper portfolio skipped because its slots were full.
+
