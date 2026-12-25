@@ -178,11 +178,20 @@ ranking:
 ```
 
 Live BUY alerts are listed best first, e.g. `#1 BUY WOW 39.200  score 0.81, 6m +12%, fund 72`. BUYs beyond the
-free slots (35 per strategy) are shown as `[no free slot]` and logged as `BUY_SKIPPED`, so the paper portfolio
-follows the backtest exactly.
+free slots (35 per strategy) are shown as `[paper full - signal still valid]` and logged as `BUY_SKIPPED`, so the paper
+portfolio follows the backtest exactly. The label is about the paper portfolio only: the signal itself is as valid as
+one that got a slot, and it is still logged and measured.
+
+**Best signals of the week (Fridays, Dec 2026).** After the Friday scan (and on manual runs) a second Discord message lists
+the past week's trend and weekly BUYs - taken or `[paper full]` - one line per stock, ranked ⭐ North Star first, then
+half momentum score + half fundamentals score (no file counts as 45). Each line shows the signals and dates, the price
+move since the first signal, the fundamentals score, the yield, and flags (LIC, under $1 = speculative, in the paper
+portfolio or not). It only reads the signal log, so the paper portfolio and its results are untouched. Run it any time:
+`python -m asx_signals best-week --log live/signal_log.csv --top 10`; the latest copy is saved as
+`live/latest_best_week.txt` on `backtest-results`.
 
 **⭐ NORTH STAR (Dec 2026).** A BUY is tagged `⭐ NORTH STAR` when the other strategy of the pair
-(`daily_fast_wk_state` ↔ `weekly_long_state`) also gave the same stock a BUY (taken or `[no free slot]`) within the
+(`daily_fast_wk_state` ↔ `weekly_long_state`) also gave the same stock a BUY (taken or `[paper full]`) within the
 4 weeks before, or in the same scan, e.g. `⭐ NORTH STAR: daily trend BUY 07 Dec as well`. The log's reason gets
 `, north star`, so it also shows in the Signals tab. It is a tag only: ranking, slots and exits are unchanged.
 Why: trend BUYs with a weekly BUY within ±4 weeks did better than lone ones in both periods (2005–2017: win 47% vs 37%,

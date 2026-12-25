@@ -681,6 +681,29 @@ def cmd_real_trades(args, settings):
         sys.exit("Google Sheet update failed: " + str(exc))
 
 
+def cmd_best_week(args, settings):
+    """Friday 'best of the week': the week's trend and weekly BUYs (taken or skipped), North Star first."""
+    from .fundamentals.live import load as load_fund
+    from .live import best
+    from .live.notify import notify
+    from .live.tracker import load_log
+
+    log = load_log(args.log)
+    store = DataStore(args.data_dir)
+    as_of = _as_of(args.as_of)
+    bench = store.load(settings.benchmark)
+    if bench is not None and not bench.empty:
+        as_of = min(as_of, bench.index.max())
+    ps = best.picks(log, as_of, load_fund(args.fund_scores), store, days=args.days)
+    title, body = best.format_message(ps, as_of, args.top)
+    print(f"{title}\n{body}\n")
+    if args.out:
+        Path(args.out).write_text(f"{title}\n{body}\n")
+    if args.notify and ps:
+        sent = notify(title, body, "best-week", args.notify)
+        print(f"sent to: {', '.join(sent) or 'nothing (check env vars)'}")
+
+
 def cmd_holdings(args, settings):
     """Holdings watch: check every stock you own (MY HOLDINGS + open REAL LIFE TRADES) for shock drops."""
     import csv
@@ -914,6 +937,15 @@ def main(argv: list[str] | None = None) -> None:
     hw.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
     hw.add_argument("--notify-empty", action="store_true", help="send even when there are no alerts")
 
+    bw = sub.add_parser("best-week", help="Friday list: the week's best trend/weekly BUYs, taken or skipped")
+    bw.add_argument("--log", default="live/signal_log.csv")
+    bw.add_argument("--as-of", default=None)
+    bw.add_argument("--days", type=int, default=7, help="look back this many calendar days (default 7)")
+    bw.add_argument("--top", type=int, default=10, help="how many to list (default 10)")
+    bw.add_argument("--fund-scores", default="live/fundamental_scores.csv")
+    bw.add_argument("--out", default=None, help="also write the message to this file")
+    bw.add_argument("--notify", nargs="*", choices=["discord", "ifttt"], default=None)
+
     fu = sub.add_parser("fundamentals", help="import the broker exports and report coverage per stock")
     fu.add_argument("--source", default="drive", help="'drive' (GOOGLE_DRIVE_FOLDER_ID) or a local folder")
     fu.add_argument("--folder", default=None, help="Drive folder id or URL (default $GOOGLE_DRIVE_FOLDER_ID)")
@@ -933,7 +965,7 @@ def main(argv: list[str] | None = None) -> None:
     settings = load_settings()
     {"strategies": cmd_strategies, "update-data": cmd_update, "check-tickers": cmd_check_tickers, "walk-forward": cmd_walk_forward, "candle-study": cmd_candle_study, "track-record": cmd_track_record,
      "sync-sheet": cmd_sync_sheet, "radar": cmd_radar, "seed": cmd_seed, "fundamentals": cmd_fundamentals,
-     "real-trades": cmd_real_trades, "lic-nta": cmd_lic_nta, "holdings": cmd_holdings,
+     "real-trades": cmd_real_trades, "lic-nta": cmd_lic_nta, "holdings": cmd_holdings, "best-week": cmd_best_week,
      "backtest": cmd_backtest, "scan": cmd_scan}[args.cmd](args, settings)
 
 

@@ -150,6 +150,17 @@ jobs:
           if [ "${{ github.event.inputs.notify }}" = "false" ]; then NOTIFY=""; fi
           python -m asx_signals scan --strategy "$STRATS" --as-of ${{ steps.plan.outputs.bar }} --log $LOG $NOTIFY $EXTRA | tee scan_output.txt
 
+      - name: Best signals of the week (Fridays)
+        if: steps.plan.outputs.skip != 'true' && (steps.plan.outputs.friday == 'true' || steps.plan.outputs.mode == 'manual')
+        continue-on-error: true      # never let this stop the signal log being saved
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          # the week's trend + weekly BUYs (taken or skipped by the paper portfolio), North Star first
+          NOTIFY="--notify discord"
+          if [ "${{ github.event.inputs.notify }}" = "false" ]; then NOTIFY=""; fi
+          python -m asx_signals best-week --log $LOG --as-of ${{ steps.plan.outputs.bar }} $NOTIFY --out best_week_output.txt
+
       - name: Reversal radar
         if: steps.plan.outputs.skip != 'true'
         continue-on-error: true      # never let the radar stop the signal log being saved
@@ -238,6 +249,7 @@ jobs:
             cp radar_output.txt /tmp/results/live/latest_radar.txt 2>/dev/null || true
             cp real_trades_output.txt /tmp/results/live/latest_real_trades.txt 2>/dev/null || true
             cp holdings_output.txt /tmp/results/live/latest_holdings.txt 2>/dev/null || true
+            cp best_week_output.txt /tmp/results/live/latest_best_week.txt 2>/dev/null || true
             cp lic_output.txt /tmp/results/live/latest_lic.txt 2>/dev/null || true
             cp live/lic_nta.csv live/lic_discounts.csv /tmp/results/live/ 2>/dev/null || true
             echo "${{ steps.plan.outputs.bar }} scanned $(date -u +%FT%TZ) by run ${{ github.run_id }} (${{ steps.plan.outputs.mode }})" > /tmp/results/live/last_scan.txt

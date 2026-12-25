@@ -41,7 +41,7 @@ def test_rank_and_allocate_respects_free_slots():
     buys = [a for a in out if a.action == "BUY"]
     assert [a.ticker for a in buys] == ["HIGH", "MID", "LOW"] and [a.rank for a in buys] == [1, 2, 3]
     assert [a.skipped for a in buys] == [False, False, True]
-    assert "[no free slot]" in buys[2].line() and "#1 BUY" in buys[0].line()
+    assert "[paper full - signal still valid]" in buys[2].line() and "#1 BUY" in buys[0].line()
 
 
 def test_portfolio_uses_rank_panel_and_snapshot_matches():

@@ -73,7 +73,7 @@ class Alert:
                     parts.append(f"6m {self.momentum:+.0%}")
                 if self.fundamentals is not None and self.fundamentals == self.fundamentals:
                     parts.append(f"fund {self.fundamentals:g}")
-                tag = "  [no free slot]" if self.skipped else ""
+                tag = f"  {PAPER_FULL}" if self.skipped else ""
                 star = f"  {STAR} NORTH STAR" if self.north_star else ""
                 head = f"#{self.rank} BUY {self.ticker:<7} {self.close:>8.3f}  {', '.join(parts)}{star}{tag}"
             plan = "" if self.skipped else self.plan()
@@ -183,6 +183,7 @@ def _risk_text(r, close: float) -> str:
 
 
 STAR = "\u2b50"
+PAPER_FULL = "[paper full - signal still valid]"   # skipped only by the paper portfolio's slot limit
 NORTH_STAR_PAIRS = {"daily_fast_wk_state": "weekly_long_state", "weekly_long_state": "daily_fast_wk_state"}
 NORTH_STAR_DAYS = 28
 NORTH_STAR_LEGEND = (f"{STAR} NORTH STAR = the daily trend and the weekly strategy both gave this stock a BUY within "
