@@ -1,7 +1,7 @@
 Holdings watch: 0 alerts, 18 stocks - Thu 24 Dec 2026
 ART      0.190 day  +2.7%  1m  +2.7%  trend down
 ASB      4.590 day  -0.6%  1m  +6.2%  trend up
-AVA      0.045 day  -2.2%  1m -10.0%  trend down
+AVA      0.045 day  +0.0%  1m -10.0%  trend down
 BHP     58.660 day  +1.5%  1m +12.3%  trend down
 CAR     28.490 day  +0.3%  1m +11.9%  trend up
 CCX      0.039 day  +0.0%  1m -15.2%  trend down

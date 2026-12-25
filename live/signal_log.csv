@@ -692,3 +692,21 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-24 08:48,2026-12-24,daily_fast_wk_state,MYG.AX,BUY_FILTERED,1.985,"weekly_trend, turnover < $500k/day"
 2026-12-24 08:48,2026-12-24,daily_fast_wk_state,SRG.AX,BUY_FILTERED,3.6,weekly_trend
 2026-12-24 08:48,2026-12-24,reversal_daily_selloff,NXG.AX,BUY_FILTERED,11.44,market_trend
+2026-12-25 08:48,2026-12-25,weekly_long_state,SMI.AX,BUY,0.97,"rank 1, score 0.98, north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,BAP.AX,BUY,0.85,"rank 2, score 0.98"
+2026-12-25 08:48,2026-12-25,weekly_long_state,BXB.AX,BUY_SKIPPED,24.2,"no free slot (rank 3, score 0.82)"
+2026-12-25 08:48,2026-12-25,weekly_long_state,NEM.AX,BUY_SKIPPED,167.27,"no free slot (rank 4, score 0.80), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,DXS.AX,BUY_SKIPPED,6.58,"no free slot (rank 5, score 0.75), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,EBO.AX,BUY_SKIPPED,18.88,"no free slot (rank 6, score 0.73), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,AGL.AX,BUY_SKIPPED,9.39,"no free slot (rank 7, score 0.72), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,COF.AX,BUY_SKIPPED,0.93,"no free slot (rank 8, score 0.62), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,DOW.AX,BUY_SKIPPED,8.26,"no free slot (rank 9, score 0.58)"
+2026-12-25 08:48,2026-12-25,weekly_long_state,BWP.AX,BUY_SKIPPED,3.92,"no free slot (rank 10, score 0.52)"
+2026-12-25 08:48,2026-12-25,weekly_long_state,CIP.AX,BUY_SKIPPED,3.03,"no free slot (rank 11, score 0.48), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,ORI.AX,BUY_SKIPPED,23.09,"no free slot (rank 12, score 0.47), north star"
+2026-12-25 08:48,2026-12-25,weekly_long_state,VAP.AX,BUY_SKIPPED,91.63,"no free slot (rank 13, score 0.42)"
+2026-12-25 08:48,2026-12-25,weekly_long_state,MP1.AX,SELL,16.28,signal
+2026-12-25 08:48,2026-12-25,weekly_long_state,MQG.AX,SELL,233.87,signal
+2026-12-25 08:48,2026-12-25,weekly_long_state,ARF.AX,BUY_FILTERED,3.14,40-week avg not rising
+2026-12-25 08:48,2026-12-25,weekly_long_state,BOE.AX,BUY_FILTERED,1.63,40-week avg not rising
+2026-12-25 08:48,2026-12-25,weekly_long_state,XRO.AX,BUY_FILTERED,82.38,40-week avg not rising
