@@ -1,0 +1,35 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/bin/python: No module named pytest
+Best signals this week: top 10 of 23 (9 ⭐) - week to Thu 24 Dec 2026
+1. ⭐ NEM.AX $167.270 (signal $167.270 on 24 Dec, +0.0%)
+      trend #1 24 Dec + weekly #4 25 Dec | score 0.82 | fund 75/100 (Q73 G94 S79 V52 F9/9) | yield 0.6%
+      [paper full]
+2. ⭐ DXS.AX $6.580 (signal $6.580 on 25 Dec, -0.0%)
+      trend 04 Dec + weekly #5 25 Dec | score 0.75 | fund: no file yet | yield 5.6%
+      [paper full]
+3. ⭐ EBO.AX $18.880 (signal $18.880 on 25 Dec, -0.0%)
+      trend 11 Dec + weekly #6 25 Dec | score 0.73 | fund: no file yet | yield 4.6%
+      [paper full]
+4. ⭐ AGL.AX $9.390 (signal $9.390 on 25 Dec, +0.0%)
+      trend 27 Nov + weekly #7 25 Dec | score 0.72 | fund: no file yet | yield 5.3%
+      [paper full]
+5. ⭐ GPT.AX $4.950 (signal $4.950 on 24 Dec, -0.0%)
+      weekly 27 Nov + trend #4 24 Dec | score 0.53 | fund 58/100 (Q52 G81 S28 V72 F5/9) | yield 4.9%
+      [paper full]
+6. WDS.AX $33.090 (signal $33.290 on 23 Dec, -0.6%)
+      trend #1 23 Dec | score 0.78 | fund 56/100 (Q56 G26 S62 V78 F5/9) | yield 4.9%
+      [paper full]
+7. ⭐ SMI.AX $0.970 (signal $0.970 on 25 Dec, +0.0%)
+      trend 18 Dec + weekly #1 25 Dec | score 0.98 | fund 31/100 (Q14 G22 S74 V15 F1/9) - results overdue, update the download
+      [under $1, speculative, in paper portfolio]
+8. BXB.AX $24.200 (signal $24.200 on 25 Dec, +0.0%)
+      weekly #3 25 Dec | score 0.82 | fund: no file yet | yield 2.7%
+      [paper full]
+9. ⭐ CIP.AX $3.030 (signal $3.030 on 25 Dec, -0.0%)
+      trend 11 Dec + weekly #11 25 Dec | score 0.48 | fund: no file yet | yield 5.6%
+      [paper full]
+10. ⭐ ORI.AX $23.090 (signal $22.800 on 21 Dec, +1.3%)
+      trend #3 21 Dec + weekly #12 25 Dec | score 0.47 | fund: no file yet | yield 2.8%
+      [paper full]
+
+Ranked by points: 50 x momentum score + half the fundamentals score (no file counts as 45), +15 for a ⭐ North Star, -15 if under $1. Includes BUYs the paper portfolio skipped because its slots were full.
+
