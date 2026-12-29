@@ -1,19 +1,34 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 24 Dec 2026
-#1 BUY NEM.AX   167.270  score 0.82, 6m +27%  [no free slot]
-      fund 75/100 (Q73 G94 S79 V52 F9/9)
-      yield 0.6% | next ex-div ~Mar 2027 (2 mo) *window*
-#2 BUY TEA.AX     9.550  score 0.68, 6m +12%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Tue 29 Dec 2026
+#1 BUY BOE.AX     1.615  score 0.88, 6m +36%  [no free slot]
+      fund 30/100 (Q9 G5 S80 V29 F5/9) - results overdue, update the download
+      no dividend in the last 12 months
+#2 BUY GYG.AX    27.160  score 0.86, 6m +33%  [no free slot]
       fund: no file yet
-      yield 2.6% | next ex-div ~Mar 2027 (3 mo) *window*
-#3 BUY PPT.AX    18.200  score 0.57, 6m +4%  [no free slot]
-      fund 47/100 (Q56 G24 S47 V63 F5/9)
-      yield 6.7% | next ex-div ~Mar 2027 (3 mo) *window*
-#4 BUY GPT.AX     4.950  score 0.53, 6m +2%  ⭐ NORTH STAR  [no free slot]
-      ⭐ NORTH STAR: weekly BUY 27 Nov as well
-      fund 58/100 (Q52 G81 S28 V72 F5/9)
+      yield 1.8% | next ex-div ~Mar 2027 (2 mo) *window*
+#3 BUY XRO.AX    83.930  score 0.74, 6m +18%  [no free slot]
+      fund 54/100 (Q67 G78 S50 V21 F3/9)
+      no dividend in the last 12 months
+#4 BUY DOW.AX     8.300  score 0.64, 6m +9%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 25 Dec as well
+      fund: no file yet
+      yield 3.5% | next ex-div ~Mar 2027 (2 mo) *window*
+#5 BUY FBU.AX     2.900  score 0.59, 6m +7%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 18 Dec as well
+      fund 43/100 (Q42 G15 S40 V75 F7/9)
+      no dividend in the last 12 months
+#6 BUY BWP.AX     3.930  score 0.53, 6m +4%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 25 Dec as well
+      fund: no file yet
       yield 4.9% | next ex-div ~Dec 2026 (0 mo) *window*
+#7 BUY ARF.AX     3.170  score 0.51, 6m +3%  [no free slot]
+      fund: no file yet
+      yield 6.0% | next ex-div ~Dec 2026 (0 mo) *window*
+#8 BUY VAP.AX    92.330  score 0.48, 6m +1%  ⭐ NORTH STAR  [no free slot]
+      ⭐ NORTH STAR: weekly BUY 25 Dec as well
+      fund: no file yet
+      yield 3.0% | next ex-div ~Jan 2027 (0 mo) *window*
 
-Crosses blocked by filters: MI6.AX (blocked by weekly_trend), MYG.AX (blocked by weekly_trend, turnover < $500k/day), SRG.AX (blocked by weekly_trend)
+Crosses blocked by filters: AVA.AX (blocked by weekly_trend, turnover < $500k/day), DRO.AX (blocked by weekly_trend), MAF.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
@@ -22,15 +37,15 @@ fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth,
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 0 new row(s) to live/signal_log.csv
+logged 11 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 24 Dec 2026
-No new signals on the daily bar ending Thu 24 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Tue 29 Dec 2026
+No new signals on the daily bar ending Tue 29 Dec 2026.
 
-Crosses blocked by filters: NXG.AX (blocked by market_trend)
+Crosses blocked by filters: 4DX.AX (blocked by market_trend), AFG.AX (blocked by market_trend), NWL.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 19 of 35 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 

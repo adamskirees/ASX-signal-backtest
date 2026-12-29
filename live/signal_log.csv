@@ -710,3 +710,17 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-25 08:48,2026-12-25,weekly_long_state,ARF.AX,BUY_FILTERED,3.14,40-week avg not rising
 2026-12-25 08:48,2026-12-25,weekly_long_state,BOE.AX,BUY_FILTERED,1.63,40-week avg not rising
 2026-12-25 08:48,2026-12-25,weekly_long_state,XRO.AX,BUY_FILTERED,82.38,40-week avg not rising
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,BOE.AX,BUY_SKIPPED,1.615,"no free slot (rank 1, score 0.88)"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,GYG.AX,BUY_SKIPPED,27.16,"no free slot (rank 2, score 0.86)"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,XRO.AX,BUY_SKIPPED,83.93,"no free slot (rank 3, score 0.74)"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,DOW.AX,BUY_SKIPPED,8.3,"no free slot (rank 4, score 0.64), north star"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,FBU.AX,BUY_SKIPPED,2.9,"no free slot (rank 5, score 0.59), north star"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,BWP.AX,BUY_SKIPPED,3.93,"no free slot (rank 6, score 0.53), north star"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,ARF.AX,BUY_SKIPPED,3.17,"no free slot (rank 7, score 0.51)"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,VAP.AX,BUY_SKIPPED,92.33,"no free slot (rank 8, score 0.48), north star"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,AVA.AX,BUY_FILTERED,0.047,"weekly_trend, turnover < $500k/day"
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,DRO.AX,BUY_FILTERED,1.6,weekly_trend
+2026-12-29 08:48,2026-12-29,daily_fast_wk_state,MAF.AX,BUY_FILTERED,5.17,weekly_trend
+2026-12-29 08:48,2026-12-29,reversal_daily_selloff,4DX.AX,BUY_FILTERED,2.26,market_trend
+2026-12-29 08:48,2026-12-29,reversal_daily_selloff,AFG.AX,BUY_FILTERED,1.51,market_trend
+2026-12-29 08:48,2026-12-29,reversal_daily_selloff,NWL.AX,BUY_FILTERED,17.35,market_trend
