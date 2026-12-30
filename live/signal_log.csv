@@ -724,3 +724,11 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-29 08:48,2026-12-29,reversal_daily_selloff,4DX.AX,BUY_FILTERED,2.26,market_trend
 2026-12-29 08:48,2026-12-29,reversal_daily_selloff,AFG.AX,BUY_FILTERED,1.51,market_trend
 2026-12-29 08:48,2026-12-29,reversal_daily_selloff,NWL.AX,BUY_FILTERED,17.35,market_trend
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,CTT.AX,BUY_SKIPPED,0.3,"no free slot (rank 1, score 0.91)"
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,SHA.AX,BUY_SKIPPED,7.85,"no free slot (rank 2, score 0.79)"
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,REA.AX,BUY_SKIPPED,163.94,"no free slot (rank 3, score 0.74)"
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,EML.AX,BUY_FILTERED,0.265,"weekly_trend, 50-day avg not rising, turnover < $500k/day"
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,MAD.AX,BUY_FILTERED,6.23,weekly_trend
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,SKS.AX,BUY_FILTERED,6.71,weekly_trend
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,SRV.AX,BUY_FILTERED,5.54,"weekly_trend, turnover < $500k/day"
+2026-12-30 08:48,2026-12-30,daily_fast_wk_state,TUA.AX,BUY_FILTERED,1.7,weekly_trend
