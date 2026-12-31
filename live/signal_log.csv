@@ -732,3 +732,8 @@ logged_at,bar_date,strategy,ticker,action,price,reason
 2026-12-30 08:48,2026-12-30,daily_fast_wk_state,SKS.AX,BUY_FILTERED,6.71,weekly_trend
 2026-12-30 08:48,2026-12-30,daily_fast_wk_state,SRV.AX,BUY_FILTERED,5.54,"weekly_trend, turnover < $500k/day"
 2026-12-30 08:48,2026-12-30,daily_fast_wk_state,TUA.AX,BUY_FILTERED,1.7,weekly_trend
+2026-12-31 08:48,2026-12-31,daily_fast_wk_state,LNW.AX,BUY_SKIPPED,118.04,"no free slot (rank 1, score 0.66)"
+2026-12-31 08:48,2026-12-31,daily_fast_wk_state,MMI.AX,BUY_FILTERED,1.02,"weekly_trend, turnover < $500k/day"
+2026-12-31 08:48,2026-12-31,daily_fast_wk_state,VUL.AX,BUY_FILTERED,1.7,weekly_trend
+2026-12-31 08:48,2026-12-31,reversal_daily_selloff,SLX.AX,BUY_FILTERED,3.05,market_trend
+2026-12-31 08:48,2026-12-31,reversal_daily_selloff,WBT.AX,BUY_FILTERED,2.21,market_trend

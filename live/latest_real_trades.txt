@@ -1,17 +1,17 @@
-Your trades: 0 SELL, 14 open - Wed 30 Dec 2026
-ASB   reversal    4.660  +7.6%  sells < 3.776 (-19.0%)
-ORG   weekly     12.710 +14.0%  sells < 9.851 on Friday (-22.5%)
-SEK   reversal   13.770 +13.1%  sells < 11.664 (-15.3%)
-WTC   reversal   61.560 +86.4%  sells < 49.248 (-20.0%)
-CAR   own pick   28.470 +26.5%  own pick - no exit rule
-GL1   trend       1.130 +11.9%  sells < 0.776 for 5 days (-31.3%)
-DMP   reversal   24.600 +17.9%  sells < 20.840 (-15.3%)
-BHP   own pick   58.330  -6.3%  own pick - no exit rule
-SUL   own pick   13.020  -3.5%  own pick - no exit rule
-TNE   own pick   32.890  +5.3%  own pick - no exit rule
-MGH   own pick    3.890  +3.2%  own pick - no exit rule
-XRO   own pick   84.140 +50.7%  own pick - no exit rule
-PME   trend     272.090 +49.5%  sells < 149.733 for 5 days (-45.0%)
-RMD   weekly     36.980 +22.7%  sells < 25.327 on Friday (-31.5%)
+Your trades: 0 SELL, 14 open - Thu 31 Dec 2026
+ASB   reversal    4.650  +7.4%  sells < 3.776 (-18.8%)
+ORG   weekly     12.550 +12.6%  sells < 9.851 on Friday (-21.5%)
+SEK   reversal   13.490 +10.8%  sells < 11.664 (-13.5%)
+WTC   reversal   61.940 +87.5%  sells < 49.552 (-20.0%)
+CAR   own pick   28.210 +25.4%  own pick - no exit rule
+GL1   trend       1.120 +10.9%  sells < 0.781 for 5 days (-30.3%)
+DMP   reversal   24.390 +16.9%  sells < 20.840 (-14.6%)
+BHP   own pick   58.930  -5.3%  own pick - no exit rule
+SUL   own pick   12.760  -5.4%  own pick - no exit rule
+TNE   own pick   32.940  +5.4%  own pick - no exit rule
+MGH   own pick    3.910  +3.7%  own pick - no exit rule
+XRO   own pick   84.440 +51.2%  own pick - no exit rule
+PME   trend     270.500 +48.6%  sells < 149.782 for 5 days (-44.6%)
+RMD   weekly     36.680 +21.7%  sells < 25.327 on Friday (-31.0%)
 
 Returns are from your buy price; exits are each strategy's rule from your buy date.

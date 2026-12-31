@@ -1,29 +1,24 @@
-daily_fast_wk_state: 0 buy / 0 sell - daily bar Wed 30 Dec 2026
-#1 BUY CTT.AX     0.300  score 0.91, 6m +43%  [no free slot]
+daily_fast_wk_state: 0 buy / 0 sell - daily bar Thu 31 Dec 2026
+#1 BUY LNW.AX   118.040  score 0.66, 6m +9%  [no free slot]
       fund: no file yet
       no dividend in the last 12 months
-#2 BUY SHA.AX     7.850  score 0.79, 6m +20%  [no free slot]
-      fund: no file yet
-      yield 4.1% | next ex-div ~Feb 2027 (2 mo) *window*
-#3 BUY REA.AX   163.940  score 0.74, 6m +17%  [no free slot]
-      fund 54/100 (Q77 G64 S47 V27 F8/9)
-      yield 1.8% | next ex-div ~Mar 2027 (2 mo) *window*
 
-Crosses blocked by filters: EML.AX (blocked by weekly_trend, 50-day avg not rising, turnover < $500k/day), MAD.AX (blocked by weekly_trend), SKS.AX (blocked by weekly_trend), SRV.AX (blocked by weekly_trend, turnover < $500k/day), TUA.AX (blocked by weekly_trend)
+Crosses blocked by filters: MMI.AX (blocked by weekly_trend, turnover < $500k/day), VUL.AX (blocked by weekly_trend)
 
 daily_fast, buy when daily AND weekly 10/40 trends are both up (whichever turns last); skip if already tripled in 6m
 Sells when the 20-day avg closes below the 50-day avg.
-fund = fundamentals score 0-100 vs the other scored stocks (Q quality, G growth, S safety, V value; F = Piotroski health checks out of 9).
 432 tickers scanned, 35 of 35 slots in use after these signals. Act at the next open.
 
 sent to: discord
-logged 8 new row(s) to live/signal_log.csv
+logged 3 new row(s) to live/signal_log.csv
 
-reversal_daily_selloff: 0 buy / 0 sell - daily bar Wed 30 Dec 2026
-No new signals on the daily bar ending Wed 30 Dec 2026.
+reversal_daily_selloff: 0 buy / 0 sell - daily bar Thu 31 Dec 2026
+No new signals on the daily bar ending Thu 31 Dec 2026.
+
+Crosses blocked by filters: SLX.AX (blocked by market_trend), WBT.AX (blocked by market_trend)
 
 Sell-off bounce: 25%+ below 200-day avg while the ASX 200 is below its 40-week avg; reclaims 20-day avg. Ride it with a 20% trailing stop (15% stop loss)
 432 tickers scanned, 19 of 35 slots in use after these signals. Act at the next open.
 
-logged 0 new row(s) to live/signal_log.csv
+logged 2 new row(s) to live/signal_log.csv
 
