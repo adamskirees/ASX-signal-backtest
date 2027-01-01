@@ -86,7 +86,7 @@ MIN.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 36 dividends, last ex 09/
 MP1.AX   yes industrial 06/2026 (11) 12/2025 (10) none (pays nil)                      ok
 MPL.AX   yes insurer    06/2026 (11) 12/2025 (10) yes, 25 dividends, last ex 09/2026   ok
 MTO.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 17 dividends, last ex 09/2026   ok
-MTS.AX   yes industrial 04/2026 (11) 10/2025 (10) yes, 54 dividends, last ex 07/2026   ok
+MTS.AX   yes industrial 04/2026 (11) 10/2025 (10) yes, 54 dividends, last ex 07/2026   HY stale (latest 10/2025)
 NAN.AX   yes industrial 06/2026 (11) 12/2025 (11) none (pays nil)                      ok
 NEC.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 26 dividends, last ex 09/2026   ok
 NST.AX   yes industrial 06/2026 (11) 12/2025 (10) yes, 31 dividends, last ex 09/2026   ok
