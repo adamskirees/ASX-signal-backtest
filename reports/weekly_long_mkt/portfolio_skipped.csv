@@ -43,6 +43,7 @@ PPT.AX,main,2009-08-28,not enough cash
 DNL.AX,main,2009-08-28,not enough cash
 DXS.AX,main,2009-08-28,not enough cash
 SGH.AX,main,2009-08-28,not enough cash
+BWP.AX,main,2009-08-28,not enough cash
 CHC.AX,main,2009-09-04,not enough cash
 PMV.AX,main,2009-09-04,not enough cash
 BOQ.AX,main,2009-09-04,not enough cash
@@ -425,7 +426,6 @@ SOL.AX,main,2012-12-14,not enough cash
 JIN.AX,main,2012-12-21,not enough cash
 RXL.AX,main,2012-12-28,not enough cash
 MND.AX,main,2012-12-28,not enough cash
-CMW.AX,main,2013-01-04,not enough cash
 DOW.AX,main,2013-01-04,not enough cash
 RIO.AX,main,2013-01-04,not enough cash
 GWA.AX,main,2013-01-04,not enough cash
@@ -450,10 +450,10 @@ RXL.AX,main,2013-02-22,not enough cash
 MIN.AX,main,2013-02-22,not enough cash
 QAN.AX,main,2013-02-22,not enough cash
 SGH.AX,main,2013-02-22,not enough cash
-CMW.AX,main,2013-02-22,not enough cash
 ARB.AX,main,2013-02-22,not enough cash
 CWY.AX,main,2013-02-22,not enough cash
 ALQ.AX,main,2013-03-01,not enough cash
+CMW.AX,main,2013-03-01,not enough cash
 ANG.AX,main,2013-03-01,not enough cash
 SKC.AX,main,2013-03-01,not enough cash
 STO.AX,main,2013-03-01,not enough cash
@@ -802,12 +802,12 @@ AGL.AX,main,2015-02-27,not enough cash
 PDN.AX,main,2015-02-27,not enough cash
 DXI.AX,main,2015-02-27,not enough cash
 QBE.AX,main,2015-03-06,not enough cash
-GOZ.AX,main,2015-03-06,not enough cash
 CPU.AX,main,2015-03-06,not enough cash
 SUL.AX,main,2015-03-06,not enough cash
 FBU.AX,main,2015-03-06,not enough cash
-ARF.AX,main,2015-03-13,not enough cash
+GOZ.AX,main,2015-03-13,not enough cash
 MFF.AX,main,2015-03-20,not enough cash
+ARF.AX,main,2015-03-20,not enough cash
 JBH.AX,main,2015-03-20,not enough cash
 HLI.AX,main,2015-03-20,not enough cash
 BRN.AX,main,2015-03-27,not enough cash
@@ -829,12 +829,13 @@ AIA.AX,main,2015-05-08,not enough cash
 GDI.AX,main,2015-05-08,not enough cash
 HSN.AX,main,2015-05-15,not enough cash
 ILU.AX,main,2015-05-15,not enough cash
-GOZ.AX,main,2015-05-15,not enough cash
 SRL.AX,main,2015-05-22,not enough cash
 ORI.AX,main,2015-05-22,not enough cash
 FLT.AX,main,2015-05-22,not enough cash
 MFF.AX,main,2015-05-22,not enough cash
+CQE.AX,main,2015-05-29,not enough cash
 CPU.AX,main,2015-05-29,not enough cash
+GDI.AX,main,2015-05-29,not enough cash
 BRN.AX,main,2015-06-12,not enough cash
 TAH.AX,main,2015-06-12,not enough cash
 EVN.AX,main,2015-06-12,not enough cash
@@ -868,7 +869,6 @@ AZJ.AX,main,2015-06-12,not enough cash
 AMP.AX,main,2015-06-12,not enough cash
 IGO.AX,main,2015-06-12,not enough cash
 HLS.AX,main,2015-06-12,not enough cash
-GOZ.AX,main,2015-06-12,not enough cash
 APA.AX,main,2015-06-12,not enough cash
 RGN.AX,main,2015-06-12,not enough cash
 ASX.AX,main,2015-06-12,not enough cash
@@ -922,7 +922,6 @@ CCP.AX,main,2015-07-17,not enough cash
 BWP.AX,main,2015-07-17,not enough cash
 SHL.AX,main,2015-07-17,not enough cash
 ARB.AX,main,2015-07-17,not enough cash
-GOZ.AX,main,2015-07-17,not enough cash
 AGL.AX,main,2015-07-17,not enough cash
 AMP.AX,main,2015-07-17,not enough cash
 AZJ.AX,main,2015-07-17,not enough cash
@@ -1182,7 +1181,6 @@ BEN.AX,main,2016-08-26,not enough cash
 SUL.AX,main,2016-08-26,not enough cash
 WOW.AX,main,2016-08-26,not enough cash
 LLC.AX,main,2016-08-26,not enough cash
-GOZ.AX,main,2016-08-26,not enough cash
 MAH.AX,main,2016-08-26,not enough cash
 GNC.AX,main,2016-08-26,not enough cash
 SRL.AX,main,2016-09-02,not enough cash
@@ -1190,6 +1188,7 @@ SLC.AX,main,2016-09-02,not enough cash
 MQG.AX,main,2016-09-02,not enough cash
 AIA.AX,main,2016-09-02,not enough cash
 BHP.AX,main,2016-09-02,not enough cash
+GOZ.AX,main,2016-09-02,not enough cash
 NAB.AX,main,2016-09-02,not enough cash
 SRV.AX,main,2016-09-09,not enough cash
 WDS.AX,main,2016-09-09,not enough cash
@@ -1419,12 +1418,12 @@ SGR.AX,main,2017-09-01,not enough cash
 LOV.AX,main,2017-09-08,not enough cash
 ING.AX,main,2017-09-08,not enough cash
 ARB.AX,main,2017-09-08,not enough cash
-ARF.AX,main,2017-09-08,not enough cash
 CLW.AX,main,2017-09-08,not enough cash
 MFF.AX,main,2017-09-08,not enough cash
 EML.AX,main,2017-09-15,not enough cash
 BVS.AX,main,2017-09-15,not enough cash
 COF.AX,main,2017-09-15,not enough cash
+ARF.AX,main,2017-09-15,not enough cash
 WES.AX,main,2017-09-15,not enough cash
 ALK.AX,main,2017-09-22,not enough cash
 SRG.AX,main,2017-09-22,not enough cash
@@ -1449,7 +1448,6 @@ IPH.AX,main,2017-10-20,not enough cash
 GDI.AX,main,2017-10-20,not enough cash
 WBC.AX,main,2017-10-20,not enough cash
 WAF.AX,main,2017-10-27,not enough cash
-RFF.AX,main,2017-10-27,not enough cash
 ARB.AX,main,2017-10-27,not enough cash
 GOZ.AX,main,2017-10-27,not enough cash
 DNL.AX,main,2017-10-27,not enough cash
@@ -1458,6 +1456,7 @@ PNV.AX,main,2017-11-03,not enough cash
 LOV.AX,main,2017-11-03,not enough cash
 MTO.AX,main,2017-11-03,not enough cash
 IGO.AX,main,2017-11-03,not enough cash
+RFF.AX,main,2017-11-03,not enough cash
 REH.AX,main,2017-11-03,not enough cash
 ANN.AX,main,2017-11-03,not enough cash
 INA.AX,main,2017-11-03,not enough cash
@@ -1500,7 +1499,6 @@ SHL.AX,main,2017-12-15,not enough cash
 AOV.AX,main,2017-12-15,not enough cash
 NHC.AX,main,2017-12-22,not enough cash
 SFR.AX,main,2017-12-22,not enough cash
-RFF.AX,main,2017-12-22,not enough cash
 BEN.AX,main,2017-12-22,not enough cash
 TPG.AX,main,2017-12-22,not enough cash
 OML.AX,main,2017-12-22,not enough cash
@@ -1519,16 +1517,15 @@ BVS.AX,main,2018-01-26,not enough cash
 IEL.AX,main,2018-01-26,not enough cash
 OML.AX,main,2018-01-26,not enough cash
 TPG.AX,main,2018-01-26,not enough cash
-GOZ.AX,main,2018-01-26,not enough cash
 CLW.AX,main,2018-01-26,not enough cash
 MP1.AX,main,2018-02-02,not enough cash
 MFF.AX,main,2018-02-02,not enough cash
 REH.AX,main,2018-02-02,not enough cash
 EML.AX,main,2018-02-02,not enough cash
+GOZ.AX,main,2018-02-02,not enough cash
 BOT.AX,main,2018-02-09,not enough cash
 PME.AX,main,2018-02-09,not enough cash
 NGI.AX,main,2018-02-09,not enough cash
-RFF.AX,main,2018-02-09,not enough cash
 RMS.AX,main,2018-02-09,not enough cash
 HSN.AX,main,2018-02-09,not enough cash
 FMG.AX,main,2018-02-09,not enough cash
@@ -1736,7 +1733,6 @@ BXB.AX,main,2018-08-31,not enough cash
 TNE.AX,main,2018-08-31,not enough cash
 CCP.AX,main,2018-08-31,not enough cash
 BRG.AX,main,2018-08-31,not enough cash
-GDI.AX,main,2018-08-31,not enough cash
 APE.AX,main,2018-08-31,not enough cash
 QBE.AX,main,2018-09-07,not enough cash
 MAH.AX,main,2018-09-14,not enough cash
@@ -1782,13 +1778,13 @@ AGL.AX,main,2019-02-08,not enough cash
 AEL.AX,main,2019-02-08,not enough cash
 WOW.AX,main,2019-02-08,not enough cash
 RGN.AX,main,2019-02-08,not enough cash
-COF.AX,main,2019-02-08,not enough cash
 AZJ.AX,main,2019-02-08,not enough cash
 CBA.AX,main,2019-02-08,not enough cash
 BEN.AX,main,2019-02-08,not enough cash
 VCX.AX,main,2019-02-08,not enough cash
 CCP.AX,main,2019-02-08,not enough cash
 CWY.AX,main,2019-02-15,not enough cash
+COF.AX,main,2019-02-15,not enough cash
 ASX.AX,main,2019-02-15,not enough cash
 HVN.AX,main,2019-02-15,not enough cash
 AFI.AX,main,2019-02-15,not enough cash
@@ -1819,6 +1815,7 @@ RMS.AX,main,2019-03-15,not enough cash
 PRU.AX,main,2019-03-15,not enough cash
 DTL.AX,main,2019-03-15,not enough cash
 RHC.AX,main,2019-03-15,not enough cash
+GDI.AX,main,2019-03-15,not enough cash
 EML.AX,main,2019-03-15,not enough cash
 WES.AX,main,2019-03-15,not enough cash
 VGS.AX,main,2019-03-15,not enough cash
@@ -1959,6 +1956,7 @@ ORG.AX,main,2019-08-09,not enough cash
 RXL.AX,main,2019-08-16,not enough cash
 ALK.AX,main,2019-08-16,not enough cash
 LIC.AX,main,2019-08-16,not enough cash
+COF.AX,main,2019-08-16,not enough cash
 AX1.AX,main,2019-08-16,not enough cash
 APE.AX,main,2019-08-23,not enough cash
 DOW.AX,main,2019-08-23,not enough cash
@@ -2458,19 +2456,19 @@ AFG.AX,main,2021-01-29,not enough cash
 AEF.AX,main,2021-01-29,not enough cash
 360.AX,main,2021-01-29,not enough cash
 CRN.AX,main,2021-02-05,not enough cash
-DXI.AX,main,2021-02-05,not enough cash
 BKI.AX,main,2021-02-05,not enough cash
 SIG.AX,main,2021-02-05,not enough cash
 HLI.AX,main,2021-02-12,not enough cash
+DXI.AX,main,2021-02-12,not enough cash
 ING.AX,main,2021-02-12,not enough cash
 TWE.AX,main,2021-02-26,not enough cash
 PWH.AX,main,2021-02-26,not enough cash
 RFF.AX,main,2021-02-26,not enough cash
-GDI.AX,main,2021-02-26,not enough cash
 IPX.AX,main,2021-03-05,not enough cash
 DVP.AX,main,2021-03-05,not enough cash
 A4N.AX,main,2021-03-05,not enough cash
 PIL.AX,main,2021-03-05,not enough cash
+GDI.AX,main,2021-03-05,not enough cash
 CUV.AX,main,2021-03-19,not enough cash
 COH.AX,main,2021-03-19,not enough cash
 NUF.AX,main,2021-03-26,not enough cash
@@ -2502,7 +2500,6 @@ IPX.AX,main,2021-05-07,not enough cash
 CHC.AX,main,2021-05-07,not enough cash
 RFF.AX,main,2021-05-07,not enough cash
 GMG.AX,main,2021-05-07,not enough cash
-DXI.AX,main,2021-05-14,not enough cash
 SVL.AX,main,2021-05-14,not enough cash
 CMW.AX,main,2021-05-14,not enough cash
 LOT.AX,main,2021-05-21,not enough cash
@@ -2514,6 +2511,7 @@ WAF.AX,main,2021-05-28,not enough cash
 DTL.AX,main,2021-05-28,not enough cash
 WHC.AX,main,2021-05-28,not enough cash
 NHC.AX,main,2021-05-28,not enough cash
+DXI.AX,main,2021-05-28,not enough cash
 BWP.AX,main,2021-05-28,not enough cash
 BXB.AX,main,2021-05-28,not enough cash
 A4N.AX,main,2021-06-04,not enough cash
@@ -2608,6 +2606,7 @@ SLX.AX,main,2021-11-12,not enough cash
 ORI.AX,main,2021-11-12,not enough cash
 BAP.AX,main,2021-11-12,not enough cash
 DTL.AX,main,2021-11-12,not enough cash
+GDI.AX,main,2021-11-12,not enough cash
 IDX.AX,main,2021-11-12,not enough cash
 NEC.AX,main,2021-11-19,not enough cash
 STO.AX,main,2021-11-19,not enough cash
@@ -2635,7 +2634,6 @@ NAN.AX,main,2021-12-24,not enough cash
 A4N.AX,main,2021-12-24,not enough cash
 GEM.AX,main,2021-12-24,not enough cash
 ELD.AX,main,2021-12-24,not enough cash
-GDI.AX,main,2021-12-24,not enough cash
 CMW.AX,main,2021-12-24,not enough cash
 SGM.AX,main,2022-01-07,not enough cash
 ARU.AX,main,2022-01-14,not enough cash
@@ -3921,7 +3919,6 @@ TCL.AX,main,2024-11-01,not enough cash
 PBH.AX,main,2024-11-08,not enough cash
 BTR.AX,main,2024-11-08,not enough cash
 BKI.AX,main,2024-11-08,not enough cash
-GDI.AX,main,2024-11-08,not enough cash
 QBE.AX,main,2024-11-15,not enough cash
 MYS.AX,main,2024-11-15,not enough cash
 ANG.AX,main,2024-11-15,not enough cash
@@ -3947,11 +3944,11 @@ BTR.AX,main,2024-12-13,not enough cash
 EIQ.AX,main,2024-12-13,not enough cash
 AEF.AX,main,2024-12-13,not enough cash
 SGM.AX,main,2024-12-13,not enough cash
-ABG.AX,main,2024-12-13,not enough cash
 RIO.AX,main,2024-12-13,not enough cash
 SUL.AX,main,2024-12-20,not enough cash
 PYC.AX,main,2024-12-20,not enough cash
 SHL.AX,main,2024-12-20,not enough cash
+ABG.AX,main,2024-12-20,not enough cash
 MND.AX,main,2024-12-27,not enough cash
 TCL.AX,main,2024-12-27,not enough cash
 AIA.AX,main,2024-12-27,not enough cash
@@ -4290,7 +4287,6 @@ GNC.AX,main,2025-09-05,not enough cash
 FFM.AX,main,2025-09-05,not enough cash
 LYL.AX,main,2025-09-05,not enough cash
 DUR.AX,main,2025-09-05,not enough cash
-GDI.AX,main,2025-09-05,not enough cash
 RIO.AX,main,2025-09-05,not enough cash
 LRV.AX,main,2025-09-05,not enough cash
 MSB.AX,main,2025-09-05,not enough cash
@@ -4344,7 +4340,6 @@ LOT.AX,main,2025-10-10,not enough cash
 TBN.AX,main,2025-10-10,not enough cash
 ARB.AX,main,2025-10-10,not enough cash
 EMR.AX,main,2025-10-10,not enough cash
-GDI.AX,main,2025-10-10,not enough cash
 AFI.AX,main,2025-10-10,not enough cash
 OBM.AX,main,2025-10-10,not enough cash
 HAR.AX,main,2025-10-17,not enough cash
@@ -4352,6 +4347,7 @@ COB.AX,main,2025-10-17,not enough cash
 ELV.AX,main,2025-10-17,not enough cash
 LRV.AX,main,2025-10-17,not enough cash
 GLN.AX,main,2025-10-17,not enough cash
+GDI.AX,main,2025-10-17,not enough cash
 CUV.AX,main,2025-10-17,not enough cash
 NAN.AX,main,2025-10-17,not enough cash
 IPG.AX,main,2025-10-17,not enough cash
@@ -5062,7 +5058,6 @@ TBN.AX,main,2026-10-23,not enough cash
 AFI.AX,main,2026-10-30,not enough cash
 MTS.AX,main,2026-11-06,not enough cash
 IPH.AX,main,2026-11-06,not enough cash
-CMW.AX,main,2026-11-13,not enough cash
 ZIP.AX,main,2026-11-13,not enough cash
 GNC.AX,main,2026-11-13,not enough cash
 INA.AX,main,2026-11-13,not enough cash
@@ -5073,7 +5068,6 @@ MND.AX,main,2026-11-13,not enough cash
 NXL.AX,main,2026-11-13,not enough cash
 MEI.AX,main,2026-11-13,not enough cash
 PDI.AX,main,2026-11-13,not enough cash
-ZIP.AX,main,2026-11-27,not enough cash
 CSL.AX,main,2026-11-27,not enough cash
 GL1.AX,main,2026-11-27,not enough cash
 FPR.AX,main,2026-11-27,not enough cash
@@ -5207,3 +5201,12 @@ PDI.AX,main,2026-12-18,not enough cash
 HDN.AX,main,2026-12-18,not enough cash
 BEN.AX,main,2026-12-18,not enough cash
 RDX.AX,main,2026-12-18,not enough cash
+DXS.AX,main,2026-12-25,not enough cash
+EBO.AX,main,2026-12-25,not enough cash
+AGL.AX,main,2026-12-25,not enough cash
+COF.AX,main,2026-12-25,not enough cash
+DOW.AX,main,2026-12-25,not enough cash
+BWP.AX,main,2026-12-25,not enough cash
+CIP.AX,main,2026-12-25,not enough cash
+ORI.AX,main,2026-12-25,not enough cash
+VAP.AX,main,2026-12-25,not enough cash

@@ -1614,7 +1614,6 @@ FRS.AX,reversal_weekly,2026-11-06,not enough cash
 MMI.AX,reversal_weekly,2026-11-06,not enough cash
 DYL.AX,reversal_weekly,2026-11-06,not enough cash
 DTR.AX,reversal_weekly,2026-11-06,not enough cash
-BML.AX,reversal_weekly,2026-11-13,not enough cash
 FFM.AX,reversal_weekly,2026-11-13,not enough cash
 ASL.AX,reversal_weekly,2026-11-13,not enough cash
 TUA.AX,reversal_weekly,2026-11-13,not enough cash
@@ -1628,7 +1627,6 @@ IPX.AX,reversal_weekly,2026-11-13,not enough cash
 VUL.AX,reversal_weekly,2026-11-13,not enough cash
 RGN.AX,weekly_long,2026-11-20,not enough cash
 DXI.AX,weekly_long,2026-11-20,not enough cash
-TUA.AX,reversal_weekly,2026-11-27,not enough cash
 CYL.AX,reversal_weekly,2026-11-27,not enough cash
 LYC.AX,reversal_weekly,2026-11-27,not enough cash
 ASL.AX,reversal_weekly,2026-11-27,not enough cash
@@ -1669,7 +1667,15 @@ RDX.AX,weekly_long,2026-12-18,not enough cash
 CHN.AX,reversal_weekly,2026-12-18,not enough cash
 CXO.AX,reversal_weekly,2026-12-18,not enough cash
 SGQ.AX,reversal_weekly,2026-12-18,not enough cash
-TUA.AX,reversal_weekly,2026-12-18,not enough cash
 DYL.AX,reversal_weekly,2026-12-18,not enough cash
 DVP.AX,reversal_weekly,2026-12-18,not enough cash
 WBT.AX,reversal_weekly,2026-12-18,not enough cash
+BWP.AX,weekly_long,2026-12-24,not enough cash
+VAP.AX,weekly_long,2026-12-24,not enough cash
+DTR.AX,reversal_weekly,2026-12-24,not enough cash
+GDG.AX,reversal_weekly,2026-12-24,not enough cash
+ARU.AX,reversal_weekly,2026-12-24,not enough cash
+FRS.AX,reversal_weekly,2026-12-24,not enough cash
+AYA.AX,reversal_weekly,2026-12-24,not enough cash
+LIN.AX,reversal_weekly,2026-12-24,not enough cash
+ELS.AX,reversal_weekly,2026-12-24,not enough cash
